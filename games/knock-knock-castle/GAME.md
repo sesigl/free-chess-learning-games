@@ -30,6 +30,7 @@ move, how to capture and protect, check, the three ways out of check, promotion,
 | `src/lines.js`                                 | List of all spoken lines with speaker, used by the voice tool                                                                  |
 | `speech/cast.json`, `speech/<lang>.json`       | Voice of each character, spelling for the voice where it differs from the text                                                 |
 | `tools/voices.mjs`                             | Records the voices. See the skill `record-voices`                                                                              |
+| `tools/listen.mjs`                             | Checks the recordings with speech recognition                                                                                  |
 | `tests/puzzles.test.js`                        | Proves that every puzzle can be solved                                                                                         |
 | `tests/castle.spec.js`                         | A robot child plays doors. `DOORS=all npx playwright test --trace off games/knock-knock-castle` plays all 30 in both languages |
 

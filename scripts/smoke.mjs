@@ -4,7 +4,7 @@
  *   npm run smoke [-- https://other-address.example]
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import settings from '../site.config.js';
 import { root } from './lib/project.mjs';
@@ -23,6 +23,24 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const get = (address) => fetch(site + address, { redirect: 'manual', signal: AbortSignal.timeout(20_000) });
 const local = path.join(root, 'dist/index.html');
 const wanted = existsSync(local) ? readFileSync(local, 'utf8') : null;
+/** Files of the present build that the website has not delivered yet. */
+let missing = wanted ? readdirSync(path.join(root, 'dist/_astro')).map((name) => `/_astro/${name}`) : [];
+
+/** Asks for all missing files, 24 at the same time. Keeps the ones that do not arrive. */
+async function askForFiles() {
+  const waiting = [...missing];
+  const absent = [];
+  const ask = async () => {
+    for (let file = waiting.pop(); file; file = waiting.pop()) {
+      const answer = await fetch(site + file, { method: 'HEAD', signal: AbortSignal.timeout(20_000) }).catch(
+        () => null,
+      );
+      if (!answer?.ok || answer.headers.get('content-type')?.startsWith('text/html')) absent.push(file);
+    }
+  };
+  await Promise.all(Array.from({ length: 24 }, ask));
+  missing = absent;
+}
 
 async function test() {
   const problems = [];
@@ -55,6 +73,8 @@ async function test() {
   expect(addresses.length > 0, 'sitemap.xml is empty');
   const pages = await Promise.all(addresses.map(async (address) => [address, (await get(address)).status]));
   for (const [address, status] of pages) expect(status === 200, `${address} answers ${status}`);
+  await askForFiles();
+  expect(missing.length === 0, `${missing.length} files of the present build are missing, for example ${missing[0]}`);
   return { problems, pages: pages.length };
 }
 

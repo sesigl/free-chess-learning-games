@@ -1,5 +1,6 @@
 /**
- * Serves `dist/` like Cloudflare Pages: same addresses, same 404 page and the rules from `public/_headers`.
+ * Serves `dist/` (or the folder in the second argument) like Cloudflare Pages: same addresses, same 404 page
+ * and the rules from `public/_headers`.
  *
  *   node scripts/serve.mjs [port]
  */
@@ -8,7 +9,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { root } from './lib/project.mjs';
 
-const dist = path.join(root, 'dist');
+const dist = path.resolve(root, process.argv[3] ?? 'dist');
 const TYPES = {
   html: 'text/html; charset=utf-8',
   js: 'text/javascript',
