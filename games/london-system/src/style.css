@@ -639,7 +639,7 @@ button:disabled {
 #log .fb:not(:last-child) p {
   margin-bottom: 2px;
 }
-#log .fb:not(:last-child) button {
+#log .fb:not(:last-child) button:not(.term) {
   background: var(--soft);
   color: var(--ink);
 }
@@ -699,6 +699,12 @@ button:disabled {
   flex-wrap: wrap;
   gap: 6px;
   margin: 0 0 14px;
+}
+.dots span {
+  margin: -3px 0 0 8px;
+  color: var(--mut);
+  font-size: 16px;
+  line-height: 1.4;
 }
 .dots i {
   width: 13px;
@@ -1734,5 +1740,80 @@ td:nth-child(2) {
   ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Chess words that explain themselves */
+:is(.fb, .side) .term {
+  position: relative;
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+}
+.term::before {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
+:is(.fb, .side) .term:is(:hover, [aria-expanded="true"]) {
+  background: #f0b91f59;
+}
+.term-note {
+  display: block;
+  margin: 8px 0 12px;
+  padding: 10px 14px;
+  border-left: 5px solid var(--lamp);
+  border-radius: 4px 12px 12px 4px;
+  background: #0a2036;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.45;
+  transform-origin: 0 0;
+}
+.eg {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.88em;
+}
+
+/* How strong the opponent is: in sight before the first move */
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+.levels legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+.cost {
+  font-weight: 600;
+}
+@media (max-width: 820px) {
+  .ff .levels {
+    order: -3;
+  }
+  /* The result counts here, not the empty board. */
+  .results > div:first-child {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .levels button {
+    min-height: 40px;
+    padding: 4px 12px;
+    font-size: 16px;
   }
 }

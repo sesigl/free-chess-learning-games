@@ -198,7 +198,12 @@ async function spielTag(t, ab = 0) {
     });
     zustand.frueh = t === 25 && k < 4;
     setzeOrt(p.ort || T.ort);
-    await SEITEN[p.t](p, X);
+    try {
+      await SEITEN[p.t](p, X);
+    } catch (error) {
+      // A child must never be stuck on a broken page. The message makes the browser tests fail.
+      console.error(`Page ${X.id}:`, error);
+    }
     still();
   }
   if (!t) {
@@ -429,7 +434,7 @@ function karte(neu = 0) {
     const g = e.target.closest('.geheim');
     if (d) klopfAn(+d.dataset.t, d);
     if (g) {
-      const q = GEHEIM.find((q) => q.n === g.dataset.g);
+      const q = GEHEIM.find((q) => q.n === +g.dataset.g);
       if (geheimOffen(q)) {
         fx('knarz');
         q.f();

@@ -21,6 +21,10 @@
     "except": "You may move a piece twice if it wins material or prevents something concrete.",
     "question": "How many pieces has each side developed?",
     "answers": ["White two, Black none", "White three, Black three", "White two, Black three"],
+    "wrong": [
+      "Only count pieces that have left their first square. Pawn moves do not count.",
+      "Black has only moved pawns so far."
+    ],
     "hints": ["Pawn moves do not count as development.", "Look at which pieces have left the back rank."],
     "explain": "Your bishop and knight are out, and Black has not developed a single piece. In a situation like this you should open the position, for example with c4."
   },
@@ -40,6 +44,10 @@
     "except": "Counting is not enough when the pieces have different values or a defender is pinned.",
     "question": "How many white pieces and pawns attack e5, and how many black ones defend it?",
     "answers": ["Three against one", "Two against two", "Three against three"],
+    "wrong": [
+      "Count the bishop on f4 as well. And the knight on f6 does not protect e5.",
+      "Three attackers is right. But only one black piece looks at e5."
+    ],
     "hints": ["Find every white piece or pawn that can capture on e5.", "Pawn, knight, bishop. And for Black?"],
     "explain": "The pawn on d4, the knight on f3 and the bishop on f4 against the knight on c6. You win at least a pawn."
   },
@@ -54,6 +62,7 @@
       "White has an extra rook",
       "Both sides have the same"
     ],
+    "wrong": ["Both sides have two rooks.", "Compare the bishops: Black has one, White has none."],
     "hints": ["Compare piece by piece.", "Rooks and knights are equal. Look at the bishops and pawns."],
     "explain": "The bishop counts three points, the pawn one. So Black is ahead by about two points."
   },
@@ -88,6 +97,10 @@
     "except": "The rook itself may be under attack. The ban applies only to the king.",
     "question": "Everything is ready. Can you castle right now?",
     "answers": ["No, the king is in check", "Yes, the path is clear", "No, the bishop on f4 has already moved"],
+    "wrong": [
+      "The way is clear, but the queen on a5 is giving check to your king.",
+      "Bishop moves do not matter. Only the king and the rook must not have moved."
+    ],
     "hints": ["See where the black queen is looking.", "It gives check from a5."],
     "explain": "You may not castle out of check. After c3 the check is gone, and castling is allowed again."
   },
@@ -198,6 +211,7 @@
     "except": "If you say “some kind of attack” but cannot name two follow-up moves, don't do it.",
     "question": "You have sacrificed a pawn. What did you get for it?",
     "answers": ["Time: three pieces in play against one", "The black king in check", "A trapped rook"],
+    "wrong": ["Black's king is not in check.", "Black's rooks are still at home, but neither of them is trapped."],
     "hints": ["Compare the developed pieces.", "Count your pieces that are no longer on the back rank."],
     "explain": "Three developed pieces, and it is your move. Now you have to use that before Black catches up, for example with e4."
   },
@@ -229,6 +243,10 @@
     "except": "In closed positions the knight jumps over the walls, and the bishops can only watch.",
     "question": "You have kept both bishops. What kind of position do you want?",
     "answers": ["An open one, so c4 soon", "A closed one, so c5 soon", "It makes no difference"],
+    "wrong": [
+      "In closed positions the pawns block your bishops. Knights are better there.",
+      "It does: bishops like free diagonals, knights like fixed squares."
+    ],
     "hints": ["What do bishops need: open paths or walls?", "Look for the pawn break that opens lines."],
     "explain": "Bishops need open diagonals. With c4 you open the center."
   },
@@ -281,6 +299,7 @@
     "except": "Doubled pawns are really weak when they have no neighbors and stand on a file where your opponent can attack them.",
     "question": "You have doubled pawns on the g-file. What did you get for them?",
     "answers": ["A half-open h-file for the rook", "An extra pawn", "Nothing, they are just weak"],
+    "wrong": ["Bishop for bishop: the material is level.", "Look at the rook on h1: what still stands in front of it?"],
     "hints": ["Which file no longer has a white pawn?", "Look at your rook on h1."],
     "explain": "The rook on h1 is aiming at h7 without having moved. And the pawn on g3 can chase away the knight on f6 with g4–g5."
   },
@@ -291,6 +310,10 @@
     "except": "If you push too far, you leave holes behind.",
     "question": "You have more space. Black wants to trade pieces. What do you do?",
     "answers": ["I tend to avoid offers to trade", "I trade as much as possible", "I move my pawns back"],
+    "wrong": [
+      "That helps Black. With fewer pieces, the little space is enough.",
+      "Pawns cannot move back. And your space is exactly your advantage."
+    ],
     "hints": ["Who benefits when there are fewer pieces on the board?", "Imagine a small room full of people."],
     "explain": "Black has little room for the pieces. If you keep them all on the board, they stay in each other's way."
   },
@@ -319,6 +342,10 @@
     "except": "After every pawn trade you have to check your plan again.",
     "question": "What is the job of the pawns on b2, c3, d4 and e3?",
     "answers": ["They form a pyramid that holds d4 in place", "They prepare queenside castling", "They attack e6"],
+    "wrong": [
+      "In the London System you usually castle kingside. These pawns have another job.",
+      "Pawns only capture one square diagonally forward. None of them reaches e6."
+    ],
     "hints": ["Which pawn is at the very front?", "Who protects whom?"],
     "explain": "b2 supports c3, and c3 and e3 support d4. Because d4 stands firm, your pieces can go to e5 and to the kingside."
   },
@@ -329,6 +356,10 @@
     "except": "In quiet positions the order often doesn't matter. Save your time there.",
     "question": "Black is chasing your bishop. Why would 3.e3 have been better for you than 3.Nf3?",
     "answers": ["Then the queen could capture on h5", "Then the bishop would be on g3", "Then I could already castle"],
+    "wrong": [
+      "It would also be on f4 after 3.e3.",
+      "Before you castle, the knight on g1 and the bishop on f1 have to move."
+    ],
     "hints": ["Which diagonal does e3 open?", "What does the knight on f3 block?"],
     "explain": "With e3, the diagonal d1–h5 is open and the knight hangs. A knight on f3 closes it."
   },
@@ -421,6 +452,10 @@
       "Trade queens and rooks and win calmly",
       "Throw everything at the king right away",
       "Sacrifice more pawns"
+    ],
+    "wrong": [
+      "That often works, but it gives the other side chances that they would not have otherwise.",
+      "You still need the pawns: one of them becomes a queen later."
     ],
     "hints": ["What happens to your lead when there are fewer pieces?", "Your opponent needs chaos. Don't allow it."],
     "explain": "The fewer pieces there are, the fewer tricks your opponent has. Two extra knights then decide the game by themselves."

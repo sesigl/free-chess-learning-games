@@ -21,6 +21,10 @@
     "except": "Du darfst eine Figur zweimal ziehen, wenn du damit Material gewinnst oder etwas Konkretes verhinderst.",
     "question": "Wie viele Figuren haben beide Seiten entwickelt?",
     "answers": ["Weiß zwei, Schwarz keine", "Weiß drei, Schwarz drei", "Weiß zwei, Schwarz drei"],
+    "wrong": [
+      "Zähl nur Figuren, die ihr Startfeld verlassen haben. Bauernzüge zählen nicht.",
+      "Schwarz hat bisher nur Bauern gezogen."
+    ],
     "hints": ["Bauernzüge zählen nicht als Entwicklung.", "Schau, welche Figuren die Grundreihe verlassen haben."],
     "explain": "Läufer und Springer sind draußen, bei Schwarz keine einzige Figur. In so einer Lage solltest du die Stellung öffnen, zum Beispiel mit c4."
   },
@@ -40,6 +44,10 @@
     "except": "Zählen reicht nicht, wenn die Steine verschieden viel wert sind oder ein Verteidiger gefesselt ist.",
     "question": "Wie viele weiße Steine greifen e5 an, und wie viele schwarze decken es?",
     "answers": ["Drei gegen einen", "Zwei gegen zwei", "Drei gegen drei"],
+    "wrong": [
+      "Rechne den Läufer f4 mit. Und der Springer f6 deckt e5 nicht.",
+      "Drei Angreifer stimmt. Aber nur ein schwarzer Stein schaut auf e5."
+    ],
     "hints": ["Such alle weißen Steine, die nach e5 schlagen können.", "Bauer, Springer, Läufer. Und bei Schwarz?"],
     "explain": "Bauer d4, Springer f3, Läufer f4 gegen den Springer c6. Du gewinnst mindestens einen Bauern."
   },
@@ -54,6 +62,7 @@
       "Weiß hat einen Turm mehr",
       "Beide haben gleich viel"
     ],
+    "wrong": ["Beide haben zwei Türme.", "Vergleich die Läufer: Schwarz hat einen, Weiß hat keinen."],
     "hints": ["Vergleiche Figur für Figur.", "Türme und Springer sind gleich. Schau auf Läufer und Bauern."],
     "explain": "Der Läufer zählt drei, der Bauer einen Punkt. Schwarz steht also mit etwa zwei Punkten besser."
   },
@@ -88,6 +97,10 @@
     "except": "Der Turm selbst darf angegriffen sein. Verboten ist es nur für den König.",
     "question": "Alles steht bereit. Darfst du jetzt sofort rochieren?",
     "answers": ["Nein, der König steht im Schach", "Ja, der Weg ist frei", "Nein, der Läufer f4 hat schon gezogen"],
+    "wrong": [
+      "Der Weg ist frei, aber die Dame auf a5 gibt deinem König gerade Schach.",
+      "Züge des Läufers spielen keine Rolle. Nur König und Turm dürfen noch nicht gezogen haben."
+    ],
     "hints": ["Schau, wohin die schwarze Dame blickt.", "Sie gibt Schach von a5."],
     "explain": "Aus dem Schach heraus darfst du nicht rochieren. Nach c3 ist das Schach weg, und die Rochade ist wieder erlaubt."
   },
@@ -201,6 +214,10 @@
     "except": "Wenn du „irgendwie Angriff“ sagst, aber keine zwei Folgezüge nennen kannst, lass es.",
     "question": "Du hast einen Bauern geopfert. Was hast du dafür bekommen?",
     "answers": ["Zeit: drei Figuren im Spiel gegen eine", "Den schwarzen König im Schach", "Einen gefangenen Turm"],
+    "wrong": [
+      "Der schwarze König steht nicht im Schach.",
+      "Die schwarzen Türme stehen noch zu Hause, aber keiner ist gefangen."
+    ],
     "hints": ["Vergleiche die entwickelten Figuren.", "Zähl deine Figuren, die nicht mehr auf der Grundreihe stehen."],
     "explain": "Drei entwickelte Figuren und den Zug. Jetzt musst du das nutzen, bevor Schwarz aufholt: zum Beispiel mit e4."
   },
@@ -232,6 +249,10 @@
     "except": "In geschlossenen Stellungen springt der Springer über die Wände, und die Läufer schauen zu.",
     "question": "Du hast beide Läufer behalten. Welche Art von Stellung willst du?",
     "answers": ["Eine offene, darum bald c4", "Eine geschlossene, darum bald c5", "Das spielt keine Rolle"],
+    "wrong": [
+      "In geschlossenen Stellungen stehen deinen Läufern die Bauern im Weg. Dort sind Springer besser.",
+      "Doch: Läufer mögen freie Diagonalen, Springer feste Felder."
+    ],
     "hints": ["Was brauchen Läufer: freie Bahn oder Wände?", "Such den Hebel, der Linien öffnet."],
     "explain": "Läufer brauchen freie Diagonalen. Mit c4 öffnest du das Zentrum."
   },
@@ -281,6 +302,7 @@
     "except": "Wirklich schwach sind Doppelbauern ohne Nachbarn auf einer Linie, die der Gegner angreifen kann.",
     "question": "Du hast einen Doppelbauern auf der g-Linie. Was hast du dafür bekommen?",
     "answers": ["Eine halboffene h-Linie für den Turm", "Einen Mehrbauern", "Nichts, er ist nur schwach"],
+    "wrong": ["Läufer gegen Läufer: Das Material ist gleich.", "Schau auf den Turm h1: Was steht jetzt noch vor ihm?"],
     "hints": ["Welche Linie hat keinen weißen Bauern mehr?", "Schau auf deinen Turm h1."],
     "explain": "Der Turm h1 zielt auf h7, ohne gezogen zu haben. Dazu kann der Bauer g3 mit g4–g5 den Springer f6 vertreiben."
   },
@@ -294,6 +316,10 @@
       "Ich weiche Tauschangeboten eher aus",
       "Ich tausche so viel wie möglich",
       "Ich ziehe die Bauern zurück"
+    ],
+    "wrong": [
+      "Damit hilfst du Schwarz. Mit weniger Figuren reicht ihm sein Platz.",
+      "Bauern können nicht zurück. Und dein Raum ist gerade dein Vorteil."
     ],
     "hints": [
       "Wem hilft es, wenn weniger Figuren auf dem Brett sind?",
@@ -326,6 +352,10 @@
     "except": "Nach jedem Bauerntausch musst du den Plan neu prüfen.",
     "question": "Wie heißt die Aufgabe der Bauern b2, c3, d4 und e3?",
     "answers": ["Sie bilden eine Pyramide, die d4 festhält", "Sie bereiten die lange Rochade vor", "Sie greifen e6 an"],
+    "wrong": [
+      "Im London-System rochierst du meist kurz. Diese Bauern haben eine andere Aufgabe.",
+      "Bauern schlagen nur ein Feld schräg nach vorn. Keiner von ihnen erreicht e6."
+    ],
     "hints": ["Welcher Bauer steht ganz vorn?", "Wer deckt wen?"],
     "explain": "b2 stützt c3, c3 und e3 stützen d4. Weil d4 fest steht, dürfen deine Figuren nach e5 und an den Königsflügel."
   },
@@ -340,6 +370,7 @@
       "Dann stünde der Läufer auf g3",
       "Dann dürfte ich schon rochieren"
     ],
+    "wrong": ["Auch nach 3.e3 stünde er auf f4.", "Zum Rochieren müssten erst Springer g1 und Läufer f1 ziehen."],
     "hints": ["Welche Diagonale öffnet e3?", "Was verstellt der Springer auf f3?"],
     "explain": "Mit e3 ist die Diagonale d1–h5 offen und der Springer hängt. Der Springer auf f3 macht sie zu."
   },
@@ -432,6 +463,10 @@
       "Damen und Türme tauschen und in Ruhe gewinnen",
       "Sofort alles auf den König werfen",
       "Noch mehr Bauern opfern"
+    ],
+    "wrong": [
+      "Das geht oft gut, aber es gibt dem Gegner Chancen, die er sonst nicht hätte.",
+      "Die Bauern brauchst du noch: Einer von ihnen wird später zur Dame."
     ],
     "hints": [
       "Was wird aus deinem Vorsprung, wenn weniger Figuren da sind?",

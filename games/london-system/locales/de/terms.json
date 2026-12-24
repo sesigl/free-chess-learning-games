@@ -1,0 +1,102 @@
+{
+  "lever": {
+    "words": "(?:Bauernh|H)ebeln?",
+    "name": "Hebel",
+    "text": "Ein Bauernzug, der einen gegnerischen Bauern angreift, damit sich Linien öffnen."
+  },
+  "develop": {
+    "words": "(?:entwickel(?:n|t|st)|[Ee]ntwickle|Entwicklung(?:szug|szüge|svorsprung)?)",
+    "name": "Entwickeln",
+    "text": "Einen Springer, einen Läufer oder eine andere Figur vom Startfeld ins Spiel bringen."
+  },
+  "half-open": {
+    "words": "halboffene[nr]?",
+    "name": "Halboffene Linie",
+    "text": "Eine Linie, auf der kein eigener Bauer mehr steht. Dein Turm kann dort auf den gegnerischen Bauern drücken."
+  },
+  "outpost": {
+    "words": "Vorposten",
+    "name": "Vorposten",
+    "text": "Ein Feld weit vorn, auf dem deine Figur sicher steht, weil kein Bauer sie vertreiben kann."
+  },
+  "pin": {
+    "words": "(?:Fesselung|(?:ge)?fesselt|fesseln)",
+    "name": "Fesselung",
+    "text": "Eine Figur darf nicht ziehen oder verliert dabei viel, weil hinter ihr etwas Wertvolleres steht."
+  },
+  "bishop-pair": {
+    "words": "Läuferpaar",
+    "name": "Läuferpaar",
+    "text": "Beide Läufer gegen Läufer und Springer oder zwei Springer. Zusammen kontrollieren sie Felder beider Farben."
+  },
+  "tempo": {
+    "words": "Tempo",
+    "name": "Tempo",
+    "text": "Ein Zug Zeit. Du gewinnst ein Tempo, wenn der Gegner mit einer Figur zweimal ziehen muss."
+  },
+  "back-rank": {
+    "words": "Grundreihe",
+    "name": "Grundreihe",
+    "text": "Die erste Reihe jeder Seite, auf der meist der König steht. Dort kann ein Turm matt setzen, wenn die Bauern den Ausweg versperren."
+  },
+  "fork": {
+    "words": "Gabeln?",
+    "name": "Gabel",
+    "text": "Ein Stein greift zwei Ziele gleichzeitig an."
+  },
+  "skewer": {
+    "words": "Spieß",
+    "name": "Spieß",
+    "text": "Ein Angriff auf eine wertvolle Figur. Zieht sie weg, schlägst du die Figur dahinter."
+  },
+  "discovered": {
+    "words": "Abzug(?:s\\w+)?",
+    "name": "Abzug",
+    "text": "Eine Figur zieht weg und öffnet damit die Linie für die Figur dahinter."
+  },
+  "undefended": {
+    "words": "ungedeckte?[nrs]?",
+    "name": "Ungedeckt",
+    "text": "Kein anderer Stein beschützt ihn. Wer ihn angreift, kann ihn einfach schlagen."
+  },
+  "doubled": {
+    "words": "Doppelbauern?",
+    "name": "Doppelbauer",
+    "text": "Zwei Bauern einer Farbe auf derselben Linie. Sie können sich nicht gegenseitig decken."
+  },
+  "repertoire": {
+    "words": "Repertoire(?:zug)?",
+    "name": "Repertoire",
+    "text": "Die Eröffnungen, die du vorbereitet hast und regelmäßig spielst."
+  },
+  "structure": {
+    "words": "(?:Bauerns|S)truktur",
+    "name": "Bauernstruktur",
+    "text": "Wie die Bauern stehen. Das ändert sich nur langsam und zeigt dir, wo du spielen sollst."
+  },
+  "passed": {
+    "words": "Freibauern?",
+    "name": "Freibauer",
+    "text": "Ein Bauer, den kein gegnerischer Bauer auf dem Weg zur letzten Reihe aufhalten kann."
+  },
+  "in-between": {
+    "words": "Zwischenz(?:ug|üge)",
+    "name": "Zwischenzug",
+    "text": "Ein starker Zug, den du noch einschiebst, bevor du zurückschlägst."
+  },
+  "initiative": {
+    "words": "Initiative",
+    "name": "Initiative",
+    "text": "Du stellst Drohungen auf, und der Gegner muss reagieren."
+  },
+  "wings": {
+    "words": "(?:Damen|König)s?flügel",
+    "name": "Damenflügel und Königsflügel",
+    "text": "Der Damenflügel ist die Hälfte mit den Linien a bis d, der Königsflügel die mit e bis h."
+  },
+  "gambit": {
+    "words": "Gambit",
+    "name": "Gambit",
+    "text": "Eine Eröffnung, in der eine Seite einen Bauern für schnelles Spiel opfert."
+  }
+}

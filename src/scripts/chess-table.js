@@ -78,6 +78,10 @@ class ChessTable extends HTMLElement {
   say(count, from, to) {
     const text = count === 0 ? this.text.already : count === 1 ? this.text.one : this.text.other;
     this.hint.textContent = text.replace('{from}', from).replace('{to}', to).replace('{count}', count);
+    const bubble = this.querySelector('.say');
+    bubble.textContent = this.hint.textContent;
+    if (!still.matches)
+      bubble.animate([{ transform: 'scale(.7)' }, { transform: 'scale(1.06)' }, { transform: 'none' }], 320);
   }
 
   async hop(from, to, last) {
@@ -86,6 +90,7 @@ class ChessTable extends HTMLElement {
     const [x, y] = toPoint(to);
     const { knight } = this;
     if (x !== x0) knight.classList.toggle('right', x > x0);
+    knight.classList.toggle('far-right', x > 4);
     const start = getComputedStyle(knight).transform;
     knight.style.setProperty('--x', x + 0.5);
     knight.style.setProperty('--y', y + 0.5);

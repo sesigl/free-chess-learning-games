@@ -59,6 +59,10 @@
     "idea": "Black sacrifices a pawn and hopes for a trap with the queen. At this level you will see this in about one game in twelve.",
     "question": "Is Black's pawn on e5 protected?",
     "answers": ["No, I win a pawn", "Yes, by the queen", "Yes, by the bishop on f8"],
+    "wrong": [
+      "The queen on d8 looks toward h4 and at her own pawn on d7. She does not reach e5.",
+      "The bishop on f8 aims at d6 and c5 and misses e5."
+    ],
     "explain": "No Black piece protects e5. The pawn really is free, as long as you are careful afterward.",
     "hints": ["Checks, captures, threats: what can you capture?", "One of your pawns can take a pawn for free."],
     "why": "dxe5 wins a pawn. All Black gets for it is a few traps, not real development. You will learn these traps in the “Englund Gambit” group.",
@@ -126,6 +130,10 @@
     "idea": "Black hits d4 right away with a wing pawn and hopes that you will trade or defend timidly.",
     "question": "Your d-pawn is under attack. Which reaction gains space?",
     "answers": ["Push past the attacker", "Protect the pawn", "Capture on c5"],
+    "wrong": [
+      "You can protect it, but then nothing moves forward. Only a pawn that advances gains space.",
+      "After dxc5 Black soon wins the pawn back, and your pawn in the center is gone."
+    ],
     "explain": "A pawn on d5 takes the c6 square away from the knight on b8 and cramps Black.",
     "hints": [
       "An attacked pawn has three options: capture, be protected or push past.",
@@ -226,6 +234,10 @@
       "The knight is undefended",
       "Black can no longer castle queenside"
     ],
+    "wrong": [
+      "The pawn on b7 protects it.",
+      "On the contrary: the knight has left b8, so the way to queenside castling is clearer now."
+    ],
     "explain": "Against queen's pawn openings, …c5 is Black's most important pawn break. Now it is off the table, and so is …c6 to support d5.",
     "hints": [
       "Your setup continues as normal. What protects d4 a second time?",
@@ -282,6 +294,10 @@
     "idea": "d5 is firmly supported, and the bishop on c8 still stays mobile because …e6 has not been played yet.",
     "question": "Why does Black support d5 with …c6 and not with …e6?",
     "answers": ["So that the bishop on c8 can get out", "So that the king is safer", "So that the queen can go to h4"],
+    "wrong": [
+      "A pawn on c6 does not change how safe the king on e8 is.",
+      "The e-pawn opens the way from d8 to h4, not the c-pawn."
+    ],
     "explain": "…e6 would lock in the bishop on c8. After …c6 it can go to f5 or g4.",
     "hints": [
       "The normal setup is enough.",
@@ -500,6 +516,10 @@
       "Move the king, protect, counter-check",
       "Only move the king or capture"
     ],
+    "wrong": [
+      "You cannot protect a king. And a check of your own does not end the check against you.",
+      "One way is missing: you can also put something between the bishop and the king."
+    ],
     "explain": "A king move costs you castling, and you cannot capture. So you block the check.",
     "hints": [
       "Block with a piece that wants to be developed anyway.",
@@ -523,6 +543,10 @@
       "The rook on h8 and the queen on d8",
       "The knight on g8 and the king"
     ],
+    "wrong": [
+      "…e6 even gave the queen a new way out: through e7 and f6 to h4.",
+      "The knight on g8 can go to f6 and e7. Nothing holds it back."
+    ],
     "explain": "…e6 locks in the bishop on c8, and …Nc6 blocks the c-pawn.",
     "hints": ["Develop the piece that would like to go to e5.", "Which square lets it protect d4 and look at e5?"],
     "why": "Nf3, and c4 comes next. If Black plays …Bd6, you step back to g3 as usual.",
@@ -545,6 +569,10 @@
       "Also make a quiet move on the edge",
       "Trade all the pieces right away"
     ],
+    "wrong": [
+      "Then you give your lead away again.",
+      "With fewer pieces on the board, your lead in development helps you less."
+    ],
     "explain": "A lead in development only counts if you open lines. In closed positions your opponent catches up.",
     "hints": ["Which pawn break attacks d5?", "The pawn goes two squares, because …c6 is not possible."],
     "why": "c4 makes use of the gift. You attack d5, and Black is missing exactly the tempo needed for defense.",
@@ -563,6 +591,10 @@
     "idea": "…h6 comes up in 26% of all games. Often there is nothing behind it but the fear of Bg5 or Ng5. The move attacks nothing and develops nothing.",
     "question": "What do early rook-pawn moves like …h6 almost always cost?",
     "answers": ["A tempo in development", "A pawn right away", "The right to castle"],
+    "wrong": [
+      "The pawn on h6 is protected by g7 and the rook. It is not lost.",
+      "You only lose that right when you move the king or the rook."
+    ],
     "explain": "A tempo is one move. If you waste three tempi, it is as if your opponent had made three moves in a row.",
     "hints": ["Black has wasted a tempo. Where is Black vulnerable?", "Attack d5 with a pawn."],
     "why": "c4 attacks d5 while Black's king is still in the middle. Also make a note of h6: if Black castles kingside, this pawn is a hook for g4–g5.",
@@ -581,6 +613,10 @@
     "idea": "The pawn attacks d4 and f4 at the same time. It looks like a fork, but Black has not counted.",
     "question": "Count on e5: how many times does White attack the square, and how many times does Black defend it?",
     "answers": ["Three attackers, one defender", "Two attackers, two defenders", "One attacker, two defenders"],
+    "wrong": [
+      "Count the bishop on f4 as well. And the knight on f6 does not protect e5.",
+      "The knight on f3 and the bishop on f4 aim at e5 too."
+    ],
     "explain": "The pawn on d4, the knight on f3 and the bishop on f4 attack. Only the knight on c6 defends.",
     "hints": ["Capture first. But with what?", "Start with your cheapest attacker."],
     "why": "dxe5 wins a pawn and attacks the knight on f6 at the same time. Rule: capture with your least valuable attacker first, then you risk the least.",
@@ -598,6 +634,10 @@
     "idea": "This time Black has prepared the push. It is the most common idea behind the ugly move …f6.",
     "question": "Count on e5 once more.",
     "answers": ["Three attackers, two defenders", "Two against two", "Two attackers, three defenders"],
+    "wrong": [
+      "One attacker is missing: there are the pawn on d4, the knight on f3 and the bishop on f4.",
+      "Black only protects with the knight on c6 and the pawn on f6. You attack with three."
+    ],
     "explain": "Pawn, knight and bishop against the knight on c6 and the pawn on f6. You have one more.",
     "hints": [
       "One extra attacker is enough. Calculate the captures all the way to the end.",
@@ -737,6 +777,10 @@
     "idea": "Black supports d5 and gets ready to castle.",
     "question": "You want to play Qb3. What should you do first?",
     "answers": ["Develop a piece that attacks d5", "Trade on d5", "Wait with h3"],
+    "wrong": [
+      "After cxd5 Black takes back, and your pressure on d5 is gone.",
+      "h3 attacks nothing. Black uses the time to protect b7."
+    ],
     "explain": "The queen alone rarely wins anything. With a helper against d5, Qb3 becomes much more effective.",
     "hints": ["Strengthen the attack on d5.", "From which square does a knight attack d5?"],
     "why": "Nc3 attacks d5 a second time. After that, Nf3 and Qb3 come with more punch.",
@@ -832,6 +876,10 @@
     "idea": "Black breaks the pin but has moved the bishop twice to do it.",
     "question": "Should your bishop capture on c6 now?",
     "answers": ["No, I keep the tension and attack in the center", "Yes, right away", "It has to retreat immediately"],
+    "wrong": [
+      "After Bxc6 Bxc6 your bishop is gone and Black has one worry less.",
+      "Nobody attacks it right now. It can stay."
+    ],
     "explain": "After Bxc6 Bxc6 Black has the bishop pair and no weakness. Pressure is often stronger when you keep it in place.",
     "hints": ["The bishop on d7 blocks the view of Black's queen. Which pawn can it no longer see?", "Attack d5."],
     "why": "c4! The bishop on d7 blocks the queen, so only the knight on f6 still protects the pawn on d5. You use exactly the tempo that Black has lost.",
@@ -874,6 +922,10 @@
     "idea": "The trade of the light-squared bishops comes up in 8% of games. It is convenient for Black.",
     "question": "You can recapture with the queen or with the c-pawn. What does the c-pawn give you?",
     "answers": ["A half-open c-file and control of e4", "An extra pawn", "It attacks the knight on f6"],
+    "wrong": [
+      "You only win back the bishop that Black has just captured. After that the material is level.",
+      "A pawn on d3 attacks diagonally forward, so c4 and e4. f6 is too far away."
+    ],
     "explain": "Both ways are equally good. With the c-pawn you get structure, with the queen you get development.",
     "hints": ["Which of the two ways brings a piece into play?", "The queen recaptures and is active afterward."],
     "why": "Qxd3 is simple and good: the queen is active and helps to prepare e4. Strong players often take with the c-pawn, because it guards e4 and opens the c-file for the rook.",
@@ -908,6 +960,10 @@
     "idea": "Black protects d5 and wants to follow up with …Bd6. Black's bishop on g4 is protected only by the knight on f6.",
     "question": "What do you achieve by directly challenging the bishop on g4?",
     "answers": ["It has to decide: trade or retreat", "It is lost immediately", "Black has to castle"],
+    "wrong": [
+      "It has free squares, for example h5 and f5.",
+      "The move only attacks the bishop. The king can stay where it is."
+    ],
     "explain": "Both help you: if it trades, you have the bishop pair. If it retreats, you got h3 for free.",
     "hints": ["Put the question to the bishop.", "One step, and the bishop on g4 has to decide."],
     "why": "h3 forces a decision. As a bonus, your bishop gets the h2 square. This is how a rook-pawn move becomes useful: when it attacks something.",
@@ -947,6 +1003,10 @@
     "idea": "Many players trade right away when their bishop is attacked. This gives you the bishop pair.",
     "question": "Which rule of thumb helps you when recapturing?",
     "answers": ["Use a piece that ends up better placed", "Always use the queen", "Always use a pawn"],
+    "wrong": [
+      "Always using the same piece does not fit every position. Look who else can go to f3.",
+      "gxf3 would break up the pawns in front of your king here."
+    ],
     "explain": "Every time you recapture, ask yourself: which piece gets better, and do the pawns stay healthy?",
     "hints": [
       "Two good options, one bad one. Which one damages your kingside?",
@@ -1006,6 +1066,10 @@
       "It is closer to the king",
       "It is protected by two pawns"
     ],
+    "wrong": [
+      "Being close to the king is not what counts. Free diagonals are.",
+      "Only one pawn protects it, the one on e3. And being protected does not make it active."
+    ],
     "explain": "This is exactly why you play Bf4 before e3. You want to keep this advantage.",
     "hints": [
       "Nothing is hanging. Which piece would like to go to e5 later?",
@@ -1026,6 +1090,10 @@
     "idea": "In 31% of games Black puts a bishop opposite your London bishop. Black wants to get rid of your best minor piece.",
     "question": "You can trade, stay put or step aside. After which move does a trade by Black actually help you?",
     "answers": ["Stepping back to g3", "Capturing on d6 yourself", "Going back to c1"],
+    "wrong": [
+      "Then Black's queen takes back and is developed at once. That helps Black.",
+      "Then the bishop has made two moves for nothing, and there is no trade at all."
+    ],
     "explain": "If Black captures on g3, you recapture with the h-pawn. Your rook on h1 is then on a half-open file without having made a single move.",
     "hints": ["Which pawn would open a file if Black trades?", "The bishop goes one step back."],
     "why": "Bg3 invites the trade: …Bxg3 hxg3 opens the h-file for your rook. If Black does not trade, you keep your pressure on e5.",
@@ -1081,6 +1149,10 @@
       "Better not, I would only develop Black's queen",
       "Yes, absolutely, right away",
       "Yes, otherwise g3 hangs"
+    ],
+    "wrong": [
+      "Nothing is urgent. Whoever trades here develops the other side's queen.",
+      "The bishop on g3 is protected by the pawns on h2 and f2."
     ],
     "explain": "After Bxd6 Qxd6 Black has one more piece developed. Wait until Black captures on g3.",
     "hints": ["Keep the tension and develop.", "Which square lets a piece protect d4 and look at e5?"],
@@ -1177,6 +1249,10 @@
     "idea": "Black avoids the bishop trade. Solid, but you keep your strong bishop.",
     "question": "What does your bishop on f4 still need in case …Nh5 comes?",
     "answers": ["An escape square on h2", "A pawn on g3", "A knight on d2"],
+    "wrong": [
+      "A pawn on g3 would block the bishop's own way back.",
+      "A knight on d2 does not give the bishop a new square."
+    ],
     "explain": "After h3 it can drop back to h2. This can also wait one more move.",
     "hints": ["There is no rush. Put a piece on its best square.", "Put it on the diagonal that leads to h7."],
     "why": "Bd3 aims at h7 and clears the way for castling. After that come c3, Nbd2 and Ne5.",
@@ -1198,6 +1274,10 @@
       "When the center is closed and my pieces are ready",
       "Always, attack is the best defense",
       "Only when I am ahead in material"
+    ],
+    "wrong": [
+      "When Black opens the center, your king stands in the open and your attack is over.",
+      "An attack depends on how many pieces are on the spot, not on how many you have in total."
     ],
     "explain": "As long as Black can open the center with …c5, your king belongs in safety.",
     "hints": ["Your king is still in the middle.", "It moves two squares toward the rook on h1."],
@@ -1235,6 +1315,7 @@
     "idea": "Black trades the bad bishop for your good one. A clever idea, but it costs time.",
     "question": "What happens if you capture on a6?",
     "answers": ["The knight ends up on the edge of the board", "Black wins a pawn", "You lose the right to castle"],
+    "wrong": ["Bishop for bishop: that is an even trade.", "Your king does not move. You can still castle."],
     "explain": "“A knight on the rim is dim.” It needs several moves to get back into the game.",
     "hints": ["You cannot prevent the trade. But on whose terms does it happen?", "Take first."],
     "why": "Bxa6 Nxa6, and the knight is stuck on the edge. You can even attack it with Qe2. If Black gets to trade on d3 first, your queen is developed, but Black has no knight on the edge.",
@@ -1250,6 +1331,10 @@
     "idea": "A preparatory move: Black prevents Bb5+ and plans …c5 or …b5.",
     "question": "Where does Black want to play after …a6?",
     "answers": ["On the queenside with …c5 and …b5", "On the kingside with …g5", "Nowhere, Black wants a draw"],
+    "wrong": [
+      "…a6 is a move on the other side of the board.",
+      "The move prepares something. Think about which neighboring pawn it supports."
+    ],
     "explain": "…a6 supports …b5. Your play, on the other hand, is on the kingside. Whoever is faster wins.",
     "hints": [
       "Not every move calls for a special answer. Carry on with your setup.",
@@ -1303,6 +1388,7 @@
     "idea": "Black strikes at your center right away. This is the right idea against the London System.",
     "question": "Is your pawn on d4 protected well enough?",
     "answers": ["Yes, the queen and the pawn on e3 protect it", "No, it will be lost", "Only the queen protects it"],
+    "wrong": ["Count again: only the pawn on c5 attacks, and you protect twice.", "The pawn on e3 protects d4 too."],
     "explain": "Attacked once, protected twice. If Black takes, you recapture with the e-pawn.",
     "hints": ["You don't have to rush anything.", "The kingside knight develops and protects d4 a third time."],
     "why": "Nf3 develops and supports d4. The queenside knight keeps the c3 square available: if the queen goes to b6 too early, Nc3 is a strong answer.",
@@ -1320,6 +1406,7 @@
     "idea": "Now a pawn and a knight attack d4. This is the healthy setup for Black: the knight stands behind the c-pawn.",
     "question": "Count on d4: attackers versus defenders.",
     "answers": ["Two against two", "Two against one", "One against two"],
+    "wrong": ["The pawn on e3 protects as well, not only the queen.", "The knight on c6 attacks d4 too."],
     "explain": "The pawn on c5 and the knight on c6 attack, the queen and the pawn on e3 defend. A third defender makes it stable.",
     "hints": [
       "Which pawn can support d4 and prevent the check on a5 at the same time?",
@@ -1416,6 +1503,10 @@
       "The c-file, because it is farthest away",
       "None at all"
     ],
+    "wrong": [
+      "On the c-file you hit the queenside, not the king.",
+      "You have to take back. When you do it with a pawn, a file opens."
+    ],
     "explain": "Both captures are solid. The e-file gives you attacking chances. The c-file gives you a quiet, symmetrical position.",
     "hints": ["Which pawn opens a file toward the king for you?", "It recaptures. After that, the e-file is yours."],
     "why": "exd4: the e-file for your rook, e5 for your knight. The pawn on c3 still holds d4.",
@@ -1493,6 +1584,10 @@
       "Yes, but the queen gets into danger there",
       "Yes, and it simply wins a pawn",
       "No, the pawn is protected"
+    ],
+    "wrong": [
+      "It is not that simple: after …Qxb2 you attack the queen and gain time.",
+      "The bishop has left c1. Since then nobody protects b2."
     ],
     "explain": "A lone queen deep in your position is a target. Every developing move you make can attack it.",
     "hints": [
@@ -1572,6 +1667,10 @@
       "It would be undefended there",
       "It would get in the way of the knight on f3"
     ],
+    "wrong": [
+      "On d3 the queen and the pawn on c2 protect it.",
+      "A bishop on d3 and a knight on f3 are not in each other's way."
+    ],
     "explain": "From d3, it is supposed to attack h7. Against the wall on g6, it bites on granite. On e2 it is more modest but more useful.",
     "hints": ["Just keep developing.", "The king's knight protects d4 and controls e5."],
     "why": "Nf3 protects d4 against the bishop on g7 and holds back …e5. Then come h3, Be2, and castling.",
@@ -1634,6 +1733,10 @@
       "Bd3, Ne5, and mate on h7",
       "Trade everything right away"
     ],
+    "wrong": [
+      "The pawn on g6 stops the bishop on d3, and the pawn on d6 guards e5.",
+      "You have more space. Keep the pieces, then Black's get in each other's way."
+    ],
     "explain": "Against …g6, you play on the queenside. You have more space there, and Black's king is well protected on the other side.",
     "hints": [
       "Continue with your setup.",
@@ -1675,6 +1778,10 @@
     "idea": "Both sides have almost finished developing. Now the plan decides.",
     "question": "On which wing should you play against the King's Indian?",
     "answers": ["On the queenside, with c4 and b4", "On the kingside, with g4 and h4", "Only in the center"],
+    "wrong": [
+      "The bishop on g7 and the knight on f6 guard Black's king well there.",
+      "In the center Black hits back with …e5. You have more space on one side."
+    ],
     "explain": "Your d4–e3 center points to the left. That is where you have space. Black plays on the right with …e5 and …f5.",
     "hints": [
       "One more piece has to move before you can castle.",
@@ -1716,6 +1823,10 @@
     "idea": "A rook moves to a closed file. Nobody does that without a reason.",
     "question": "Which pawn move does the rook on e8 support?",
     "answers": ["…e7–e5", "…g6–g5", "…d6–d5"],
+    "wrong": [
+      "The rook is on the e-file. It does not help the g-pawn.",
+      "The rook looks along the e-file, not the d-file."
+    ],
     "explain": "Rooks like to stand behind the pawn that is about to move. This is how you read your opponent's intentions.",
     "hints": ["All your kingside minor pieces are out.", "It moves two squares toward the rook on h1."],
     "why": "O-O. If …e5 comes, your bishop goes to h2 and stays dangerous. You are prepared because you played h3.",
@@ -1752,7 +1863,7 @@
     "title": "…e4 pushes past",
     "idea": "The pawn chases your knight away but opens the diagonal for your bishop on h2.",
     "question": "Which black pawn now becomes a target?",
-    "explain": "It is far advanced, and the d-pawn doesn't protect it. You can attack it with Nc3 and Qc2.",
+    "explain": "It is far advanced, and the d-pawn does not protect it. But careful: it attacks your knight on f3 right now, so the knight has to move first.",
     "hints": ["The knight has to move. From where does it attack e4?", "It goes back, not to the edge."],
     "why": "Nfd2 attacks e4 and doesn't damage anything. Nc3 follows. An advance that gains a move can leave a weakness behind.",
     "good": {
@@ -1771,6 +1882,10 @@
       "Attacked three times, protected twice",
       "Attacked twice, protected twice",
       "Attacked twice, protected three times"
+    ],
+    "wrong": [
+      "Pawn on d4, knight on f3 and bishop on f4: that makes three attackers.",
+      "Black only protects with the pawn on d6 and the knight on c6."
     ],
     "explain": "The pawn on d4, the knight on f3, and the bishop on f4 against the pawn on d6 and the knight on c6.",
     "hints": ["Capture with the least valuable attacker.", "If Black recaptures, the queens face each other."],
@@ -1822,6 +1937,10 @@
     "idea": "Many players give check because it feels good. Always ask yourself: what did the check change?",
     "question": "What has Black achieved with the check?",
     "answers": ["Nothing, the queen is just out early", "Black wins a pawn", "I can no longer castle"],
+    "wrong": [
+      "No pawn is hanging. You can simply put something in between.",
+      "That is only true if your king moves. If you put something in between, you can still castle."
+    ],
     "explain": "A check is only good if it achieves something. You answer it with a move you want to play anyway.",
     "hints": ["Put something in between that fits your setup.", "One step is enough. It blocks the check."],
     "why": "c3 is part of your setup anyway. After that, you can even chase the queen with Nbd2 and b4.",
@@ -1900,6 +2019,10 @@
       "First get the king to safety, then play on the queenside",
       "First c5, then castle",
       "First wait until …e5 opens the center, then castle"
+    ],
+    "wrong": [
+      "If you open the game first, your king is still in the middle.",
+      "Then it is too late: your king would stand in the open center."
     ],
     "explain": "When …e5 opens the center, you no longer want your king in the middle.",
     "hints": ["Everything is ready.", "It moves two squares toward the rook on h1."],
@@ -2002,6 +2125,10 @@
     "idea": "The queen has escaped, but it is on the edge and has little room.",
     "question": "Black has a queen, a bishop, and a knight in play, but the king is in the middle. What is most valuable to you now?",
     "answers": ["Time: combine every move with a threat", "Material: grab a pawn quickly", "Calm: castle first"],
+    "wrong": [
+      "A pawn helps you little if Black gets time to bring the king to safety for it.",
+      "You need several quiet moves before you can castle. Black can get organized in that time."
+    ],
     "explain": "As long as Black has to react, there is no time to get organized. This is called the initiative.",
     "hints": ["Attack the queen again.", "The rook moves up."],
     "why": "Rb3 attacks the queen and protects c3. The queen has only a5 and a6, and a5 is the better square for it. Then you question the bishop with a3.",
@@ -2089,6 +2216,10 @@
     "idea": "The same chase, but one small detail is different.",
     "question": "Why doesn't Bg5 work as well here?",
     "answers": ["The pawn on e7 shields the queen", "The knight on h5 protects g5", "The bishop would then be pinned"],
+    "wrong": [
+      "A knight on h5 covers f4, f6, g3 and g7. g5 is not one of them.",
+      "No black queen, rook or bishop aims through it."
+    ],
     "explain": "Without an attack on the queen, Black simply gains time with …h6 and …g5.",
     "hints": ["Where does a trade help you?", "The bishop goes back one step."],
     "why": "Bg3! If Black takes, you recapture with the h-pawn, and your rook on h1 gets the h-file. It is the same idea as after …Bd6.",
@@ -2108,6 +2239,10 @@
     "idea": "Here Nf3 came before e3, so you couldn't capture the knight on h5. Black has taken your bishop.",
     "question": "What do you get in return when you recapture?",
     "answers": ["The e-file and control of e5", "An extra pawn", "The bishop pair"],
+    "wrong": [
+      "You only take the knight back. After that the material is level.",
+      "Your bishop on f4 has just been captured. Black has the pair now."
+    ],
     "explain": "Black has the bishop pair now. In return, you have a half-open file and a strong square.",
     "hints": ["Take back.", "It recaptures and then guards e5."],
     "why": "exf4. The position is equal. Remember this for your next game: with 2.Bf4 and 3.e3 before Nf3, …Nh5 would have failed to Qxh5.",
@@ -2133,6 +2268,7 @@
     "idea": "The pawn storm against your bishop. In 9% of games, …g5 comes at some point.",
     "question": "Which move lets you attack the advanced pawns later?",
     "answers": ["h2–h4", "a2–a4", "e3–e4"],
+    "wrong": ["The a-pawn is on the other side of the board.", "e4 attacks d5, not g5."],
     "explain": "h4 attacks g5. If Black trades, the h-file opens for your rook. Pawns that have advanced can never go back.",
     "hints": ["The bishop is under attack.", "One step back on its diagonal."],
     "why": "Bg3, and then h4! Black's kingside has holes that will never go away.",
@@ -2149,6 +2285,10 @@
     "idea": "In 30% of games, a black knight jumps to e4. It looks dangerous but is often shaky there.",
     "question": "What is the easiest way to get rid of a knight on e4?",
     "answers": ["Offer a trade with Nbd2", "Drive it away at once with f3", "Ignore it"],
+    "wrong": [
+      "Your own knight is on f3. The f-pawn cannot go there.",
+      "It is strong on e4 and does not leave by itself."
+    ],
     "explain": "If Black trades on d2, Black has made three moves with one piece, and you are ahead in development.",
     "hints": [
       "Develop and ask a question in one move.",
@@ -2194,6 +2334,10 @@
     "idea": "Black wants to trade on g3 or build a wall with …f5.",
     "question": "If the knight takes on g3, what do you get?",
     "answers": ["The h-file for the rook", "Doubled pawns with no benefit", "An extra piece"],
+    "wrong": [
+      "You do get doubled pawns, but they are useful. Look which file opens.",
+      "Knight for bishop: that is an even trade."
+    ],
     "explain": "Just like after …Bxg3. That is why you don't need to fear the trade.",
     "hints": [
       "Develop the piece that should look at h7, and attack e4.",
@@ -2217,6 +2361,10 @@
     "idea": "A check without a threat. The bishop will have to move again right away.",
     "question": "What do you gain if you answer the check with c3?",
     "answers": ["A tempo, because the bishop has to move again", "A pawn", "The bishop pair"],
+    "wrong": [
+      "c3 captures nothing. The move only attacks the bishop.",
+      "Nothing is traded. The bishop can simply go back."
+    ],
     "explain": "You want to play c3 anyway. Black has lost a move.",
     "hints": ["Answer the check with a useful move.", "A pawn that also attacks something."],
     "why": "c3 blocks the check and attacks the bishop. It usually goes to d6 or e7, and you have gained a free move.",
@@ -2318,6 +2466,10 @@
     "idea": "Black trades off your outpost. In 14% of games, a knight captures on e5 at some point.",
     "question": "Which recapture wins a piece?",
     "answers": ["With the d-pawn", "With the bishop", "Neither one"],
+    "wrong": [
+      "Bxe5 is only an even trade: knight for knight.",
+      "One way of taking back attacks two black pieces at the same time."
+    ],
     "explain": "A pawn on e5 hits the bishop on d6 and the knight on f6.",
     "hints": ["Compare both ways to recapture.", "It captures and then attacks two pieces."],
     "why": "dxe5! Fork. This trick decides many London games. Remember the picture: bishop on d6, knight on f6, white pawn on e5.",
@@ -2331,6 +2483,10 @@
     "idea": "Your pawn on f4 supported the knight. Black trades anyway.",
     "question": "You can capture with the d-pawn or the f-pawn. What extra benefit does the f-pawn give you?",
     "answers": ["The f-file for the rook", "A passed pawn", "Protection for h2"],
+    "wrong": [
+      "A pawn on e5 still has Black's pawns on e6 and f7 in front of it. It is not a passed pawn.",
+      "The pawn goes to e5. That does not make h2 any safer."
+    ],
     "explain": "Both captures fork. With the f-pawn, your center stays intact, and the rook gets the f-file after you castle.",
     "hints": ["A fork plus an open file.", "It recaptures, attacks two pieces, and opens the f-file."],
     "why": "fxe5 forks bishop and knight, leaves d4 in place, and opens the f-file. Often there are several good moves. Then look for the one that gives you something extra.",
@@ -2346,6 +2502,7 @@
     "idea": "Black wants to trade off your outpost.",
     "question": "How do you turn a good knight into a permanent outpost?",
     "answers": ["Support it with a pawn", "Trade it yourself right away", "Retreat it"],
+    "wrong": ["Then the knight is gone, and the outpost with it.", "A knight that leaves no longer holds the square."],
     "explain": "If a pawn supports the knight, you answer every trade by recapturing with a pawn that gains space.",
     "hints": ["Which pawn can still support e5?", "The f-pawn goes two squares."],
     "why": "f4 sets up the typical attacking formation: knight on e5, pawns on d4 and f4, bishop on d3. Then comes Qf3 or castling. But watch out for the hole on e4.",
@@ -2361,6 +2518,10 @@
     "idea": "Black castles queenside in one out of ten games. Now different rules apply: both sides attack, and time is everything.",
     "question": "Which of your pawns should advance now?",
     "answers": ["The queenside pawns", "The kingside pawns", "None, pawns are for protection"],
+    "wrong": [
+      "Your own king will stand on the right. Those pawns should protect it.",
+      "Only the pawns in front of your king have to protect. The others may attack."
+    ],
     "explain": "Black's king is on the left. Your own king will be on the right, so you don't weaken yourself with b4 and a4.",
     "hints": ["Every move should gain a tempo against Black's king.", "The b-pawn goes two squares."],
     "why": "b4! The threat is b5, attacking the knight on c6. When the two sides castle on opposite wings, whoever opens lines against the enemy king first often wins.",

@@ -11,6 +11,7 @@ import * as Eng from './engine.js';
 import { AKK, besser, DER, VAL, WHO } from './explain.js';
 import { busRun, calm, fireworks } from './party.js';
 import { light, lit, skyline } from './skyline.js';
+import { explainTerms, newScreen } from './terms.js';
 
 const $ = (s, e = document) => e.querySelector(s);
 const main = $('#main');
@@ -101,6 +102,8 @@ let handler = null;
 let flip = false;
 const alive = (t) => t === tok;
 function stage(title, crumb = '') {
+  newScreen();
+  toTop();
   main.innerHTML = `<div class="wrap"><div class="stage stick"><div><div class="board" id="b"></div><div class="turn"><span id="turn"></span><button type="button" id="flip">${tr('app.flip_board')}</button></div><div id="under"></div></div><section class="side">${crumb ? `<p class="crumb">${crumb}</p>` : ''}<h1>${esc(title)}</h1><div id="p"></div></section></div></div>`;
   mount();
   return $('#p');
@@ -173,6 +176,7 @@ const fb = (cls, h) => {
   if (e) {
     e.className = `fb ${cls}`;
     e.innerHTML = h;
+    explainTerms(e);
     if (!calm()) {
       e.animate([{ transform: 'scale(0.86)', opacity: 0.4 }, { transform: 'scale(1.02)' }, { transform: 'none' }], 260);
       e.animate(
@@ -188,6 +192,11 @@ const fb = (cls, h) => {
 };
 // On phones the board stays at the top. Brings a message out from under it, or up from below, after the player has done something
 let tat = false;
+/** A new screen starts at the top. Nothing scrolls until the player does something on it. */
+function toTop() {
+  tat = false;
+  if (scrollY) scrollTo({ top: 0, behavior: 'instant' });
+}
 for (const x of ['pointerdown', 'keydown']) main.addEventListener(x, () => (tat = true), true);
 function sicht(e, bis = e) {
   if (!tat || !e?.isConnected || !matchMedia('(max-width:820px)').matches) return;
@@ -316,13 +325,14 @@ function lesson(L, ctx, crumb) {
   const p = stage(L.name, crumb);
   let i = 0;
   const solved = new Set();
+  let tries = 0;
   const draw = () => {
     const s = L.s[i];
     const c = s.fen ? new Chess(s.fen) : play(s.m);
     const t = ++tok;
     const q = s.ask && !solved.has(i);
     const last = i === L.s.length - 1;
-    p.innerHTML = `<div class="dots" aria-hidden="true">${L.s.map((_, j) => `<i class="${j === i ? 'c' : j < i ? 'y' : ''}"></i>`).join('')}</div><p class="crumb">${tr('app.page_of', i + 1, L.s.length)}</p><h2>${esc(s.t)}</h2><p style="margin-top:8px">${esc(s.x)}</p>${s.ask ? FB : ''}
+    p.innerHTML = `<div class="dots">${L.s.map((_, j) => `<i class="${j === i ? 'c' : j < i ? 'y' : ''}"></i>`).join('')}<span>${tr('app.page_of', i + 1, L.s.length)}</span></div><h2>${esc(s.t)}</h2><p style="margin-top:8px">${esc(s.x)}</p>${s.ask ? FB : ''}
     <div class="row"><button type="button" id="bk" ${i ? '' : 'disabled'}>${tr('app.back')}</button>${last ? '' : `<button type="button" class="go" id="nx" ${q ? 'disabled' : ''}>${tr('app.next_2')}</button>`}${q ? `<button type="button" id="sol">${tr('app.show_solution')}</button>` : ''}</div><div id="end"></div>`;
     $('#bk').onclick = () => {
       i--;
@@ -333,6 +343,8 @@ function lesson(L, ctx, crumb) {
         i++;
         draw();
       };
+    explainTerms(p);
+    if (i || solved.size) requestAnimationFrame(() => sicht($('.dots'), $('.row', p)));
     const fin = () => {
       if (last && !q) {
         mark(ctx);
@@ -364,21 +376,28 @@ function lesson(L, ctx, crumb) {
       } else {
         $('#nx').disabled = false;
       }
+      requestAnimationFrame(() => sicht($('#fb'), $('.row', p)));
     };
     const ask = () =>
       show(c, {
         arrows: s.a,
         marks: s.h,
-        move: (san) => {
+        move: async (san) => {
           if (!alive(t)) return;
           if (s.ask.ok.includes(san)) return good(san);
           const a = s.ask.alt?.[san];
           const b = s.ask.bad?.[san];
-          fb(
-            b ? 'no' : a ? '' : 'no',
-            `<p><strong>${de(san)}</strong>: ${esc(b || a || `${tr('app.that_is_not_the_move_we_are')} ${s.ask.n}`)}</p>`,
-          );
           ask();
+          if (a || b) return fb(b ? 'no' : '', `<p><strong>${de(san)}</strong>: ${esc(b || a)}</p>`);
+          $('#turn').textContent = tr('app.checking_your_move');
+          const move = ++tries;
+          const verdict = await C.pruef(s.fen ? new Chess(s.fen) : play(s.m), san, { ms: 300 });
+          if (!alive(t) || move !== tries || solved.has(i)) return;
+          $('#turn').textContent = tr('app.your_move_with_white');
+          fb(
+            verdict.schlecht ? 'no' : '',
+            `<p><strong>${de(san)}</strong>: ${verdict.text}</p><p>${tr('app.that_is_not_the_move_we_are')} ${esc(s.ask.n)}</p>`,
+          );
         },
       });
     ask();
@@ -389,6 +408,17 @@ function lesson(L, ctx, crumb) {
 
 /* ---------- Line: learn it, then play it from memory ---------- */
 const BOX = [0, 1, 3, 7, 14, 30];
+const SETUP = {
+  d4: 'setup.d4',
+  Bf4: 'setup.Bf4',
+  e3: 'setup.e3',
+  Nf3: 'setup.Nf3',
+  Bd3: 'setup.Bd3',
+  c3: 'setup.c3',
+  Nbd2: 'setup.Nbd2',
+  Nd2: 'setup.Nbd2',
+  h3: 'setup.h3',
+};
 const later = (d) => (d <= 0 ? tr('day.today') : d === 1 ? tr('day.tomorrow') : tr('day.in', d));
 function variant(L, ctx, crumb, mode, after, hidden) {
   const p = stage(hidden ? tr('app.which_line_is_coming') : L.name, crumb);
@@ -481,6 +511,8 @@ function variant(L, ctx, crumb, mode, after, hidden) {
       });
     wait(mode === 'learn' ? ar : []);
     const [pq, pa] = C.probe(c, false, san);
+    // The setup moves have their own questions, because every piece still stands at home at the start
+    const setup = i < 14 && SETUP[san] ? tr(SETUP[san]) : null;
     const n0 = i;
     const cost = () => {
       if (!miss) {
@@ -492,10 +524,10 @@ function variant(L, ctx, crumb, mode, after, hidden) {
       C.ladder(
         $('#tip'),
         [
-          () => `<p>${esc(pq)}</p><p class="crumb">${tr('app.this_question_is_free_more_help_counts')}</p>`,
+          () => `<p>${esc(setup ?? pq)}</p><p class="cost">${tr('app.this_question_is_free_more_help_counts')}</p>`,
           () => {
             cost();
-            return `<p>${esc(pa)}</p><p>${esc(C.theme(c, san))}</p>`;
+            return `<p>${setup ? '' : `${esc(pa)}</p><p>`}${esc(C.theme(c, san))}</p>`;
           },
           () => {
             cost();
@@ -931,7 +963,7 @@ function spar(start, ctx, crumb, lvl, resume) {
           }
         : SPAR[0]);
   const p = stage(ctx ? stepName(ctx.s) : tr('app.sparring'), crumb);
-  let level = lvl ?? S.set.level;
+  let level = lvl ?? (S.set.t ? S.set.level : 0);
   const c = resume ? play(resume) : play(Z.m);
   let log = [];
   let t = ++tok;
@@ -943,10 +975,10 @@ function spar(start, ctx, crumb, lvl, resume) {
   $('#under').innerHTML =
     `<div class="bar" id="ebar" role="img" aria-label="${tr('app.evaluation')}"><i style="width:50%"></i></div><p class="crumb" id="ev" style="margin-top:4px"></p>`;
   p.className = 'ff';
-  p.innerHTML = `<p>${esc(Z.plan || tr('app.play_your_london_system_at_first_black'))}</p>${FB}<div class="moves" id="mv"></div>
+  p.innerHTML = `<p>${esc(Z.plan || tr('app.play_your_london_system_at_first_black'))}</p>
+  <fieldset class="levels" id="lv"><legend>${tr('app.how_strong_should_black_be')}</legend>${LV.map((l, i) => `<button type="button" data-level="${i}" aria-pressed="${i === level}">${l[0]}</button>`).join('')}</fieldset>${FB}<div class="moves" id="mv"></div>
   <div class="row" id="ac"><button type="button" id="tip">${tr('app.ask_me_something')}</button><button type="button" id="un">${tr('app.take_back')}</button><button type="button" id="rs">${tr('app.resign')}</button></div><div id="end"></div>
   <label for="ss">${tr('app.starting_position')}</label><select id="ss">${(SPAR.includes(Z) ? SPAR : [Z, ...SPAR]).map((s) => `<option value="${s.id}" ${s === Z ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
-  <label for="sl">${tr('app.opponent')}</label><select id="sl">${LV.map((l, i) => `<option value="${i}" ${i === level ? 'selected' : ''}>${l[0]}</option>`).join('')}</select>
   <label class="sw"><input type="checkbox" id="co" ${S.set.coach ? 'checked' : ''}>${tr('app.coach_comments_on_every_move')}</label><div class="row"><button type="button" id="nw">${tr('app.new_game')}</button></div>`;
 
   const keep = () => {
@@ -959,8 +991,11 @@ function spar(start, ctx, crumb, lvl, resume) {
     save();
   };
   $('#ss').onchange = (e) => spar(e.target.value, ctx, crumb, level);
-  $('#sl').onchange = (e) => {
-    level = +e.target.value;
+  $('#lv').onclick = (e) => {
+    const chosen = e.target.closest('button');
+    if (!chosen) return;
+    level = +chosen.dataset.level;
+    for (const b of $('#lv').querySelectorAll('button')) b.setAttribute('aria-pressed', b === chosen);
     cfg();
   };
   $('#co').onchange = () => {
@@ -1018,6 +1053,7 @@ function spar(start, ctx, crumb, lvl, resume) {
     );
     c.move(x);
     $('#tip').disabled = true;
+    $('#lv').hidden = true;
     show(c, { turn: tr('app.black_is_thinking') });
     setMoves(c.history());
     $('#end').innerHTML = '';
@@ -1240,12 +1276,13 @@ function home() {
   <div class="bus" style="--stop:${busStop ?? stop}"><img src="${bus}" alt="" width="620" height="376"></div></div></div></div></section>
   <div class="wrap"><p class="intro">${tr('app.ten_days_one_setup_130_replies_by')}</p>
   <div class="nums"><div>${tr('app.exercises', n, steps.length)}</div><div>${tr('app.lines_learned', safe, LINES.length)}</div><div>${tr('app.replies_solved', sk, SIT.length)}</div><div>${tr('app.puzzles', pz, Object.keys(PUZ).length)}</div></div>
-  <h2>${tr('app.your_route')}</h2><ol class="linie">${DAYS.map((d, i) => {
-    const s = steps.filter((x) => x.d === i);
-    const f = s.every(did);
-    return `<li class="${f ? 'fertig' : nx?.d === i ? 'jetzt' : ''}" id="tag-${i + 1}"><span class="no" aria-hidden="true">${i + 1}</span><div><h3>${tr('app.day', i + 1, esc(d.t))}</h3><p>${esc(d.x)}</p></div><div class="st">${s.map((x) => `<a href="#u-${x.k}" class="${did(x) ? 'y' : x === nx ? 'nx' : ''}">${esc(stepName(x.s))}</a>`).join('')}</div></li>`;
-  }).join('')}</ol>
-  <p>${tr('app.one_day_takes_about_45_to_60')}</p>
+  <h2>${tr('app.your_route')}</h2><p>${tr('app.one_day_takes_about_45_to_60')}</p><ol class="linie">${DAYS.map(
+    (d, i) => {
+      const s = steps.filter((x) => x.d === i);
+      const f = s.every(did);
+      return `<li class="${f ? 'fertig' : nx?.d === i ? 'jetzt' : ''}" id="tag-${i + 1}"><span class="no" aria-hidden="true">${i + 1}</span><div><h3>${tr('app.day', i + 1, esc(d.t))}</h3><p>${esc(d.x)}</p></div><div class="st">${s.map((x) => `<a href="#u-${x.k}" class="${did(x) ? 'y' : x === nx ? 'nx' : ''}">${esc(stepName(x.s))}</a>`).join('')}</div></li>`;
+    },
+  ).join('')}</ol>
   <section class="daily"><div class="board" id="b"></div><div><h2>${tr('app.puzzle_of_the_day_white_to_move')}</h2>${FB}<div class="row"><button type="button" id="tip">${tr('app.ask_me_something')}</button></div></div></section>
   <section class="box adv"><h2>${tr('app.your_coach_recommends')}</h2>${av.n ? `<p><strong>${esc(av.n.o.t)}</strong>. ${esc(av.n.why)}</p>` : ''}${av.w.length ? `<p>${tr('app.these_rules_are_still_shaky', av.w.map((k) => `<a href="#w-${k}">${esc(K[k].n)}</a>`).join(', '))}</p>` : ''}<div class="row"><a class="btn" href="#runde">${tr('app.five_positions_with_the_coach')}</a><a class="btn" href="#antworten">${tr('app.all_130_replies')}</a></div></section></div>`;
   arrived = true;
@@ -1422,7 +1459,7 @@ function route() {
       navPos();
     } else x.removeAttribute('aria-current');
   }
-  if (prev !== null && prev !== h && k !== 'tag') scrollTo(0, 0);
+  if (prev !== null && prev !== h && k !== 'tag') toTop();
   prev = h;
   if (k === 'u') {
     const s = steps.find((x) => x.k === `${a}-${b}`);

@@ -270,18 +270,40 @@
       "name": "Der Aufbau und seine Idee",
       "steps": [
         {
-          "title": "So liest du die Züge",
-          "text": "K ist der König, D die Dame, T der Turm, L der Läufer, S der Springer. Bauern haben keinen Buchstaben: „e3“ heißt, ein Bauer zieht nach e3. x heißt schlagen, + Schach, # matt, 0-0 kurze Rochade. Drei Punkte wie in „…Db6“ stehen vor einem schwarzen Zug. Auf dem Brett siehst du 1.d4 d5 2.Lf4."
+          "title": "Zug 1: d4",
+          "text": "Jede London-Partie beginnt mit dem Bauern vor der Dame. Er geht zwei Felder nach vorn, von d2 nach d4. Zieh ihn!",
+          "right": "Genau. Der Bauer nimmt Raum im Zentrum, und die Dame deckt ihn von Anfang an.",
+          "wrong": "Der Pfeil zeigt dir den Bauern.",
+          "playable": {
+            "e4": "Auch ein guter erster Zug, aber eine andere Eröffnung. Der Pfeil zeigt dir den Bauern für das London-System.",
+            "c4": "Auch ein guter erster Zug, aber eine andere Eröffnung. Der Pfeil zeigt dir den Bauern für das London-System.",
+            "Nf3": "So kannst du auch anfangen. In dieser Lektion zieht zuerst der d-Bauer, den Pfeil entlang."
+          }
         },
         {
-          "title": "Der Läufer zuerst",
-          "text": "Das London-System beginnt mit 1.d4 und 2.Lf4. Der Läufer verlässt seinen Platz, bevor der Bauer nach e3 geht. Spielst du e3 zu früh, sitzt er hinter den eigenen Bauern fest."
+          "title": "Zug 2: Der Läufer geht hinaus",
+          "text": "An diesem Zug erkennt jeder das London-System: Der Läufer geht von c1 nach f4.",
+          "right": "Der Läufer steht draußen. Jetzt darf der Bauer nach e3, ohne ihn einzusperren.",
+          "wrong": "Der Pfeil zeigt dir den Läufer.",
+          "playable": {
+            "e3": "Jetzt säße der Läufer c1 hinter den eigenen Bauern fest. Erst Lf4, dann e3.",
+            "Nf3": "Das geht auch, mit Lf4 einen Zug später. In diesem Camp zieht der Läufer zuerst.",
+            "c4": "Das ist das Damengambit, eine gute, aber andere Eröffnung. Der Pfeil zeigt dir den Läufer."
+          }
         },
         {
           "title": "Du bist dran",
-          "text": "Welcher Bauernzug stützt d4 und macht dem Läufer f1 den Weg frei?",
-          "right": "Genau, e3. Jetzt darf der Bauer dorthin, denn der Läufer ist schon draußen.",
-          "wrong": "Gesucht ist ein kleiner Bauernzug neben d4."
+          "text": "Jetzt ohne Pfeil: Welcher Bauernzug stützt d4 und macht dem Läufer f1 den Weg frei?",
+          "right": "Genau, e3. Der Bauer darf jetzt dorthin, weil der Läufer schon draußen ist.",
+          "wrong": "Der gesuchte Bauer steht vor deinem König.",
+          "playable": {
+            "c3": "c3 stützt d4 auch, aber der Läufer f1 bleibt eingesperrt. Such den Bauernzug, der beides schafft.",
+            "e4": "e4 öffnet dem Läufer den Weg, aber Schwarz nimmt den Bauern einfach. Ein Feld weniger genügt."
+          }
+        },
+        {
+          "title": "So liest du die Züge",
+          "text": "Du hast gerade 1.d4, 2.Lf4 und 3.e3 gespielt. Bauern haben keinen Buchstaben: „e3“ heißt, ein Bauer zieht nach e3. K ist der König, D die Dame, T der Turm, L der Läufer, S der Springer. x heißt schlagen, + Schach, # matt, 0-0 kurze Rochade. Drei Punkte wie in „…Db6“ stehen vor einem schwarzen Zug."
         },
         {
           "title": "Die Zielstellung",
@@ -289,7 +311,12 @@
         },
         {
           "title": "Dein wichtigstes Feld: e5",
-          "text": "Dreimal gedeckt: Bauer d4, Läufer f4 und Springer f3 kontrollieren e5. Ein Springer auf e5 ist der Startpunkt für die meisten Angriffe im London-System."
+          "text": "Bauer d4, Läufer f4 und Springer f3 kontrollieren alle e5. Setz einen Springer auf dieses Feld.",
+          "right": "Stark! Ein Springer auf e5 ist der Startpunkt für die meisten Angriffe im London-System.",
+          "wrong": "Es ist der Springer, der auf f3 steht.",
+          "playable": {
+            "O-O": "Die Rochade ist auch gut. Aber hier geht es um das Feld e5."
+          }
         },
         {
           "title": "Drei Pläne nach dem Aufbau",

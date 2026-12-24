@@ -35,11 +35,11 @@ test('the knight hops to a game and the card opens', async ({ page }) => {
 test('the board works with the keyboard', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.locator('.chess-table [data-square=g2]').focus();
+  await page.locator('.chess-table [data-square=e3]').focus();
   await page.keyboard.press('ArrowUp');
-  await expect(page.locator('.chess-table [data-square=g3]')).toBeFocused();
+  await expect(page.locator('.chess-table [data-square=e4]')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.hint')).toContainText('g3');
+  await expect(page.locator('.hint')).toContainText('e4');
 });
 
 test('somebody opens the castle door after three knocks', async ({ page }) => {

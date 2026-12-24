@@ -41,7 +41,7 @@ const rows = frequency.first.map(([move, share, id]) => ({
         rows.map((row, index) => (
           <tr style={`--share:${row.share / most};--n:${index}`}>
             <th scope="row"><a href={`${hrefOf({ kind: 'guide', lang, game, guide })}#${row.id}`}>{row.move}</a></th>
-            <td class="share"><span class="bar" /><span>{percent.format(row.share)}</span></td>
+            <td class="share"><div><span class="bar" /><span>{percent.format(row.share)}</span></div></td>
             <td><strong>{row.answer}</strong></td>
           </tr>
         ))
@@ -81,7 +81,7 @@ const rows = frequency.first.map(([move, share, id]) => ({
     align-items: center;
     min-height: 44px;
   }
-  .share {
+  .share div {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -103,6 +103,43 @@ const rows = frequency.first.map(([move, share, id]) => ({
   }
   .source {
     font-size: 0.86em;
+  }
+  /* The bar gets its own line below the two moves. */
+  @media (max-width: 620px) {
+    tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      border-bottom: 2px solid #16110a26;
+    }
+    thead tr {
+      border-color: var(--ink);
+    }
+    th,
+    td,
+    tbody th,
+    td:last-child {
+      width: auto;
+      height: auto;
+      padding: 0;
+      border: 0;
+    }
+    thead th {
+      padding-bottom: 8px;
+    }
+    td:last-child,
+    th:last-child {
+      grid-area: 1 / 2;
+    }
+    .share {
+      grid-column: 1 / -1;
+      padding-bottom: 12px;
+    }
+    thead th:nth-child(2) {
+      grid-column: 1 / -1;
+      padding-top: 0;
+      font-weight: 400;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {

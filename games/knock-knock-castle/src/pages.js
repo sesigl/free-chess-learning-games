@@ -306,6 +306,7 @@ async function raetsel(p, X, ui, textid) {
   let stufe = 0;
   let fehler = 0;
   let h = null;
+  let hilf; // Every kind of puzzle has its own help. Declare it here, because `tipp()` starts before the end of this function.
   let ok;
   const fertig = new Promise((r) => (ok = r));
   const weghand = () => {
@@ -342,7 +343,7 @@ async function raetsel(p, X, ui, textid) {
     await tipp();
     return B;
   }
-  let hilf = () => {
+  hilf = () => {
     const l = R.weg(p, B.S);
     if (!l) return;
     const [i, j] = l[0];

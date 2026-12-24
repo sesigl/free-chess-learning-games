@@ -59,6 +59,10 @@
     "idea": "Schwarz opfert einen Bauern und hofft auf eine Falle mit der Dame. Auf diesem Niveau siehst du das ungefähr in jeder zwölften Partie.",
     "question": "Ist der schwarze Bauer auf e5 gedeckt?",
     "answers": ["Nein, ich gewinne einen Bauern", "Ja, durch die Dame", "Ja, durch den Läufer f8"],
+    "wrong": [
+      "Die Dame auf d8 schaut nach h4 und auf ihren eigenen Bauern d7. e5 erreicht sie nicht.",
+      "Der Läufer f8 zielt schräg auf d6 und c5, an e5 vorbei."
+    ],
     "explain": "Keine schwarze Figur deckt e5. Der Bauer ist wirklich umsonst, wenn du danach aufpasst.",
     "hints": ["Schach, Schlagen, Drohen: Was kannst du schlagen?", "Er kann einen Bauern umsonst nehmen."],
     "why": "dxe5 gewinnt einen Bauern. Schwarz bekommt dafür nur Fallen, keine echte Entwicklung. Die Fallen lernst du in der Gruppe „Englund-Gambit“ kennen.",
@@ -126,6 +130,10 @@
     "idea": "Schwarz greift d4 sofort mit einem Flügelbauern an und hofft, dass du tauschst oder ängstlich deckst.",
     "question": "Dein d-Bauer wird angegriffen. Welche Reaktion gewinnt Raum?",
     "answers": ["Am Gegner vorbeiziehen", "Den Bauern decken", "Auf c5 schlagen"],
+    "wrong": [
+      "Decken geht, aber dann bleibt alles stehen. Raum gewinnt nur ein Bauer, der vorrückt.",
+      "Nach dxc5 holt sich Schwarz den Bauern bald zurück, und dein Bauer im Zentrum ist weg."
+    ],
     "explain": "Ein vorgerückter Bauer auf d5 nimmt dem Springer b8 das Feld c6 und engt Schwarz ein.",
     "hints": [
       "Ein angegriffener Bauer hat drei Möglichkeiten: schlagen, gedeckt werden oder vorbeiziehen.",
@@ -223,6 +231,10 @@
       "Der Springer steht ungedeckt",
       "Schwarz darf nicht mehr lang rochieren"
     ],
+    "wrong": [
+      "Der Bauer b7 deckt ihn.",
+      "Im Gegenteil: Der Springer hat b8 verlassen. Der Weg zur langen Rochade wird dadurch freier."
+    ],
     "explain": "Gegen das Damenbauernspiel ist …c5 der wichtigste schwarze Hebel. Er fällt jetzt aus, und …c6 zur Deckung von d5 ebenfalls.",
     "hints": [
       "Dein Aufbau geht normal weiter. Was deckt d4 ein zweites Mal?",
@@ -279,6 +291,10 @@
     "idea": "d5 ist fest gestützt, und der Läufer c8 bleibt trotzdem beweglich, weil …e6 noch nicht gespielt ist.",
     "question": "Warum stützt Schwarz d5 mit …c6 und nicht mit …e6?",
     "answers": ["Damit der Läufer c8 hinauskommt", "Damit der König sicherer steht", "Damit die Dame nach h4 kann"],
+    "wrong": [
+      "Ein Bauer auf c6 ändert nichts an der Sicherheit des Königs auf e8.",
+      "Den Weg von d8 nach h4 öffnet der e-Bauer, nicht der c-Bauer."
+    ],
     "explain": "…e6 würde den Läufer c8 einsperren. Nach …c6 kann er nach f5 oder g4.",
     "hints": ["Der normale Aufbau reicht.", "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."],
     "why": "e3. Kommt der Läufer nach f5, antwortest du mit c4 und Db3. Kommt er sofort nach g4, nimmst du ihn mit der Dame. Steht dein Springer schon auf f3, antwortest du mit Sbd2 und h3.",
@@ -494,6 +510,10 @@
       "König ziehen, decken, Gegenschach",
       "Nur König ziehen oder schlagen"
     ],
+    "wrong": [
+      "Einen König kann man nicht decken. Und ein Gegenschach allein beendet das Schach nicht.",
+      "Eine Art fehlt: Du kannst auch einen Stein zwischen Läufer und König stellen."
+    ],
     "explain": "Der Königszug kostet dich die Rochade, schlagen kannst du nicht. Also stellst du etwas dazwischen.",
     "hints": [
       "Stell eine Figur dazwischen, die sowieso entwickelt werden will.",
@@ -513,6 +533,10 @@
     "idea": "Schwarz spielt schnell, aber seine Figuren stehen sich im Weg.",
     "question": "Welche zwei schwarzen Steine werden durch eigene Züge blockiert?",
     "answers": ["Läufer c8 und Bauer c7", "Turm h8 und Dame d8", "Springer g8 und König"],
+    "wrong": [
+      "Die Dame hat durch …e6 sogar einen neuen Weg bekommen: über e7 und f6 bis h4.",
+      "Der Springer g8 kann nach f6 und e7. Ihn hält niemand auf."
+    ],
     "explain": "…e6 sperrt den Läufer c8 ein, …Sc6 den c-Bauern.",
     "hints": ["Entwickle die Figur, die nach e5 möchte.", "Welches Feld deckt d4 und schaut nach e5?"],
     "why": "Sf3, danach folgt c4. Auf …Ld6 gehst du wie gewohnt nach g3 zurück.",
@@ -535,6 +559,10 @@
       "Auch einen ruhigen Randzug machen",
       "Sofort alle Figuren tauschen"
     ],
+    "wrong": [
+      "Dann verschenkst du deinen Vorsprung gleich wieder.",
+      "Stehen weniger Figuren auf dem Brett, hilft dir dein Vorsprung in der Entwicklung weniger."
+    ],
     "explain": "Ein Entwicklungsvorsprung zählt nur, wenn du Linien öffnest. In geschlossenen Stellungen holt der Gegner auf.",
     "hints": ["Welcher Bauernhebel greift d5 an?", "Er geht zwei Felder, weil …c6 nicht möglich ist."],
     "why": "c4 nutzt das Geschenk aus. Du greifst d5 an, und Schwarz fehlt genau das Tempo zur Verteidigung.",
@@ -553,6 +581,10 @@
     "idea": "…h6 kommt in 26 % aller Partien. Oft steckt nur die Sorge vor Lg5 oder Sg5 dahinter. Der Zug greift nichts an und entwickelt nichts.",
     "question": "Was kosten frühe Randbauernzüge wie …h6 fast immer?",
     "answers": ["Ein Tempo in der Entwicklung", "Sofort einen Bauern", "Das Recht zu rochieren"],
+    "wrong": [
+      "Der Bauer h6 ist durch g7 und den Turm gedeckt. Er geht nicht verloren.",
+      "Dieses Recht verliert nur, wer König oder Turm zieht."
+    ],
     "explain": "Ein Tempo ist ein Zug. Wer drei Tempi verschenkt, steht so, als hätte der Gegner dreimal hintereinander gezogen.",
     "hints": ["Schwarz hat ein Tempo verschenkt. Wo ist er angreifbar?", "Greif d5 mit einem Bauern an."],
     "why": "c4 greift d5 an, solange der schwarze König noch in der Mitte steht. Merke dir außerdem h6: Rochiert Schwarz kurz, ist dieser Bauer ein Haken für g4–g5.",
@@ -575,6 +607,10 @@
       "Zwei Angreifer, zwei Verteidiger",
       "Ein Angreifer, zwei Verteidiger"
     ],
+    "wrong": [
+      "Rechne den Läufer f4 mit. Und der Springer f6 deckt e5 nicht.",
+      "Auf e5 zielen auch der Springer f3 und der Läufer f4."
+    ],
     "explain": "Bauer d4, Springer f3 und Läufer f4 greifen an. Nur der Springer c6 deckt.",
     "hints": ["Schlag zuerst. Aber womit?", "Fang mit dem billigsten Angreifer an."],
     "why": "dxe5 gewinnt einen Bauern und greift dabei gleich den Springer f6 an. Regel: Schlag mit dem wertlosesten Stein zuerst, dann riskierst du am wenigsten.",
@@ -592,6 +628,10 @@
     "idea": "Diesmal hat Schwarz den Vorstoß vorbereitet. Das ist die häufigste Idee hinter dem hässlichen Zug …f6.",
     "question": "Zähle noch einmal auf e5.",
     "answers": ["Drei Angreifer, zwei Verteidiger", "Zwei gegen zwei", "Zwei Angreifer, drei Verteidiger"],
+    "wrong": [
+      "Ein Angreifer fehlt: Es sind Bauer d4, Springer f3 und Läufer f4.",
+      "Schwarz deckt nur mit dem Springer c6 und dem Bauern f6. Du greifst mit drei Steinen an."
+    ],
     "explain": "Bauer, Springer und Läufer gegen Springer c6 und Bauer f6. Du hast einen mehr.",
     "hints": ["Einer mehr reicht. Rechne die Schlagfolge bis zum Ende.", "Der billigste Angreifer beginnt."],
     "why": "dxe5 fxe5 Sxe5 gewinnt einen Bauern. Nimmt Schwarz auf e5, schlägst du mit dem Läufer zurück. Dazu hat …f6 seinen König geschwächt: Die Diagonale h5–e8 steht offen.",
@@ -728,6 +768,10 @@
     "idea": "Schwarz stützt d5 und macht sich zur Rochade bereit.",
     "question": "Du willst Db3 spielen. Was solltest du vorher tun?",
     "answers": ["Erst eine Figur entwickeln, die d5 angreift", "Auf d5 tauschen", "Mit h3 abwarten"],
+    "wrong": [
+      "Nach cxd5 schlägt Schwarz zurück, und dein Druck auf d5 ist weg.",
+      "h3 greift nichts an. Schwarz nutzt den Zug und deckt in Ruhe b7."
+    ],
     "explain": "Die Dame allein gewinnt selten etwas. Mit einem Helfer gegen d5 wird Db3 viel wirksamer.",
     "hints": ["Verstärke den Angriff auf d5.", "Von welchem Feld aus greift er d5 an?"],
     "why": "Sc3 greift d5 ein zweites Mal an. Danach kommen Sf3 und Db3 mit mehr Wucht.",
@@ -823,6 +867,10 @@
     "idea": "Schwarz hebt die Fesselung auf, hat dafür aber den Läufer zweimal gezogen.",
     "question": "Soll dein Läufer jetzt auf c6 schlagen?",
     "answers": ["Nein, ich halte die Spannung und greife im Zentrum an", "Ja, sofort", "Er muss sofort zurück"],
+    "wrong": [
+      "Nach Lxc6 Lxc6 ist dein Läufer weg, und Schwarz hat eine Sorge weniger.",
+      "Ihn greift gerade niemand an. Er darf stehen bleiben."
+    ],
     "explain": "Nach Lxc6 Lxc6 hat Schwarz das Läuferpaar und keine Schwäche. Ein Angriff wirkt oft stärker, wenn du ihn stehen lässt.",
     "hints": ["Der Läufer d7 verstellt der schwarzen Dame die Sicht. Auf welchen Bauern?", "Greif d5 an."],
     "why": "c4! Der Läufer d7 verdeckt die Dame, darum deckt nur noch der Springer f6 den Bauern d5. Du nutzt genau das Tempo, das Schwarz verloren hat.",
@@ -865,6 +913,10 @@
     "idea": "Der Tausch der weißfeldrigen Läufer kommt in 8 % der Partien. Für Schwarz ist er bequem.",
     "question": "Du kannst mit der Dame oder mit dem c-Bauern zurückschlagen. Was bringt der c-Bauer?",
     "answers": ["Eine halboffene c-Linie und Kontrolle über e4", "Einen Mehrbauern", "Er greift den Springer f6 an"],
+    "wrong": [
+      "Du holst dir nur den Läufer zurück, den Schwarz gerade geschlagen hat. Danach ist das Material gleich.",
+      "Ein Bauer auf d3 greift schräg nach vorn an, also c4 und e4. f6 ist zu weit weg."
+    ],
     "explain": "Beide Wege sind gleich gut. Mit dem c-Bauern bekommst du Struktur, mit der Dame Entwicklung.",
     "hints": ["Welcher der beiden Wege bringt eine Figur ins Spiel?", "Sie schlägt zurück und steht danach aktiv."],
     "why": "Dxd3 ist einfach und gut: Die Dame steht aktiv und hilft, e4 vorzubereiten. Starke Spieler nehmen oft mit dem c-Bauern, weil er e4 bewacht und dem Turm die c-Linie öffnet.",
@@ -899,6 +951,10 @@
     "idea": "Schwarz deckt d5 und will …Ld6 folgen lassen. Sein Läufer g4 wird nur vom Springer f6 gedeckt.",
     "question": "Was erreichst du mit einer direkten Frage an den Läufer g4?",
     "answers": ["Er muss sich entscheiden: tauschen oder weichen", "Er geht sofort verloren", "Schwarz muss rochieren"],
+    "wrong": [
+      "Er hat freie Felder, zum Beispiel h5 und f5.",
+      "Der Zug greift nur den Läufer an. Der König kann bleiben, wo er ist."
+    ],
     "explain": "Beides nützt dir: Tauscht er, hast du das Läuferpaar. Weicht er, hast du h3 umsonst.",
     "hints": ["Stell dem Läufer die Frage.", "Ein Schritt, und der Läufer g4 muss sich entscheiden."],
     "why": "h3 zwingt zur Entscheidung. Nebenbei bekommt dein Läufer das Feld h2. So nützt ein Randbauernzug, wenn er etwas angreift.",
@@ -938,6 +994,10 @@
     "idea": "Viele tauschen sofort, wenn ihr Läufer angegriffen wird. So bekommst du das Läuferpaar.",
     "question": "Welche Faustregel hilft beim Zurückschlagen?",
     "answers": ["Mit einer Figur, die dadurch besser steht", "Immer mit der Dame", "Immer mit einem Bauern"],
+    "wrong": [
+      "Immer dieselbe Figur zu nehmen passt nicht zu jeder Stellung. Schau, wer sonst noch nach f3 kommt.",
+      "Mit gxf3 würdest du hier die Bauern vor deinem König aufreißen."
+    ],
     "explain": "Frag dich bei jedem Zurückschlagen: Welcher Stein wird besser, und bleiben die Bauern gesund?",
     "hints": [
       "Zwei gute Möglichkeiten, eine schlechte. Welche beschädigt deinen Königsflügel?",
@@ -997,6 +1057,10 @@
       "Er steht näher am König",
       "Er ist von zwei Bauern gedeckt"
     ],
+    "wrong": [
+      "Auf die Nähe zum König kommt es nicht an, sondern auf freie Diagonalen.",
+      "Ihn deckt nur ein Bauer, der auf e3. Und gedeckt zu sein macht ihn noch nicht aktiv."
+    ],
     "explain": "Genau dafür spielst du Lf4 vor e3. Diesen Vorteil willst du behalten.",
     "hints": ["Nichts hängt. Welche Figur möchte später nach e5?", "Welches Feld deckt d4 und schaut nach e5?"],
     "why": "Sf3 entwickelt und nimmt e5 ins Visier. Kommt …Sh5, gehst du mit dem Läufer nach g5: Weil der e-Bauer gezogen hat, trifft er dort die Dame.",
@@ -1014,6 +1078,10 @@
     "idea": "In 31 % der Partien stellt Schwarz deinem Londoner Läufer einen Läufer gegenüber. Er will deine beste Leichtfigur loswerden.",
     "question": "Du kannst tauschen, stehen bleiben oder ausweichen. Bei welchem Zug nützt dir ein schwarzer Tausch sogar?",
     "answers": ["Ausweichen nach g3", "Selbst auf d6 schlagen", "Zurück nach c1"],
+    "wrong": [
+      "Dann nimmt die schwarze Dame zurück und ist gleich entwickelt. Das nützt Schwarz.",
+      "Dann hat der Läufer zwei Züge umsonst gemacht, und getauscht wird gar nichts."
+    ],
     "explain": "Schlägt Schwarz auf g3, nimmst du mit dem h-Bauern zurück. Dein Turm h1 steht dann ohne einen einzigen Zug auf einer halboffenen Linie.",
     "hints": ["Welcher Bauer würde eine Linie öffnen, wenn Schwarz tauscht?", "Der Läufer geht einen Schritt zurück."],
     "why": "Lg3 lädt zum Tausch ein: …Lxg3 hxg3 öffnet deinem Turm die h-Linie. Tauscht Schwarz nicht, bleibt dein Druck auf e5.",
@@ -1063,6 +1131,10 @@
     "idea": "Schwarz lässt die Läufer stehen. Wer tauscht, gibt dem anderen oft ein Tempo.",
     "question": "Solltest du jetzt selbst auf d6 tauschen?",
     "answers": ["Lieber nicht, damit entwickle ich nur seine Dame", "Ja, unbedingt sofort", "Ja, sonst hängt g3"],
+    "wrong": [
+      "Nichts drängt dich. Wer hier tauscht, entwickelt die Dame des Gegners.",
+      "Der Läufer g3 ist durch die Bauern h2 und f2 gedeckt."
+    ],
     "explain": "Nach Lxd6 Dxd6 hat Schwarz eine Figur mehr entwickelt. Warte, bis er auf g3 schlägt.",
     "hints": ["Lass die Spannung stehen und entwickle dich.", "Welches Feld deckt d4 und schaut nach e5?"],
     "why": "Sf3 führt in die Hauptlinie. Danach folgen Ld3, c3, Sbd2 und Se5.",
@@ -1161,6 +1233,10 @@
     "idea": "Schwarz scheut den Läufertausch. Solide, aber du behältst deinen starken Läufer.",
     "question": "Was fehlt deinem Läufer f4 noch für den Fall, dass …Sh5 kommt?",
     "answers": ["Ein Fluchtfeld auf h2", "Ein Bauer auf g3", "Ein Springer auf d2"],
+    "wrong": [
+      "Ein Bauer auf g3 würde dem Läufer selbst den Rückweg versperren.",
+      "Ein Springer auf d2 gibt dem Läufer kein neues Feld."
+    ],
     "explain": "Mit h3 kann er nach h2 ausweichen. Das darf auch einen Zug später kommen.",
     "hints": [
       "Nichts drängt. Stell eine Figur auf ihr bestes Feld.",
@@ -1185,6 +1261,10 @@
       "Wenn das Zentrum geschlossen ist und meine Figuren bereitstehen",
       "Immer, Angriff ist die beste Verteidigung",
       "Nur wenn ich Material mehr habe"
+    ],
+    "wrong": [
+      "Öffnet Schwarz die Mitte, steht dein König im Freien, und dein Angriff ist vorbei.",
+      "Für einen Angriff zählt, wie viele Figuren vor Ort sind, nicht wie viele du insgesamt hast."
     ],
     "explain": "Solange Schwarz mit …c5 das Zentrum öffnen kann, gehört dein König in Sicherheit.",
     "hints": ["Dein König steht noch in der Mitte.", "Er zieht zwei Felder auf den Turm h1 zu."],
@@ -1222,6 +1302,10 @@
     "idea": "Schwarz tauscht seinen schlechten Läufer gegen deinen guten. Eine kluge Idee, die aber Zeit kostet.",
     "question": "Was passiert, wenn du auf a6 schlägst?",
     "answers": ["Der Springer landet am Rand", "Schwarz gewinnt einen Bauern", "Du verlierst das Recht zu rochieren"],
+    "wrong": [
+      "Läufer gegen Läufer: Das ist ein gerader Tausch.",
+      "Dein König bleibt dabei stehen. Du darfst weiter rochieren."
+    ],
     "explain": "„Ein Springer am Rand bringt Kummer und Schand.“ Er braucht mehrere Züge, um zurückzukommen.",
     "hints": ["Der Tausch lässt sich nicht verhindern. Zu welchen Bedingungen findet er statt?", "Nimm zuerst."],
     "why": "Lxa6 Sxa6, und der Springer steht am Rand. Mit De2 kannst du ihn sogar angreifen. Tauscht dagegen Schwarz zuerst auf d3, hast du deine Dame entwickelt, aber er keinen Randspringer.",
@@ -1237,6 +1321,10 @@
     "idea": "Ein Vorbereitungszug: Schwarz verhindert Lb5+ und plant …c5 oder …b5.",
     "question": "Wo will Schwarz nach …a6 spielen?",
     "answers": ["Am Damenflügel mit …c5 und …b5", "Am Königsflügel mit …g5", "Gar nicht, er will remis"],
+    "wrong": [
+      "…a6 ist ein Zug auf der anderen Seite des Bretts.",
+      "Der Zug bereitet etwas vor. Überleg, welchen Nachbarbauern er stützt."
+    ],
     "explain": "…a6 stützt …b5. Dein Spiel liegt dagegen am Königsflügel. Wer schneller ist, gewinnt.",
     "hints": [
       "Nicht jeder Zug verlangt eine besondere Antwort. Geh weiter in deinem Aufbau.",
@@ -1293,6 +1381,7 @@
     "idea": "Schwarz schlägt sofort gegen dein Zentrum. Das ist die richtige Idee gegen das London-System.",
     "question": "Ist dein Bauer d4 genug gedeckt?",
     "answers": ["Ja, Dame und Bauer e3 decken ihn", "Nein, er geht verloren", "Nur die Dame deckt ihn"],
+    "wrong": ["Zähl nach: Nur der Bauer c5 greift an, und du deckst zweimal.", "Auch der Bauer e3 deckt d4."],
     "explain": "Einmal angegriffen, zweimal gedeckt. Nimmt Schwarz, schlägst du mit dem e-Bauern zurück.",
     "hints": ["Du musst nichts überstürzen.", "Der Königsspringer entwickelt sich und deckt d4 ein drittes Mal."],
     "why": "Sf3 entwickelt und stützt d4. Der Damenspringer behält das Feld c3: Geht die Dame zu früh nach b6, ist Sc3 eine starke Antwort.",
@@ -1310,6 +1399,7 @@
     "idea": "Jetzt greifen zwei Steine d4 an. Das ist der gesunde Aufbau für Schwarz: Der Springer steht hinter dem c-Bauern.",
     "question": "Zähle auf d4: Angreifer gegen Verteidiger.",
     "answers": ["Zwei gegen zwei", "Zwei gegen einen", "Einer gegen zwei"],
+    "wrong": ["Neben der Dame deckt auch der Bauer e3.", "Auch der Springer c6 greift d4 an."],
     "explain": "Bauer c5 und Springer c6 greifen an, Dame und Bauer e3 decken. Ein dritter Verteidiger macht es stabil.",
     "hints": [
       "Welcher Bauer kann d4 stützen und zugleich das Schach auf a5 verhindern?",
@@ -1402,6 +1492,10 @@
     "idea": "Tauschen auf d4 kommt in 12 % der Partien. Du hast zwei Bauern, die zurückschlagen können.",
     "question": "Welche Linie möchtest du öffnen, wenn der schwarze König am Königsflügel rochieren wird?",
     "answers": ["Die e-Linie, sie führt in seine Richtung", "Die c-Linie, sie ist am weitesten weg", "Gar keine"],
+    "wrong": [
+      "Auf der c-Linie triffst du seinen Damenflügel, aber nicht den König.",
+      "Du musst zurückschlagen. Nimmst du mit einem Bauern, öffnet sich eine Linie."
+    ],
     "explain": "Beide Wege sind solide. Mit der e-Linie bekommst du Angriffschancen, mit der c-Linie eine ruhige, symmetrische Stellung.",
     "hints": ["Welcher Bauer öffnet dir eine Linie zum König?", "Er schlägt zurück. Danach gehört dir die e-Linie."],
     "why": "exd4: e-Linie für den Turm, e5 für den Springer. Der Bauer c3 hält d4 weiter fest.",
@@ -1480,6 +1574,10 @@
       "Ja, und er gewinnt einfach einen Bauern",
       "Nein, der Bauer ist gedeckt"
     ],
+    "wrong": [
+      "Einfach ist das nicht: Nach …Dxb2 greifst du die Dame an und gewinnst Zeit.",
+      "Der Läufer hat c1 verlassen. Seitdem deckt niemand mehr b2."
+    ],
     "explain": "Eine einsame Dame tief in deiner Stellung ist ein Ziel. Jeder deiner Entwicklungszüge kann sie angreifen.",
     "hints": [
       "Lass dich nicht zu Deckungszügen zwingen.",
@@ -1554,6 +1652,7 @@
     "idea": "Der Läufer steht auf seiner langen Diagonale. In 19 % der Partien triffst du diesen Aufbau. Die wichtigste Entscheidung für Schwarz kommt noch: …d6 oder …d5.",
     "question": "Dein Läufer steht sonst gern auf d3. Warum bringt er dort gegen …g6 weniger?",
     "answers": ["Der Bauer g6 versperrt den Weg nach h7", "Er wäre dort ungedeckt", "Er würde den Springer f3 stören"],
+    "wrong": ["Auf d3 decken ihn die Dame und der Bauer c2.", "Läufer d3 und Springer f3 stehen sich nicht im Weg."],
     "explain": "Von d3 aus soll er h7 angreifen. Gegen die Mauer auf g6 beißt er auf Granit. Auf e2 ist er bescheidener, aber nützlicher.",
     "hints": ["Entwickle dich normal weiter.", "Der Königsspringer deckt d4 und kontrolliert e5."],
     "why": "Sf3 deckt d4 gegen den Läufer g7 und bremst …e5. Danach folgen h3, Le2 und die Rochade.",
@@ -1612,6 +1711,10 @@
     "idea": "Königsindischer Aufbau. Schwarz überlässt dir erst einmal das Zentrum und will es später sprengen.",
     "question": "Wie sieht dein Plan gegen diesen Aufbau aus?",
     "answers": ["h3, Le2, kurze Rochade, dann c4 und Damenflügel", "Ld3, Se5 und Matt auf h7", "Sofort alles tauschen"],
+    "wrong": [
+      "Der Bauer g6 hält den Läufer d3 auf, und der Bauer d6 bewacht e5.",
+      "Du hast mehr Raum. Behalte die Figuren, dann stehen sich die schwarzen im Weg."
+    ],
     "explain": "Gegen …g6 spielst du am Damenflügel. Dort hast du mehr Raum, und sein König ist auf der anderen Seite gut geschützt.",
     "hints": ["Setze deinen Aufbau fort.", "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."],
     "why": "e3 bleibt im System. Laut Maschine ist Sc3 mit der Idee e4 stärker, weil Schwarz keinen Bauern auf d5 hat. Das ist ein guter Zug für später, wenn du mehr Schärfe willst.",
@@ -1650,6 +1753,10 @@
     "idea": "Beide Seiten sind fast fertig. Jetzt entscheidet der Plan.",
     "question": "Auf welchem Flügel solltest du gegen den Königsinder spielen?",
     "answers": ["Am Damenflügel, mit c4 und b4", "Am Königsflügel, mit g4 und h4", "Nur im Zentrum"],
+    "wrong": [
+      "Dort bewachen Läufer g7 und Springer f6 den schwarzen König gut.",
+      "Im Zentrum hält Schwarz mit …e5 dagegen. Mehr Raum hast du auf einer Seite."
+    ],
     "explain": "Dein Zentrum d4–e3 zeigt nach links. Dort liegt dein Raum. Schwarz spielt rechts mit …e5 und …f5.",
     "hints": [
       "Eine Figur fehlt noch, bevor du rochieren kannst.",
@@ -1691,6 +1798,10 @@
     "idea": "Ein Turm zieht auf eine geschlossene Linie. Das tut niemand ohne Grund.",
     "question": "Welchen Bauernzug unterstützt der Turm auf e8?",
     "answers": ["…e7–e5", "…g6–g5", "…d6–d5"],
+    "wrong": [
+      "Der Turm steht auf der e-Linie. Dem g-Bauern hilft er nicht.",
+      "Der Turm schaut die e-Linie entlang, nicht die d-Linie."
+    ],
     "explain": "Türme stehen gern hinter dem Bauern, der bald zieht. So liest du die Absicht des Gegners.",
     "hints": ["Alle Leichtfiguren am Königsflügel sind draußen.", "Er zieht zwei Felder auf den Turm h1 zu."],
     "why": "0-0. Kommt …e5, geht dein Läufer nach h2 und bleibt gefährlich. Du bist vorbereitet, weil du h3 gespielt hast.",
@@ -1727,7 +1838,7 @@
     "title": "…e4 schiebt vorbei",
     "idea": "Der Bauer vertreibt deinen Springer, öffnet aber deinem Läufer h2 die Diagonale.",
     "question": "Welcher schwarze Bauer wird jetzt zum Angriffsziel?",
-    "explain": "Er steht weit vorn, und der d-Bauer deckt ihn nicht. Du kannst ihn mit Sc3 und Dc2 angreifen.",
+    "explain": "Er steht weit vorn, und der d-Bauer deckt ihn nicht. Aber Vorsicht: Er greift gerade deinen Springer f3 an. Darum muss zuerst der Springer ziehen.",
     "hints": ["Der Springer muss ziehen. Von wo aus greift er e4 an?", "Er geht zurück, nicht an den Rand."],
     "why": "Sfd2 greift e4 an und macht nichts kaputt. Danach folgt Sc3. Ein Vorstoß, der einen Zug gewinnt, kann eine Schwäche hinterlassen.",
     "good": {
@@ -1746,6 +1857,10 @@
       "Dreimal angegriffen, zweimal gedeckt",
       "Zweimal angegriffen, zweimal gedeckt",
       "Zweimal angegriffen, dreimal gedeckt"
+    ],
+    "wrong": [
+      "Bauer d4, Springer f3 und Läufer f4: Das sind drei Angreifer.",
+      "Schwarz deckt nur mit dem Bauern d6 und dem Springer c6."
     ],
     "explain": "Bauer d4, Springer f3 und Läufer f4 gegen Bauer d6 und Springer c6.",
     "hints": ["Schlag mit dem billigsten Angreifer.", "Nimmt Schwarz zurück, stehen sich die Damen gegenüber."],
@@ -1797,6 +1912,10 @@
     "idea": "Viele geben Schach, weil es sich gut anfühlt. Frag dich immer: Was hat das Schach verändert?",
     "question": "Was hat Schwarz mit dem Schach erreicht?",
     "answers": ["Nichts, die Dame steht nur früh draußen", "Er gewinnt einen Bauern", "Ich darf nicht mehr rochieren"],
+    "wrong": [
+      "Kein Bauer hängt. Du kannst einfach etwas dazwischenstellen.",
+      "Das stimmt nur, wenn dein König zieht. Stellst du etwas dazwischen, bleibt die Rochade erlaubt."
+    ],
     "explain": "Ein Schach ist nur gut, wenn es etwas bringt. Du wehrst es mit einem Zug ab, den du sowieso spielen willst.",
     "hints": ["Stell etwas dazwischen, das in deinen Aufbau passt.", "Ein Schritt genügt. Er blockt das Schach."],
     "why": "c3 gehört ohnehin zu deinem Aufbau. Danach kannst du mit Sbd2 und b4 sogar die Dame jagen.",
@@ -1875,6 +1994,10 @@
       "Erst der König in Sicherheit, dann das Spiel am Damenflügel",
       "Erst c5, dann Rochade",
       "Erst warten, bis …e5 das Zentrum öffnet, dann rochieren"
+    ],
+    "wrong": [
+      "Öffnest du zuerst das Spiel, steht dein König noch in der Mitte.",
+      "Dann ist es zu spät: Dein König stünde in der offenen Mitte."
     ],
     "explain": "Wenn sich das Zentrum mit …e5 öffnet, willst du nicht mehr in der Mitte stehen.",
     "hints": ["Alles ist bereit.", "Er zieht zwei Felder auf den Turm h1 zu."],
@@ -1984,6 +2107,10 @@
       "Material: schnell einen Bauern holen",
       "Ruhe: erst einmal rochieren"
     ],
+    "wrong": [
+      "Ein Bauer hilft dir wenig, wenn Schwarz dafür Zeit bekommt, seinen König zu sichern.",
+      "Bis zur Rochade brauchst du mehrere ruhige Züge. So lange kann Schwarz sich sortieren."
+    ],
     "explain": "Solange er reagieren muss, kommt er nicht dazu, sich zu sortieren. Das nennt man Initiative.",
     "hints": ["Greif die Dame noch einmal an.", "Der Turm steigt auf."],
     "why": "Tb3 greift die Dame an und verteidigt c3. Ihr bleiben nur a5 und a6, und a5 ist besser für sie. Danach fragst du mit a3 den Läufer.",
@@ -2071,6 +2198,10 @@
     "idea": "Dieselbe Jagd, aber ein kleines Detail ist anders.",
     "question": "Warum funktioniert Lg5 hier nicht so gut?",
     "answers": ["Der Bauer e7 verdeckt die Dame", "Der Springer h5 deckt g5", "Der Läufer wäre dann gefesselt"],
+    "wrong": [
+      "Ein Springer auf h5 deckt f4, f6, g3 und g7. g5 ist nicht dabei.",
+      "Keine schwarze Dame, kein Turm und kein Läufer zielt durch ihn hindurch."
+    ],
     "explain": "Ohne Angriff auf die Dame bekommt Schwarz mit …h6 und …g5 einfach Zeit.",
     "hints": ["Wo nützt dir ein Tausch?", "Der Läufer geht einen Schritt zurück."],
     "why": "Lg3! Nimmt Schwarz, schlägst du mit dem h-Bauern zurück, und dein Turm h1 bekommt die h-Linie. Das ist derselbe Gedanke wie nach …Ld6.",
@@ -2090,6 +2221,10 @@
     "idea": "Hier kam Sf3 vor e3, und der Springer h5 konnte nicht geschlagen werden. Schwarz hat deinen Läufer.",
     "question": "Was bekommst du als Ausgleich, wenn du zurückschlägst?",
     "answers": ["Die e-Linie und Kontrolle über e5", "Einen Mehrbauern", "Das Läuferpaar"],
+    "wrong": [
+      "Du schlägst nur den Springer zurück. Danach ist das Material gleich.",
+      "Dein Läufer auf f4 ist gerade geschlagen worden. Das Paar hat jetzt Schwarz."
+    ],
     "explain": "Das Läuferpaar hat jetzt Schwarz. Du hast dafür eine halboffene Linie und ein starkes Feld.",
     "hints": ["Nimm zurück.", "Er schlägt zurück und bewacht danach e5."],
     "why": "exf4. Die Stellung ist ausgeglichen. Merk dir für die nächste Partie: Mit 2.Lf4 und 3.e3 vor Sf3 wäre …Sh5 an Dxh5 gescheitert.",
@@ -2115,6 +2250,7 @@
     "idea": "Der Bauernsturm gegen deinen Läufer. In 9 % der Partien kommt …g5 irgendwann.",
     "question": "Mit welchem Zug kannst du die vorgerückten Bauern später angreifen?",
     "answers": ["h2–h4", "a2–a4", "e3–e4"],
+    "wrong": ["Der a-Bauer steht auf der anderen Seite des Bretts.", "e4 greift d5 an, nicht g5."],
     "explain": "h4 greift g5 an. Tauscht Schwarz, öffnet sich die h-Linie für deinen Turm. Vorgerückte Bauern kommen nie zurück.",
     "hints": ["Der Läufer ist angegriffen.", "Ein Schritt zurück auf seiner Diagonale."],
     "why": "Lg3 und danach h4! Der schwarze Königsflügel hat Löcher, die nie mehr verschwinden.",
@@ -2131,6 +2267,10 @@
     "idea": "In 30 % der Partien springt ein schwarzer Springer nach e4. Er sieht gefährlich aus, steht aber oft wackelig.",
     "question": "Wie wirst du einen Springer auf e4 am einfachsten los?",
     "answers": ["Mit Sbd2 zum Tausch anbieten", "Mit f3 sofort vertreiben", "Ihn ignorieren"],
+    "wrong": [
+      "Auf f3 steht dein eigener Springer. Der f-Bauer kommt dort nicht hin.",
+      "Auf e4 steht er stark und geht nicht von allein."
+    ],
     "explain": "Tauscht Schwarz auf d2, hat er mit einer Figur drei Züge gemacht und du bist weiter entwickelt.",
     "hints": [
       "Entwickeln und fragen in einem Zug.",
@@ -2176,6 +2316,10 @@
     "idea": "Schwarz will auf g3 tauschen oder mit …f5 eine Mauer bauen.",
     "question": "Schlägt der Springer auf g3, was bekommst du?",
     "answers": ["Die h-Linie für den Turm", "Einen Doppelbauern ohne Nutzen", "Eine Figur mehr"],
+    "wrong": [
+      "Der Doppelbauer kommt, aber er nützt dir. Schau, welche Linie sich dabei öffnet.",
+      "Springer gegen Läufer: Das ist ein gerader Tausch."
+    ],
     "explain": "Genau wie nach …Lxg3. Darum musst du den Tausch nicht fürchten.",
     "hints": [
       "Entwickle die Figur, die nach h7 schauen soll, und greif e4 an.",
@@ -2199,6 +2343,10 @@
     "idea": "Ein Schach ohne Drohung. Der Läufer muss gleich wieder ziehen.",
     "question": "Was gewinnst du, wenn du das Schach mit c3 abwehrst?",
     "answers": ["Ein Tempo, denn der Läufer muss noch einmal ziehen", "Einen Bauern", "Das Läuferpaar"],
+    "wrong": [
+      "c3 schlägt nichts. Der Zug greift nur den Läufer an.",
+      "Getauscht wird nichts. Der Läufer kann einfach zurückgehen."
+    ],
     "explain": "c3 willst du sowieso spielen. Schwarz hat einen Zug verloren.",
     "hints": ["Wehr das Schach mit einem nützlichen Zug ab.", "Ein Bauer, der auch noch angreift."],
     "why": "c3 blockt und greift den Läufer an. Er geht meist nach d6 oder e7, und du hast einen Zug umsonst.",
@@ -2300,6 +2448,10 @@
     "idea": "Schwarz tauscht deinen Vorposten ab. In 14 % der Partien schlägt irgendwann ein Springer auf e5.",
     "question": "Welcher Rückschlag gewinnt eine Figur?",
     "answers": ["Der d-Bauer", "Der Läufer", "Gar keiner"],
+    "wrong": [
+      "Lxe5 ist nur ein gerader Tausch: Springer gegen Springer.",
+      "Einer der Rückschläge greift zwei schwarze Figuren gleichzeitig an."
+    ],
     "explain": "Ein Bauer auf e5 trifft den Läufer d6 und den Springer f6.",
     "hints": ["Vergleich beide Möglichkeiten zurückzuschlagen.", "Er schlägt und greift danach zwei Figuren an."],
     "why": "dxe5! Gabel. Diese Wendung entscheidet viele London-Partien. Merk dir das Bild: Läufer d6, Springer f6, weißer Bauer auf e5.",
@@ -2313,6 +2465,10 @@
     "idea": "Dein Springer war mit f4 gestützt. Schwarz tauscht trotzdem.",
     "question": "Du kannst mit dem d- oder dem f-Bauern schlagen. Was bringt der f-Bauer zusätzlich?",
     "answers": ["Die f-Linie für den Turm", "Einen Freibauern", "Schutz für h2"],
+    "wrong": [
+      "Vor einem Bauern auf e5 stehen noch die schwarzen Bauern e6 und f7. Frei ist er nicht.",
+      "Der Bauer geht nach e5. h2 wird davon nicht sicherer."
+    ],
     "explain": "Beide Züge gabeln. Mit dem f-Bauern bleibt dein Zentrum stehen, und der Turm bekommt nach der Rochade die f-Linie.",
     "hints": ["Gabel plus offene Linie.", "Er schlägt zurück, greift zwei Figuren an und öffnet die f-Linie."],
     "why": "fxe5 gabelt Läufer und Springer, lässt d4 stehen und öffnet die f-Linie. Oft gibt es mehrere gute Züge. Such dann nach dem, der dir noch etwas dazugibt.",
@@ -2328,6 +2484,10 @@
     "idea": "Schwarz will deinen Vorposten abtauschen.",
     "question": "Wie wird aus einem guten Springer ein dauerhafter Vorposten?",
     "answers": ["Mit einem Bauern stützen", "Sofort selbst tauschen", "Zurückziehen"],
+    "wrong": [
+      "Dann ist der Springer weg und mit ihm der Vorposten.",
+      "Ein Springer, der geht, besetzt kein Feld mehr."
+    ],
     "explain": "Stützt ihn ein Bauer, schlägst du nach jedem Tausch mit einem Bauern zurück, der Raum gewinnt.",
     "hints": ["Welcher Bauer kann e5 noch stützen?", "Der f-Bauer geht zwei Felder."],
     "why": "f4 baut die typische Angriffsstellung auf: Springer e5, Bauern d4 und f4, Läufer d3. Danach Df3 oder die Rochade. Achte aber auf das Loch auf e4.",
@@ -2343,6 +2503,10 @@
     "idea": "In jeder zehnten Partie rochiert Schwarz lang. Jetzt gelten andere Regeln: Beide greifen an, und Zeit ist alles.",
     "question": "Welche deiner Bauern gehören jetzt nach vorn?",
     "answers": ["Die Bauern am Damenflügel", "Die Bauern am Königsflügel", "Keine, Bauern schützen"],
+    "wrong": [
+      "Rechts wird dein eigener König stehen. Diese Bauern sollen ihn beschützen.",
+      "Nur die Bauern vor deinem König müssen schützen. Die anderen dürfen angreifen."
+    ],
     "explain": "Sein König steht links. Dein eigener König wird rechts stehen, also schwächst du dich mit b4 und a4 nicht.",
     "hints": ["Jeder Zug sollte ein Tempo gegen seinen König gewinnen.", "Der b-Bauer geht zwei Felder."],
     "why": "b4! Es droht b5 mit Angriff auf den Springer c6. Bei Rochaden auf verschiedenen Seiten gewinnt oft, wer zuerst Linien gegen den König öffnet.",

@@ -24,7 +24,7 @@ interface Props {
 
 /** Squares in front of the two worlds. A world covers its square, the two squares behind it and one file on each side. */
 const PLACES = ['c5', 'f5'];
-const START = 'g2';
+const START = 'e3';
 const SITE = 'c2';
 
 const { lang, games, building = false } = Astro.props;
@@ -84,13 +84,14 @@ const messages = { one: text.hops.one, other: text.hops.other, already: text.alr
         }
         <div class="knight" style={`--x:${start.x};--y:${start.y}`} aria-hidden="true">
           <div class="spot"></div>
+          <div class="speech"><span class="say">{text.boardHint}</span></div>
           <div class="body"><div class="turn"><Image src={knight} alt="" width={260} loading="eager" /></div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <p class="hint" role="status">{text.boardHint}</p>
+  <p class="hint visually-hidden" role="status">{text.boardHint}</p>
 
   {
     placed.map(({ game, copy }) => (

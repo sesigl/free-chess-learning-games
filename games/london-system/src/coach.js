@@ -27,6 +27,7 @@ import {
   zeigen,
 } from './explain.js';
 import { light, skyline, windowOn } from './skyline.js';
+import { explainTerms } from './terms.js';
 
 export { GR, K, KG, SIT };
 export const sit = (id) => SIT.find((s) => s.id === id);
@@ -143,6 +144,7 @@ export default function coach(A) {
       a: Array.isArray(o.q[1]) ? o.q[1] : null,
       s: Array.isArray(o.q[1]) ? null : o.q[1].split(' '),
       e: o.q[2],
+      wrong: o.wrong,
     },
     rec: [o.r],
   });
@@ -155,7 +157,7 @@ export default function coach(A) {
       t: o.n,
       k: [id],
       pos: () => (b.f ? new Chess(b.f) : play(b.m)),
-      qq: { x: b.q, a: b.a || null, s: b.s ? b.s.split(' ') : null, e: b.e },
+      qq: { x: b.q, a: b.a || null, s: b.s ? b.s.split(' ') : null, e: b.e, wrong: b.wrong },
       rec: b.z || null,
       h: b.h,
       w: b.e,
@@ -312,6 +314,7 @@ export default function coach(A) {
       const d = document.createElement('div');
       d.className = `fb ${cls}`;
       d.innerHTML = h;
+      explainTerms(d);
       log.append(d);
       if (log.children.length > 1) requestAnimationFrame(() => near($('#end .row') || $('#ac'), d));
       return d;
@@ -356,7 +359,7 @@ export default function coach(A) {
             qerr = 3;
             return right();
           }
-          say('no', `<p>${tr('coach.that_is_not_it_look_at_the')}</p>`);
+          say('no', `<p>${esc(q.wrong[b.dataset.k - 1])} ${tr('app.try_again')}</p>`);
         };
         helpBtn(
           tr('coach.help_me_with_the_question'),
@@ -368,11 +371,24 @@ export default function coach(A) {
               return right();
             }
             drop(w[0]);
-            say('', `<p>${esc(o.h && !o.rec ? o.h[0] : tr('coach.i_crossed_out_one_answer_test_the'))}</p>`);
+            say(
+              '',
+              `<p>${o.h && !o.rec ? esc(o.h[0]) : tr('coach.i_crossed_out', w[0].textContent, esc(q.wrong[w[0].dataset.k - 1]))}</p>`,
+            );
           },
           skip,
         );
       } else {
+        const tried = [];
+        // What stands on the square, and how often each side controls it
+        const count = (s, f) => {
+          const white = c.attackers(s, 'w').length;
+          const black = c.attackers(s, 'b').length;
+          const [guards, attackers] = f?.color === 'b' ? [black, white] : [white, black];
+          return f
+            ? tr('coach.square_piece', tr('coach.times', attackers), tr('coach.times', guards))
+            : tr('coach.square_empty', tr('coach.times', white), tr('coach.times', black));
+        };
         const paint = (m) =>
           show(c, {
             turn: tr('coach.click_the_square_on_the_board'),
@@ -384,6 +400,7 @@ export default function coach(A) {
                 return right();
               }
               qerr++;
+              tried.push(s);
               if (qerr > 2) {
                 show(c, { good: q.s, turn: '' });
                 return right();
@@ -391,7 +408,7 @@ export default function coach(A) {
               const f = c.get(s);
               say(
                 'no',
-                `<p>${tr('coach.not', f ? `${tr('coach.on', DER[f.type], s)}` : s, qerr > 1 ? tr('coach.one_more_try') : tr('app.try_again'))}</p>`,
+                `<p>${tr('coach.not', f ? `${tr('coach.on', DER[f.type], s)}` : s, count(s, f), qerr > 1 ? tr('coach.one_more_try') : tr('app.try_again'))}</p>`,
               );
             },
           });
@@ -400,9 +417,14 @@ export default function coach(A) {
           tr('coach.help_me_with_the_question'),
           () => {
             qerr++;
-            if (k === 0 && !o.rec && o.h) {
+            if (k === 0) {
               k++;
-              return say('', `<p>${esc(o.h[0])}</p>`);
+              if (!o.rec && o.h) return say('', `<p>${esc(o.h[0])}</p>`);
+              const [z] = q.s;
+              const f = c.get(z);
+              const wing = z[0] < 'd' ? 'queenside' : z[0] > 'e' ? 'kingside' : 'center';
+              const what = f ? `${f.color === 'w' ? 'your' : 'black'}_${f.type === 'p' ? 'pawn' : 'piece'}` : 'nothing';
+              return say('', `<p>${tr('coach.square_hint', tr(`coach.${wing}`), tr(`coach.${what}`))}</p>`);
             }
             if (k < 2) {
               k = 2;
@@ -428,7 +450,10 @@ export default function coach(A) {
                 );
               };
               const pool = all
-                .filter((s) => !q.s.includes(s) && !!c.get(s) === !!Z && (!Z || c.get(s).color === Z.color))
+                .filter(
+                  (s) =>
+                    !q.s.includes(s) && !tried.includes(s) && !!c.get(s) === !!Z && (!Z || c.get(s).color === Z.color),
+                )
                 .sort((a, b) => rang(a) - rang(b))
                 .slice(0, 3);
               paint([z, ...pool]);
@@ -753,7 +778,13 @@ export default function coach(A) {
       const l = -100 * (O.l[k] ?? 0);
       const best = O.r;
       const m = new Chess(f).move(best);
-      const R = { bs: best, best: m.from + m.to, gain: vorteil(c, best), erst: '', fest: true };
+      const R = {
+        bs: best,
+        best: m.from + m.to,
+        gain: nennt(o, best) ? esc(O.w) : vorteil(c, best) || esc(O.w),
+        erst: '',
+        fest: true,
+      };
       if (k === plain(O.r)) return z('camp', 0, esc(O.w), R);
       if (O.ok[k] != null) return z(rang(o, x), l, okTxt(o, x), { ...R, kurz: O.tag?.[k]?.includes('k') });
       if (O.no[k] != null) return z(rang(o, x), l, esc(O.no[k]), R);
@@ -963,6 +994,7 @@ export default function coach(A) {
     };
     const sum = () => {
       const p = stage(title, crumb);
+      $('.stage').classList.add('results');
       const f = res.filter((r) => r[1] === 1).length;
       const by = {};
       A.next();

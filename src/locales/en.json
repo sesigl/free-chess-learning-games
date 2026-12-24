@@ -5,12 +5,12 @@
     "title": "Learn chess by playing",
     "lead": "Free games for small knights and club players. No ads, no sign-up, no download.",
     "boardLabel": "Chessboard with all games",
-    "boardHint": "Tap any square. The knight finds the shortest way.",
+    "boardHint": "Tap any square, I’ll hop there!",
     "hops": {
       "one": "{from} to {to}: 1 hop",
       "other": "{from} to {to}: {count} hops"
     },
-    "already": "The knight is already on {to}. Pick another square!",
+    "already": "I am already on {to}. Pick another square!",
     "close": "Close",
     "play": "Play",
     "continue": "Continue",

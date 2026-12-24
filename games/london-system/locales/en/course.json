@@ -270,18 +270,40 @@
       "name": "The Setup and Its Idea",
       "steps": [
         {
-          "title": "How to Read the Moves",
-          "text": "K is the king, Q the queen, R the rook, B the bishop, N the knight. Pawns have no letter: “e3” means that a pawn moves to e3. x means capture, + check, # mate, O-O kingside castling. Three dots, as in “…Qb6”, stand in front of a black move. On the board you see 1.d4 d5 2.Bf4."
+          "title": "Move 1: d4",
+          "text": "Every London game starts with the pawn in front of the queen. It goes two squares forward, from d2 to d4. Move it!",
+          "right": "Exactly. The pawn takes space in the center, and the queen protects it from the start.",
+          "wrong": "The arrow shows you the pawn.",
+          "playable": {
+            "e4": "A good first move too, but a different opening. The arrow shows you the pawn for the London System.",
+            "c4": "A good first move too, but a different opening. The arrow shows you the pawn for the London System.",
+            "Nf3": "You can start like this too. In this lesson the d-pawn goes first, along the arrow."
+          }
         },
         {
-          "title": "The Bishop First",
-          "text": "The London System starts with 1.d4 and 2.Bf4. The bishop leaves home before the pawn goes to e3. If you play e3 too early, it is stuck behind its own pawns."
+          "title": "Move 2: the Bishop Goes Out",
+          "text": "This is the move that everybody recognizes the London System by: the bishop goes from c1 to f4.",
+          "right": "The bishop is outside. Now the pawn may go to e3 without locking it in.",
+          "wrong": "The arrow shows you the bishop.",
+          "playable": {
+            "e3": "Now the bishop on c1 would be stuck behind its own pawns. First Bf4, then e3.",
+            "Nf3": "You can play this too, and Bf4 one move later. In this camp the bishop goes first.",
+            "c4": "That is the Queen's Gambit, a good but different opening. The arrow shows you the bishop."
+          }
         },
         {
           "title": "Your Turn",
-          "text": "Which pawn move supports d4 and clears the way for the bishop on f1?",
+          "text": "Now without an arrow: which pawn move supports d4 and clears the way for the bishop on f1?",
           "right": "Exactly, e3. The pawn can go there now because the bishop is already outside.",
-          "wrong": "You are looking for a small pawn move next to d4."
+          "wrong": "The pawn that you need stands in front of your king.",
+          "playable": {
+            "c3": "c3 supports d4 too, but the bishop on f1 stays locked in. Find the pawn move that does both.",
+            "e4": "e4 opens the way for the bishop, but Black simply takes the pawn. One square less is enough."
+          }
+        },
+        {
+          "title": "How to Read the Moves",
+          "text": "You have just played 1.d4, 2.Bf4 and 3.e3. Pawns have no letter: “e3” means that a pawn moves to e3. K is the king, Q the queen, R the rook, B the bishop, N the knight. x means capture, + check, # mate, O-O kingside castling. Three dots, as in “…Qb6”, stand in front of a black move."
         },
         {
           "title": "The Target Position",
@@ -289,7 +311,12 @@
         },
         {
           "title": "Your Most Important Square: e5",
-          "text": "Covered three times: the pawn on d4, the bishop on f4 and the knight on f3 control e5. A knight on e5 is the starting point for most attacks in the London System."
+          "text": "The pawn on d4, the bishop on f4 and the knight on f3 all control e5. Put a knight on this square.",
+          "right": "Strong! A knight on e5 is the starting point for most attacks in the London System.",
+          "wrong": "It is the knight that stands on f3.",
+          "playable": {
+            "O-O": "Castling is good too. But here it is about the square e5."
+          }
         },
         {
           "title": "Three Plans after the Setup",

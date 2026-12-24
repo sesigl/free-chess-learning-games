@@ -1,0 +1,102 @@
+{
+  "lever": {
+    "words": "levers?",
+    "name": "Lever",
+    "text": "A pawn move that attacks an enemy pawn, so that lines open."
+  },
+  "develop": {
+    "words": "develop(?:s|ed|ing|ment)?",
+    "name": "Develop",
+    "text": "To bring a knight, a bishop or another piece from its first square into the game."
+  },
+  "half-open": {
+    "words": "half-open",
+    "name": "Half-open file",
+    "text": "A file with no pawn of your own on it. Your rook can press on the enemy pawn there."
+  },
+  "outpost": {
+    "words": "outposts?",
+    "name": "Outpost",
+    "text": "A square in enemy territory where your piece stands safely, because no pawn can chase it away."
+  },
+  "pin": {
+    "words": "pin(?:s|ned|ning)?",
+    "name": "Pin",
+    "text": "A piece must not move, or loses a lot if it moves, because something more valuable stands behind it."
+  },
+  "bishop-pair": {
+    "words": "bishop pair",
+    "name": "Bishop pair",
+    "text": "Both bishops against bishop and knight, or two knights. Together they control squares of both colors."
+  },
+  "tempo": {
+    "words": "tempo",
+    "name": "Tempo",
+    "text": "One move of time. You win a tempo when the other side has to move a piece twice."
+  },
+  "back-rank": {
+    "words": "back rank",
+    "name": "Back rank",
+    "text": "The first rank on each side, where the king usually stands. A rook can give mate there when the pawns block the way out."
+  },
+  "fork": {
+    "words": "forks?",
+    "name": "Fork",
+    "text": "One piece attacks two targets at the same time."
+  },
+  "skewer": {
+    "words": "skewers?",
+    "name": "Skewer",
+    "text": "An attack on a valuable piece. When it moves away, you take the piece behind it."
+  },
+  "discovered": {
+    "words": "discovered (?:attack|check)s?",
+    "name": "Discovered attack",
+    "text": "One piece moves away and opens the line for the piece behind it."
+  },
+  "undefended": {
+    "words": "undefended",
+    "name": "Undefended",
+    "text": "No other piece or pawn protects it. Whoever attacks it can simply take it."
+  },
+  "doubled": {
+    "words": "doubled pawns?",
+    "name": "Doubled pawns",
+    "text": "Two pawns of one color on the same file. They cannot protect each other."
+  },
+  "repertoire": {
+    "words": "repertoire",
+    "name": "Repertoire",
+    "text": "The openings that you have prepared and play regularly."
+  },
+  "structure": {
+    "words": "(?:pawn )?structure",
+    "name": "Pawn structure",
+    "text": "How the pawns stand. It changes slowly and tells you where to play."
+  },
+  "passed": {
+    "words": "passed pawns?",
+    "name": "Passed pawn",
+    "text": "A pawn that no enemy pawn can stop on its way to the last rank."
+  },
+  "in-between": {
+    "words": "in-between moves?",
+    "name": "In-between move",
+    "text": "A strong move that you play first, before you take back."
+  },
+  "initiative": {
+    "words": "initiative",
+    "name": "Initiative",
+    "text": "You make threats and the other side has to react."
+  },
+  "wings": {
+    "words": "(?:queen|king)side",
+    "name": "Queenside and kingside",
+    "text": "The queenside is the half with the files a to d, the kingside the half with e to h."
+  },
+  "gambit": {
+    "words": "gambit",
+    "name": "Gambit",
+    "text": "An opening in which one side gives up a pawn for quick play."
+  }
+}

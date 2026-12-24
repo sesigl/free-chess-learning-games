@@ -5,12 +5,12 @@
     "title": "Spielend Schach lernen",
     "lead": "Kostenlose Spiele für kleine Springer und Vereinsspieler. Ohne Werbung, ohne Anmeldung, ohne Download.",
     "boardLabel": "Schachbrett mit allen Spielen",
-    "boardHint": "Tippe auf ein Feld. Der Springer findet den kürzesten Weg.",
+    "boardHint": "Tippe auf ein Feld, ich springe hin!",
     "hops": {
       "one": "{from} nach {to}: 1 Sprung",
       "other": "{from} nach {to}: {count} Sprünge"
     },
-    "already": "Auf {to} steht der Springer schon. Such ein anderes Feld aus!",
+    "already": "Auf {to} stehe ich schon. Such ein anderes Feld aus!",
     "close": "Schließen",
     "play": "Spielen",
     "continue": "Weiterspielen",

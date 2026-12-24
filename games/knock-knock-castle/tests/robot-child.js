@@ -80,7 +80,8 @@ function tap() {
   }
 }
 
-export async function playDoor(page, address, door) {
+/** Opens one page of a door. */
+async function open(page, address, door, index) {
   await page.addInitScript((save) => {
     if (!localStorage.getItem('burg-klopfklopf')) localStorage.setItem('burg-klopfklopf', JSON.stringify(save));
     window.danceSteps = [];
@@ -94,9 +95,27 @@ export async function playDoor(page, address, door) {
       }
     }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
   }, SAVE);
-  await openGame(page, `${address}#t${door}-0`);
+  await openGame(page, `${address}#t${door}-${index}`);
+}
+
+/** Plays a door until the castle map is back. */
+export async function playDoor(page, address, door) {
+  await open(page, address, door, 0);
   while (!(await page.locator('.burg').count())) {
     await page.evaluate(tap);
     await page.waitForTimeout(180);
+  }
+}
+
+/** Plays one page of a door until the next page starts or the door ends. */
+export async function playPage(page, address, door, index) {
+  await open(page, address, door, index);
+  const done = ([door, index]) => {
+    const { stand, tage } = JSON.parse(localStorage.getItem('burg-klopfklopf'));
+    return Boolean(tage[door]) || (stand.t === door && stand.k > index);
+  };
+  while (!(await page.evaluate(done, [door, index]))) {
+    await page.evaluate(tap);
+    await page.waitForTimeout(120);
   }
 }

@@ -1,7 +1,7 @@
 /* Pop-up chessboard: used by `ChessTable.astro` (8 × 8, with a knight) and `PopUp.astro` (one world). */
 .chess-table {
   /* One square. Everything on the board uses this length. */
-  --u: min(10.2vw, 13.4svh, 128px);
+  --u: min(10.2vw, 12.3svh, 128px);
   --lean: 54deg;
   --rim: calc(var(--u) * 0.36);
   --unfold: 0.35s;
@@ -370,18 +370,55 @@
   transform: scaleX(-1);
 }
 
-.chess-table .hint {
-  position: relative;
-  z-index: 2;
-  width: fit-content;
-  margin: calc(var(--u) * 0.1) auto 0;
-  padding: 0.5em 1.1em;
-  border-radius: 99px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 600;
-  text-align: center;
+/* The knight says what a visitor can do, and how many hops he needs. The bubble is on the side with more space. */
+.chess-table .speech {
+  position: absolute;
+  left: calc(var(--u) * 0.44);
+  bottom: 0;
+  transform-origin: 0 100%;
+  transform: translateZ(calc(var(--u) * 0.42)) rotateX(calc(var(--lean) * -1));
+}
+.chess-table .far-right .speech {
+  right: calc(var(--u) * 0.44);
+  left: auto;
+}
+.chess-table .say {
+  display: block;
+  width: max-content;
+  max-width: calc(var(--u) * 2.7);
+  padding: 0.45em 0.85em 0.5em;
+  border: max(2px, calc(var(--u) * 0.03)) solid var(--ink);
+  border-radius: 1em;
+  background: #fff;
+  color: var(--ink);
+  font: 700 max(14px, calc(var(--u) * 0.16)) / 1.2 var(--body);
   text-wrap: balance;
+  transform-origin: 0 80%;
+  animation: say 0.6s calc(var(--rise) + 1.5s) var(--spring) backwards;
+}
+@keyframes say {
+  from {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+}
+.chess-table .say::before {
+  content: "";
+  position: absolute;
+  bottom: 0.55em;
+  right: 100%;
+  width: 0.7em;
+  height: 0.85em;
+  background: var(--ink);
+  clip-path: polygon(100% 0, 100% 100%, 0 70%);
+}
+.chess-table .far-right .say {
+  transform-origin: 100% 80%;
+}
+.chess-table .far-right .say::before {
+  right: auto;
+  left: 100%;
+  scale: -1 1;
 }
 
 /* The card of a game */
@@ -478,10 +515,13 @@
 
 @media (max-width: 700px) {
   .chess-table {
-    --u: min(12.6vw, 9.5svh);
+    --u: min(11.9vw, 9.5svh);
     --lean: 44deg;
   }
   .chess-table .scene {
     height: calc(var(--u) * 7.9);
+  }
+  .chess-table .speech {
+    transform: translateZ(calc(var(--u) * 0.1)) rotateX(calc(var(--lean) * -1));
   }
 }

@@ -24,6 +24,7 @@ export const SIT = responses.map(({ squares, ...data }) => {
     t: text.title,
     i: text.idea,
     q: [text.question, text.answers ?? squares, text.explain],
+    wrong: text.wrong,
     h: text.hints,
     w: text.why,
     ok: text.good,
@@ -49,7 +50,7 @@ export const K = fromEntries(rules, ({ g, b }, id) => {
       q: text.question,
       h: text.hints,
       e: text.explain,
-      ...(text.answers && { a: text.answers }),
+      ...(text.answers && { a: text.answers, wrong: text.wrong }),
       ...(text.weak && { n: text.weak }),
     },
   };

@@ -1078,13 +1078,13 @@ export function punish(fen, r, taken = 0, z = {}) {
   );
   return `${vor ? `${vor} ` : ''}${t ? `${t} ` : ''}${mat ? `${tr('explain.all_in_all_you_lose', wert(q), mehr ? tr('explain.and_later_even_more') : '')}` : bauer ? bauer + (r.cp > 120 ? ` ${lage(r.cp, F, z.e)}` : '') : r.cp < 45 && z.e > 90 ? tr('explain.you_miss_a_mate') : r.cp < 45 && z.e * 100 + r.cp >= 150 ? (r.cp < -45 ? tr('explain.you_are_still_doing_well_but_you_2') : `${tr('explain.you_pass_up_a_big_chance')} ${lage(r.cp, F, z.e)}`) : lage(r.cp, F, z.e)}${
     n > 2
-      ? ` ${tr(
+      ? ` <span class="eg">${tr(
           'explain.for_example',
           seq(
             fen,
             L.slice(0, n).map((m) => m.san),
           ),
-        )}`
+        )}</span>`
       : ''
   }`;
 }
