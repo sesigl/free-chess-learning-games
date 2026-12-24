@@ -16,6 +16,7 @@ env.CLOUDFLARE_API_TOKEN ??= env.CLOUDFLARE_API_KEY;
 delete env.CLOUDFLARE_API_KEY;
 env.WRANGLER_SEND_METRICS = 'false';
 env.CI = 'true';
+env.WRANGLER_HIDE_BANNER = 'true';
 
 const project = settings.cloudflareProject;
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();

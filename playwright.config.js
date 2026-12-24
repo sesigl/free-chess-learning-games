@@ -3,7 +3,10 @@ import { defineConfig, devices } from '@playwright/test';
 /** Set SITE_URL to test the live website instead of `dist/`. Run `npm run build` first for local tests. */
 const live = process.env.SITE_URL;
 const PORT = 4330;
-const launchOptions = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
+const launchOptions = {
+  ...(process.env.CHROMIUM_PATH && { executablePath: process.env.CHROMIUM_PATH }),
+  ...(live && process.env.HTTPS_PROXY && { proxy: { server: process.env.HTTPS_PROXY } }),
+};
 
 export default defineConfig({
   testDir: '.',
