@@ -39,8 +39,18 @@ const list = run('npx', ['wrangler', 'pages', 'project', 'list', '--json'], { qu
 if (!list.ok) stop(`Cloudflare refused the request:\n${list.output}`);
 if (!list.output.includes(`"${project}"`)) {
   console.log(`Creating the Cloudflare Pages project "${project}"`);
-  if (!run('npx', ['wrangler', 'pages', 'project', 'create', project, '--production-branch', 'main']).ok)
-    stop('The project was not created.');
+  // When an agent runs it, Wrangler creates a Worker instead. --force keeps Pages. The reason is in docs/architecture.md.
+  const created = run('npx', [
+    'wrangler',
+    'pages',
+    'project',
+    'create',
+    project,
+    '--production-branch',
+    'main',
+    '--force',
+  ]);
+  if (!created.ok) stop('The project was not created.');
 }
 const commit = git('rev-parse', 'HEAD');
 const message = git('log', '-1', '--format=%s');
