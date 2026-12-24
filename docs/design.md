@@ -31,6 +31,19 @@ Movement explains something: where a piece came from, what was captured, what is
 - Stop endless movement when it is not visible (class `asleep`, see `src/scripts/lean.js`).
 - With `prefers-reduced-motion: reduce`, show the final state at once.
 
+## Films on the game page
+
+The highlights of a game are a comic strip (`src/components/FilmStrip.astro`). Each panel shows a short film of the real game.
+Nobody edits films by hand: a script plays the game and records it, so new films are ready after every change of the design.
+
+1. Give each entry of `highlights` in `site/<lang>.json` the name of a film: `"film": "cakes"`.
+2. Describe the film in `games/<id>/site/clips.mjs`: `before` prepares the scene, `play` is recorded, `poster` is the second
+   of the still picture. `stage.tap()` shows a dot, so that people see where the player taps. Start with the file of another game.
+3. `npm run build && npm run clips -- <id> [film] [language]`. You need ffmpeg.
+4. Look at the result. A film has one idea, starts in the middle of the action, takes 5 to 11 seconds and has at most 700 kB.
+
+Only one film plays at a time. Films wait for a tap if the visitor prefers reduced motion or saves data.
+
 ## Words
 
 - Say what the player does, not what the software has. Short sentences. No exclamation marks in a row.

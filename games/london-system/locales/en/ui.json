@@ -774,5 +774,6 @@
   "worth.5_missing": "a rook",
   "worth.9": "the queen",
   "worth.about": "material worth about {0} pawns",
-  "worth.decisive": "decisive material"
+  "worth.decisive": "decisive material",
+  "coach.at_any_time": "{0} at any time"
 }

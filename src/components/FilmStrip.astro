@@ -1,0 +1,316 @@
+---
+import { Image } from 'astro:assets';
+/**
+ * A comic strip that comes alive: the highlights of a game with short films from the real game.
+ * One film plays at a time, from the first panel to the last. A tap on a panel plays or stops its film.
+ */
+import type { ImageMetadata } from 'astro';
+import type { Game } from '../site/games.ts';
+import type { Lang } from '../site/routes.ts';
+import { fill, siteText } from '../site/text.ts';
+
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+
+const { game, lang } = Astro.props;
+const text = siteText(lang);
+const films = import.meta.glob<string>('/games/*/site/clips/*.mp4', { eager: true, query: '?url', import: 'default' });
+const pictures = import.meta.glob<ImageMetadata>('/games/*/site/clips/*.webp', { eager: true, import: 'default' });
+/** `npm run check` reports missing films. The page works without them, because the recorder needs a build. */
+const panels = game.text[lang].highlights.map((item) => {
+  const file = `/games/${game.id}/site/clips/${item.film}-${lang}`;
+  return { ...item, src: films[`${file}.mp4`], picture: pictures[`${file}.webp`] };
+});
+/** White needs a slightly darker ground to stay readable. */
+const caption = game.theme.onAccent === '#ffffff' ? 'color-mix(in srgb, var(--accent), #000 14%)' : 'var(--accent)';
+---
+
+<section class="wrap block">
+  <film-strip style={`--caption:${caption}`}>
+    {
+      panels.map(({ title, text: words, src, picture }) => (
+        <article class="panel">
+          <h2>{title}</h2>
+          {src && picture && (
+            <div class="film" data-src={src} style={`aspect-ratio:${picture.width}/${picture.height}`}>
+              <Image src={picture} alt="" width={390} densities={[1, 2]} loading="lazy" />
+              <button type="button" aria-pressed="false" aria-label={fill(text.game.film, { title })}>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="go" d="M17 12l20 12-20 12z" /><path class="stop" d="M15 13h7v22h-7zM26 13h7v22h-7z" /></svg>
+              </button>
+              <span class="time" />
+            </div>
+          )}
+          <p>{words}</p>
+        </article>
+      ))
+    }
+  </film-strip>
+</section>
+
+<script>
+  /** One panel. The film loads when it is played for the first time. */
+  class Panel {
+    video?: HTMLVideoElement;
+    button: HTMLButtonElement;
+    ended = () => {};
+
+    constructor(public film: HTMLElement) {
+      this.button = film.querySelector('button')!;
+    }
+
+    /** The host does not answer requests for a part of a file, and Safari needs that. So the film is loaded as a whole. */
+    async load() {
+      const video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.addEventListener('ended', () => this.ended());
+      video.addEventListener('timeupdate', () => this.film.style.setProperty('--time', String(video.currentTime / video.duration || 0)));
+      this.video = video;
+      const answer = await fetch(this.film.dataset.src!);
+      video.src = URL.createObjectURL(await answer.blob());
+      await new Promise((done) => video.addEventListener('loadeddata', done, { once: true }));
+      this.film.querySelector('img')!.after(video);
+    }
+
+    async play() {
+      this.button.setAttribute('aria-pressed', 'true');
+      this.film.parentElement!.classList.add('now');
+      try {
+        if (!this.video) await this.load();
+        if (this.playing) await this.video!.play();
+      } catch {
+        this.stop();
+      }
+    }
+
+    get playing() {
+      return this.button.getAttribute('aria-pressed') === 'true';
+    }
+
+    stop() {
+      this.button.setAttribute('aria-pressed', 'false');
+      this.film.parentElement!.classList.remove('now');
+      this.video?.pause();
+    }
+  }
+
+  class FilmStrip extends HTMLElement {
+    panels = [...this.querySelectorAll<HTMLElement>('.film')].map((film) => new Panel(film));
+    seen = new Set<Panel>();
+    /** Films start on their own only if the visitor allows motion and does not save data. */
+    alone =
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+    connectedCallback() {
+      for (const panel of this.panels) {
+        panel.ended = () => {
+          panel.stop();
+          if (this.alone) this.next(panel);
+        };
+        panel.button.addEventListener('click', () => {
+          this.alone = !panel.playing && this.alone;
+          if (panel.playing) panel.stop();
+          else this.show(panel);
+        });
+      }
+      const watch = new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting } of entries) {
+            const panel = this.panels.find(({ film }) => film === target)!;
+            if (isIntersecting) this.seen.add(panel);
+            else {
+              this.seen.delete(panel);
+              if (panel.playing) panel.stop();
+            }
+          }
+          if (this.alone && !this.panels.some((panel) => panel.playing)) this.next();
+        },
+        { threshold: 0.6 },
+      );
+      for (const panel of this.panels) watch.observe(panel.film);
+    }
+
+    show(panel: Panel) {
+      for (const other of this.panels) if (other !== panel && other.playing) other.stop();
+      panel.play();
+    }
+
+    /** The next panel that the visitor can see. After the last one, the first one starts again. */
+    next(after?: Panel) {
+      const start = after ? this.panels.indexOf(after) + 1 : 0;
+      const order = [...this.panels.slice(start), ...this.panels.slice(0, start)];
+      const panel = order.find((entry) => this.seen.has(entry));
+      if (panel) this.show(panel);
+    }
+  }
+  customElements.define('film-strip', FilmStrip);
+</script>
+
+<style>
+  film-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 1.8vw, 26px);
+    align-items: start;
+  }
+  .panel {
+    display: grid;
+    gap: 14px;
+    rotate: var(--tilt);
+    transition:
+      rotate 0.5s var(--spring),
+      translate 0.5s var(--spring);
+  }
+  .panel:nth-child(4n + 1) {
+    --tilt: -1.1deg;
+  }
+  .panel:nth-child(4n + 2) {
+    --tilt: 0.7deg;
+    margin-top: 34px;
+  }
+  .panel:nth-child(4n + 3) {
+    --tilt: -0.5deg;
+  }
+  .panel:nth-child(4n) {
+    --tilt: 1.2deg;
+    margin-top: 34px;
+  }
+  .panel.now {
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+  /* The caption lies on the picture like in a comic. */
+  h2 {
+    position: relative;
+    z-index: 1;
+    justify-self: start;
+    margin: 0 -8px -32px -10px;
+    padding: 9px 16px 8px;
+    border: 4px solid var(--ink);
+    border-radius: 6px;
+    background: var(--caption);
+    color: var(--on-accent);
+    font: var(--heading-weight) clamp(20px, 1.75vw, 26px) / 1.12 var(--heading);
+    text-wrap: balance;
+  }
+  .film {
+    position: relative;
+    border: 5px solid var(--ink);
+    border-radius: 14px;
+    background: var(--ground);
+    box-shadow: 0 0 0 0 var(--accent);
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+  .now .film {
+    box-shadow:
+      0 0 0 5px var(--accent),
+      0 24px 40px #16110a4d;
+  }
+  .film :is(img, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .film video {
+    animation: open 0.25s;
+  }
+  @keyframes open {
+    from {
+      opacity: 0;
+    }
+  }
+  .film button {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: end;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .film svg {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+    fill: var(--ink);
+    transition: transform 0.3s var(--spring);
+  }
+  .film button:hover svg {
+    transform: scale(1.12);
+  }
+  .film button:focus-visible {
+    outline: 5px solid var(--accent);
+    outline-offset: -10px;
+  }
+  .film [aria-pressed='true'] .go,
+  .film [aria-pressed='false'] .stop {
+    display: none;
+  }
+  .film [aria-pressed='true'] svg {
+    opacity: 0.82;
+  }
+  .time {
+    position: absolute;
+    inset: auto 0 0;
+    height: 6px;
+    background: var(--accent);
+    transform: scaleX(var(--time, 0));
+    transform-origin: 0 50%;
+    transition: transform 0.26s linear;
+    opacity: 0;
+  }
+  .now .time {
+    opacity: 1;
+  }
+  .panel p {
+    line-height: 1.5;
+  }
+  @media (max-width: 1080px) {
+    film-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 34px;
+      width: min(100%, 760px);
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 24px;
+    }
+  }
+  /* On a phone the strip moves sideways, one panel at a time. */
+  @media (max-width: 640px) {
+    film-strip {
+      display: flex;
+      gap: 24px;
+      width: auto;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 14px var(--gutter) 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .panel {
+      flex: 0 0 min(76vw, 300px);
+      scroll-snap-align: center;
+    }
+    .panel:nth-child(n) {
+      margin-top: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel,
+    .film button svg {
+      transition: none;
+    }
+  }
+</style>

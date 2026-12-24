@@ -27,19 +27,23 @@
   "highlights": [
     {
       "title": "A coach who asks first",
-      "text": "Before you move, the coach asks what has changed on the board. If you are stuck, ask for more help. The hints get clearer step by step, until you see the idea yourself."
+      "text": "Before you move, the coach asks what has changed on the board. If you are stuck, ask for more help. The hints get clearer step by step, until you see the idea yourself.",
+      "film": "coach"
     },
     {
       "title": "What Black really plays",
-      "text": "The frequencies come from 50,992 London System games between players rated 800 to 1800 on Lichess. So you train the replies that you will meet in your next game."
+      "text": "The frequencies come from 50,992 London System games between players rated 800 to 1800 on Lichess. So you train the replies that you will meet in your next game.",
+      "film": "replies"
     },
     {
       "title": "An answer to every move",
-      "text": "You can try any move. Stockfish checks it, and the coach explains in plain words what it gains, what it gives up and what Black can do now."
+      "text": "You can try any move. Stockfish checks it, and the coach explains in plain words what it gains, what it gives up and what Black can do now.",
+      "film": "anymove"
     },
     {
       "title": "Practice until it sticks",
-      "text": "Lines and replies return after one day, then after a few days, then after weeks. What was hard comes back sooner."
+      "text": "Lines and replies return after one day, then after a few days, then after weeks. What was hard comes back sooner.",
+      "film": "lights"
     }
   ],
   "sections": [
@@ -91,7 +95,7 @@
     "boardLabel": "Chess position: White to move",
     "teaserLink": "Train all 130 replies",
     "firstTitle": "What does Black play against 1.d4?",
-    "firstText": "These are Black's first moves in games between players rated 800 to 1800. The bar shows how many of 100 games begin this way.",
+    "firstText": "These are Black's first moves in games between players rated 800 to 1800. The bar shows how many of 100 games begin this way. The coach in the camp also counts moves that come later. That is why …d5 has 50 of 100 here and 80 of 100 there.",
     "firstMove": "Black's move",
     "firstShare": "Share",
     "firstAnswer": "Your answer",
@@ -99,14 +103,19 @@
     "guidesText": "Every page shows typical positions with a diagram, the best move and the reason for it.",
     "guide": {
       "yourMove": "Your move: {move}",
-      "alsoGood": "Also good",
+      "alsoGood": "Other moves that work",
       "careful": "Be careful with",
       "share": "In about {share} of 100 London games you get exactly this position.",
       "board": "Position after {moves}",
       "train": "Train these positions",
       "other": "More about the London System",
       "question": "Question from the coach",
-      "try": "Play this position"
+      "try": "Play this position",
+      "yourTurn": "Your turn: which move do you play?",
+      "contents": "Positions on this page",
+      "positions": "{count} positions at a glance",
+      "showAll": "Show all answers",
+      "hideAll": "Hide all answers"
     },
     "guides": {
       "first-moves": {

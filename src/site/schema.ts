@@ -36,8 +36,6 @@ export const gameSchema = z.strictObject({
 });
 export type GameFacts = z.infer<typeof gameSchema>;
 
-const titled = z.strictObject({ title: z.string().min(1), text: z.string().min(1) });
-
 /** `games/<id>/site/<lang>.json`: texts of the game page. */
 export const gamePageSchema = z.strictObject({
   name: z.string(),
@@ -51,7 +49,10 @@ export const gamePageSchema = z.strictObject({
   audience: z.string(),
   play: z.string(),
   facts: z.array(z.strictObject({ value: z.string(), label: z.string() })).min(2),
-  highlights: z.array(titled).min(3),
+  /** `film` is the name of a film in `site/clips/`. `npm run clips` records it from the real game. */
+  highlights: z
+    .array(z.strictObject({ title: z.string().min(1), text: z.string().min(1), film: slug.optional() }))
+    .min(3),
   sections: z.array(z.strictObject({ title: z.string(), paragraphs: z.array(z.string()).min(1) })).min(1),
   faq: z.array(z.strictObject({ question: z.string(), answer: z.string() })).min(3),
   /** Free texts for the components in `games/<id>/site/`. */

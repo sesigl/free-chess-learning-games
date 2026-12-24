@@ -46,15 +46,16 @@ const theme = `--ground:${game.theme.ground};--ink:${game.theme.ink};--accent:${
 </Base>
 
 <style>
+  /* A little higher than the screen: the bar of a phone browser can disappear while the curtain moves. */
   .curtain {
     position: fixed;
-    inset: 0;
+    inset: 0 0 -120px;
     z-index: 99;
     display: grid;
     place-content: center;
     justify-items: center;
     gap: 12px;
-    padding: 24px;
+    padding: 24px 24px 144px;
     background: var(--ground);
     color: var(--ink);
     text-align: center;

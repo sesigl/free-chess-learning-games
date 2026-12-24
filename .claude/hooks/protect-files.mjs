@@ -6,6 +6,7 @@ const GENERATED = [
   [/^package-lock\.json$/, 'npm install'],
   [/^games\/[^/]+\/assets\/voices\//, 'the voice tool of the game (skill record-voices)'],
   [/(^|\/)og-[a-z]{2}\.jpg$/, 'npm run pictures -- og'],
+  [/(^|\/)site\/clips\//, 'npm run clips -- <game>'],
   [/^public\/(icon-.*|apple-touch-icon)\.png$|^public\/favicon\.ico$/, 'npm run pictures -- icons'],
 ];
 

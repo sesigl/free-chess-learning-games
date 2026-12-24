@@ -1,4 +1,5 @@
 ---
+import FilmStrip from '../components/FilmStrip.astro';
 import PopUp from '../components/PopUp.astro';
 import Page from '../layouts/Page.astro';
 import { componentsOf } from '../site/components.ts';
@@ -36,7 +37,7 @@ const others = games.filter((other) => other.id !== game.id);
           <h1>{page.name.split(' ').map((word) => <><span class="unbroken">{word}</span>{' '}</>)}</h1>
           <p class="tagline">{page.tagline}</p>
           <p class="lead">{page.lead}</p>
-          <p class="start"><a class="button" href={play} data-game-start={game.id} data-continue={text.home.continue}>{page.play}</a></p>
+          <p class="start"><a class="button play" href={play} data-game-start={game.id} data-continue={text.home.continue}>{page.play}</a></p>
           <p class="audience">{page.audience}</p>
         </div>
         <PopUp game={game} lang={lang} />
@@ -49,9 +50,7 @@ const others = games.filter((other) => other.id !== game.id);
       </dl>
     </section>
 
-    <section class="wrap block highlights">
-      {page.highlights.map((item) => <div class="rise"><h2>{item.title}</h2><p>{item.text}</p></div>)}
-    </section>
+    <FilmStrip game={game} lang={lang} />
 
     {Extra && <Extra game={game} lang={lang} />}
 
@@ -85,7 +84,7 @@ const others = games.filter((other) => other.id !== game.id);
     <section class="last battlement">
       <div class="wrap">
         <p>{page.tagline}</p>
-        <a class="button" href={play} data-game-start={game.id} data-continue={text.home.continue}>{page.play}</a>
+        <a class="button play" href={play} data-game-start={game.id} data-continue={text.home.continue}>{page.play}</a>
       </div>
     </section>
 
@@ -185,6 +184,7 @@ const others = games.filter((other) => other.id !== game.id);
     font-size: 1.35em;
   }
   .audience {
+    max-width: 36ch;
     font-weight: 600;
   }
 
@@ -214,18 +214,6 @@ const others = games.filter((other) => other.id !== game.id);
     line-height: 1.35;
   }
 
-  .highlights {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(30px, 5vw, 64px) clamp(28px, 6vw, 90px);
-  }
-  .highlights h2 {
-    font-size: clamp(26px, 2.6vw, 38px);
-  }
-  .highlights p {
-    margin-top: 10px;
-    max-width: 52ch;
-  }
   .prose {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -334,6 +322,25 @@ const others = games.filter((other) => other.id !== game.id);
     overflow: hidden;
     transition: translate 0.3s var(--out);
   }
+  /* One game alone: the picture and the text stand next to each other. */
+  @media (min-width: 861px) {
+    .others:has(li:only-child) {
+      grid-template-columns: 1fr;
+    }
+    .others:has(li:only-child) a {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+    .others:has(li:only-child) a > span {
+      gap: 10px;
+      padding: 30px 44px;
+      font-size: 1.15em;
+    }
+    .others:has(li:only-child) strong {
+      font: var(--heading-weight) clamp(26px, 2.7vw, 40px) / 1.1 var(--heading);
+    }
+  }
   .others a:hover {
     translate: 0 -6px;
   }
@@ -348,9 +355,17 @@ const others = games.filter((other) => other.id !== game.id);
   .others strong {
     font-size: 1.3em;
   }
+  /* A phone on its side: the start button stays on the first screen. */
+  @media (max-height: 480px) {
+    .top {
+      padding-top: 68px;
+    }
+    .pitch {
+      gap: 6px;
+    }
+  }
   @media (max-width: 860px) {
     .top .wrap,
-    .highlights,
     .prose,
     .faq {
       grid-template-columns: minmax(0, 1fr);

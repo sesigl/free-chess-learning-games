@@ -1,0 +1,48 @@
+.tuer {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  perspective: 900px;
+}
+.tuer .rahmen,
+.tuer .blatt,
+.tuer .innen {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--form);
+}
+.tuer .rahmen {
+  inset: -5.5%;
+  bottom: 0;
+  background: var(--stein, #8f88ad);
+  border: var(--d, 4px) solid var(--tinte);
+  border-bottom-width: calc(var(--d, 4px) * 1.5);
+}
+.tuer .innen {
+  background: radial-gradient(circle at 50% 70%, #fffbe0, #ffd23f 55%, #f39a2e);
+  border: var(--d, 4px) solid var(--tinte);
+  overflow: hidden;
+  display: grid;
+  place-items: end center;
+}
+.tuer .innen img {
+  width: 92%;
+  height: 88%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.tuer .blatt {
+  background: var(--farbe);
+  border: var(--d, 4px) solid var(--tinte);
+  transform-origin: 0 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.tuer .blatt svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tuer.offen .blatt {
+  transform: rotateY(-108deg);
+}

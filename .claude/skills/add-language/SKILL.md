@@ -17,5 +17,5 @@ Language: $ARGUMENTS
 5. Castle: `games/knock-knock-castle/speech/<lang>.json` for texts that need another spelling for the voice, then the skill `record-voices`.
    Tell the user the costs before you record: about 600 lines.
 6. Add the language to `scripts/templates/game/` (`site/<lang>.json`, `locales/<lang>.json`).
-7. `npm run pictures -- og`, then `npm run verify`.
+7. `npm run pictures -- og` and `npm run build && npm run clips -- <id>` for every game, then `npm run verify`.
 8. Let a fresh agent that reads only the new language check grammar, tone and chess terms. It must not know that the texts are translations.

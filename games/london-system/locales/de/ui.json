@@ -774,5 +774,6 @@
   "worth.5_missing": "ein Turm",
   "worth.9": "die Dame",
   "worth.about": "Material im Wert von etwa {0} Bauern",
-  "worth.decisive": "entscheidend Material"
+  "worth.decisive": "entscheidend Material",
+  "coach.at_any_time": "{0} irgendwann"
 }

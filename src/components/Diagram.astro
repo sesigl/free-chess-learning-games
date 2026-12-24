@@ -39,6 +39,10 @@ const line =
   <rect width="8" height="8" class="light" />
   <path class="dark" d={Array.from({ length: 32 }, (_, i) => `M${((i % 4) * 2 + ((i >> 2) % 2 ? 0 : 1))} ${i >> 2}h1v1h-1z`).join('')} />
   {last && [last.from, last.to].map((square) => <rect class="last" x={x(square)} y={y(square)} width="1" height="1" />)}
+  <g class="names">
+    {[...'abcdefgh'].map((file, index) => <text class={index % 2 ? 'on-light' : 'on-dark'} x={index + 0.95} y="7.94" text-anchor="end">{file}</text>)}
+    {[8, 7, 6, 5, 4, 3, 2, 1].map((rank, index) => <text class={index % 2 ? 'on-dark' : 'on-light'} x="0.05" y={index + 0.22}>{rank}</text>)}
+  </g>
   {men.map(({ square, type, color }) => <use href={`${pieces}#p${color}${type.toUpperCase()}`} x={x(square)} y={y(square)} width="1" height="1" />)}
   {line && <path class="arrow" d={line} />}
 </svg>
@@ -51,10 +55,19 @@ const line =
     border-radius: 10px;
   }
   .light {
-    fill: #f3eee2;
+    fill: #dfe9e6;
   }
   .dark {
-    fill: #6e9dc0;
+    fill: #4f8a93;
+  }
+  .names text {
+    font: 700 0.21px var(--body);
+  }
+  .on-light {
+    fill: #2f666f;
+  }
+  .on-dark {
+    fill: #fff;
   }
   .last {
     fill: #f0b91f;

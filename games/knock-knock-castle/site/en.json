@@ -27,19 +27,23 @@
   "highlights": [
     {
       "title": "Every piece is a hero",
-      "text": "Pip walks straight ahead and bops the slanty way. Boomer zooms in straight lines. Hopscotch jumps: one, two and round the corner! Children remember the characters, and with them the rules of chess."
+      "text": "Pip walks straight ahead and bops the slanty way. Boomer zooms in straight lines. Hopscotch jumps: one, two and round the corner! Children remember the characters, and with them the rules of chess.",
+      "film": "hero"
     },
     {
       "title": "No reading needed",
-      "text": "All characters speak. If you like, turn the voices off and read the story aloud yourself. A hand shows the next step when a child gets stuck."
+      "text": "All characters speak. If you like, turn the voices off and read the story aloud yourself. A hand shows the next step when a child gets stuck.",
+      "film": "hand"
     },
     {
       "title": "Chess, and a lot of silliness",
-      "text": "Between the puzzles, children search for stars, throw cakes at Splats, dance with a robot and cook with a mouse. Nobody has to concentrate for a long time."
+      "text": "Between the puzzles, children search for stars, throw cakes at Splats, dance with a robot and cook with a mouse. Nobody has to concentrate for a long time.",
+      "film": "cakes"
     },
     {
       "title": "No screen marathon",
-      "text": "One door opens every day. After about five minutes the story ends with a star and a question: who is waiting behind the next door?"
+      "text": "One door opens every day. After about five minutes the story ends with a star and a question: who is waiting behind the next door?",
+      "film": "star"
     }
   ],
   "sections": [
@@ -53,7 +57,7 @@
     {
       "title": "Playing together",
       "paragraphs": [
-        "The page for grown-ups shows what each door teaches and gives you a question that you can ask while playing, for example: \"Who can the bad ninja see?\" Thinking out loud helps more than tapping fast.",
+        "The page for grown-ups (the round button with two people, on the title screen and on the map) shows what each door teaches and gives you a question that you can ask while playing, for example: \"Who can the bad ninja see?\" Thinking out loud helps more than tapping fast.",
         "You also decide there whether one door opens per day or all at once, and whether the pieces look like superheroes or like real chess pieces. After door 20 it is a good idea to switch and get out the wooden board."
       ]
     }
@@ -78,6 +82,10 @@
     {
       "question": "Does it work on a tablet?",
       "answer": "Yes, on tablets, phones and computers. It runs in the browser, so you do not need to install anything. If you cannot hear anything on an iPad or iPhone, check the silent switch."
+    },
+    {
+      "question": "Who made the pictures and voices?",
+      "answer": "The pictures, the voices and the texts are made with artificial intelligence. A program checks every chess puzzle: each one follows the rules and can be solved."
     }
   ],
   "extra": {

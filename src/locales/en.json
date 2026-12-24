@@ -39,7 +39,7 @@
       {
         "piece": "bN",
         "title": "Costs",
-        "text": "All games are free, and the code is open source."
+        "text": "All games are free, and everybody can read the code."
       }
     ],
     "nextMore": "What is being built here?"
@@ -66,7 +66,8 @@
     "guides": "Read and look up",
     "otherGames": "More chess games",
     "minutes": "{count} minutes at a time",
-    "playTitle": "{name}: play for free"
+    "playTitle": "{name}: play for free",
+    "film": "Film: {title}"
   },
   "footer": {
     "about": "Free chess games, made with care. They run in the browser on phones, tablets and computers.",

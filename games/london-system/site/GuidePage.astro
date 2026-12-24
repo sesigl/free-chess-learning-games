@@ -39,6 +39,9 @@ const written = (moves: string) =>
     .map((move, index) => (index % 2 ? '' : `${index / 2 + 1}.`) + localMove(move, lang))
     .join(' ');
 
+/** "Playable." alone says nothing below the heading "Other moves that work". Such moves form one short list. */
+const PLAIN = /^(Playable|Also good|Just as good|Good|Spielbar|Auch gut|Genauso gut|Gut)\.\s*/;
+
 const entries = responses
   .filter((entry) => entry.g === guide.group)
   .map((entry) => {
@@ -51,12 +54,36 @@ const entries = responses
       line: written(entry.m),
       best: entry.r,
       move: `${ply / 2 + 1}.${localMove(entry.r, lang)}`,
+      often: entry.s,
       share: entry.s >= 0.1 ? number.format(entry.s) : null,
-      good: Object.entries(text.good ?? {}),
+      good: Object.entries(text.good ?? {})
+        .map(([move, why]) => [move, why.replace(PLAIN, '')])
+        .filter(([, why]) => why),
+      short: Object.entries(text.good ?? {})
+        .filter(([, why]) => !why.replace(PLAIN, ''))
+        .map(([move]) => localMove(move, lang)),
       weak: Object.entries(text.weak ?? {}),
     };
   });
+const most = Math.max(...entries.map((entry) => entry.often));
 ---
+
+<nav class="wrap contents" aria-label={words.contents}>
+  <h2>{fill(words.positions, { count: entries.length })}</h2>
+  <ol>
+    {
+      entries.map((entry) => (
+        <li>
+          <a href={`#${entry.id}`}>
+            <span>{entry.title}</span>
+            {entry.share && <small style={`--share:${entry.often / most}`}>{entry.share} %</small>}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <button type="button" class="button quiet" data-show={words.showAll} data-hide={words.hideAll} hidden>{words.showAll}</button>
+</nav>
 
 <div class="wrap positions">
   {
@@ -71,12 +98,15 @@ const entries = responses
             <summary>{words.question}: {entry.question}</summary>
             <p>{entry.explain}</p>
           </details>
-          <h3>{fill(words.yourMove, { move: entry.move })}</h3>
-          <p>{entry.why}</p>
-          {entry.good.length > 0 && <h4>{words.alsoGood}</h4>}
-          {entry.good.length > 0 && <dl>{entry.good.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
-          {entry.weak.length > 0 && <h4>{words.careful}</h4>}
-          {entry.weak.length > 0 && <dl class="weak">{entry.weak.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
+          <details class="answer">
+            <summary><span class="ask">{words.yourTurn}</span><span class="move">{fill(words.yourMove, { move: entry.move })}</span></summary>
+            <p>{entry.why}</p>
+            {entry.good.length + entry.short.length > 0 && <h3>{words.alsoGood}</h3>}
+            {entry.short.length > 0 && <p class="short">{entry.short.join(', ')}</p>}
+            {entry.good.length > 0 && <dl>{entry.good.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
+            {entry.weak.length > 0 && <h3>{words.careful}</h3>}
+            {entry.weak.length > 0 && <dl class="weak">{entry.weak.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
+          </details>
           <p class="foot">
             <a class="button" href={`${play}#a-${entry.id}`}>{words.try}</a>
             {entry.share && <span>{fill(words.share, { share: entry.share })}</span>}
@@ -96,6 +126,18 @@ const entries = responses
     </ul>
   </div>
 </section>
+
+<script>
+  // One button opens all answers, for readers who only want to look something up.
+  const button = document.querySelector<HTMLButtonElement>('.contents [data-show]')!;
+  const answers = [...document.querySelectorAll<HTMLDetailsElement>('.answer')];
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const open = !answers.every((answer) => answer.open);
+    for (const answer of answers) answer.open = open;
+    button.textContent = open ? button.dataset.hide! : button.dataset.show!;
+  });
+</script>
 
 <style>
   .positions {
@@ -125,16 +167,8 @@ const entries = responses
     font-size: clamp(26px, 2.8vw, 40px);
   }
   h3 {
-    margin-top: 10px;
-    padding: 0.34em 0.7em 0.4em;
-    border-radius: 6px;
-    background: var(--ground);
-    color: #fff;
-    font-size: 1.35em;
-  }
-  h4 {
-    margin: 10px 0 -4px;
-    font-size: 1em;
+    margin: 16px 0 6px;
+    font: 700 1em / 1.4 var(--body);
   }
   .text > p {
     max-width: 64ch;
@@ -154,7 +188,110 @@ const entries = responses
     cursor: pointer;
   }
   details p {
+    max-width: 62ch;
     padding-bottom: 14px;
+  }
+  /* The answer: a big button that turns into the move. The arrow on the board belongs to it. */
+  .answer {
+    padding: 0;
+    background: none;
+  }
+  .answer summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 8px 22px;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    background: #fff;
+    font: var(--heading-weight) 1.3em / 1.2 var(--heading);
+    list-style: none;
+    transition:
+      background 0.25s,
+      color 0.25s,
+      translate 0.25s var(--spring);
+  }
+  .answer summary::-webkit-details-marker {
+    display: none;
+  }
+  .answer summary:hover {
+    translate: 0 -2px;
+  }
+  .answer .move,
+  .answer[open] .ask {
+    display: none;
+  }
+  .answer[open] .move {
+    display: inline;
+  }
+  .answer[open] summary {
+    border-color: var(--ground);
+    background: var(--ground);
+    color: #fff;
+  }
+  .answer > p {
+    padding: 14px 0 0;
+  }
+  .answer .short {
+    padding: 0 0 8px;
+    font-weight: 700;
+    color: #1d6b34;
+  }
+  .board :global(.arrow) {
+    opacity: 0;
+  }
+  section:has(.answer[open]) .board :global(.arrow) {
+    opacity: 0.92;
+    animation: arrow 0.5s var(--spring);
+  }
+  @keyframes arrow {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  .contents {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+    padding-block: clamp(32px, 4vw, 56px) 0;
+  }
+  .contents ol {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    columns: 2 340px;
+    column-gap: 48px;
+    list-style: none;
+  }
+  .contents li {
+    break-inside: avoid;
+    border-bottom: 2px solid #16110a26;
+  }
+  .contents a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    line-height: 1.3;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .contents a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+  .contents small {
+    flex: none;
+    width: 118px;
+    padding-left: 6px;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(90deg, #e8412f 0 0) 0 / calc(var(--share) * 58px) 14px no-repeat;
+    background-position: 0 50%;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
   }
   dl {
     display: grid;

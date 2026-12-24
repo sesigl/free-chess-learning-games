@@ -61,7 +61,7 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
           <button type="button" class="button quiet" data-again hidden>{text.teaserAgain}</button>
         </div>
       </div>
-      <a class="button" href={hrefOf({ kind: 'play', lang, game })}>{text.teaserLink}</a>
+      <a class="button play" href={hrefOf({ kind: 'play', lang, game })}>{text.teaserLink}</a>
     </div>
     <div class="board" role="group" aria-label={text.boardLabel}>
       {
@@ -71,7 +71,10 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
             data-square={square}
             class:list={{ dark: (column(square) + row(square)) % 2 === 1, last: square === last.from || square === last.to }}
             aria-label={square}
-          />
+          >
+            {square[0] === 'a' && <span class="rank">{square[1]}</span>}
+            {square[1] === '1' && <span class="file">{square[0]}</span>}
+          </button>
         ))
       }
       {
@@ -252,12 +255,26 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: #f3eee2;
+    background: #dfe9e6;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .board button.dark {
-    background: #6e9dc0;
+    background: #4f8a93;
+  }
+  /* Names of the ranks and files, small in the corners like in the game. */
+  .board span {
+    position: absolute;
+    left: 4px;
+    top: 2px;
+    font: 700 clamp(10px, 1vw, 13px) / 1 var(--body);
+    color: #2f666f;
+  }
+  .board .file {
+    inset: auto 4px 3px auto;
+  }
+  .board .dark span {
+    color: #fff;
   }
   .board button.last {
     background: #f5d273;

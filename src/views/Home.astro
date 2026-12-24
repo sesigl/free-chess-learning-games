@@ -50,6 +50,22 @@ const words = text.title.split(' ');
     ))
   }
 
+  <section class="next battlement" id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="plan" aria-hidden="true">
+        <svg viewBox="0 0 320 320">
+          <path d="M20 20h280v280H20z M20 90h280M20 160h280M20 230h280M90 20v280M160 20v280M230 20v280" pathLength="100" />
+        </svg>
+        <Image src={builder} alt="" width={420} loading="lazy" />
+      </div>
+      <div>
+        <h2 id="next-title">{text.nextTitle}</h2>
+        <p>{text.nextText}</p>
+        <a class="button" href={`${settings.repository}/issues/new`}>{text.nextLink}</a>
+      </div>
+    </div>
+  </section>
+
   <section class="off battlement" aria-labelledby="off-title">
     <div class="wrap">
       <h2 id="off-title">{text.offTitle}</h2>
@@ -64,22 +80,6 @@ const words = text.title.split(' ');
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <section class="next battlement" id="next" aria-labelledby="next-title">
-    <div class="wrap">
-      <div class="plan" aria-hidden="true">
-        <svg viewBox="0 0 320 320">
-          <path d="M20 20h280v280H20z M20 90h280M20 160h280M20 230h280M90 20v280M160 20v280M230 20v280" pathLength="100" />
-        </svg>
-        <Image src={builder} alt="" width={420} loading="lazy" />
-      </div>
-      <div>
-        <h2 id="next-title">{text.nextTitle}</h2>
-        <p>{text.nextText}</p>
-        <a class="button" href={`${settings.repository}/issues/new`}>{text.nextLink}</a>
-      </div>
     </div>
   </section>
 </Page>

@@ -13,6 +13,7 @@
       "Bash(npm run test:browser)",
       "Bash(npm run new:game *)",
       "Bash(npm run pictures *)",
+      "Bash(npm run clips *)",
       "Bash(npm run smoke)",
       "Bash(npx vitest run *)",
       "Bash(npx playwright test *)",

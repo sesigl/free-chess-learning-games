@@ -76,3 +76,35 @@ test('unknown addresses show the 404 page', async ({ browser, baseURL }) => {
   await expect(page.getByRole('link', { name: 'Back to the games' })).toBeVisible();
   await page.close();
 });
+
+test('films on the game page play one after another and can be stopped', async ({ page }) => {
+  await page.goto('/knock-knock-castle/');
+  const strip = page.locator('film-strip');
+  await strip.scrollIntoViewIfNeeded();
+  const first = strip.locator('.film').first();
+  await first.locator('button').scrollIntoViewIfNeeded();
+  await expect.poll(() => first.locator('video').evaluate((video) => video.currentTime)).toBeGreaterThan(0.2);
+  await expect(first.locator('button')).toHaveAttribute('aria-pressed', 'true');
+  await first.locator('button').click();
+  await expect(first.locator('button')).toHaveAttribute('aria-pressed', 'false');
+  expect(await strip.locator('[aria-pressed="true"]').count()).toBe(0);
+});
+
+test('doors on the game page open and tell what is behind them', async ({ page }) => {
+  await page.goto('/de/burg-klopfklopf/');
+  const door = page.locator('[data-door="4"]');
+  await door.click();
+  await expect(door).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#door-4')).toBeVisible();
+  await expect(page.locator('.note:visible')).toHaveCount(1);
+});
+
+test('guide pages hide the answer until the reader asks for it', async ({ page }) => {
+  await page.goto('/london-system-training-camp/against-nc6/');
+  const answer = page.locator('.answer').first();
+  await expect(answer.locator('p').first()).toBeHidden();
+  await answer.locator('summary').click();
+  await expect(answer.locator('p').first()).toBeVisible();
+  await page.locator('.contents button').click();
+  await expect(page.locator('.answer:not([open])')).toHaveCount(0);
+});

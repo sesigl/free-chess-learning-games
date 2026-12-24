@@ -36,7 +36,7 @@ The result is a small working game with status `draft`. Read `docs/game-contract
 2. Then the game: `src/index.js`, `src/style.css`, texts in all languages from the start.
 3. Pictures: skill `generate-art`. Voices for small children: skill `record-voices`.
 4. The game page: `site/<lang>.json`, `Scene.astro`, `Hero.astro`, and a `Teaser.astro` in which visitors play within one second.
-5. `npm run pictures -- og`
+5. `npm run pictures -- og`, then the films: `npm run build && npm run clips -- <id>` (docs/design.md)
 
 Look at screenshots after every step. Play it yourself in the browser, also with mistakes on purpose.
 

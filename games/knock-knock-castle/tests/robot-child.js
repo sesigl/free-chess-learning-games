@@ -49,6 +49,13 @@ function tap() {
       .forEach((element) => press(element));
   if (one('button.fig.haupt')) return press(one('button.fig.haupt'));
   const things = all('button.sache').filter((element) => element.onclick);
+  // Three hats, one star: the child has watched where the star went.
+  const star = one('.szene > div.sache');
+  if (star && things.length === 3) {
+    const middle = (element) => element.getBoundingClientRect().left + element.getBoundingClientRect().width / 2;
+    const far = (element) => Math.abs(middle(element) - middle(star));
+    return press(things.sort((left, right) => far(left) - far(right))[0]);
+  }
   if (things.length) return press(any(things));
   const board = one('.brett');
   if (!board) return;

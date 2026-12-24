@@ -338,7 +338,7 @@ function titel() {
   const da = S.intro;
   B.replaceChildren(
     mach(
-      `<section class="titel"><div><h1>${tr('app.knock_knock_castle')}</h1><p>${tr('app.30_doors_and_somebody_lives_behind')}</p></div><div class="reihe"><img src="${img('rumms')}" alt="" data-w="rumms" style="left:0;height:62%;width:34%"><img src="${img('moppel_froh')}" alt="" data-w="moppel" style="right:-1%;height:66%;width:36%"><img src="${img('hoppla')}" alt="" data-w="hoppla" style="left:19%;height:80%;width:30%"><img src="${img('donna')}" alt="" data-w="donna" style="right:20%;height:84%;width:30%"><img src="${img('pieps_jubel')}" alt="" data-w="pieps" style="left:27%;height:66%;width:46%"></div><div class="knoepfe">${da ? taste('spiel', tr('app.keep_playing'), { id: 'los' }) : taste('ohr', tr('app.the_characters_speak'), { id: 'stimme' }) + taste('buch', tr('app.i_will_read_aloud'), { id: 'selbst', klasse: 'weiss klein' })}</div></section>`,
+      `<section class="titel"><div class="nacht">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 41 + 7) % 100}%;top:${(i * 29 + 3) % 46}%;--n:${i}"></i>`).join('')}<b></b><img src="${img('klecks')}" alt=""></div><div><h1>${tr('app.knock_knock_castle')}</h1><p>${tr('app.30_doors_and_somebody_lives_behind')}</p></div><div class="reihe"><img src="${img('rumms')}" alt="" data-w="rumms" style="left:0;height:62%;width:34%"><img src="${img('moppel_froh')}" alt="" data-w="moppel" style="right:-1%;height:66%;width:36%"><img src="${img('hoppla')}" alt="" data-w="hoppla" style="left:19%;height:80%;width:30%"><img src="${img('donna')}" alt="" data-w="donna" style="right:20%;height:84%;width:30%"><img src="${img('pieps_jubel')}" alt="" data-w="pieps" style="left:27%;height:66%;width:46%"></div><div class="knoepfe">${da ? taste('spiel', tr('app.keep_playing'), { id: 'los' }) : taste('ohr', tr('app.the_characters_speak'), { id: 'stimme' }) + taste('buch', tr('app.i_will_read_aloud'), { id: 'selbst', klasse: 'weiss klein' })}</div></section>`,
     ),
     mach(
       `<div class="oben"><span class="frei"></span><button type="button" class="rund" id="eltern" aria-label="${tr('app.for_grown_ups')}">${ICON.gross}</button></div>`,
@@ -348,10 +348,27 @@ function titel() {
     fx('tipp');
     tor(eltern);
   };
-  $$('.reihe img', B).forEach((e, i) => pop(e, i * 90));
+  const helden = $$('.reihe [data-w]', B);
+  helden.forEach((e, i) => pop(e, i * 90));
+  const huepf = (e) =>
+    anim(
+      e,
+      [
+        { transform: 'scale(1.1,.86)' },
+        { transform: 'translateY(-16%) scale(.95,1.1) rotate(-3deg)', offset: 0.4 },
+        { transform: 'translateY(0) scale(1.05,.94)', offset: 0.75 },
+        { transform: 'none' },
+      ],
+      { duration: 520 },
+    );
+  // Now and then a hero hops, so that a child sees: these can be poked.
+  const zeit = setInterval(() => {
+    if (!helden[0].isConnected) clearInterval(zeit);
+    else if (!ruhig && !document.hidden) huepf(wahlaus(helden));
+  }, 2600);
   // Everything that a child pokes answers. The boxes of the figures overlap, so the nearest figure counts.
   $('.reihe', B).onclick = async (t) => {
-    const mitten = $$('.reihe img', B).map((e) => {
+    const mitten = helden.map((e) => {
       const r = e.getBoundingClientRect();
       const h = Math.min(r.height, (r.width * e.naturalHeight) / (e.naturalWidth || 1));
       return { e, x: r.left + r.width / 2, y: r.bottom - h * 0.6, h };
@@ -362,16 +379,7 @@ function titel() {
     const w = e.dataset.w;
     wecke();
     fx('boing');
-    anim(
-      e,
-      [
-        { transform: 'scale(1.1,.86)' },
-        { transform: 'translateY(-16%) scale(.95,1.1) rotate(-3deg)', offset: 0.4 },
-        { transform: 'translateY(0) scale(1.05,.94)', offset: 0.75 },
-        { transform: 'none' },
-      ],
-      { duration: 560 },
-    );
+    huepf(e);
     sprueh(x, y, 'stern', 8, 90);
     await lade('x');
     if (e.isConnected) sag(`x.spruch.${w}`, FIG[w].spruch);

@@ -164,6 +164,15 @@ button {
   translate: 0 5px;
   box-shadow: 0 1px 0 var(--edge);
 }
+/* Starts a game */
+.button.play::before {
+  content: "";
+  flex: none;
+  width: 0.78em;
+  height: 0.9em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
 .button.quiet {
   min-height: 44px;
   padding-inline: 0.9em;

@@ -27,19 +27,23 @@
   "highlights": [
     {
       "title": "Jede Figur ist ein Held",
-      "text": "Pieps läuft geradeaus und haut schräg. Rumms saust in geraden Linien. Hoppla springt: eins, zwei und um die Ecke! Kinder merken sich die Figuren und mit ihnen die Schachregeln."
+      "text": "Pieps läuft geradeaus und haut schräg. Rumms saust in geraden Linien. Hoppla springt: eins, zwei und um die Ecke! Kinder merken sich die Figuren und mit ihnen die Schachregeln.",
+      "film": "hero"
     },
     {
       "title": "Ganz ohne Lesen",
-      "text": "Alle Figuren sprechen. Wer mag, schaltet die Stimmen aus und liest die Geschichte selbst vor. Kommt ein Kind nicht weiter, zeigt eine Hand den nächsten Schritt."
+      "text": "Alle Figuren sprechen. Wer mag, schaltet die Stimmen aus und liest die Geschichte selbst vor. Kommt ein Kind nicht weiter, zeigt eine Hand den nächsten Schritt.",
+      "film": "hand"
     },
     {
       "title": "Schach und viel Quatsch",
-      "text": "Zwischen den Aufgaben suchen Kinder Sterne, werfen Torten auf Kleckse, tanzen mit einem Roboter und kochen mit einer Maus. So muss sich niemand lange konzentrieren."
+      "text": "Zwischen den Aufgaben suchen Kinder Sterne, werfen Torten auf Kleckse, tanzen mit einem Roboter und kochen mit einer Maus. So muss sich niemand lange konzentrieren.",
+      "film": "cakes"
     },
     {
       "title": "Kein Dauerspielen",
-      "text": "Jeden Tag geht eine Tür auf. Nach etwa fünf Minuten endet die Geschichte mit einem Stern und einer Frage: Wer wartet wohl hinter der nächsten Tür?"
+      "text": "Jeden Tag geht eine Tür auf. Nach etwa fünf Minuten endet die Geschichte mit einem Stern und einer Frage: Wer wartet wohl hinter der nächsten Tür?",
+      "film": "star"
     }
   ],
   "sections": [
@@ -53,7 +57,7 @@
     {
       "title": "Zusammen spielen",
       "paragraphs": [
-        "Die Seite für Große zeigt, was hinter jeder Tür gelernt wird, und nennt dir eine Frage, die du beim Spielen stellen kannst, zum Beispiel: „Wen kann der böse Ninja sehen?“ Laut denken hilft mehr als schnell tippen.",
+        "Die Seite für Große (der runde Knopf mit zwei Personen, auf dem Titelbild und auf der Karte) zeigt, was hinter jeder Tür gelernt wird, und nennt dir eine Frage, die du beim Spielen stellen kannst, zum Beispiel: „Wen kann der böse Ninja sehen?“ Laut denken hilft mehr als schnell tippen.",
         "Dort stellst du auch ein, ob jeden Tag eine Tür aufgeht oder alle auf einmal und ob die Figuren wie Superhelden oder wie echte Schachfiguren aussehen. Nach Tür 20 lohnt es sich zu wechseln und das Holzbrett herauszuholen."
       ]
     }
@@ -78,6 +82,10 @@
     {
       "question": "Läuft es auf dem Tablet?",
       "answer": "Ja, auf Tablet, Handy und Computer. Es läuft im Browser, du musst nichts installieren. Wenn du auf iPad oder iPhone nichts hörst, prüfe den Stummschalter."
+    },
+    {
+      "question": "Wer hat die Bilder und Stimmen gemacht?",
+      "answer": "Die Bilder, die Stimmen und die Texte sind mit künstlicher Intelligenz gemacht. Ein Programm prüft jede Schachaufgabe: Jede hält sich an die Regeln und ist lösbar."
     }
   ],
   "extra": {

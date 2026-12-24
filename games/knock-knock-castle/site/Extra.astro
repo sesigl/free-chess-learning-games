@@ -8,6 +8,7 @@ import { fill } from '../../../src/site/text.ts';
 import storyDe from '../locales/de/story.json';
 import storyEn from '../locales/en/story.json';
 import story from '../src/data/story.json';
+import { tuer } from '../src/door.js';
 
 interface Hero {
   id: string;
@@ -26,10 +27,13 @@ const text = game.text[lang].extra as Record<string, string> & { heroes: Hero[] 
 const texts = ({ en: storyEn, de: storyDe } as Record<Lang, Record<string, string>>)[lang];
 const pictures = import.meta.glob<ImageMetadata>('../assets/images/*.webp', { eager: true, import: 'default' });
 const picture = (id: string) => pictures[`../assets/images/${id}.webp`];
-const doors = story.doors.map((_, index) => ({
+const doors = story.doors.map(({ gast, gastpose }: { gast: string; gastpose?: string }, index) => ({
   number: index + 1,
+  // The guest of door 24 is the hero of the child in a mirror.
+  guest: picture(gast === 'spiegelheld' ? 'falke_jubel' : [gast, gastpose].filter(Boolean).join('_')),
   title: texts[`${index + 1}.title`],
   theme: texts[`${index + 1}.theme`],
+  door: tuer(index + 1),
 }));
 
 /** Squares that a piece reaches from the middle of an empty 5 × 5 board, as [column, row]. */
@@ -94,12 +98,29 @@ const REACH: Record<string, number[][]> = {
   </hero-board>
 </section>
 
-<section class="wrap block doors" aria-labelledby="doors-title">
-  <h2 class="section-title" id="doors-title">{text.doorsTitle}</h2>
-  <p>{text.doorsText}</p>
-  <ol>
-    {doors.map((door) => <li><span class="plate" aria-hidden="true">{door.number}</span><div><strong>{door.title}</strong><span>{door.theme}</span></div></li>)}
-  </ol>
+<section class="doors battlement" aria-labelledby="doors-title">
+  <door-wall class="wrap">
+    <h2 class="section-title" id="doors-title">{text.doorsTitle}</h2>
+    <p class="intro">{text.doorsText}</p>
+    <div class="wall">
+      {
+        doors.map((door) => (
+          <>
+            <button type="button" data-door={door.number} aria-expanded="false" aria-controls={`door-${door.number}`} aria-label={`${text.door} ${door.number}: ${door.title}`}>
+              <Fragment set:html={door.door} />
+              <Image src={door.guest} alt="" height={220} loading="lazy" />
+              <span class="plate" aria-hidden="true">{door.number}</span>
+              <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3 6.600 7.200.8-5.400 4.900 1.500 7.100L12 17.600l-6.300 3.600 1.500-7.100L1.800 9.200 9 8.400z" /></svg>
+            </button>
+            <div class="note" id={`door-${door.number}`}>
+              <strong>{door.title}</strong>
+              <span><b>{text.topic}:</b> {door.theme}</span>
+            </div>
+          </>
+        ))
+      }
+    </div>
+  </door-wall>
 </section>
 
 <script>
@@ -154,6 +175,55 @@ const REACH: Record<string, number[][]> = {
     }
   }
   customElements.define('hero-board', HeroBoard);
+
+  /** A tap opens a door. The guest comes out, and the note below the row tells what the door teaches. */
+  class DoorWall extends HTMLElement {
+    connectedCallback() {
+      // Doors that the child has already finished on this device stay open.
+      let finished: string[] = [];
+      try {
+        finished = Object.keys(JSON.parse(localStorage.getItem('burg-klopfklopf') ?? '{}').tage ?? {});
+      } catch {
+        // Storage can be blocked. Then all doors are closed.
+      }
+      for (const number of finished) this.querySelector(`[data-door="${number}"]`)?.classList.add('open', 'done');
+      this.addEventListener('click', (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLElement>('[data-door]');
+        if (button) this.open(button);
+      });
+      addEventListener('resize', () => this.point());
+      const first = this.querySelector<HTMLElement>('[data-door]')!;
+      const watch = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          watch.disconnect();
+          if (!this.querySelector('[aria-expanded="true"]')) this.open(first);
+        },
+        { threshold: 1 },
+      );
+      watch.observe(first);
+      this.classList.add('ready');
+    }
+
+    open(button: HTMLElement) {
+      const before = this.querySelector<HTMLElement>('[aria-expanded="true"]');
+      before?.setAttribute('aria-expanded', 'false');
+      before?.nextElementSibling!.classList.remove('shown');
+      if (before === button) return button.classList.remove('open');
+      button.classList.add('open');
+      button.setAttribute('aria-expanded', 'true');
+      button.nextElementSibling!.classList.add('shown');
+      this.point();
+    }
+
+    /** The tip of the note points at the open door. */
+    point() {
+      const button = this.querySelector<HTMLElement>('[aria-expanded="true"]');
+      const note = button?.nextElementSibling as HTMLElement | null;
+      if (button) note?.style.setProperty('--tip', `${button.offsetLeft + button.offsetWidth / 2 - note.offsetLeft}px`);
+    }
+  }
+  customElements.define('door-wall', DoorWall);
 </script>
 
 <style>
@@ -272,59 +342,188 @@ const REACH: Record<string, number[][]> = {
     font-weight: 600;
     text-align: center;
   }
-  .doors > p {
+  /* A wall of big stones, drawn once and repeated. */
+  .doors {
+    --wall: #3a2f63;
+    --tinte: #1c1433;
+    --d: 3px;
+    padding: clamp(56px, 7vw, 100px) 0 clamp(64px, 8vw, 110px);
+    background: #3a2f63
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cg fill='none' stroke='%23281f4a' stroke-width='5'%3E%3Cpath d='M0 2h240M0 62h240M58 2v60M178 2v60M2 62v58M118 62v58'/%3E%3C/g%3E%3Cg fill='none' stroke='%234d4180' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M70 11h52M190 11h30M14 71h60M130 71h38'/%3E%3C/g%3E%3C/svg%3E");
+    color: #fff;
+  }
+  door-wall {
+    display: block;
+  }
+  .doors .intro {
     margin-top: 12px;
     max-width: 60ch;
   }
-  .doors ol {
-    columns: 3 300px;
-    column-gap: 40px;
-    margin: 28px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .doors li {
+  .wall {
     display: grid;
-    grid-template-columns: 46px 1fr;
-    gap: 14px;
-    align-items: start;
-    padding-bottom: 18px;
-    break-inside: avoid;
-    line-height: 1.35;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    /* The note takes the row below its door, and the next doors fill the gaps. */
+    grid-auto-flow: dense;
+    gap: clamp(30px, 3.4vw, 46px) clamp(22px, 4.2vw, 58px);
+    margin-top: 48px;
+  }
+  .wall button {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wall button:focus-visible {
+    outline: 4px solid var(--accent);
+    outline-offset: 12px;
+  }
+  .wall :global(.tuer) {
+    width: 100%;
+  }
+  .wall :global(.blatt) {
+    transition: transform 0.75s cubic-bezier(0.3, 1.45, 0.5, 1);
+  }
+  .wall button:hover :global(.blatt) {
+    transform: rotateY(-24deg);
+  }
+  .wall button.open :global(.blatt) {
+    transform: rotateY(-108deg);
+  }
+  .wall button.open:hover :global(.blatt) {
+    transform: rotateY(-96deg);
+  }
+  /* The guest stands behind the door and jumps out of the frame. */
+  .wall img {
+    position: absolute;
+    left: 6%;
+    bottom: 3px;
+    width: 88%;
+    height: 84%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    transform: scale(0.5, 0.3);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    filter: drop-shadow(0 4px 3px #1c143359);
+    transition:
+      transform 0.6s 0.12s var(--spring),
+      opacity 0.12s 0.12s;
+    pointer-events: none;
+  }
+  .wall button.open img {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  .wall button[aria-expanded='true'] img {
+    transform: scale(1.24);
   }
   .plate {
+    position: absolute;
+    left: 50%;
+    top: -7%;
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 56px;
-    border: 3px solid var(--ink);
-    border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
-    background: #c8553d;
-    color: #fff;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 6px;
+    border: 3px solid var(--tinte);
+    border-radius: 20px;
+    background: #fff8e4;
+    color: var(--tinte);
     font: 800 20px / 1 var(--heading);
+    translate: -50% -30%;
   }
-  .doors li:nth-child(5n + 2) .plate {
-    background: #2b7f75;
+  .star {
+    position: absolute;
+    right: -12%;
+    bottom: -6%;
+    width: 40px;
+    fill: #ffd23f;
+    stroke: var(--tinte);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    display: none;
   }
-  .doors li:nth-child(5n + 3) .plate {
-    background: #4061bd;
-  }
-  .doors li:nth-child(5n + 4) .plate {
-    background: #7d45a5;
-  }
-  .doors li:nth-child(5n) .plate {
-    background: #a5651f;
-  }
-  .doors li strong {
+  .done .star {
     display: block;
+  }
+  .note {
+    position: relative;
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 16px 22px 18px;
+    border: 4px solid var(--tinte);
+    border-radius: 18px;
+    background: #fff8e4;
+    color: var(--tinte);
+    line-height: 1.45;
+  }
+  .ready .note:not(.shown) {
+    display: none;
+  }
+  .note.shown {
+    animation: note 0.45s var(--spring);
+    transform-origin: var(--tip, 50%) 0;
+  }
+  .note::before {
+    content: '';
+    position: absolute;
+    left: var(--tip, 50%);
+    top: -14px;
+    width: 22px;
+    height: 22px;
+    border: solid var(--tinte);
+    border-width: 4px 0 0 4px;
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .note strong {
+    font: 800 clamp(22px, 2.2vw, 30px) / 1.2 var(--heading);
+  }
+  @keyframes note {
+    from {
+      transform: scale(0.7, 0.2);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px 26px;
+      padding-inline: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wall :global(.blatt),
+    .wall img {
+      transition: none;
+    }
+    .note.shown {
+      animation: none;
+    }
   }
   @media (max-width: 860px) {
     hero-board {
       grid-template-columns: minmax(0, 1fr);
     }
+    /* The board stays next to the heroes: the first tap must show something. */
     .show {
-      width: min(100%, 420px);
+      order: -1;
+      width: min(100%, 340px);
       margin: 0 auto;
+    }
+    hero-board .intro {
+      display: contents;
+    }
+    hero-board .intro > :is(h2, p) {
+      order: -2;
+      margin: 0;
     }
   }
 </style>

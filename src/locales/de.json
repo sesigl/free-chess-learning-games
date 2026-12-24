@@ -39,7 +39,7 @@
       {
         "piece": "bN",
         "title": "Kosten",
-        "text": "Alle Spiele sind kostenlos, und der Code ist offen."
+        "text": "Alle Spiele sind kostenlos, und jeder kann den Code lesen."
       }
     ],
     "nextMore": "Was entsteht hier?"
@@ -66,7 +66,8 @@
     "guides": "Lesen und nachschlagen",
     "otherGames": "Weitere Schachspiele",
     "minutes": "{count} Minuten am Stück",
-    "playTitle": "{name}: kostenlos spielen"
+    "playTitle": "{name}: kostenlos spielen",
+    "film": "Film: {title}"
   },
   "footer": {
     "about": "Kostenlose Schachspiele, mit Sorgfalt gemacht. Sie laufen im Browser auf Handy, Tablet und Computer.",

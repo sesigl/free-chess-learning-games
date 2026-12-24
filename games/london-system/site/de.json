@@ -27,19 +27,23 @@
   "highlights": [
     {
       "title": "Ein Coach, der zuerst fragt",
-      "text": "Bevor du ziehst, fragt der Coach, was sich auf dem Brett geändert hat. Kommst du nicht weiter, hol dir mehr Hilfe. Die Hinweise werden Schritt für Schritt deutlicher, bis du die Idee selbst siehst."
+      "text": "Bevor du ziehst, fragt der Coach, was sich auf dem Brett geändert hat. Kommst du nicht weiter, hol dir mehr Hilfe. Die Hinweise werden Schritt für Schritt deutlicher, bis du die Idee selbst siehst.",
+      "film": "coach"
     },
     {
       "title": "Was Schwarz wirklich spielt",
-      "text": "Die Häufigkeiten stammen aus 50.992 London-Partien auf Lichess zwischen Spielern mit Wertungszahl 800 bis 1800. Du übst also genau das, was in deiner nächsten Partie kommt."
+      "text": "Die Häufigkeiten stammen aus 50.992 London-Partien auf Lichess zwischen Spielern mit Wertungszahl 800 bis 1800. Du übst also genau das, was in deiner nächsten Partie kommt.",
+      "film": "replies"
     },
     {
       "title": "Eine Antwort auf jeden Zug",
-      "text": "Du darfst jeden Zug ausprobieren. Stockfish prüft ihn, und der Coach erklärt in einfachen Worten, was er bringt, was er aufgibt und was Schwarz jetzt tun kann."
+      "text": "Du darfst jeden Zug ausprobieren. Stockfish prüft ihn, und der Coach erklärt in einfachen Worten, was er bringt, was er aufgibt und was Schwarz jetzt tun kann.",
+      "film": "anymove"
     },
     {
       "title": "Üben, bis es sitzt",
-      "text": "Varianten und Antworten kommen nach einem Tag wieder, dann nach ein paar Tagen, dann nach Wochen. Was dir schwerfiel, kommt früher."
+      "text": "Varianten und Antworten kommen nach einem Tag wieder, dann nach ein paar Tagen, dann nach Wochen. Was dir schwerfiel, kommt früher.",
+      "film": "lights"
     }
   ],
   "sections": [
@@ -91,7 +95,7 @@
     "boardLabel": "Schachstellung: Weiß am Zug",
     "teaserLink": "Alle 130 Antworten üben",
     "firstTitle": "Was spielt Schwarz gegen 1.d4?",
-    "firstText": "Das sind die ersten Züge von Schwarz in Partien zwischen Spielern mit Wertungszahl 800 bis 1800. Der Balken zeigt, wie viele von 100 Partien so beginnen.",
+    "firstText": "Das sind die ersten Züge von Schwarz in Partien zwischen Spielern mit Wertungszahl 800 bis 1800. Der Balken zeigt, wie viele von 100 Partien so beginnen. Der Coach im Camp zählt auch Züge mit, die später kommen. Darum steht …d5 hier bei 50 von 100 und dort bei 80 von 100.",
     "firstMove": "Zug von Schwarz",
     "firstShare": "Anteil",
     "firstAnswer": "Deine Antwort",
@@ -99,14 +103,19 @@
     "guidesText": "Jede Seite zeigt typische Stellungen mit Diagramm, den besten Zug und den Grund dafür.",
     "guide": {
       "yourMove": "Dein Zug: {move}",
-      "alsoGood": "Auch gut",
+      "alsoGood": "Andere Züge, die gehen",
       "careful": "Vorsicht mit",
       "share": "In etwa {share} von 100 London-Partien bekommst du genau diese Stellung.",
       "board": "Stellung nach {moves}",
       "train": "Diese Stellungen üben",
       "other": "Mehr zum London-System",
       "question": "Frage vom Coach",
-      "try": "Diese Stellung spielen"
+      "try": "Diese Stellung spielen",
+      "yourTurn": "Du bist dran: Welchen Zug spielst du?",
+      "contents": "Stellungen auf dieser Seite",
+      "positions": "{count} Stellungen im Überblick",
+      "showAll": "Alle Antworten zeigen",
+      "hideAll": "Alle Antworten verstecken"
     },
     "guides": {
       "first-moves": {

@@ -62,6 +62,18 @@ for (const id of gameIds) {
     problems.push(`${base}/tests has no unit test`);
   if (readJson(`${base}/game.json`).id !== id) problems.push(`${base}/game.json: "id" must be "${id}"`);
   if (problems.some((problem) => problem.includes('ui.json is missing'))) continue;
+  for (const lang of languages) {
+    for (const { film, title } of readJson(`${base}/site/${lang}.json`).highlights) {
+      if (!film) {
+        if (readJson(`${base}/game.json`).status === 'live')
+          problems.push(`${base}/site/${lang}.json: the highlight "${title}" needs a film (docs/design.md)`);
+        continue;
+      }
+      for (const file of [`${film}-${lang}.mp4`, `${film}-${lang}.webp`])
+        if (!existsSync(path.join(root, base, 'site/clips', file)))
+          problems.push(`${base}/site/clips/${file} is missing. Run: npm run build && npm run clips -- ${id} ${film}`);
+    }
+  }
 
   const sources = filesBelow(`${base}/src`, (file) => file.endsWith('.js'));
   if (!/export (async )?function mount\(/.test(read(`${base}/src/index.js`)))

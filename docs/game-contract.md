@@ -14,6 +14,8 @@ games/<id>/
   site/Scene.astro        Pop-up scene for the board on the start page
   site/Hero.astro         Background of the game page. Loads the display font
   site/Teaser.astro       Playable sample on the start page
+  site/clips.mjs          What happens in the short films on the game page (docs/design.md)
+  site/clips/             The films and their still pictures. Created by npm run clips -- <id>
   site/og-<lang>.jpg      Preview picture for social networks. Created by npm run pictures -- og
   site/Extra.astro        Optional: extra content on the game page
   site/guides.ts          Optional: articles that belong to the game, with site/GuidePage.astro

@@ -1203,7 +1203,7 @@ export default function coach(A) {
       const mot = m > o.s;
       const f = o.f;
       const z = st(o.id);
-      return `<li><a href="#a-${o.id}"><span class="nm"><i class="pane${z?.ok ? ' f' : ''}" aria-hidden="true"></i>${esc(o.t)}</span><span class="pc1"><span class="tr"><i style="width:${Math.min(100, f * 1.25)}%"></i></span><b>${pct(f)} %</b></span><span class="sub">${mot ? esc(label(o.mo).replace(/^die /, '')) : tr('coach.exactly_this_position')}</span>${z ? `<span class="sb">${lvl(z.box)}<span class="vh">${tr('coach.level_of_5', z.box)}</span></span>` : `<span class="sb">${tr('coach.new')}</span>`}</a></li>`;
+      return `<li><a href="#a-${o.id}"><span class="nm"><i class="pane${z?.ok ? ' f' : ''}" aria-hidden="true"></i>${esc(o.t)}</span><span class="pc1"><span class="tr"><i style="width:${Math.min(100, f * 1.25)}%"></i></span><b>${pct(f)} %</b></span><span class="sub">${mot ? tr('coach.at_any_time', esc(label(o.mo).replace(/^die /, ''))) : tr('coach.exactly_this_position')}</span>${z ? `<span class="sb">${lvl(z.box)}<span class="vh">${tr('coach.level_of_5', z.box)}</span></span>` : `<span class="sb">${tr('coach.new')}</span>`}</a></li>`;
     };
     main.innerHTML = `<div class="answers-city"><div class="pan"><div class="city">${skyline()}</div></div></div><div class="wrap"><h1>${tr('coach.130_replies')}</h1><p>${tr('coach.this_is_what_you_will_face_when')}</p>
   <div class="row"><a class="btn go" href="#t-oft">${tr('coach.most_common_first')}</a><a class="btn" href="#t-echt">${tr('coach.like_in_real_games')}</a>${d ? `<a class="btn" href="#t-schwach">${tr('coach.for_review_2', d)}</a>` : ''}</div>

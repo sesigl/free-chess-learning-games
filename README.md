@@ -29,6 +29,7 @@ npm run verify     # all checks and browser tests
 | `npm run fix`          | Formats the code                                                              |
 | `npm run new:game`     | Creates a new game that already works                                         |
 | `npm run pictures`     | Draws icons and preview pictures for social networks                          |
+| `npm run clips`        | Records the short films for the game pages from the real games                |
 | `npm run deploy`       | Checks, publishes to Cloudflare Pages and tests the live website              |
 
 ## Add a game

@@ -101,7 +101,7 @@ const messages = { one: text.hops.one, other: text.hops.other, already: text.alr
         <p>{copy.tagline}</p>
         <p class="progress" data-progress={game.id} hidden><progress max="1" value="0"></progress><span></span></p>
         <div class="actions">
-          <a class="button" href={hrefOf({ kind: 'play', lang, game })} data-play={game.id} data-continue={text.continue}>{text.play}</a>
+          <a class="button play" href={hrefOf({ kind: 'play', lang, game })} data-play={game.id} data-continue={text.continue}>{text.play}</a>
           <a class="button quiet" href={hrefOf({ kind: 'game', lang, game })}>{text.more}</a>
         </div>
         <button type="button" class="close" aria-label={text.close}>×</button>

@@ -19,6 +19,7 @@
     "test:browser": "playwright test --trace off",
     "verify": "npm run check && npm run test:browser",
     "pictures": "node scripts/pictures.mjs",
+    "clips": "node scripts/clips.mjs",
     "new:game": "node scripts/new-game.mjs",
     "deploy": "node scripts/deploy.mjs",
     "smoke": "node scripts/smoke.mjs"
