@@ -1,6 +1,7 @@
 // The coach: asks questions, gives help in steps and remembers what the player knows.
 import { Chess } from 'chess.js';
 import { keyed, tr, num as zahlwort } from '../../../src/kit/i18n.js';
+import gentleman from '../site/art/coach.webp?url';
 import { FIRST, GR, K, KG, MP, SIT } from './content.js';
 import * as Eng from './engine.js';
 import {
@@ -25,6 +26,7 @@ import {
   plus as vorteil,
   zeigen,
 } from './explain.js';
+import { light, skyline, windowOn } from './skyline.js';
 
 export { GR, K, KG, SIT };
 export const sit = (id) => SIT.find((s) => s.id === id);
@@ -311,7 +313,7 @@ export default function coach(A) {
       d.className = `fb ${cls}`;
       d.innerHTML = h;
       log.append(d);
-      if (log.children.length > 1) requestAnimationFrame(() => near($('#ac'), d));
+      if (log.children.length > 1) requestAnimationFrame(() => near($('#end .row') || $('#ac'), d));
       return d;
     };
     const helpBtn = (txt, fn, of) => {
@@ -591,6 +593,7 @@ export default function coach(A) {
             ? 0.6
             : 0.2;
       if (o.rec) show(fin(), { turn: tr('app.solved') });
+      const dark = o.kind === 'sit' && !st(o.id)?.ok;
       record(o, score, h);
       $('#op').innerHTML = '';
       $('#ac').innerHTML = '';
@@ -614,7 +617,7 @@ export default function coach(A) {
               ? tr('coach.with_some_help')
               : tr(Math.min(3, Math.max(2, (o.rec ? err : qerr) + 1)) === 3 ? 'solved.third_try' : 'solved.second_try');
       const nx = done?.(o, score, row, x, wie) || row?.() || '';
-      $('#end').innerHTML = nx + (o.kind === 'sit' ? after(o) : rules(o.id, true));
+      $('#end').innerHTML = (dark ? windowOn(o.g, S()) : '') + nx + (o.kind === 'sit' ? after(o) : rules(o.id, true));
       bind(o, demo, t);
       const r = $('#rp');
       if (r) r.onclick = () => task(o, { crumb, why, done, row });
@@ -885,11 +888,11 @@ export default function coach(A) {
         ['fehler', 'grob'].includes(s) ? 'bad' : '',
       ];
     };
-    return `<h3>${tr('coach.what_black_is_up_to')}</h3><p>${esc(o.i)}</p>
-  ${rows.length > 1 ? `<h3>${tr('coach.what_others_play_here')}</h3><p class="crumb">${tr('coach.tap_a_move_and_i_will_explain', o.n < 60 ? ` ${tr('coach.the_numbers_are_based_on_few_games')}` : '')}</p><div class="rank">${rows.map(([x, p, l]) => `<button type="button" data-x="${x}"><b>${de(x)}</b><span class="tr"><i style="width:${(p / mx) * 100}%"></i></span><span>${p && o.n >= 20 ? tr('percent', p) : p ? '' : tr('rare')}</span><em class="${wort(x, l)[1]}">${wort(x, l)[0]}</em></button>`).join('')}</div><div id="ex"></div>` : ''}
+    return `<h2>${tr('coach.what_black_is_up_to')}</h2><p>${esc(o.i)}</p>
+  ${rows.length > 1 ? `<h2>${tr('coach.what_others_play_here')}</h2><p class="crumb">${tr('coach.tap_a_move_and_i_will_explain', o.n < 60 ? ` ${tr('coach.the_numbers_are_based_on_few_games')}` : '')}</p><div class="rank">${rows.map(([x, p, l]) => `<button type="button" data-x="${x}"><b>${de(x)}</b><span class="tr"><i style="width:${(p / mx) * 100}%"></i></span><span>${p && o.n >= 20 ? tr('percent', p) : p ? '' : tr('rare')}</span><em class="${wort(x, l)[1]}">${wort(x, l)[0]}</em></button>`).join('')}</div><div id="ex"></div>` : ''}
   ${
     o.x.length
-      ? `<h3>${tr('coach.what_to_expect_next')}</h3>${o.nn < 60 ? `<p class="crumb">${tr('coach.this_is_based_on_few_games_and')}</p>` : ''}<ul class="nxt">${o.x
+      ? `<h2>${tr('coach.what_to_expect_next')}</h2>${o.nn < 60 ? `<p class="crumb">${tr('coach.this_is_based_on_few_games_and')}</p>` : ''}<ul class="nxt">${o.x
           .filter((y) => y[1] >= 2)
           .map(
             ([x, p, i]) =>
@@ -898,7 +901,7 @@ export default function coach(A) {
           .join('')}</ul>`
       : ''
   }
-  <h3>${tr('coach.the_rule_behind_it')}</h3>${o.k.map((k, i) => rules(k, !i)).join('')}<div class="row"><a class="btn" href="#s-${o.id}">${tr('app.play_on_from_here')}</a></div>`;
+  <h2>${tr('coach.the_rule_behind_it')}</h2>${o.k.map((k, i) => rules(k, !i)).join('')}<div class="row"><a class="btn" href="#s-${o.id}">${tr('app.play_on_from_here')}</a></div>`;
   }
   const rules = (k, open) => {
     const r = K[k];
@@ -972,7 +975,7 @@ export default function coach(A) {
       const hi = L.filter((x) => x[1] >= 0.9).slice(-3);
       if (ctx) mark(ctx);
       p.innerHTML =
-        `<h3>${tr('app.of_solved_on_the_first_try', f, res.length)}</h3>${hi.length ? `<p>${tr('coach.you_had_these', hi.map((x) => esc(K[x[0]].n)).join(', '))}</p>` : ''}${lo.length ? `<p>${tr('coach.we_keep_working_on', lo.map((x) => `<a href="#w-${x[0]}">${esc(K[x[0]].n)}</a>`).join(', '))}</p>` : ''}<ul>${res.map(([o, _s, w]) => `<li><a href="#${o.kind === 'sit' ? 'a' : 'w'}-${o.id}">${esc(o.t)}</a>: ${w}</li>`).join('')}</ul>` +
+        `<h2>${tr('app.of_solved_on_the_first_try', f, res.length)}</h2>${hi.length ? `<p>${tr('coach.you_had_these', hi.map((x) => esc(K[x[0]].n)).join(', '))}</p>` : ''}${lo.length ? `<p>${tr('coach.we_keep_working_on', lo.map((x) => `<a href="#w-${x[0]}">${esc(K[x[0]].n)}</a>`).join(', '))}</p>` : ''}<ul>${res.map(([o, _s, w]) => `<li><a href="#${o.kind === 'sit' ? 'a' : 'w'}-${o.id}">${esc(o.t)}</a>: ${w}</li>`).join('')}</ul>` +
         endRow(
           ctx,
           (again ? `<button type="button" id="again">${tr('coach.another_round')}</button>` : '') + (back || ''),
@@ -1099,7 +1102,7 @@ export default function coach(A) {
     A.next();
     show(new Chess(), { turn: tr('coach.round_finished') });
     p.innerHTML =
-      `<h3>${tr('coach.of_moves_on_the_first_try', f, res.length)}</h3><p>${tr('coach.black_chose_the_replies_as_often_as')}</p><ul>${res.map(([o, _s, w]) => `<li><a href="#a-${o.id}">${esc(o.t)}</a>: ${w}</li>`).join('')}</ul>` +
+      `<h2>${tr('coach.of_moves_on_the_first_try', f, res.length)}</h2><p>${tr('coach.black_chose_the_replies_as_often_as')}</p><ul>${res.map(([o, _s, w]) => `<li><a href="#a-${o.id}">${esc(o.t)}</a>: ${w}</li>`).join('')}</ul>` +
       endRow(ctx, `<button type="button" id="again">${tr('coach.three_new_games')}</button>`);
     $('#again').onclick = () => real(ctx, crumb);
   }
@@ -1148,9 +1151,9 @@ export default function coach(A) {
       const mot = m > o.s;
       const f = o.f;
       const z = st(o.id);
-      return `<li><a href="#a-${o.id}"><span class="nm">${esc(o.t)}</span><span class="pc1"><span class="tr"><i style="width:${Math.min(100, f * 1.25)}%"></i></span><b>${pct(f)} %</b></span><span class="sub">${mot ? esc(label(o.mo).replace(/^die /, '')) : tr('coach.exactly_this_position')}</span>${z ? `<span class="sb">${lvl(z.box)}<span class="vh">${tr('coach.level_of_5', z.box)}</span></span>` : `<span class="sb">${tr('coach.new')}</span>`}</a></li>`;
+      return `<li><a href="#a-${o.id}"><span class="nm"><i class="pane${z?.ok ? ' f' : ''}" aria-hidden="true"></i>${esc(o.t)}</span><span class="pc1"><span class="tr"><i style="width:${Math.min(100, f * 1.25)}%"></i></span><b>${pct(f)} %</b></span><span class="sub">${mot ? esc(label(o.mo).replace(/^die /, '')) : tr('coach.exactly_this_position')}</span>${z ? `<span class="sb">${lvl(z.box)}<span class="vh">${tr('coach.level_of_5', z.box)}</span></span>` : `<span class="sb">${tr('coach.new')}</span>`}</a></li>`;
     };
-    main.innerHTML = `<div class="wrap"><h1>${tr('coach.130_replies')}</h1><p>${tr('coach.this_is_what_you_will_face_when')}</p>
+    main.innerHTML = `<div class="answers-city"><div class="pan"><div class="city">${skyline()}</div></div></div><div class="wrap"><h1>${tr('coach.130_replies')}</h1><p>${tr('coach.this_is_what_you_will_face_when')}</p>
   <div class="row"><a class="btn go" href="#t-oft">${tr('coach.most_common_first')}</a><a class="btn" href="#t-echt">${tr('coach.like_in_real_games')}</a>${d ? `<a class="btn" href="#t-schwach">${tr('coach.for_review_2', d)}</a>` : ''}</div>
   <p>${tr('coach.of_solved_the_bar_shows_in_how', ok, SIT.length)}</p>
   <div class="row"><button type="button" id="s0" aria-pressed="${!sortF}">${tr('coach.by_topic')}</button><button type="button" id="s1" aria-pressed="${sortF}">${tr('coach.by_frequency')}</button></div>
@@ -1171,6 +1174,7 @@ export default function coach(A) {
           .join('')
   }
   <p class="crumb">${tr('coach.source_148_597_rated_lichess_games_with')}</p></div>`;
+    light(S());
     $('#s0').onclick = () => {
       sortF = false;
       answers();
@@ -1205,8 +1209,8 @@ export default function coach(A) {
     A.next();
     const { n, d, w } = advice();
     const seen = Object.values(S().sit).length;
-    main.innerHTML = `<div class="wrap"><h1>${tr('coach.your_coach')}</h1><p>${tr('coach.the_coach_does_not_tell_you_the')}</p>
-  <div class="two cw"><section class="box"><h2>${tr('coach.round_with_five_positions')}</h2><p>${tr('coach.the_coach_picks_what_helps_you_most')}</p>${n ? `<p>${tr('coach.first_up', esc(n.o.t), esc(n.why))}</p>` : ''}<div class="row"><a class="btn go" href="#runde">${tr('coach.start_the_round')}</a></div></section></div>
+    main.innerHTML = `<div class="wrap"><div class="meet"><div><h1>${tr('coach.your_coach')}</h1><p>${tr('coach.the_coach_does_not_tell_you_the')}</p>
+  <section class="box cw"><h2>${tr('coach.round_with_five_positions')}</h2><p>${tr('coach.the_coach_picks_what_helps_you_most')}</p>${n ? `<p>${tr('coach.first_up', esc(n.o.t), esc(n.why))}</p>` : ''}<div class="row"><a class="btn go" href="#runde">${tr('coach.start_the_round')}</a></div></section></div><img src="${gentleman}" alt="" width="448" height="897"></div>
   <h2>${tr('coach.what_the_coach_knows_about_you')}</h2>${seen || w.length ? `<p>${tr('coach.of_positions_practiced', seen, SIT.length, d ? tr('positions.due', d) : '')}</p>` : `<p>${tr('coach.nothing_yet_after_the_first_round_you')}</p>`}
   ${[
     [3, tr('coach.solid_2')],

@@ -1,11 +1,16 @@
 import { Chess } from 'chess.js';
 import { san as de, tr, num as zahlwort } from '../../../src/kit/i18n.js';
 import { reportProgress } from '../../../src/kit/progress.js';
+import bus from '../assets/bus.webp?url';
+import duskTall from '../site/art/dusk-tall.webp?url';
+import duskWide from '../site/art/dusk-wide.webp?url';
 import { Board, mini } from './board.js';
 import coach, { GR, K, SIT, sit, sitMoves } from './coach.js';
 import { ALT, DAYS, GAMES, LESSONS, LINES, P, PUZ, QUIZ, SETS, SPAR } from './content.js';
 import * as Eng from './engine.js';
 import { AKK, besser, DER, VAL, WHO } from './explain.js';
+import { busRun, calm, fireworks } from './party.js';
+import { light, lit, skyline } from './skyline.js';
 
 const $ = (s, e = document) => e.querySelector(s);
 const main = $('#main');
@@ -40,6 +45,11 @@ function save() {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch {}
   reportProgress('london-system', steps.filter(did).length, steps.length);
+  light(S);
+  const now = complete();
+  if (now.days > full.days) busRun();
+  else if (now.groups > full.groups) fireworks();
+  full = now;
 }
 
 const steps = DAYS.flatMap((d, i) => d.s.map((s, j) => ({ d: i, j, s, k: `${i + 1}-${j + 1}` })));
@@ -76,6 +86,12 @@ const did = (s) => {
 };
 const doneKey = (s) => s.s.slice(0, 2).join(':') + (s.s[0] === 's' ? `:${s.d + 1}` : '');
 const nextStep = () => steps.find((s) => !did(s));
+/** Number of complete days and of complete groups of replies. A new one is a reason to celebrate. */
+const complete = () => ({
+  days: DAYS.filter((_, i) => steps.every((s) => s.d !== i || did(s))).length,
+  groups: GR.slice(1).filter((_, i) => SIT.every((o) => o.g !== i + 1 || S.sit[o.id]?.ok)).length,
+});
+let full = complete();
 const due = () => LINES.filter((l) => S.lines[l.id]?.ok && S.lines[l.id].due <= Date.now());
 
 /* ---------- Stage ---------- */
@@ -157,6 +173,16 @@ const fb = (cls, h) => {
   if (e) {
     e.className = `fb ${cls}`;
     e.innerHTML = h;
+    if (!calm()) {
+      e.animate([{ transform: 'scale(0.86)', opacity: 0.4 }, { transform: 'scale(1.02)' }, { transform: 'none' }], 260);
+      e.animate(
+        [{ transform: 'translateY(20%) scale(0.86,0.76)' }, { transform: 'scale(0.98,1.05)' }, { transform: 'none' }],
+        {
+          duration: 340,
+          pseudoElement: '::before',
+        },
+      );
+    }
     requestAnimationFrame(() => sicht(e));
   }
 };
@@ -167,7 +193,8 @@ function sicht(e, bis = e) {
   if (!tat || !e?.isConnected || !matchMedia('(max-width:820px)').matches) return;
   const k = $('.stick>div:first-child');
   const fest = k && getComputedStyle(k).position === 'sticky';
-  const o = e.getBoundingClientRect().top;
+  // offsetTop, because a message can still be scaled by its animation
+  const o = e.offsetParent.getBoundingClientRect().top + e.offsetTop;
   const rand = fest ? Math.max(0, Math.min(k.getBoundingClientRect().bottom, k.offsetHeight)) + 8 : 8;
   const u = bis.getBoundingClientRect().bottom + 12 - innerHeight;
   const d = o < rand ? o - rand : u > 0 ? Math.min(u, o - rand) : 0;
@@ -295,7 +322,7 @@ function lesson(L, ctx, crumb) {
     const t = ++tok;
     const q = s.ask && !solved.has(i);
     const last = i === L.s.length - 1;
-    p.innerHTML = `<div class="dots" aria-hidden="true">${L.s.map((_, j) => `<i class="${j === i ? 'c' : j < i ? 'y' : ''}"></i>`).join('')}</div><p class="crumb">${tr('app.page_of', i + 1, L.s.length)}</p><h3>${esc(s.t)}</h3><p style="margin-top:8px">${esc(s.x)}</p>${s.ask ? FB : ''}
+    p.innerHTML = `<div class="dots" aria-hidden="true">${L.s.map((_, j) => `<i class="${j === i ? 'c' : j < i ? 'y' : ''}"></i>`).join('')}</div><p class="crumb">${tr('app.page_of', i + 1, L.s.length)}</p><h2>${esc(s.t)}</h2><p style="margin-top:8px">${esc(s.x)}</p>${s.ask ? FB : ''}
     <div class="row"><button type="button" id="bk" ${i ? '' : 'disabled'}>${tr('app.back')}</button>${last ? '' : `<button type="button" class="go" id="nx" ${q ? 'disabled' : ''}>${tr('app.next_2')}</button>`}${q ? `<button type="button" id="sol">${tr('app.show_solution')}</button>` : ''}</div><div id="end"></div>`;
     $('#bk').onclick = () => {
       i--;
@@ -551,7 +578,7 @@ function mix(ctx, crumb, n = 5, pool) {
           mark(ctx);
           const f = res.filter((r) => !r[1]).length;
           $('#end').innerHTML =
-            `<h3>${tr('app.of_without_a_mistake', f, res.length)}</h3><ul>${res.map(([l, e]) => `<li><a href="#v-${l.id}">${esc(l.name)}</a>: ${e ? tr('mistakes', e) : tr('mistakes.none')}</li>`).join('')}</ul>` +
+            `<h2>${tr('app.of_without_a_mistake', f, res.length)}</h2><ul>${res.map(([l, e]) => `<li><a href="#v-${l.id}">${esc(l.name)}</a>: ${e ? tr('mistakes', e) : tr('mistakes.none')}</li>`).join('')}</ul>` +
             endRow(
               ctx,
               ctx
@@ -700,7 +727,7 @@ function puzzles(key, ctx, crumb) {
       } else {
         const n = res.filter((r) => r?.ok).length;
         $('#end').innerHTML =
-          `<h3>${tr('app.of_solved_on_the_first_try', n, s.ids.length)}</h3>` +
+          `<h2>${tr('app.of_solved_on_the_first_try', n, s.ids.length)}</h2>` +
           endRow(
             ctx,
             `<button type="button" id="again">${tr('app.repeat_the_set')}</button>` +
@@ -727,7 +754,7 @@ function quiz(Q, ctx, crumb) {
     const q = Q.q[j];
     tok++;
     show(q.fen ? new Chess(q.fen) : play(q.m));
-    p.innerHTML = `<p>${tr('app.question_of', j + 1, Q.q.length)}</p><h3>${esc(q.x)}</h3><div class="opts">${q.o.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div>${FB}<div id="end"></div>`;
+    p.innerHTML = `<p>${tr('app.question_of', j + 1, Q.q.length)}</p><h2>${esc(q.x)}</h2><div class="opts">${q.o.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div>${FB}<div id="end"></div>`;
     $('#fb').hidden = true;
     $('.opts').onclick = (e) => {
       const k = e.target.dataset.k;
@@ -747,7 +774,7 @@ function quiz(Q, ctx, crumb) {
         const pass = ok >= need;
         if (pass) mark(ctx);
         $('#end').innerHTML =
-          `<h3>${tr('app.of_correct', ok, Q.q.length)}</h3><p>${pass ? tr('app.passed') : `${tr('app.you_need_correct_answers_to_pass_read', need)}`}</p>` +
+          `<h2>${tr('app.of_correct', ok, Q.q.length)}</h2><p>${pass ? tr('app.passed') : `${tr('app.you_need_correct_answers_to_pass_read', need)}`}</p>` +
           endRow(ctx, `<button type="button" id="again">${tr('app.once_more')}</button>`);
         $('#again').onclick = () => {
           j = ok = 0;
@@ -858,7 +885,7 @@ function master(G, ctx, crumb) {
       if (G.n[k]) fb('', `<p><strong>${num(k - 1, M[k - 1])}</strong> ${esc(G.n[k])}</p>`);
     };
     $('#end').innerHTML =
-      `<h3>${tr('app.of_points', pts, max)}</h3><p>${tr('app.you_get_two_points_for_the_game')}</p><div class="row"><button type="button" id="b0" aria-label="${tr('app.one_move_back')}">${tr('app.back_2')}</button><button type="button" id="b1" aria-label="${tr('app.one_move_forward')}">${tr('app.forward')}</button></div>` +
+      `<h2>${tr('app.of_points', pts, max)}</h2><p>${tr('app.you_get_two_points_for_the_game')}</p><div class="row"><button type="button" id="b0" aria-label="${tr('app.one_move_back')}">${tr('app.back_2')}</button><button type="button" id="b1" aria-label="${tr('app.one_move_forward')}">${tr('app.forward')}</button></div>` +
       endRow(ctx, `<button type="button" id="again">${tr('app.guess_again')}</button>`);
     $('#b0').onclick = () => go(k - 1);
     $('#b1').onclick = () => go(k + 1);
@@ -1099,7 +1126,7 @@ function spar(start, ctx, crumb, lvl, resume) {
       .sort((a, b) => a.ply - b.ply);
     if (own >= 10 || c.isGameOver()) mark(ctx);
     $('#end').innerHTML =
-      `<h3>${esc(r)}</h3><p>${tr('app.you_played_moves_of_them_without_a', own, log.filter((l) => !l.loss).length, w.length ? (fe ? '' : `${tr('app.no_single_big_mistake_but_several_small')} `) + tr('app.these_moments_deserve_a_second_look') : own ? tr('app.no_serious_mistake_well_done') : '')}</p>${w.length ? `<div class="row">${w.map((l, i) => `<button type="button" data-w="${i}">${num(l.ply, l.x)} (${l.g})</button>`).join('')}</div>` : ''}${ctx && own < 10 && !c.isGameOver() ? `<p>${tr('app.for_the_day_plan_you_need_to')}</p>` : ''}` +
+      `<h2>${esc(r)}</h2><p>${tr('app.you_played_moves_of_them_without_a', own, log.filter((l) => !l.loss).length, w.length ? (fe ? '' : `${tr('app.no_single_big_mistake_but_several_small')} `) + tr('app.these_moments_deserve_a_second_look') : own ? tr('app.no_serious_mistake_well_done') : '')}</p>${w.length ? `<div class="row">${w.map((l, i) => `<button type="button" data-w="${i}">${num(l.ply, l.x)} (${l.g})</button>`).join('')}</div>` : ''}${ctx && own < 10 && !c.isGameOver() ? `<p>${tr('app.for_the_day_plan_you_need_to')}</p>` : ''}` +
       endRow(ctx, `<button type="button" id="cp">${tr('app.copy_pgn')}</button>`);
     $('#end').onclick = async (e) => {
       const l = w[e.target.dataset.w];
@@ -1182,6 +1209,8 @@ function spar(start, ctx, crumb, lvl, resume) {
 }
 
 /* ---------- Overviews ---------- */
+let arrived = false; // The city builds itself up only once
+let busStop = null;
 function home() {
   tok++;
   const nx = nextStep();
@@ -1194,18 +1223,37 @@ function home() {
   const ids = ['A', 'B', 'C', 'D'].flatMap((k) => SETS[k].ids);
   const d = new Date();
   const id = ids[Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - 0) / DAY) % ids.length];
-  main.innerHTML = `<div class="hero"><div class="hg"><div><h1>${tr('app.london_system_training_camp')}</h1><p>${tr('app.ten_days_one_setup_130_replies_by')}</p>
-  <div class="row">${nx ? `<a class="btn go" href="#u-${nx.k}">${tr(n ? 'day.continue' : 'day.start', nx.d + 1, esc(stepName(nx.s)))}</a>` : `<a class="btn go" href="#mix">${tr('app.camp_complete_mix_the_lines')}</a>`}${du.length ? `<a class="btn" href="#faellig">${tr('reviews.due', du.length)}</a>` : ''}</div>
-  <div class="nums"><div>${tr('app.exercises', n, steps.length)}</div><div>${tr('app.lines_learned', safe, LINES.length)}</div><div>${tr('app.replies_solved', sk, SIT.length)}</div><div>${tr('app.puzzles', pz, Object.keys(PUZ).length)}</div></div></div>
-  <div><div class="board" id="b"></div><div class="turn"><span>${tr('app.puzzle_of_the_day_white_to_move')}</span><button type="button" id="tip">${tr('app.ask_me_something')}</button></div>${FB}</div></div></div>
-  <div class="wrap"><section class="box adv"><h2>${tr('app.your_coach_recommends')}</h2>${av.n ? `<p><strong>${esc(av.n.o.t)}</strong>. ${esc(av.n.why)}</p>` : ''}${av.w.length ? `<p>${tr('app.these_rules_are_still_shaky', av.w.map((k) => `<a href="#w-${k}">${esc(K[k].n)}</a>`).join(', '))}</p>` : ''}<div class="row"><a class="btn" href="#runde">${tr('app.five_positions_with_the_coach')}</a><a class="btn" href="#antworten">${tr('app.all_130_replies')}</a></div></section><h2>${tr('app.your_route')}</h2><ol class="linie">${DAYS.map(
-    (d, i) => {
-      const s = steps.filter((x) => x.d === i);
-      const f = s.every(did);
-      return `<li class="${f ? 'fertig' : nx?.d === i ? 'jetzt' : ''}" id="tag-${i + 1}"><div><h3>${tr('app.day', i + 1, esc(d.t))}</h3><p>${esc(d.x)}</p></div><div class="st">${s.map((x) => `<a href="#u-${x.k}" class="${did(x) ? 'y' : x === nx ? 'nx' : ''}">${esc(stepName(x.s))}</a>`).join('')}</div></li>`;
-    },
-  ).join('')}</ol>
-  <p>${tr('app.one_day_takes_about_45_to_60')}</p></div>`;
+  const count = lit(S);
+  const stop = nx ? nx.d : DAYS.length - 1;
+  const hello =
+    count === SIT.length
+      ? tr('light.all', SIT.length)
+      : count
+        ? tr('light.back', count, SIT.length)
+        : tr('light.hello');
+  main.innerHTML = `<section class="hero${arrived ? '' : ' arrive'}">
+  <picture class="sky"><source media="(max-aspect-ratio: 4/5)" srcset="${duskTall}"><img src="${duskWide}" alt=""></picture>
+  <div class="hello"><h1>${tr('app.london_system_training_camp')}</h1>
+  <div class="fb"><p>${hello}</p><div class="row">${nx ? `<a class="btn go" href="#u-${nx.k}">${tr(n ? 'day.continue' : 'day.start', nx.d + 1, esc(stepName(nx.s)))}</a>` : `<a class="btn go" href="#mix">${tr('app.camp_complete_mix_the_lines')}</a>`}${du.length ? `<a class="btn" href="#faellig">${tr('reviews.due', du.length)}</a>` : ''}</div></div></div>
+  <div class="pan"><div class="city">${skyline()}
+  <div class="road"><ol class="stops">${DAYS.map((d, i) => `<li class="${steps.every((x) => x.d !== i || did(x)) ? 'done' : nx?.d === i ? 'here' : ''}"><a href="#tag-${i + 1}" aria-label="${tr('app.day', i + 1, esc(d.t))}" title="${esc(d.t)}"><b>${i + 1}</b></a></li>`).join('')}</ol>
+  <div class="bus" style="--stop:${busStop ?? stop}"><img src="${bus}" alt="" width="620" height="376"></div></div></div></div></section>
+  <div class="wrap"><p class="intro">${tr('app.ten_days_one_setup_130_replies_by')}</p>
+  <div class="nums"><div>${tr('app.exercises', n, steps.length)}</div><div>${tr('app.lines_learned', safe, LINES.length)}</div><div>${tr('app.replies_solved', sk, SIT.length)}</div><div>${tr('app.puzzles', pz, Object.keys(PUZ).length)}</div></div>
+  <h2>${tr('app.your_route')}</h2><ol class="linie">${DAYS.map((d, i) => {
+    const s = steps.filter((x) => x.d === i);
+    const f = s.every(did);
+    return `<li class="${f ? 'fertig' : nx?.d === i ? 'jetzt' : ''}" id="tag-${i + 1}"><span class="no" aria-hidden="true">${i + 1}</span><div><h3>${tr('app.day', i + 1, esc(d.t))}</h3><p>${esc(d.x)}</p></div><div class="st">${s.map((x) => `<a href="#u-${x.k}" class="${did(x) ? 'y' : x === nx ? 'nx' : ''}">${esc(stepName(x.s))}</a>`).join('')}</div></li>`;
+  }).join('')}</ol>
+  <p>${tr('app.one_day_takes_about_45_to_60')}</p>
+  <section class="daily"><div class="board" id="b"></div><div><h2>${tr('app.puzzle_of_the_day_white_to_move')}</h2>${FB}<div class="row"><button type="button" id="tip">${tr('app.ask_me_something')}</button></div></div></section>
+  <section class="box adv"><h2>${tr('app.your_coach_recommends')}</h2>${av.n ? `<p><strong>${esc(av.n.o.t)}</strong>. ${esc(av.n.why)}</p>` : ''}${av.w.length ? `<p>${tr('app.these_rules_are_still_shaky', av.w.map((k) => `<a href="#w-${k}">${esc(K[k].n)}</a>`).join(', '))}</p>` : ''}<div class="row"><a class="btn" href="#runde">${tr('app.five_positions_with_the_coach')}</a><a class="btn" href="#antworten">${tr('app.all_130_replies')}</a></div></section></div>`;
+  arrived = true;
+  light(S);
+  const pan = $('.pan');
+  pan.scrollLeft = ((stop + 0.5) / DAYS.length) * pan.scrollWidth - pan.clientWidth / 2;
+  requestAnimationFrame(() => $('.bus')?.style.setProperty('--stop', stop));
+  busStop = stop;
   mount();
   solver(id, (ok, wie) => {
     const o = S.puz[id];
@@ -1215,8 +1263,8 @@ function home() {
     fb('ok', `<p><strong>${wie}</strong></p>${puzEnd(id)}`);
   });
 }
-const card = (href, fen, t, x, extra = '') =>
-  `<li><a href="${href}">${mini(fen)}<div><h3>${esc(t)}</h3><p>${esc(x)}</p>${extra}</div></a></li>`;
+const card = (href, fen, t, x, extra = '', h = 'h2') =>
+  `<li><a href="${href}">${mini(fen)}<div><${h}>${esc(t)}</${h}><p>${esc(x)}</p>${extra}</div></a></li>`;
 const lineCard = (l) => {
   const o = S.lines[l.id];
   const b = o?.ok ? o.box : 0;
@@ -1231,6 +1279,7 @@ const lineCard = (l) => {
     l.name,
     l.sub,
     `<p><span class="lvl">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= b ? 'f' : ''}"></i>`).join('')}</span>${o?.ok ? (d <= 0 ? tr('app.review_due') : `${tr('app.review')} ${later(d)}`) : tr('app.not_learned_yet')}</p>`,
+    'h3',
   );
 };
 function lines() {
@@ -1448,6 +1497,16 @@ function route() {
   )();
   if (k === 'tag') document.getElementById(h)?.scrollIntoView();
 }
-addEventListener('hashchange', route);
+// Every change of the view is animated. A small board that was clicked flies into the exercise.
+main.addEventListener('click', (e) => {
+  const board = e.target.closest('.list a')?.querySelector('.mini');
+  if (board && !$('.board')) board.style.viewTransitionName = 'board';
+});
+addEventListener('hashchange', () => {
+  if (!document.startViewTransition || calm()) return route();
+  const change = document.startViewTransition(route);
+  for (const step of [change.ready, change.finished]) step.catch(() => {}); // The next change can cut this one short
+});
 route();
+light(S);
 setTimeout(() => Eng.start(), 1500);

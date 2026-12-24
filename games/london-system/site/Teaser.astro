@@ -2,7 +2,6 @@
 /** Start page sample: one real position from the camp. All answers are computed at build time. */
 import { Image } from 'astro:assets';
 import { Chess } from 'chess.js';
-import '@fontsource/hammersmith-one/latin-400.css';
 import Backdrop from '../../../src/components/Backdrop.astro';
 import pieces from '../../../src/kit/assets/pieces.svg?url';
 import { localMove } from '../../../src/kit/notation.js';
@@ -12,6 +11,7 @@ import { fill } from '../../../src/site/text.ts';
 import coach from './art/coach.webp';
 import duskTall from './art/dusk-tall.webp';
 import duskWide from './art/dusk-wide.webp';
+import './fonts.css';
 
 interface Props {
   game: Game;

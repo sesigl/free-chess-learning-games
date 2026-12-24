@@ -11,6 +11,8 @@ everything that they really meet, and they know the reason for each move.
 - **Every move gets an honest answer.** A move that is almost as good is explained and not counted as a mistake. For free moves, Stockfish calculates
   and `src/explain.js` writes the reason. Each sentence is checked on the board before it appears.
 - **Repeat at the right time.** Positions come back after days, sooner after a mistake.
+- **Light up London.** The player's knowledge is a city at dusk. Each of the 130 replies is a window. Solve the reply, and the light goes on.
+  A building is a group of replies, a bus stop is a day of the course. The coach stands next to his newest message, and his face shows what he thinks.
 - Ten days as a guided course. Everything is also open without the course.
 
 ## Files
@@ -25,7 +27,10 @@ everything that they really meet, and they know the reason for each move.
 | `src/explain.js`                                  | Sentences about gains, losses and threats of a move                                                       |
 | `src/engine.js`                                   | Stockfish in a web worker, with a small built-in engine if it cannot load                                 |
 | `src/main.js`                                     | Views and navigation. `src/shell.js` is the frame around them                                             |
-| `src/board.js`                                    | Board: tap, drag, keyboard, arrows, marks                                                                 |
+| `src/skyline.js`                                  | The city of windows, the counter in the header and the window after a solved reply                        |
+| `src/party.js`                                    | Celebrations: the bus after a complete day, fireworks after a complete building                           |
+| `src/board.js`                                    | Board: tap, drag, keyboard, arrows, marks, movement of pieces                                             |
+| `assets/coach-*.webp`                             | Faces of the coach: `ask` (question), `hint`, `yes` (correct), `no` (wrong)                               |
 | `tests/content.test.js`                           | Proves that all lines, answers and comments are legal                                                     |
 
 ## Addresses inside the game

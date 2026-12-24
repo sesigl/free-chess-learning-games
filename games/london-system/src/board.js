@@ -95,27 +95,62 @@ export class Board {
     this.sel = null;
     this.pr.hidden = true;
     this.paint();
-    if (
-      anim &&
-      st.last &&
-      old.fen !== st.fen &&
-      !this.dropped &&
-      !matchMedia('(prefers-reduced-motion:reduce)').matches
-    ) {
-      const a = this.at(st.last[0]);
-      const b = this.at(st.last[1]);
-      const p = b?.querySelector('.pc');
-      if (a && p?.animate) {
-        const x = a.offsetLeft - b.offsetLeft;
-        const y = a.offsetTop - b.offsetTop;
-        b.style.zIndex = 3;
-        p.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: 'none' }], {
-          duration: 190,
-          easing: 'ease-out',
-        }).onfinish = () => (b.style.zIndex = '');
-      }
-    }
+    if (anim && st.last && old.fen !== st.fen && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+      this.play(pieces(old.fen), pieces(st.fen), this.dropped ? st.last[1] : null);
     this.dropped = false;
+  }
+  /** Shows the way from the old to the new position: pieces slide, a captured piece topples off the board. */
+  play(before, after, dropped) {
+    const gone = Object.keys(before).filter((s) => before[s] !== after[s]);
+    const came = Object.keys(after).filter((s) => before[s] !== after[s]);
+    if (gone.length > 3 || came.length > 2) return; // Another position, not another move
+    const left = new Set(gone);
+    for (const to of came) {
+      const same = (s) => before[s] === after[to];
+      const from = [...left].find(same) ?? [...left].find((s) => before[s][0] === after[to][0]); // promotion
+      if (!from) continue;
+      left.delete(from);
+      const target = this.at(to);
+      const piece = target.querySelector('.pc');
+      const x = this.at(from).offsetLeft - target.offsetLeft;
+      const y = this.at(from).offsetTop - target.offsetTop;
+      const slide = to !== dropped;
+      const land = [
+        { transform: 'scale(1.09, 0.9)', offset: slide ? 0.72 : 0.3 },
+        { transform: 'scale(0.98, 1.03)', offset: slide ? 0.87 : 0.7 },
+        { transform: 'none' },
+      ];
+      target.style.zIndex = 3;
+      piece.style.transformOrigin = '50% 88%';
+      piece.animate(
+        slide
+          ? [
+              { transform: `translate(${x}px,${y}px)`, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
+              { transform: 'none', offset: 0.58 },
+              ...land,
+            ]
+          : land,
+        { duration: slide ? 380 : 240 },
+      ).onfinish = () => (target.style.zIndex = '');
+    }
+    for (const s of left) {
+      const square = this.at(s);
+      const side = square.offsetLeft < this.g.offsetWidth / 2 ? -1 : 1;
+      square.insertAdjacentHTML('beforeend', svg(before[s]));
+      const piece = square.lastElementChild;
+      square.style.zIndex = 4;
+      piece.animate(
+        [
+          { transform: 'none', easing: 'ease-out' },
+          { transform: `translate(${side * 45}%,-55%) rotate(${side * 50}deg)`, offset: 0.4, easing: 'ease-in' },
+          { transform: `translate(${side * 120}%,90%) rotate(${side * 170}deg) scale(0.7)`, opacity: 0 },
+        ],
+        { duration: 620, delay: dropped ? 0 : 130, fill: 'both' },
+      ).onfinish = () => {
+        piece.remove();
+        square.style.zIndex = '';
+      };
+    }
   }
   at(s) {
     return this.sq.find((b) => b.dataset.s === s);
@@ -142,8 +177,8 @@ export class Board {
         (st.good?.includes(s) ? ' good' : '');
       b.innerHTML =
         (c ? svg(c) : '') +
-        (i % 8 === 0 ? `<small class="rk">${s[1]}</small>` : '') +
-        (i > 55 ? `<small class="fl">${s[0]}</small>` : '');
+        (i % 8 === 0 ? `<small class="rk" aria-hidden="true" data-n="${s[1]}"></small>` : '') +
+        (i > 55 ? `<small class="fl" aria-hidden="true" data-n="${s[0]}"></small>` : '');
       b.setAttribute(
         'aria-label',
         s +

@@ -1,0 +1,10 @@
+@import "@fontsource/hammersmith-one/latin-400.css";
+
+/* The digit 1 of Hammersmith One looks like the letter I. "Mate in 1" needs a clear digit, so it comes from Cabin. */
+@font-face {
+  font-family: "Hammersmith One";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/cabin/files/cabin-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+31;
+}

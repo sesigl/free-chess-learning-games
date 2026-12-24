@@ -31,7 +31,7 @@ games/<id>/
    Own data goes into `localStorage` under a key that starts with the name of the game. The game must work when storage is blocked.
 4. **Way back**: `getHost()` from `src/kit/host.js` gives the addresses of all games (`home`), of the game page (`about`) and of
    the other languages (`translations`). Every game must have a visible link to `home`.
-5. **Assets** are imported (`import url from './x.webp'` or `import.meta.glob`), so the build adds a hash to the name.
+5. **Assets** are imported (`import url from './x.webp?url'` or `import.meta.glob` with `query: '?url'`), so the build adds a hash to the name.
 6. **No other servers**: no external scripts, fonts, pictures, analytics or cookies. The Content-Security-Policy blocks them.
 7. **Security policy**: no inline scripts, no `onclick="…"` in HTML text. Use `addEventListener` or `element.onclick`.
 8. **Input**: everything works by tap, mouse and keyboard. Targets are at least 44 × 44 pixels (children: 64).
