@@ -10,6 +10,8 @@ everything that they really meet, and they know the reason for each move.
 - **Popular replies, not only the best ones.** The 130 positions come from 148,597 rated Lichess games. Each entry shows how often it occurs.
 - **Every move gets an honest answer.** A move that is almost as good is explained and not counted as a mistake. For free moves, Stockfish calculates
   and `src/explain.js` writes the reason. Each sentence is checked on the board before it appears.
+- **The label fits the game.** `passend()` in `src/explain.js` compares winning chances. A move that changes almost nothing is no mistake, also in a lost game.
+- **Playing beats answering.** Who already plays the right move does not have to answer the question first.
 - **Repeat at the right time.** Positions come back after days, sooner after a mistake.
 - **Light up London.** The player's knowledge is a city at dusk. Each of the 130 replies is a window. Solve the reply, and the light goes on.
   A building is a group of replies, a bus stop is a day of the course. The coach stands next to his newest message, and his face shows what he thinks.

@@ -1,0 +1,94 @@
+---
+/** The coach says what a guide is about. */
+import { Image } from 'astro:assets';
+import coach from './art/coach.webp';
+import './fonts.css';
+
+interface Props {
+  text: string;
+}
+
+// "…" stays on one line with the move that follows it.
+const text = Astro.props.text.replace(/…(?=\S)/g, '…\u2060');
+---
+
+<div class="intro">
+  <Image src={coach} alt="" width={300} loading="eager" />
+  <p>{text}</p>
+</div>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: clamp(92px, 11vw, 150px) minmax(0, 60ch);
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 30px);
+    margin: 26px 0 calc(clamp(40px, 5vw, 64px) * -1);
+  }
+  img {
+    align-self: end;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 8px 12px #0007);
+    animation: arrive 0.8s 0.1s var(--spring) backwards;
+  }
+  p {
+    position: relative;
+    margin-bottom: clamp(28px, 3vw, 40px);
+    padding: 18px 24px;
+    border: 3px solid #0b1f36;
+    border-radius: 16px;
+    background: #fff;
+    color: #0e2a47;
+    font-size: 1.08em;
+    transform-origin: 0 60%;
+    animation: say 0.6s 0.35s var(--spring) backwards;
+  }
+  p::before {
+    content: '';
+    position: absolute;
+    left: -13px;
+    top: calc(50% - 10px);
+    width: 20px;
+    height: 20px;
+    border: solid #0b1f36;
+    border-width: 0 0 3px 3px;
+    background: #fff;
+    transform: rotate(45deg);
+  }
+  @media (max-width: 640px) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    p {
+      order: -1;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      transform-origin: 20% 100%;
+    }
+    p::before {
+      left: 46px;
+      top: auto;
+      bottom: -13px;
+      border-width: 0 3px 3px 0;
+    }
+    img {
+      width: 104px;
+      margin-left: 10px;
+    }
+  }
+  @keyframes arrive {
+    from {
+      transform: translateY(40%) scale(1.06, 0.9);
+      opacity: 0;
+    }
+  }
+  @keyframes say {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+  }
+</style>

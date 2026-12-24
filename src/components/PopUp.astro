@@ -8,13 +8,15 @@ import '../styles/pop-up.css';
 interface Props {
   game: Game;
   lang: Lang;
+  /** Address that a tap on the figures opens. */
+  play?: string;
 }
 
-const { game, lang } = Astro.props;
+const { game, lang, play } = Astro.props;
 const { Scene } = componentsOf(game.id);
 ---
 
-<pop-up class="chess-table single" aria-hidden="true">
+<pop-up class="chess-table single" aria-hidden="true" data-play={play}>
   <div class="scene">
     <div class="sway">
       <div class="table">
@@ -29,11 +31,19 @@ const { Scene } = componentsOf(game.id);
 </pop-up>
 
 <script>
+  import { hopTogether } from '../scripts/hop.js';
   import { leanToPointer } from '../scripts/lean.js';
 
   class PopUp extends HTMLElement {
     connectedCallback() {
       leanToPointer(this);
+      // Children tap the castle, not the button. So the figures hop and the game begins.
+      this.addEventListener('click', async (event) => {
+        const poked = (event.target as HTMLElement).closest<HTMLElement>('.standee');
+        if (!poked || !this.dataset.play) return;
+        await hopTogether(this, poked);
+        location.href = this.dataset.play;
+      });
     }
   }
   customElements.define('pop-up', PopUp);
@@ -42,7 +52,7 @@ const { Scene } = componentsOf(game.id);
 <style>
   .single {
     --size: 4;
-    --u: clamp(76px, min(10.4vw, 17svh), 158px);
+    --square: clamp(76px, min(10.4vw, 17svh), 158px);
     --lean: 56deg;
     --rise: 0.25s;
   }
@@ -60,7 +70,7 @@ const { Scene } = componentsOf(game.id);
   }
   @media (max-width: 860px) {
     .single {
-      --u: min(20.5vw, 13svh);
+      --square: min(20.5vw, 13svh);
     }
   }
 </style>

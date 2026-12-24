@@ -1,5 +1,4 @@
 ---
-
 name: add-game
 description: Creates a new chess learning game in this repository, from the idea to the live website. Use when somebody wants a new game, a new mini game or a new kind of chess training.
 argument-hint: "[idea for the game]"

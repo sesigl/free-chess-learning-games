@@ -25,7 +25,7 @@ interface Props {
 /** Squares in front of the two worlds. A world covers its square, the two squares behind it and one file on each side. */
 const PLACES = ['c5', 'f5'];
 const START = 'e3';
-const SITE = 'c2';
+const SITE = 'b2';
 
 const { lang, games, building = false } = Astro.props;
 const text = siteText(lang).home;
@@ -66,7 +66,7 @@ const messages = { one: text.hops.one, other: text.hops.other, already: text.alr
         </div>
         {
           placed.map(({ game, square, x, y, copy, Scene }, index) => (
-            <div class="world" data-game={game.id} data-square={square} data-ranks="3" style={`--cx:${x};--cy:${y - 1};--first:${index * 3}`}>
+            <div class="world" data-game={game.id} data-square={square} data-ranks="3" style={`--cx:${x};--cy:${y - 1};--first:${index * 3};--side:${x < 4 ? -1 : 1}`}>
               {Scene && <Scene lang={lang} />}
               <a class="sign" href={hrefOf({ kind: 'game', lang, game })} style={`--ground:${game.theme.ground};--on:${game.theme.ink}`}>
                 <strong>{copy.shortName}</strong>

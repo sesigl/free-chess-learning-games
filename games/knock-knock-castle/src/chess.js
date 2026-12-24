@@ -178,11 +178,35 @@ function suche(S, W, t, a, b) {
   }
   return a;
 }
+// Pawn race to the end: 1 = the side to move wins, 0 = nobody wins, -1 = it loses. Small boards only.
+function rennende(S, W, a, b, kennt) {
+  const v = vorn(S);
+  if (v) return (v === 'w') === W ? 1 : -1;
+  const k = S.b.join('') + (W ? 1 : 0);
+  const alt = kennt.get(k);
+  if (alt && ((alt.a <= a && alt.b >= b) || (alt.a === -1 && alt.b === 1))) return alt.r;
+  const M = alle(S, W).sort((x, y) => (W ? x[1] - y[1] : y[1] - x[1]));
+  let r = -1;
+  if (!M.length) r = alle(S, !W).length ? -rennende(S, !W, -b, -a, kennt) : 0;
+  let best = a;
+  for (const [i, j] of M) {
+    r = Math.max(r, -rennende(ziehe(S, i, j), !W, -b, -best, kennt));
+    best = Math.max(best, r);
+    if (best >= b) break;
+  }
+  kennt.set(k, { a, b, r });
+  return r;
+}
 // stark 0: playful opponent that often misses things. stark 1: good hint for the child
 export function antwort(S, W, stark = 0, zufall = Math.random) {
   const tief = stark ? (S.rennen ? 6 : 2) : 1;
   const laerm = stark ? 0 : S.rennen ? 420 : 300;
-  const M = alle(S, W).map(([i, j]) => ({ i, j, v: -suche(ziehe(S, i, j), !W, tief, -1e5, 1e5) + zufall() * laerm }));
+  const kennt = new Map();
+  const ende = (n) => (stark && S.rennen ? -rennende(n, !W, -1, 1, kennt) * 1e5 : 0);
+  const M = alle(S, W).map(([i, j]) => {
+    const n = ziehe(S, i, j);
+    return { i, j, v: ende(n) - suche(n, !W, tief, -1e5, 1e5) + zufall() * laerm };
+  });
   return M.sort((a, b) => b.v - a.v)[0] || null;
 }
 export const vorteil = (S) => stand(S) / 100;

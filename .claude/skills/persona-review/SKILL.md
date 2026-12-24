@@ -1,5 +1,4 @@
 ---
-
 name: persona-review
 description: Lets different players (small child with a parent, chess beginner, club player, first-time visitor from a search engine) use the website and turns their feedback into fixes. Use after a new game, after visible changes, and before a release.
 argument-hint: "[local or live] [game]"

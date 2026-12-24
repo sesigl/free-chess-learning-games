@@ -1,11 +1,13 @@
 /* Pop-up chessboard: used by `ChessTable.astro` (8 × 8, with a knight) and `PopUp.astro` (one world). */
 .chess-table {
   /* One square. Everything on the board uses this length. */
-  --u: min(10.2vw, 12.3svh, 128px);
+  --square: min(10.2vw, 12.3svh, 128px);
+  --u: var(--square);
+  --sharp: 1;
   --lean: 54deg;
   --rim: calc(var(--u) * 0.36);
-  --unfold: 0.35s;
-  --rise: 1.25s;
+  --unfold: 0.1s;
+  --rise: 0.85s;
   position: relative;
   display: block;
 }
@@ -22,6 +24,8 @@
   width: calc(var(--u) * var(--size, 8));
   height: calc(var(--u) * var(--size, 8));
   transform-style: preserve-3d;
+  /* The far half of the board lies behind the plane of `.sway`, which would catch every tap there. */
+  pointer-events: none;
 }
 .chess-table .sway {
   animation: board-sway 13s ease-in-out infinite alternate;
@@ -104,6 +108,7 @@
   border-radius: 0;
   background: #ffeec2;
   cursor: pointer;
+  pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
 }
 .chess-table .squares button.dark {
@@ -130,11 +135,12 @@
   transform-style: preserve-3d;
   transform-origin: 50% 100%;
   transform: translateZ(0.5px);
-  animation: unfold 1.15s var(--unfold) cubic-bezier(0.5, 0, 0.12, 1) backwards;
+  animation: unfold 1s var(--unfold) cubic-bezier(0.45, 0, 0.12, 1) backwards;
 }
+/* The box starts half open. A closed box looks like a picture that did not load. */
 @keyframes unfold {
   from {
-    transform: translateZ(2px) rotateX(-179.5deg);
+    transform: translateZ(1px) rotateX(-74deg);
   }
 }
 .chess-table .far .squares {
@@ -168,13 +174,21 @@
 /* Worlds */
 .chess-table .world {
   position: absolute;
-  left: calc(var(--cx) * var(--u));
-  top: calc(var(--cy) * var(--u));
+  --u: calc(var(--square) * var(--sharp));
+  --s: calc(1 / var(--sharp));
+  left: calc(var(--cx) * var(--square));
+  top: calc(var(--cy) * var(--square));
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: translateZ(1px);
+  transform: translateZ(1px) scale3d(var(--s), var(--s), var(--s));
   pointer-events: none;
+}
+/* Browsers draw moving 3D layers with one pixel per CSS pixel. On sharp screens the worlds are drawn larger. */
+@media (min-resolution: 1.5dppx) {
+  .chess-table {
+    --sharp: 2;
+  }
 }
 .standee {
   position: absolute;
@@ -301,7 +315,7 @@
   background: var(--ground);
   color: var(--on);
   box-shadow: 0 calc(var(--u) * 0.05) 0 var(--ink);
-  font-size: max(12.5px, calc(var(--u) * 0.165));
+  font-size: max(12.5px * var(--sharp), calc(var(--u) * 0.165));
   line-height: 1.15;
   text-align: center;
   text-decoration: none;
@@ -320,6 +334,11 @@
     opacity: 1;
   }
 }
+.chess-table .sign:focus-visible {
+  outline: 4px solid var(--red);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
 .chess-table .sign strong {
   font: 400 1em / 1.12 var(--display);
 }
@@ -335,14 +354,22 @@
   top: 0;
   width: 0;
   height: 0;
+  --u: calc(var(--square) * var(--sharp));
+  --s: calc(1 / var(--sharp));
   transform-style: preserve-3d;
-  transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), 2px);
+  transform: translate3d(calc(var(--x) * var(--square)), calc(var(--y) * var(--square)), 2px)
+    scale3d(var(--s), var(--s), var(--s));
   pointer-events: none;
   animation: knight-in 0.7s calc(var(--rise) + 0.75s) cubic-bezier(0.3, 0, 0.7, 1) backwards;
 }
 @keyframes knight-in {
   from {
-    transform: translate3d(calc((var(--x) + 1) * var(--u)), calc((var(--y) + 2) * var(--u)), calc(var(--u) * 5));
+    transform: translate3d(
+        calc((var(--x) + 1) * var(--square)),
+        calc((var(--y) + 2) * var(--square)),
+        calc(var(--square) * 5)
+      )
+      scale3d(var(--s), var(--s), var(--s));
     opacity: 0;
   }
   30% {
@@ -396,7 +423,7 @@
   border-radius: 1em;
   background: #fff;
   color: var(--ink);
-  font: 700 max(14px, calc(var(--u) * 0.16)) / 1.2 var(--body);
+  font: 700 max(14px * var(--sharp), calc(var(--u) * 0.16)) / 1.2 var(--body);
   text-wrap: balance;
   transform-origin: 0 80%;
   animation: say 0.6s calc(var(--rise) + 1.5s) var(--spring) backwards;
@@ -424,6 +451,14 @@
   right: auto;
   left: 100%;
   scale: -1 1;
+}
+
+.chess-table .speech {
+  transition: opacity 0.2s;
+}
+/* The card says more than the bubble. */
+.chess-table:has(.card.open) .speech {
+  opacity: 0;
 }
 
 /* The card of a game */
@@ -520,13 +555,64 @@
 
 @media (max-width: 700px) {
   .chess-table {
-    --u: min(11.9vw, 9.5svh);
+    --square: min(11.3vw, 9.5svh);
     --lean: 44deg;
   }
   .chess-table .scene {
-    height: calc(var(--u) * 7.9);
+    height: calc(var(--u) * 8);
+    perspective: calc(var(--u) * 20);
   }
-  .chess-table .speech {
-    transform: translateZ(calc(var(--u) * 0.1)) rotateX(calc(var(--lean) * -1));
+  .chess-table .scene {
+    padding-top: calc(var(--u) * 0.8);
+  }
+  /* The worlds use the whole width of the board. */
+  .chess-table:not(.single) .world:not([data-ranks="1"]) {
+    --s: calc(1.3 / var(--sharp));
+    transform: translate3d(calc(var(--side) * var(--square) * 0.42), calc(var(--square) * 0.1), 1px)
+      scale3d(var(--s), var(--s), var(--s));
+  }
+  .chess-table .sign {
+    bottom: calc(var(--u) * -1.74);
+    font-size: calc(10.5px * var(--sharp));
+  }
+  /* The bubble is in front of the knight, where the board is empty. So it never covers a name sign. */
+  .chess-table .speech,
+  .chess-table .far-right .speech {
+    left: 0;
+    right: auto;
+    bottom: calc(var(--u) * -1 * max(1.35, 5.6 - var(--y)));
+    transform-origin: 0 100%;
+    transform: translateZ(calc(var(--u) * 0.1)) rotateX(calc(var(--lean) * -1))
+      translateX(calc(-50% - (var(--x) - 4) * var(--u) * 0.52));
+    transition:
+      transform 0.34s,
+      opacity 0.2s;
+  }
+  .chess-table .say,
+  .chess-table .far-right .say {
+    max-width: calc(var(--u) * 3.9);
+    text-align: center;
+    transform-origin: 50% 0;
+  }
+  .chess-table .say::before,
+  .chess-table .far-right .say::before {
+    left: calc(50% + (var(--x) - 4) * var(--u) * 0.52 - 0.4em);
+    right: auto;
+    bottom: 100%;
+    width: 0.85em;
+    height: 0.6em;
+    scale: none;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  /* On the first rank there is no room in front of the knight, so the bubble is above it. */
+  .chess-table .first-rank .speech {
+    bottom: 0;
+    transform: translateZ(calc(var(--u) * 0.1)) rotateX(calc(var(--lean) * -1))
+      translate(calc(-50% - (var(--x) - 4) * var(--u) * 0.52), calc(var(--u) * -0.98));
+  }
+  .chess-table .first-rank .say::before {
+    top: 100%;
+    bottom: auto;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 }

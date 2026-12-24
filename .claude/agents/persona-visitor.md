@@ -1,5 +1,4 @@
 ---
-
 name: persona-visitor
 description: Visits the website for the first time from a search engine, with an eye for design and trust. Use for reviews of the start page, game pages and guides.
 tools: Bash, Read, Write

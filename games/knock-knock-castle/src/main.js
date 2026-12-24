@@ -262,6 +262,8 @@ async function geschafft(X, t, T) {
     }),
   );
   fx('pling');
+  // "Tomorrow …" is only true when one door opens each day
+  if (S.set.modus === 'frei' && t < TAGE.length) return karte(neu ? t : 0);
   const m = TAGE[t];
   const g = m ? (m.schatten ? img(m.schatten) : figbild(m.gast, m.gastpose)) : '';
   if (m) lade(t);
@@ -338,7 +340,7 @@ function titel() {
   const da = S.intro;
   B.replaceChildren(
     mach(
-      `<section class="titel"><div class="nacht">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 41 + 7) % 100}%;top:${(i * 29 + 3) % 46}%;--n:${i}"></i>`).join('')}<b></b><img src="${img('klecks')}" alt=""></div><div><h1>${tr('app.knock_knock_castle')}</h1><p>${tr('app.30_doors_and_somebody_lives_behind')}</p></div><div class="reihe"><img src="${img('rumms')}" alt="" data-w="rumms" style="left:0;height:62%;width:34%"><img src="${img('moppel_froh')}" alt="" data-w="moppel" style="right:-1%;height:66%;width:36%"><img src="${img('hoppla')}" alt="" data-w="hoppla" style="left:19%;height:80%;width:30%"><img src="${img('donna')}" alt="" data-w="donna" style="right:20%;height:84%;width:30%"><img src="${img('pieps_jubel')}" alt="" data-w="pieps" style="left:27%;height:66%;width:46%"></div><div class="knoepfe">${da ? taste('spiel', tr('app.keep_playing'), { id: 'los' }) : taste('ohr', tr('app.the_characters_speak'), { id: 'stimme' }) + taste('buch', tr('app.i_will_read_aloud'), { id: 'selbst', klasse: 'weiss klein' })}</div></section>`,
+      `<section class="titel"><div class="nacht">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 41 + 7) % 100}%;top:${(i * 29 + 3) % 46}%;--n:${i}"></i>`).join('')}<b></b><img src="${img('klecks')}" alt=""></div><div><h1>${tr('app.knock_knock_castle')}</h1><p>${tr('app.30_doors_and_somebody_lives_behind')}</p></div><div class="reihe"><img src="${img('rumms')}" alt="" data-w="rumms" style="left:0;height:62%;width:34%"><img src="${img('moppel_froh')}" alt="" data-w="moppel" style="right:-1%;height:66%;width:36%"><img src="${img('hoppla')}" alt="" data-w="hoppla" style="left:19%;height:80%;width:30%"><img src="${img('donna')}" alt="" data-w="donna" style="right:20%;height:84%;width:30%"><img src="${img('pieps_jubel')}" alt="" data-w="pieps" style="left:27%;height:66%;width:46%"></div><div class="knoepfe">${da ? taste('spiel', tr('app.keep_playing'), { id: 'los' }) : taste('ohr', tr('app.play_with_voices'), { id: 'stimme' }) + taste('buch', tr('app.play_and_read_it_myself'), { id: 'selbst', klasse: 'weiss klein' })}</div></section>`,
     ),
     mach(
       `<div class="oben"><span class="frei"></span><button type="button" class="rund" id="eltern" aria-label="${tr('app.for_grown_ups')}">${ICON.gross}</button></div>`,
@@ -458,16 +460,17 @@ function karte(neu = 0) {
   musik('karte');
   let h = `<div class="burg"><div class="turm"><div class="himmel">${Array.from({ length: 26 }, (_, i) => `<i style="position:absolute;left:${(i * 37) % 100}%;top:${(i * 23) % 88}%;width:4px;height:4px;border-radius:4px;background:#fff"></i>`).join('')}<div style="position:absolute;left:50%;bottom:16px;translate:-50% 0;width:min(46%,230px)">${n ? `<img src="${img('grummel')}" alt="${tr('app.count_grumble')}" style="height:200px;margin:0 auto">` : `<img src="${img('d_krone')}" alt="${tr('app.the_star_crown')}" style="width:100%">`}</div></div>`;
   for (let s = 6; s >= 1; s--) {
-    h += `<section class="stock ${n && n <= (s - 1) * 5 ? 'zu' : ''}"><img src="${img(`b_m${s}`)}" alt="" style="aspect-ratio:${[1200 / 1120, 1200 / 1206, 1200 / 1220, 1, 1, 1][s - 1]}"><h2>${STOCK[s - 1]}</h2>`;
+    h += `<section class="stock ${n && n <= (s - 1) * 5 && S.set.modus !== 'frei' ? 'zu' : ''}"><img src="${img(`b_m${s}`)}" alt="" style="aspect-ratio:${[1200 / 1120, 1200 / 1206, 1200 / 1220, 1, 1, 1][s - 1]}"><h2>${STOCK[s - 1]}</h2>`;
     for (let k = 0; k < 5; k++) {
       const t = (s - 1) * 5 + k + 1;
       const T = TAGE[t - 1];
       const f = fertig(t);
       const dran = t === n && !schlaeft(t);
       const z = t === n && schlaeft(t);
+      const frei = !f && !dran && offen(t); // All doors are open: a choice of the grown-ups
       const [x, y] = PLAETZE[s - 1][k];
       const g = T.gast === 'spiegelheld' ? figbild('spiegelheld') : figbild(T.gast, T.gastpose || FIG[T.gast].pose);
-      h += `<button type="button" class="tplatz ${T.boss ? 'boss' : ''} ${f ? 'fertig' : dran ? 'dran' : 'zu'}" data-t="${t}" style="left:${x}%;top:${y}%" aria-label="${tr('app.door', t, f ? `: ${T.titel}` : dran ? tr('app.waiting_for_you') : z ? tr('app.asleep_until_tomorrow') : tr('app.still_closed'))}">${tuer(t, { offen: f, gast: f ? g : '' })}<span class="nr">${t}</span>${f ? `<img class="sternchen" src="${img('d_stern')}" alt="">` : ''}${z ? `<span class="zzz">${tr('app.zzz')}</span>` : ''}</button>`;
+      h += `<button type="button" class="tplatz ${T.boss ? 'boss' : ''} ${f ? 'fertig' : dran ? 'dran' : frei ? 'frei' : 'zu'}" data-t="${t}" style="left:${x}%;top:${y}%" aria-label="${tr('app.door', t, f ? `: ${T.titel}` : dran ? tr('app.waiting_for_you') : z ? tr('app.asleep_until_tomorrow') : frei ? tr('app.open') : tr('app.still_closed'))}">${tuer(t, { offen: f, gast: f ? g : '' })}<span class="nr">${t}</span>${f ? `<img class="sternchen" src="${img('d_stern')}" alt="">` : ''}${z ? `<span class="zzz">${tr('app.zzz')}</span>` : ''}</button>`;
     }
     for (const g of GEHEIM)
       if (g.stock === s) {
@@ -476,7 +479,7 @@ function karte(neu = 0) {
       }
     h += '</section>';
   }
-  h += `<div class="boden">${['busch', 'kuerbis', 'pilz', 'laterne', 'busch'].map((d) => `<img src="${img(`d_${d}`)}" alt="">`).join('')}</div></div></div>`;
+  h += `<div class="boden">${['busch', 'kuerbis', 'pilz', 'laterne', 'busch'].map((d) => `<img src="${img(`d_${d}`)}" alt="" data-spass="${d}">`).join('')}</div></div></div>`;
   B.replaceChildren(mach(h));
   const burg = B.firstElementChild;
   const o = mach(
@@ -498,7 +501,24 @@ function karte(neu = 0) {
   burg.addEventListener('click', (e) => {
     const d = e.target.closest('.tplatz');
     const g = e.target.closest('.geheim');
+    const s = e.target.closest('[data-spass]');
     if (d) klopfAn(+d.dataset.t, d);
+    if (s) {
+      fx(s.dataset.spass === 'laterne' ? 'pling' : 'boing');
+      anim(
+        s,
+        [
+          { transform: 'none' },
+          { transform: 'scale(1.3,.6)', offset: 0.2 },
+          { transform: 'translateY(-90%) rotate(14deg) scale(.9,1.15)', offset: 0.5 },
+          { transform: 'scale(1.2,.75)', offset: 0.8 },
+          { transform: 'none' },
+        ],
+        { duration: 700 },
+      );
+      const [x, y] = mitte(s);
+      sprueh(x, y, 'stern', 6, 90);
+    }
     if (g) {
       const q = GEHEIM.find((q) => q.n === +g.dataset.g);
       if (geheimOffen(q)) {
@@ -565,8 +585,18 @@ async function klopfAn(t, d) {
   }
   fx('klopf');
   wackel(d);
-  if (t === naechste()) ruf('schlaf');
-  else fx('falsch');
+  if (t === naechste()) return ruf('schlaf');
+  // Show which door is next: the castle moves there, and the hand points to it
+  fx('falsch');
+  ruf('zu');
+  const z = $('.tplatz.dran', B);
+  const burg = $('.burg', B);
+  if (!z || !burg) return;
+  await warte(500);
+  const r = z.getBoundingClientRect();
+  burg.scrollBy({ top: r.top - burg.clientHeight / 2 + r.height / 2, behavior: ruhig ? 'auto' : 'smooth' });
+  await warte(ruhig ? 50 : 650);
+  if (z.isConnected) wackel(z);
 }
 /* ---------- Album, choice of the hero ---------- */
 function album() {

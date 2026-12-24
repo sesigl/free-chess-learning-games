@@ -40,7 +40,7 @@ const others = games.filter((other) => other.id !== game.id);
           <p class="start"><a class="button play" href={play} data-game-start={game.id} data-continue={text.home.continue}>{page.play}</a></p>
           <p class="audience">{page.audience}</p>
         </div>
-        <PopUp game={game} lang={lang} />
+        <PopUp game={game} lang={lang} play={play} />
       </div>
     </div>
 
@@ -96,8 +96,8 @@ const others = games.filter((other) => other.id !== game.id);
             {others.map((other) => (
               <li>
                 <a href={hrefOf({ kind: 'game', lang, game: other })} style={`--ground:${other.theme.ground};--on:${other.theme.ink}`}>
-                  {ogImage(other.id, lang) && <img src={ogImage(other.id, lang)} alt="" width="1200" height="630" loading="lazy" />}
-                  <span><strong>{other.text[lang].name}</strong><span>{fill(text.home.ages, { from: other.ages.from })} · {other.text[lang].tagline}</span></span>
+                  {ogImage(other.id, lang) && <img src={ogImage(other.id, lang)} alt={`${other.text[lang].name}: ${other.text[lang].tagline}`} width="1200" height="630" loading="lazy" />}
+                  <span><strong>{fill(text.home.ages, { from: other.ages.from })}</strong><span>{fill(text.game.minutes, { count: other.minutes })}</span></span>
                 </a>
               </li>
             ))}
@@ -322,24 +322,8 @@ const others = games.filter((other) => other.id !== game.id);
     overflow: hidden;
     transition: translate 0.3s var(--out);
   }
-  /* One game alone: the picture and the text stand next to each other. */
-  @media (min-width: 861px) {
-    .others:has(li:only-child) {
-      grid-template-columns: 1fr;
-    }
-    .others:has(li:only-child) a {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: center;
-    }
-    .others:has(li:only-child) a > span {
-      gap: 10px;
-      padding: 30px 44px;
-      font-size: 1.15em;
-    }
-    .others:has(li:only-child) strong {
-      font: var(--heading-weight) clamp(26px, 2.7vw, 40px) / 1.1 var(--heading);
-    }
+  .others:has(li:only-child) {
+    grid-template-columns: minmax(0, 860px);
   }
   .others a:hover {
     translate: 0 -6px;
@@ -349,11 +333,9 @@ const others = games.filter((other) => other.id !== game.id);
     height: auto;
   }
   .others a > span {
-    display: grid;
-    padding: 16px 20px 20px;
-  }
-  .others strong {
-    font-size: 1.3em;
+    display: flex;
+    gap: 6px 22px;
+    padding: 14px 22px 16px;
   }
   /* A phone on its side: the start button stays on the first screen. */
   @media (max-height: 480px) {

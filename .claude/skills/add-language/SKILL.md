@@ -1,5 +1,4 @@
 ---
-
 name: add-language
 description: Adds a new language to the website and to all games, including addresses, texts, voices and preview pictures. Use when somebody asks for a translation of the website or of a game.
 argument-hint: "[language]"

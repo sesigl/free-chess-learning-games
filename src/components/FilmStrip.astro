@@ -276,6 +276,17 @@ const caption = game.theme.onAccent === '#ffffff' ? 'color-mix(in srgb, var(--ac
   .panel p {
     line-height: 1.5;
   }
+  /* The films show a phone. On a wide screen the strip may be wider than the text, so that they stay readable. */
+  @media (min-width: 1081px) {
+    film-strip {
+      width: min(100vw - 72px, 1560px);
+      margin-left: 50%;
+      translate: -50% 0;
+    }
+    .panel > p {
+      padding-right: 12px;
+    }
+  }
   @media (max-width: 1080px) {
     film-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -10,6 +10,14 @@ const PAGES = {
   privacy: '/privacy/',
 };
 
+/** A real tap or click in the middle of a picture. The figures sway, so do not wait until they stand still. */
+async function tapFigure(page, figure) {
+  const box = await figure.locator('img').first().boundingBox();
+  const middle = [box.x + box.width / 2, box.y + box.height / 2];
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await page.touchscreen.tap(...middle);
+  else await page.mouse.click(...middle);
+}
+
 for (const [name, address] of Object.entries(PAGES)) {
   test(`${name}: accessible and not wider than the screen`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -21,14 +29,38 @@ for (const [name, address] of Object.entries(PAGES)) {
   });
 }
 
-test('the knight hops to a game and the card opens', async ({ page }) => {
+test('a tap on the castle: the knight hops there and the card opens', async ({ page }) => {
   await page.goto('/');
   await page.waitForTimeout(2600);
-  await page.locator('.chess-table [data-square=c6]').dispatchEvent('click');
+  // A real tap, not `dispatchEvent`: once an invisible plane lay above the far half of the board and caught all taps.
+  await tapFigure(page, page.locator('.chess-table .world[data-game="knock-knock-castle"] .standee').first());
   const card = page.locator('[data-card="knock-knock-castle"]');
   await expect(card).toBeVisible();
   await expect(page.locator('.hint')).toContainText('c5');
   await card.getByRole('link', { name: 'Play' }).click();
+  await expect(page).toHaveURL(/\/knock-knock-castle\/play\/$/);
+});
+
+test('every figure on the board reacts to a tap in its middle', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(2600);
+  const covered = await page.evaluate(() =>
+    [...document.querySelectorAll('.chess-table .world .standee')]
+      .filter((figure) => {
+        const { left, top, width, height } = figure.querySelector('img').getBoundingClientRect();
+        if (top + height / 2 > innerHeight) return false; // Below the edge of the screen
+        const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+        return !hit?.closest('.world');
+      })
+      .map((figure) => figure.querySelector('img').src),
+  );
+  expect(covered).toEqual([]);
+});
+
+test('a tap on the scene of a game page starts the game', async ({ page }) => {
+  await page.goto('/knock-knock-castle/');
+  await page.waitForTimeout(2600);
+  await tapFigure(page, page.locator('pop-up .standee').first());
   await expect(page).toHaveURL(/\/knock-knock-castle\/play\/$/);
 });
 
@@ -50,15 +82,35 @@ test('somebody opens the castle door after three knocks', async ({ page }) => {
   await expect(page.locator('knock-door .speech')).toContainText('Pip');
 });
 
-test('the sample position knows good and bad moves', async ({ page }) => {
+test('the sample positions answer good and bad moves', async ({ page }) => {
   await page.goto('/');
   const square = (name) => page.locator(`try-move [data-square=${name}]`);
+  const bubble = page.locator('try-move .bubble');
   await square('d1').click();
   await square('d3').click();
-  await expect(page.locator('try-move .bubble')).toContainText('Qd3');
-  await page.locator('try-move [data-again]').click();
+  await expect(bubble).toContainText('Qd3');
+  // After a wrong move, a tap on the board starts the next try.
   await square('d1').click();
   await square('b3').click();
+  await expect(page.locator('try-move')).toHaveClass(/good/);
+  await expect(page.locator('try-move .lights .lit')).toHaveCount(1);
+  await page.locator('try-move [data-next]').click();
+  await expect(page.locator('try-move')).not.toHaveClass(/good/);
+  await expect(square('e1')).toBeFocused();
+});
+
+test('pieces of the sample position can be dragged', async ({ page }, { project }) => {
+  test.skip(project.name === 'phone', 'On a touch screen, a swipe over the board scrolls the page');
+  await page.goto('/');
+  await page.locator('try-move').scrollIntoViewIfNeeded();
+  const middle = async (name) => {
+    const box = await page.locator(`try-move [data-square=${name}]`).boundingBox();
+    return [box.x + box.width / 2, box.y + box.height / 2];
+  };
+  await page.mouse.move(...(await middle('d1')));
+  await page.mouse.down();
+  await page.mouse.move(...(await middle('b3')), { steps: 6 });
+  await page.mouse.up();
   await expect(page.locator('try-move')).toHaveClass(/good/);
 });
 

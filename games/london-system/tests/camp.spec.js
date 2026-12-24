@@ -65,3 +65,34 @@ for (const [lang, address] of Object.entries(ADDRESSES)) {
     await expect(page.locator('.win[data-id=a04]')).toHaveClass(/on/);
   });
 }
+
+test('a player who already sees the move may play it before the question is answered', async ({ page }) => {
+  await openGame(page, `${ADDRESSES.en}#a-a01`);
+  await page.locator('[data-s=c1]').click();
+  await page.locator('[data-s=f4]').click();
+  await expect(page.locator('.won')).toBeVisible();
+  await expect(page.locator('#log')).not.toContainText('Not the bishop');
+});
+
+test('the next quiz question is on the screen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openGame(page, `${ADDRESSES.en}#u-1-3`);
+  await page.locator('.opts button').first().click();
+  await page.locator('#n').click();
+  await expect(page.locator('.opts button').first()).toBeEnabled();
+  await expect(page.locator('.stick h2')).toBeInViewport();
+  await expect(page.locator('.opts button').last()).toBeInViewport();
+});
+
+test('sparring explains a draw by repetition', async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem(
+      'london-spar',
+      JSON.stringify({ id: 'frei', h: 'd4 Nf6 Nf3 Ng8 Ng1 Nf6 Nf3 Ng8', level: 0 }),
+    ),
+  );
+  await openGame(page, `${ADDRESSES.en}#sparring`);
+  await page.locator('[data-s=f3]').click();
+  await page.locator('[data-s=g1]').click();
+  await expect(page.locator('#end')).toContainText('third time', { timeout: 20_000 });
+});

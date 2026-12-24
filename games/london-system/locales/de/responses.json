@@ -735,7 +735,7 @@
       "Du kannst passiv decken. Oder gibt es ein Schach, das selbst etwas angreift?",
       "Die Dame gibt Schach und trifft dabei den Springer b4."
     ],
-    "why": "Da4+! Ein Schach geht vor. Zieht der Springer zurück nach c6, ist er gefesselt, und cxd5 gewinnt Material. Nach …c6 nimmst du ihn einfach auf b4.",
+    "why": "Da4+! Ein Schach geht vor. Zieht der Springer zurück nach c6, ist er gefesselt, und cxd5 gewinnt Material. Nach …c6 nimmst du den Springer mit Dxb4. Pass dann auf: …e5 greift Dame und Läufer an. Nur Dxb7! hält deinen großen Vorteil fest.",
     "good": {},
     "weak": {
       "Na3": "Deckt c2, aber du verpasst das starke Schach auf a4.",

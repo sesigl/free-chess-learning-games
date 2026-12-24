@@ -23,7 +23,7 @@ const text = siteText(lang);
 const page = game.text[lang];
 const own = (page.extra.guides as Record<string, GuideText>)[guide.key];
 const { theme } = game;
-const { GuidePage } = componentsOf(game.id);
+const { Hero, GuideIntro, GuidePage } = componentsOf(game.id);
 const style = `--ground:${theme.ground};--on:${theme.ink};--accent:${theme.accent};--on-accent:${theme.onAccent};--heading:'${game.displayFont}',var(--body);--heading-weight:${game.displayWeight}`;
 const image = ogImage(game.id, lang);
 ---
@@ -31,12 +31,13 @@ const image = ogImage(game.id, lang);
 <Page route={route} title={own.title} description={own.description} image={image} color={theme.ground} data={guideData(route, own.title, own.description, image ?? '')} preloadDisplayFont={false}>
   <article class="guide" style={style}>
     <header>
+      {Hero && <Hero lang={lang} />}
       <div class="wrap">
         <nav aria-label={text.nav.breadcrumb}>
           <a href={hrefOf({ kind: 'home', lang })}>{text.nav.home}</a> <span aria-hidden="true">/</span> <a href={hrefOf({ kind: 'game', lang, game })}>{page.name}</a>
         </nav>
         <h1>{own.title}</h1>
-        <p>{own.intro}</p>
+        {GuideIntro ? <GuideIntro text={own.intro} /> : <p>{own.intro}</p>}
       </div>
     </header>
     {GuidePage && <GuidePage game={game} guide={guide} lang={lang} />}
@@ -48,10 +49,22 @@ const image = ogImage(game.id, lang);
     background: var(--paper);
   }
   header {
+    position: relative;
     margin-top: -72px;
     padding: 90px 0 clamp(40px, 5vw, 64px);
     background: var(--ground);
     color: var(--on);
+  }
+  /* A soft veil keeps the text readable on every picture. */
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--ground) 90%, transparent) 10%, color-mix(in srgb, var(--ground) 45%, transparent));
+  }
+  header .wrap {
+    position: relative;
+    z-index: 1;
   }
   nav {
     margin-bottom: 14px;

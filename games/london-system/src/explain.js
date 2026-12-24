@@ -347,6 +347,19 @@ export function stufe(c, san, l, b, best, e = -999) {
   if (e >= -35 && b[0] < 1 && b[1] < 1 && !rueck(c, san, best)) return 'ungenau';
   return l > 110 || b[0] >= 1 || b[1] >= 1 || ohneRochade(c, m) || rueck(c, san, best) ? 'fehler' : 'ungenau';
 }
+/** Winning chances of White from 0 to 1. The same curve that Lichess uses. */
+export const chance = (cp) => 1 / (1 + Math.exp(-0.00368 * cp));
+/**
+ * The label of a move must fit the game: from +1.2 to +0.8 or from -4.7 to -5.0 almost nothing changes, so that is no mistake,
+ * even when the calculation finds a pawn that is missing for a moment.
+ */
+export function passend(s, vor, nach) {
+  if (vor > 9000 || nach < -9000) return s;
+  const weg = chance(vor) - chance(nach);
+  if (weg < 0.02 && ['ungenau', 'fehler', 'grob'].includes(s)) return 'spiel';
+  if (weg < 0.05 && ['fehler', 'grob'].includes(s)) return 'ungenau';
+  return s;
+}
 // Moves without a loss that still do nothing for the setup: playable at best
 export const lau = (c, san, l) =>
   !(/^[ah]3/.test(san) && plus(c, san)) && LAU.has(keyed(() => minus(c, san, { l }))[1]);
@@ -1068,6 +1081,7 @@ export function punish(fen, r, taken = 0, z = {}) {
   const [v, v1] = z.b || [q.v, q.first?.i === 1 ? q.v1 : q.v];
   const mat = v >= 1 && v < 90 && q.n <= 8 && !(rk?.voll && v < 2) && r.cp > -150 && r.cp >= v * 60 && q.v === v;
   // One pawn less: always say it, even when the calculation wins it back later
+  const wiederda = (q.Q.at(-1)?.[1] ?? v) < 1;
   const bauer =
     !mat &&
     !ende &&
@@ -1075,7 +1089,11 @@ export function punish(fen, r, taken = 0, z = {}) {
     !rk?.voll &&
     r.cp > -150 &&
     r.cp <= 300 &&
-    (v === 1 ? tr('explain.in_the_end_you_are_a_pawn') : v1 === 1 ? tr('explain.for_now_you_are_a_pawn_down') : '');
+    (v === 1 && !wiederda
+      ? tr('explain.in_the_end_you_are_a_pawn')
+      : v1 === 1 || v === 1
+        ? tr('explain.for_now_you_are_a_pawn_down')
+        : '');
   // The example ends where the count was made. mehr: more material is lost after that
   const S = q.Q.filter((x) => x[0] >= q.n && x[0] <= 8);
   const gl = S.filter((x) => x[1] === v);

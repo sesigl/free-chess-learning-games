@@ -6,7 +6,7 @@ import ui from '../locales/en/ui.json';
 
 setMessages('en', { ui });
 // This file reads the names of the pieces while it loads.
-const { besser, punish, stufe } = await import('../src/explain.js');
+const { besser, passend, punish, stufe } = await import('../src/explain.js');
 
 /** cp: evaluation for Black after the move. before: evaluation for White before the move, in pawns. */
 function explain(fen, san, { cp, line, before, best }) {
@@ -19,6 +19,14 @@ function explain(fen, san, { cp, line, before, best }) {
 }
 
 describe('the coach', () => {
+  test('the label of a move fits the change of the game', () => {
+    expect(passend('fehler', 120, 80)).toBe('ungenau'); // Still better: no mistake
+    expect(passend('fehler', -470, -500)).toBe('spiel'); // Lost before, lost after
+    expect(passend('fehler', 0, -110)).toBe('fehler');
+    expect(passend('grob', 300, -200)).toBe('grob');
+    expect(passend('grob', -100, -9999)).toBe('grob'); // Allows mate
+  });
+
   test('does not call a piece lost when taking it allows mate', () => {
     const text = explain('6r1/R1Q3pk/5pNp/3P3P/8/2P5/p4PPK/1bq5 w - - 2 44', 'Nf8+', {
       cp: 0,

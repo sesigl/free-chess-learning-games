@@ -58,7 +58,7 @@
       "title": "Wie sieht ein Trainingstag aus?",
       "paragraphs": [
         "Jeder Tag hat ein Thema, zum Beispiel die Dame auf b6 oder das Läuferopfer auf h7. Du beginnst mit einer kurzen Lektion am Brett. Dann spielst du die Variante aus dem Kopf, löst Stellungen mit dem Coach und schließt mit Taktik oder einer Partie gegen die Maschine ab.",
-        "Eine Übung dauert drei bis zehn Minuten. Du kannst jederzeit aufhören. Das Camp merkt sich, wo du warst."
+        "Eine Übung dauert drei bis zehn Minuten, ein ganzer Tag 45 bis 60. Du kannst jederzeit aufhören und einen Tag auch auf eine Woche verteilen. Das Camp merkt sich, wo du warst."
       ]
     }
   ],
@@ -82,15 +82,16 @@
     {
       "question": "Wird mein Fortschritt gespeichert?",
       "answer": "Ja, im Browser auf deinem Gerät. Wenn du das Gerät wechselst oder die Websitedaten löschst, fängst du von vorne an."
+    },
+    {
+      "question": "Wer prüft das Schach?",
+      "answer": "Die Schach-Engine Stockfish hat jede Bewertung berechnet, und die Häufigkeiten stammen aus echten Lichess-Partien. Texte und Bilder sind mit künstlicher Intelligenz gemacht. Automatische Tests vergleichen die Erklärungen des Coachs mit der Stellung auf dem Brett."
     }
   ],
   "extra": {
     "kicker": "Eröffnungstrainer",
-    "teaserTitle": "Schwarz greift b2 an. Was nun?",
-    "teaserText": "Die Dame auf b6 schaut auf deinen Bauern b2. Das ist die lästigste Antwort auf das London-System. Finde deinen Zug auf dem Brett.",
-    "teaserGood": "Genau, Db3! Du deckst b2 und bietest den Damentausch an. Schlägt Schwarz, nimmst du mit dem a-Bauern zurück, und dein Turm bekommt eine offene Linie.",
-    "teaserOk": "{move} ist spielbar. Es gibt aber einen Zug, der b2 deckt und gleichzeitig der schwarzen Dame eine Frage stellt.",
-    "teaserNo": "{move} lässt b2 ungedeckt. Die Dame nimmt den Bauern. Welche deiner Figuren kann ihn decken?",
+    "teaserOk": "{move} ist spielbar. Aber ein anderer Zug deckt b2 und greift gleichzeitig die schwarze Dame an.",
+    "teaserNo": "{move}? Es gibt etwas Besseres.",
     "teaserAgain": "Noch einmal",
     "boardLabel": "Schachstellung: Weiß am Zug",
     "teaserLink": "Alle 130 Antworten üben",
@@ -105,17 +106,21 @@
       "yourMove": "Dein Zug: {move}",
       "alsoGood": "Andere Züge, die gehen",
       "careful": "Vorsicht mit",
-      "share": "In etwa {share} von 100 London-Partien bekommst du genau diese Stellung.",
+      "weaker": "etwa einen halben Bauern schwächer",
+      "share": "Wenn du die Campzüge spielst, steht in etwa {share} von 100 Partien genau diese Stellung auf dem Brett.",
       "board": "Stellung nach {moves}",
       "train": "Diese Stellungen üben",
       "other": "Mehr zum London-System",
-      "question": "Frage vom Coach",
+      "question": "Der Coach fragt",
       "try": "Diese Stellung spielen",
       "yourTurn": "Du bist dran: Welchen Zug spielst du?",
       "contents": "Stellungen auf dieser Seite",
       "positions": "{count} Stellungen im Überblick",
       "showAll": "Alle Antworten zeigen",
-      "hideAll": "Alle Antworten verstecken"
+      "hideAll": "Alle Antworten verstecken",
+      "hint": "Tipp: {text}",
+      "rare": "selten",
+      "motif": "Genau diese Stellung ist selten. Die Idee kommt aber in etwa {share} von 100 London-Partien vor."
     },
     "guides": {
       "first-moves": {
@@ -152,7 +157,7 @@
         "title": "London-System gegen …c5 und …Db6: So deckst du b2",
         "short": "Gegen …c5 und …Db6",
         "description": "Die lästigste Antwort auf das London-System: …c5 und …Db6 mit Druck auf b2. Lerne, warum Db3 die Antwort ist und was nach dem Damentausch passiert.",
-        "intro": "Mit …c5 greift Schwarz dein Zentrum an und mit …Db6 den Bauern b2. Viele London-Spieler mögen das nicht. Kennst du aber Db3, wird daraus eine angenehme Stellung für dich."
+        "intro": "Mit …c5 greift Schwarz dein Zentrum an, mit …Db6 den Bauern b2. Viele London-Spieler mögen das nicht. Merk dir eine Regel: Steht dein Bauer auf c3, geht die Dame nach b3 und bietet den Tausch an. Ist c3 noch frei, geht der Springer dorthin, und der Bauer b2 ist vergiftet."
       },
       "kings-indian": {
         "title": "London-System gegen Königsindisch, Pirc und Holländisch",
@@ -178,7 +183,27 @@
         "description": "Die Figuren sind entwickelt, und nun? Typische Pläne im London-System mit Diagrammen: Springer e5, f4, Königsangriff und Spiel am Damenflügel.",
         "intro": "Deine Figuren sind entwickelt. Jetzt brauchst du einen Plan. Im London-System beginnt er oft mit dem Springer auf e5, gestützt durch f4. Diese Stellungen zeigen, wann das klappt."
       }
-    }
+    },
+    "teaserReply": "{move}? Schwarz antwortet {reply}.",
+    "teaserNext": "Nächste Stellung",
+    "samples": [
+      {
+        "title": "Schwarz greift b2 an. Was nun?",
+        "text": "Die Dame auf b6 schaut auf deinen Bauern b2. Das ist die lästigste Antwort auf das London-System. Finde deinen Zug auf dem Brett.",
+        "hint": "Welche deiner Figuren kann b2 decken?",
+        "praise": "Genau, Db3! Du deckst b2 und bietest den Damentausch an. Schlägt Schwarz, nimmst du mit dem a-Bauern zurück, und dein Turm bekommt eine offene Linie."
+      },
+      {
+        "title": "Der Springer greift deinen Läufer an. Was nun?",
+        "text": "Der schwarze Springer ist gerade nach h5 gesprungen und greift deinen Läufer auf f4 an. Vier von zehn Spielern ziehen den Läufer weg. Kannst du es besser?",
+        "hint": "Schau noch einmal auf h5. Welche deiner Figuren sieht den Springer?"
+      },
+      {
+        "title": "Schwarz schlägt im Zentrum zu. Was nun?",
+        "text": "Der Bauer auf e5 greift deinen Läufer auf f4 und deinen Bauern auf d4 an. Außerdem will er nach e4. Mit einem Zug gewinnst du eine Figur.",
+        "hint": "Such einen Bauernzug, der zwei Figuren gleichzeitig angreift."
+      }
+    ]
   },
   "shortName": "London-System"
 }

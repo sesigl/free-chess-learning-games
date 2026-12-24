@@ -44,4 +44,5 @@ games/<id>/
 
 - `Scene` appears on the pop-up board. Two games share one board, further boards follow automatically. The order is `order` in `game.json`.
 - `/<slug>/`, `/<slug>/<play>/` and all guides are created in every language, with sitemap, `hreflang` and structured data.
+- `site/GuideIntro.astro` (optional) shows the introduction of a guide, for example spoken by a character of the game.
 - `displayFont`, `displayWeight` and `theme` color the game page and the curtain.

@@ -174,6 +174,7 @@ function show(c, o = {}) {
 const fb = (cls, h) => {
   const e = $('#fb');
   if (e) {
+    delete e.dataset.zug;
     e.className = `fb ${cls}`;
     e.innerHTML = h;
     explainTerms(e);
@@ -199,13 +200,14 @@ function toTop() {
 }
 for (const x of ['pointerdown', 'keydown']) main.addEventListener(x, () => (tat = true), true);
 function sicht(e, bis = e) {
-  if (!tat || !e?.isConnected || !matchMedia('(max-width:820px)').matches) return;
+  if (!tat || !e?.isConnected) return;
   const k = $('.stick>div:first-child');
-  const fest = k && getComputedStyle(k).position === 'sticky';
+  const fest = k && matchMedia('(max-width:820px)').matches && getComputedStyle(k).position === 'sticky';
   // offsetTop, because a message can still be scaled by its animation
   const o = e.offsetParent.getBoundingClientRect().top + e.offsetTop;
   const rand = fest ? Math.max(0, Math.min(k.getBoundingClientRect().bottom, k.offsetHeight)) + 8 : 8;
-  const u = bis.getBoundingClientRect().bottom + 12 - innerHeight;
+  // `bis` can be an empty row without a place on the screen
+  const u = Math.max(e.getBoundingClientRect().bottom, bis.getBoundingClientRect().bottom) + 12 - innerHeight;
   const d = o < rand ? o - rand : u > 0 ? Math.min(u, o - rand) : 0;
   if (Math.abs(d) > 2)
     scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
@@ -525,10 +527,14 @@ function variant(L, ctx, crumb, mode, after, hidden) {
         $('#tip'),
         [
           () => `<p>${esc(setup ?? pq)}</p><p class="cost">${tr('app.this_question_is_free_more_help_counts')}</p>`,
-          () => {
-            cost();
-            return `<p>${setup ? '' : `${esc(pa)}</p><p>`}${esc(C.theme(c, san))}</p>`;
-          },
+          ...(setup
+            ? []
+            : [
+                () => {
+                  cost();
+                  return `<p>${esc(pa)}</p><p>${esc(C.theme(c, san))}</p>`;
+                },
+              ]),
           () => {
             cost();
             wait([], [m.from]);
@@ -654,6 +660,7 @@ function solver(id, on) {
           const nr = ++falsch;
           const h = `<p>${tr('app.it_is_not', de(x), esc(PUZ[id][0]))}</p>`;
           fb('no', h);
+          $('#fb').dataset.zug = x; // The reason follows below as soon as the engine has it
           next();
           const z = await C.pruef(new Chess(f), x, { ms: 400 });
           if (alive(t) && nr === falsch && c.fen() === f && $('#fb')?.dataset.zug === x)
@@ -788,6 +795,7 @@ function quiz(Q, ctx, crumb) {
     show(q.fen ? new Chess(q.fen) : play(q.m));
     p.innerHTML = `<p>${tr('app.question_of', j + 1, Q.q.length)}</p><h2>${esc(q.x)}</h2><div class="opts">${q.o.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div>${FB}<div id="end"></div>`;
     $('#fb').hidden = true;
+    requestAnimationFrame(() => sicht($('h2', p), $('.opts', p)));
     $('.opts').onclick = (e) => {
       const k = e.target.dataset.k;
       if (k == null || $('.opts .y')) return;
@@ -980,7 +988,7 @@ function spar(start, ctx, crumb, lvl, resume) {
   <fieldset class="levels" id="lv"><legend>${tr('app.how_strong_should_black_be')}</legend>${LV.map((l, i) => `<button type="button" data-level="${i}" aria-pressed="${i === level}">${l[0]}</button>`).join('')}</fieldset>${FB}<div class="moves" id="mv"></div>
   <div class="row" id="ac"><button type="button" id="tip">${tr('app.ask_me_something')}</button><button type="button" id="un">${tr('app.take_back')}</button><button type="button" id="rs">${tr('app.resign')}</button></div><div id="end"></div>
   <label for="ss">${tr('app.starting_position')}</label><select id="ss">${(SPAR.includes(Z) ? SPAR : [Z, ...SPAR]).map((s) => `<option value="${s.id}" ${s === Z ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
-  <label class="sw"><input type="checkbox" id="co" ${S.set.coach ? 'checked' : ''}>${tr('app.coach_comments_on_every_move')}</label><div class="row"><button type="button" id="nw">${tr('app.new_game')}</button></div>`;
+  <label class="sw"><input type="checkbox" id="co" ${S.set.coach ? 'checked' : ''}>${tr('app.coach_comments_on_every_move')}</label><p class="crumb">${tr('app.the_bar_below_the_board')}</p><div class="row"><button type="button" id="nw">${tr('app.new_game')}</button></div>`;
 
   const keep = () => {
     try {
@@ -1013,12 +1021,18 @@ function spar(start, ctx, crumb, lvl, resume) {
       $('#ev').textContent = evalTxt(cp);
     }
   };
+  let slip = null; // Evaluation after a bad move by White: did Black punish it?
   const look = () => {
     const f = c.fen();
     const k = t;
+    const after = slip;
+    slip = null;
     evN = Eng.analyse(f, { ms: 700 }).then((r) => ({ ...r, f }));
     evN.then((r) => {
-      if (alive(k) && c.fen() === f) bar(r.cp);
+      if (!alive(k) || c.fen() !== f) return;
+      bar(r.cp);
+      if (after !== null && r.cp - after > 130 && S.set.coach)
+        $('#fb')?.insertAdjacentHTML('beforeend', `<p><strong>${tr('app.black_did_not_see_it')}</strong></p>`);
     });
   };
   const reply = async () => {
@@ -1029,7 +1043,9 @@ function spar(start, ctx, crumb, lvl, resume) {
       );
       if (L.length) {
         await sleep(350);
-        return pick(L).mv[h.length].split('|')[0];
+        // The first game of the camp is about the setup, so Black starts with the most common reply
+        const calm = ctx && ctx.d === 0 && !S.done[doneKey(ctx)] ? L.filter((l) => /^d5/.test(l.mv[1])) : [];
+        return pick(calm.length ? calm : L).mv[h.length].split('|')[0];
       }
     }
     const [, skill, depth, rnd] = LV[level];
@@ -1096,7 +1112,7 @@ function spar(start, ctx, crumb, lvl, resume) {
     const mehr = z.gain && z.text.includes(z.gain) ? '' : z.gain;
     const text = (now) =>
       book
-        ? esc(book.mv[ply].split('|')[1] || '')
+        ? esc(book.mv[ply].split('|')[1] || '') || (z.schlecht ? '' : z.text)
         : bad
           ? `${hint ? `${esc(hint)} ` : ''}${z.text} ${now && z.erst && now !== z.erst && z.text.includes(de(z.erst)) ? `${tr('app.black_played_instead', de(now))} ` : ''}${z.bs ? `${tr('app.was_stronger', de(z.bs), mehr)}` : ''}`
           : (hint ? esc(hint) : z.text) +
@@ -1110,6 +1126,7 @@ function spar(start, ctx, crumb, lvl, resume) {
       );
     if (S.set.coach) {
       paint();
+      sicht($('#fb'), $('#fb')); // A long comment must not run out of a small screen
       if (!c.isGameOver()) bar(z.nach);
     }
     if (c.isGameOver()) return end();
@@ -1117,6 +1134,7 @@ function spar(start, ctx, crumb, lvl, resume) {
     if (!alive(k)) return;
     if (r) c.move(r);
     if (S.set.coach && bad && !c.isGameOver()) paint(r);
+    slip = bad ? z.nach : null;
     busy = false;
     turn();
   };
@@ -1163,23 +1181,33 @@ function spar(start, ctx, crumb, lvl, resume) {
     $('#fb .zur')?.remove();
     const fe = log.some((l) => l.loss);
     undone = undone.filter((u, i) => undone.findIndex((v) => v.f === u.f && v.x === u.x) === i).slice(-4);
-    const w = log
+    // The worst moves first in the choice, then in the order of the game. The others follow behind a button.
+    const weight = (l) => ({ grob: 2e4, fehler: 1e4 })[l.s] ?? 0;
+    const all = log
       .filter((l) => (fe ? l.loss > 0 : summe && l.l >= 40))
-      .sort((a, b) => b.l - a.l)
-      .slice(0, 4)
-      .sort((a, b) => a.ply - b.ply);
-    const show2 = [...w, ...undone];
+      .sort((a, b) => weight(b) + b.l - weight(a) - a.l);
+    const inOrder = (L) => L.sort((a, b) => a.ply - b.ply);
+    const w = inOrder(all.slice(0, 6));
+    const others = inOrder(all.slice(6));
+    const show2 = [...w, ...undone, ...others];
     const buttons = (L, from) =>
       `<div class="row">${L.map((l, i) => `<button type="button" data-w="${from + i}">${num(l.ply, l.x)} (${l.g})</button>`).join('')}</div>`;
+    // Why is it a draw, and was that good or bad for White?
+    const last = log.at(-1)?.cp0 ?? 0;
+    const drawn =
+      c.isGameOver() && !c.isCheckmate()
+        ? `<p>${tr(c.isStalemate() ? 'app.draw_by_stalemate' : c.isThreefoldRepetition() ? 'app.draw_by_repetition' : c.isInsufficientMaterial() ? 'app.draw_by_material' : 'app.draw_by_fifty_moves')} ${last <= -150 ? tr('app.the_draw_saved_you') : last >= 150 ? tr('app.the_draw_cost_you') : ''}</p>`
+        : '';
     if (own >= 10 || c.isGameOver()) mark(ctx);
     $('#end').innerHTML =
-      `<h2>${esc(r)}</h2><p>${tr('app.you_played_moves_of_them_without_a', own, log.filter((l) => !l.loss).length, w.length ? (fe ? '' : `${tr('app.no_single_big_mistake_but_several_small')} `) + tr('app.these_moments_deserve_a_second_look') : own ? tr('app.no_serious_mistake_well_done') : '')}</p>${w.length ? buttons(w, 0) : ''}${undone.length ? `<p>${tr('app.taken_back')}</p>${buttons(undone, w.length)}` : ''}${ctx && own < 10 && !c.isGameOver() ? `<p>${tr('app.for_the_day_plan_you_need_to')}</p>` : ''}` +
+      `<h2>${esc(r)}</h2>${drawn}<p>${tr('app.you_played_moves_of_them_without_a', own, log.filter((l) => !l.loss).length, w.length ? (fe ? '' : `${tr('app.no_single_big_mistake_but_several_small')} `) + tr('app.these_moments_deserve_a_second_look') : own ? tr('app.no_serious_mistake_well_done') : '')}</p>${w.length ? buttons(w, 0) : ''}${others.length ? `<details><summary>${tr('app.show_the_other_moves', others.length)}</summary>${buttons(others, w.length + undone.length)}</details>` : ''}${undone.length ? `<p>${tr('app.taken_back')}</p>${buttons(undone, w.length)}` : ''}${ctx && own < 10 && !c.isGameOver() ? `<p>${tr('app.for_the_day_plan_you_need_to')}</p>` : ''}` +
       endRow(ctx, `<button type="button" id="cp">${tr('app.copy_pgn')}</button>`);
     $('#end').onclick = async (e) => {
       const l = show2[e.target.dataset.w];
       if (l) {
         show(new Chess(l.f), { arrows: uciArrow(l.best), turn: `${tr('app.position_before')} ${num(l.ply, l.x)}` });
         bar(l.cp0);
+        if (log.includes(l)) setMoves(c.history(), l.ply);
         fb(
           '',
           `<p>${tr('app.played', num(l.ply, l.x), l.pn)}</p><p>${tr('app.before_after', evalTxt(l.cp0), evalTxt(l.cp1))}</p><p>${tr('app.the_arrow_shows_the_stronger_move', de(l.bs), l.gain)}</p>`,
@@ -1395,7 +1423,7 @@ function sheet() {
     [tr('app.g6_with_d6'), tr('app.h3_be2_and_c4'), 'v8'],
     [tr('app.g6_with_d5'), tr('app.h3_be2_and_c3'), 'v9'],
     [tr('app.b6_and_bb7'), tr('app.h3_bd3_qe2_and_prepare_e4'), 'v12'],
-    ['1…f5', tr('app.bd3_castle_and_c4'), 'v13'],
+    ['1…f5', tr('app.against_e6_bd3_against_g6_h4'), 'v13'],
     ['1…e5', tr('app.dxe5_and_later_6_nc3'), 'v14'],
   ];
   main.innerHTML = `<div class="wrap"><h1>${tr('app.cheat_sheet')}</h1><p>${tr('app.everything_important_on_one_page_tap_a')}</p><table class="stack"><thead><tr><th>${tr('app.black_plays')}</th><th>${tr('app.you_play')}</th><th>${tr('app.practice')}</th></tr></thead><tbody>${R.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="#v-${r[2]}">${esc(line(r[2]).name)}</a></td></tr>`).join('')}</tbody></table>

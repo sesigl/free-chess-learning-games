@@ -1,11 +1,8 @@
 ---
-
 paths:
-
-- "src/**"
-- "public/**"
-- "site.config.js"
-
+  - "src/**"
+  - "public/**"
+  - "site.config.js"
 ---
 
 # Work on the website

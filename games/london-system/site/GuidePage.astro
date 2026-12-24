@@ -21,7 +21,7 @@ interface ResponseText {
 }
 interface Props {
   game: Game;
-  guide: Guide & { group?: number };
+  guide: Guide & { group?: number; first?: string[] };
   lang: Lang;
 }
 
@@ -42,8 +42,16 @@ const written = (moves: string) =>
 /** "Playable." alone says nothing below the heading "Other moves that work". Such moves form one short list. */
 const PLAIN = /^(Playable|Also good|Just as good|Good|Spielbar|Auch gut|Genauso gut|Gut)\.\s*/;
 
+/** The questions come from the camp, where the reader can tap a square. */
+const TAP = /\s*(Click|Tap|Klick|Tippe)\b[^.!?]*[.!]/g;
+const place = (id: string) => (guide.first?.indexOf(id) ?? -1) + 1 || 99;
+
+/** What a move costs in pawns, by move without check signs. */
+const losses = (entry: (typeof responses)[number]) => entry.l as Record<string, number | undefined>;
+
 const entries = responses
   .filter((entry) => entry.g === guide.group)
+  .sort((a, b) => place(a.id) - place(b.id))
   .map((entry) => {
     const text = texts[entry.id];
     const ply = entry.m.split(' ').length;
@@ -56,12 +64,14 @@ const entries = responses
       move: `${ply / 2 + 1}.${localMove(entry.r, lang)}`,
       often: entry.s,
       share: entry.s >= 0.1 ? number.format(entry.s) : null,
+      motif: entry.s < 0.1 && entry.f >= 1 ? number.format(Math.round(entry.f)) : null,
+      ask: text.question.replace(TAP, ''),
       good: Object.entries(text.good ?? {})
-        .map(([move, why]) => [move, why.replace(PLAIN, '')])
-        .filter(([, why]) => why),
+        .map(([move, why]) => [move, why.replace(PLAIN, ''), (losses(entry)[move] ?? 0) <= -0.45])
+        .filter(([, why]) => why) as [string, string, boolean][],
       short: Object.entries(text.good ?? {})
         .filter(([, why]) => !why.replace(PLAIN, ''))
-        .map(([move]) => localMove(move, lang)),
+        .map(([move]) => localMove(move, lang) + ((losses(entry)[move] ?? 0) <= -0.45 ? ` (${words.weaker})` : '')),
       weak: Object.entries(text.weak ?? {}),
     };
   });
@@ -76,7 +86,7 @@ const most = Math.max(...entries.map((entry) => entry.often));
         <li>
           <a href={`#${entry.id}`}>
             <span>{entry.title}</span>
-            {entry.share && <small style={`--share:${entry.often / most}`}>{entry.share} %</small>}
+            {entry.share ? <small style={`--share:${entry.often / most}`}>{entry.share} %</small> : <small class="rare">{words.rare}</small>}
           </a>
         </li>
       ))
@@ -95,21 +105,22 @@ const most = Math.max(...entries.map((entry) => entry.often));
           <p class="line">{entry.line}</p>
           <p>{entry.idea}</p>
           <details>
-            <summary>{words.question}: {entry.question}</summary>
-            <p>{entry.explain}</p>
+            <summary>{words.question}: {entry.ask}</summary>
+            <p>{fill(words.hint, { text: entry.explain })}</p>
           </details>
           <details class="answer">
             <summary><span class="ask">{words.yourTurn}</span><span class="move">{fill(words.yourMove, { move: entry.move })}</span></summary>
             <p>{entry.why}</p>
             {entry.good.length + entry.short.length > 0 && <h3>{words.alsoGood}</h3>}
             {entry.short.length > 0 && <p class="short">{entry.short.join(', ')}</p>}
-            {entry.good.length > 0 && <dl>{entry.good.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
+            {entry.good.length > 0 && <dl>{entry.good.map(([move, why, weaker]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}{weaker && ` (${words.weaker})`}</dd></div>)}</dl>}
             {entry.weak.length > 0 && <h3>{words.careful}</h3>}
             {entry.weak.length > 0 && <dl class="weak">{entry.weak.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
           </details>
           <p class="foot">
             <a class="button" href={`${play}#a-${entry.id}`}>{words.try}</a>
             {entry.share && <span>{fill(words.share, { share: entry.share })}</span>}
+            {entry.motif && <span>{fill(words.motif, { share: entry.motif })}</span>}
           </p>
         </div>
       </section>

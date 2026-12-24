@@ -31,6 +31,32 @@ for (const [lang, address] of Object.entries(ADDRESSES)) {
   }
 }
 
+test('with all doors open, no door looks closed', async ({ page }) => {
+  await page.addInitScript(() => {
+    const set = { t: 1, stimme: true, ton: false, musik: false, figuren: 'helden', modus: 'frei', name: '', wach: 0 };
+    const stand = { t: 0, k: 0, ts: 0 };
+    localStorage.setItem(
+      'burg-klopfklopf',
+      JSON.stringify({ v: 1, held: 'blitz', set, tage: {}, maus: {}, stand, rekord: 0, intro: 1, neu: 0 }),
+    );
+  });
+  await openGame(page, ADDRESSES.en);
+  await page.locator('#los').click();
+  await expect(page.locator('.tplatz')).toHaveCount(30);
+  await expect(page.locator('.tplatz.zu')).toHaveCount(0);
+  await expect(page.locator('.tplatz[data-t="30"]')).toHaveAttribute('aria-label', /open/);
+});
+
+test('after a mistake, the bubble tells the reason', async ({ page }) => {
+  await openGame(page, `${ADDRESSES.en}#t3-3`);
+  const board = page.locator('.brett');
+  await expect(board).toBeVisible();
+  await page.waitForTimeout(900);
+  const { x, y, width } = await board.boundingBox();
+  await page.mouse.click(x + width / 10, y + width / 10);
+  await expect(page.locator('.blase.grund')).toContainText(/slanty/);
+});
+
 /** The first page of every kind of story page and puzzle. */
 const kinds = new Map();
 for (const [door, { seiten }] of story.doors.entries())

@@ -17,6 +17,7 @@ import {
   loose,
   NOM,
   opfer,
+  passend,
   punish,
   rueck,
   see,
@@ -104,6 +105,9 @@ export default function coach(A) {
     const free = (o) => !seen.has(o.id);
     const byF = (a, b) => b.f - a.f || b.s - a.s;
     if (lastBad) {
+      // Whoever gives away a piece needs that rule first, whatever the position is about
+      const lost = lastBad.lost && !seen.has('w:ungedeckt') && !S().done['w:ungedeckt'];
+      if (lost) return { o: kon('ungedeckt'), why: tr('coach.you_gave_something_away', K.ungedeckt.n) };
       const k = lastBad.k.find((k) => ks(k)?.p < 0.5) || lastBad.k[0];
       if (!seen.has(`w:${k}`) && !S().done[`w:${k}`])
         return { o: kon(k), why: `${tr('coach.that_came_down_to_the_rule_let', K[k].n)}` };
@@ -341,7 +345,24 @@ export default function coach(A) {
       phase = 'q';
       const q = o.qq;
       let k = 0;
+      let refused = null; // The coach has just refused a tap on an own piece
+      let later = 0;
       say('q', `<p>${esc(q.x)}</p>`);
+      // Whoever already plays the move does not have to answer the question
+      const playNow = (x, m) => {
+        clearTimeout(later);
+        if (phase !== 'q') return;
+        if (q.s?.includes(m.to) && !good(x)) return pick(m.to);
+        if (refused) {
+          refused.remove();
+          qerr--;
+        }
+        $('#op').innerHTML = '';
+        move(true);
+        tryMove(x);
+      };
+      const canMove = o.rec ? { move: playNow } : {};
+      let pick = () => {};
       const right = () => {
         $('#op').innerHTML = '';
         say(
@@ -354,7 +375,7 @@ export default function coach(A) {
       const skip = o.rec ? `<button type="button" id="sk">${tr('coach.move_right_away')}</button>` : '';
       if (q.a) {
         const ord = q.a.map((_x, i) => i).sort((a, b) => hash(o.id + a) - hash(o.id + b));
-        show(c, { turn: tr('coach.answer_the_question') });
+        show(c, { ...canMove, turn: tr('coach.answer_the_question') });
         $('#op').innerHTML = ord.map((i) => `<button type="button" data-k="${i}">${esc(q.a[i])}</button>`).join('');
         const drop = (b) => {
           b.classList.add('n');
@@ -400,28 +421,38 @@ export default function coach(A) {
             ? tr('coach.square_piece', tr('coach.times', attackers), tr('coach.times', guards))
             : tr('coach.square_empty', tr('coach.times', white), tr('coach.times', black));
         };
+        const refuse = (s) => {
+          if (phase !== 'q') return;
+          qerr++;
+          tried.push(s);
+          if (qerr > 2) {
+            show(c, { good: q.s, turn: '' });
+            return right();
+          }
+          const f = c.get(s);
+          refused = say(
+            'no',
+            `<p>${tr('coach.not', f ? `${tr('coach.on', DER[f.type], s)}` : s, count(s, f), qerr > 1 ? tr('coach.one_more_try') : tr('app.try_again'))}</p>`,
+          );
+        };
+        pick = (s, startsMove) => {
+          clearTimeout(later);
+          if (phase !== 'q') return;
+          refused = null;
+          if (q.s.includes(s)) {
+            show(c, { good: q.s, turn: '' });
+            return right();
+          }
+          // An own piece: perhaps the move follows. The coach waits a moment before he answers.
+          if (startsMove) later = setTimeout(() => alive(t) && refuse(s), 1300);
+          else refuse(s);
+        };
         const paint = (m) =>
           show(c, {
+            ...canMove,
             turn: tr('coach.click_the_square_on_the_board'),
             marks: m,
-            pick: (s) => {
-              if (phase !== 'q') return;
-              if (q.s.includes(s)) {
-                show(c, { good: q.s, turn: '' });
-                return right();
-              }
-              qerr++;
-              tried.push(s);
-              if (qerr > 2) {
-                show(c, { good: q.s, turn: '' });
-                return right();
-              }
-              const f = c.get(s);
-              say(
-                'no',
-                `<p>${tr('coach.not', f ? `${tr('coach.on', DER[f.type], s)}` : s, count(s, f), qerr > 1 ? tr('coach.one_more_try') : tr('app.try_again'))}</p>`,
-              );
-            },
+            pick: (s, own) => pick(s, own),
           });
         paint();
         helpBtn(
@@ -493,12 +524,13 @@ export default function coach(A) {
     ];
     const wait = (x = {}) => show(c, { ...x, move: tryMove });
     let view = {};
-    const move = () => {
+    const move = (silent = false) => {
       phase = 'm';
-      say(
-        'q',
-        `<p>${o.qq.x && o.kind === 'kon' ? esc(o.qq.x) : (old ? lastTxt : '') + (old ? tr('coach.what_do_you_play') : tr('coach.and_now_which_move_do_you_play'))}</p>`,
-      );
+      if (!silent)
+        say(
+          'q',
+          `<p>${o.qq.x && o.kind === 'kon' ? esc(o.qq.x) : (old ? lastTxt : '') + (old ? tr('coach.what_do_you_play') : tr('coach.and_now_which_move_do_you_play'))}</p>`,
+        );
       wait();
       const b = () =>
         helpBtn(
@@ -572,6 +604,7 @@ export default function coach(A) {
         const v = o.l[k] ?? -1;
         const soft = v - (o.l[plain(o.r || '')] ?? 0) > -0.2 && v > -0.45;
         if (!soft) err++; // almost as good: explain it, but do not count it as a mistake
+        if (v <= -2) o.lost = true;
         const d = say(
           soft ? '' : 'no',
           `<p><strong>${de(x)}</strong>${soft ? ` ${tr('coach.works_too')}` : v > -0.45 ? (` ${tr('coach.works_but_is_inaccurate')}`) : ''}. ${esc(o.no[k])} ${soft ? tr('coach.find_the_move_that_fits_our_setup') : tr('app.try_again')}</p>`,
@@ -602,8 +635,15 @@ export default function coach(A) {
       if (u === 'opfer')
         return showBtn(say('', `<p>${tr('coach.something_else_fits_our_setup_better_keep', de(x), h)}</p>`), x);
       if (u === 'spielbar')
-        return showBtn(say('', `<p>${tr('coach.is_playable_but_something_else_fits_the', de(x), h)}</p>`), x);
+        return showBtn(
+          say(
+            '',
+            `<p>${tr(l >= 45 ? 'coach.is_playable_but_gives_away_a_part' : 'coach.is_playable_but_something_else_fits_the', de(x), h)}</p>`,
+          ),
+          x,
+        );
       err++;
+      if (l >= 200) o.lost = true;
       showBtn(say('no', `<p>${tr('coach.is_not_good_here_try_again', de(x), h)}</p>`), x);
     }
     let played = null;
@@ -781,7 +821,7 @@ export default function coach(A) {
     a = await (a || Eng.analyse(f, { ms }));
     let b = g.isGameOver() ? null : await Eng.analyse(g.fen(), { ms });
     const nach = b ? -b.cp : g.isCheckmate() ? 9999 : 0;
-    const z = (s, l, t, o = {}) => ({
+    const benannt = (s, l, t, o) => ({
       s,
       l,
       text: Array.isArray(t) ? t[0] : t,
@@ -793,6 +833,7 @@ export default function coach(A) {
       nach,
       ...o,
     });
+    const z = (label, l, t, o = {}) => benannt(o.fest || o.matt ? label : passend(label, a.cp, a.cp - l), l, t, o);
     if (O && (k === plain(O.r) || O.l[k] != null)) {
       const o = norm(O);
       const l = -100 * (O.l[k] ?? 0);
@@ -820,10 +861,21 @@ export default function coach(A) {
     const bs = uciSan(f, a.best);
     const R = { bs, best: a.best, gain: '', erst: '' };
     let l = b ? Math.max(0, a.cp + b.cp) : g.isCheckmate() ? 0 : Math.max(0, a.cp);
+    if (nach < -9000 && a.cp < -9000) return z('spiel', 0, tr('coach.nothing_helps_here'), { ...R, matt: true });
     if (x === bs || g.isCheckmate()) return z('best', 0, vorteil(c, x), R);
-    if (a.cp > 9000 && nach > 9000) return z('gut', 0, tr('coach.this_gives_mate_too'), R);
+    if (a.cp > 9000 && nach > 9000)
+      return bs.endsWith('#')
+        ? z('ungenau', 1, tr('coach.you_still_win_but_this_was_mate', de(bs)), { ...R, matt: true })
+        : z('gut', 0, tr('coach.this_gives_mate_too'), R);
+    // In a lost position the numbers jump. Compare both moves again under the same conditions, with more time.
+    if (b && l > 20 && a.cp <= -300 && nach > -9000 && Eng.kind === 'sf') {
+      const only = (nur) => Eng.analyse(f, { ms: 900, nur });
+      const best = await only(a.best);
+      const own = await only(mv.from + mv.to + (mv.promotion || ''));
+      l = Math.max(0, best.cp - own.cp);
+    }
     // Calculate close cases a second time and use the average
-    if (b && l > 20 && l < 130 && Eng.kind === 'sf') {
+    else if (b && l > 20 && l < 130 && Eng.kind === 'sf') {
       const n = await Eng.analyse(f, { ms, nur: mv.from + mv.to + (mv.promotion || '') });
       if (Math.abs(n.cp) < 9000) l = (l + Math.max(0, a.cp - n.cp)) / 2;
     }
@@ -902,14 +954,17 @@ export default function coach(A) {
   };
   // Short texts get the provable purpose of the move in addition
   const okTxt = (o, x) => {
+    const loss = o.l[plain(x)] ?? -0.2;
     const a =
       o.ok[plain(x)] ||
-      ((o.l[plain(x)] ?? -0.2) >= -0.12
+      (loss >= -0.12
         ? tr('coach.just_as_good_according_to_the_engine')
         : tr('coach.almost_as_good_according_to_the_engine'));
-    return !o.ok[plain(x)] || o.tag?.[plain(x)]?.includes('s')
-      ? `${esc(a.endsWith('.') ? a : `${a}.`)} ${grund(o.pos(), x, '', -100 * (o.l[plain(x)] ?? 0))}`
-      : esc(a);
+    const text =
+      !o.ok[plain(x)] || o.tag?.[plain(x)]?.includes('s')
+        ? `${esc(a.endsWith('.') ? a : `${a}.`)} ${grund(o.pos(), x, '', -100 * loss)}`
+        : esc(a);
+    return loss <= -0.45 ? `${text} ${tr('coach.it_costs_about_half_a_pawn')}` : text;
   };
   // Moves that "Show me what happens" plays: those that fit the text, otherwise the first three of the calculation
   const folge = (o, x) => {
@@ -1024,7 +1079,9 @@ export default function coach(A) {
         .map(([k, a]) => [k, a.reduce((x, y) => x + y) / a.length])
         .sort((a, b) => a[1] - b[1]);
       const lo = L.filter((x) => x[1] < 0.7).slice(0, 3);
-      const hi = L.filter((x) => x[1] >= 0.9).slice(-3);
+      // Praise only the rule that a solved position is about, not every rule that touches it
+      const main = new Set(res.filter((r) => r[1] === 1).map(([o]) => (o.kind === 'kon' ? o.id : o.rk || o.k[0])));
+      const hi = L.filter((x) => x[1] >= 0.9 && main.has(x[0])).slice(-3);
       if (ctx) mark(ctx);
       p.innerHTML =
         `<h2>${tr('app.of_solved_on_the_first_try', f, res.length)}</h2>${hi.length ? `<p>${tr('coach.you_had_these', hi.map((x) => esc(K[x[0]].n)).join(', '))}</p>` : ''}${lo.length ? `<p>${tr('coach.we_keep_working_on', lo.map((x) => `<a href="#w-${x[0]}">${esc(K[x[0]].n)}</a>`).join(', '))}</p>` : ''}<ul>${res.map(([o, _s, w]) => `<li><a href="#${o.kind === 'sit' ? 'a' : 'w'}-${o.id}">${esc(o.t)}</a>: ${w}</li>`).join('')}</ul>` +

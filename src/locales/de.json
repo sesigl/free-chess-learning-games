@@ -18,7 +18,7 @@
     "ages": "Ab {from} Jahren",
     "nextTitle": "Dieses Feld ist noch eine Baustelle",
     "nextText": "Hier entsteht das nächste Schachspiel. Hast du eine Idee dafür?",
-    "nextLink": "Spiel vorschlagen",
+    "nextLink": "Spiel vorschlagen auf GitHub",
     "offTitle": "Was wir vom Brett genommen haben",
     "offItems": [
       {
@@ -50,7 +50,7 @@
     "language": "Sprache",
     "breadcrumb": "Du bist hier",
     "footer": "Fußzeile",
-    "brand": "Freie Schachspiele"
+    "brand": "Kostenlose Schachspiele"
   },
   "language": {
     "suggest": "Diese Seite gibt es auch auf Deutsch.",
@@ -70,7 +70,7 @@
     "film": "Film: {title}"
   },
   "footer": {
-    "about": "Kostenlose Schachspiele, mit Sorgfalt gemacht. Sie laufen im Browser auf Handy, Tablet und Computer.",
+    "about": "Kostenlose Schachspiele für den Browser auf Handy, Tablet und Computer. Texte, Bilder und Stimmen sind mit künstlicher Intelligenz gemacht. Programme prüfen das Schach.",
     "games": "Spiele",
     "site": "Website",
     "source": "Quellcode",

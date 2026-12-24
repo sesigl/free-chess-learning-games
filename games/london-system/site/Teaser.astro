@@ -1,5 +1,5 @@
 ---
-/** Start page sample: one real position from the camp. All answers are computed at build time. */
+/** Start page sample: three real positions from the camp. All answers are computed at build time. */
 import { Image } from 'astro:assets';
 import { Chess } from 'chess.js';
 import Backdrop from '../../../src/components/Backdrop.astro';
@@ -8,6 +8,9 @@ import { localMove } from '../../../src/kit/notation.js';
 import type { Game } from '../../../src/site/games.ts';
 import { hrefOf, type Lang } from '../../../src/site/routes.ts';
 import { fill } from '../../../src/site/text.ts';
+import textsDe from '../locales/de/responses.json';
+import textsEn from '../locales/en/responses.json';
+import responses from '../src/data/responses.json';
 import coach from './art/coach.webp';
 import duskTall from './art/dusk-tall.webp';
 import duskWide from './art/dusk-wide.webp';
@@ -18,58 +21,102 @@ interface Props {
   lang: Lang;
 }
 
-const LINE = 'd4 d5 Bf4 e6 e3 c5 c3 Nc6 Nf3 Qb6'.split(' ');
-const BEST = 'Qb3';
+/** Positions from the camp, by their id in `src/data/responses.json`, and the threat that the red arrow shows. */
+const SAMPLES = [
+  { id: 'f10', threat: ['b6', 'b2'] },
+  { id: 'i01', threat: ['h5', 'f4'] },
+  { id: 'j04', threat: ['e5', 'e4'] },
+];
+/** Up to this loss (in pawns) a move is playable. */
+const PLAYABLE = 0.6;
+
+interface Answer {
+  kind: 'good' | 'ok' | 'no';
+  say: string;
+  /** Start and target square of Black's best reply. */
+  reply?: [string, string];
+}
+interface Sample {
+  title: string;
+  text: string;
+  hint: string;
+  /** Without it, the coach uses the explanation from the camp. */
+  praise?: string;
+}
 
 const { game, lang } = Astro.props;
-const text = game.text[lang].extra as Record<string, string>;
-const chess = new Chess();
-for (const move of LINE) chess.move(move);
-const setup = chess
-  .board()
-  .flat()
-  .filter((piece) => piece !== null);
-const last = chess.history({ verbose: true }).at(-1)!;
-
-/** For each start square: the squares that the piece can reach, and what the coach says about it. */
-const answers: Record<string, Record<string, { kind: 'good' | 'ok' | 'no'; say: string }>> = {};
-for (const move of chess.moves({ verbose: true })) {
-  const after = new Chess(move.after);
-  const capture = after
-    .moves({ verbose: true })
-    .find((reply) => reply.piece === 'q' && reply.to === 'b2' && reply.captured);
-  const canTakeBack = capture && new Chess(capture.after).moves({ verbose: true }).some((reply) => reply.to === 'b2');
-  const kind = move.san === BEST ? 'good' : capture && !canTakeBack ? 'no' : 'ok';
-  const template = { good: text.teaserGood, ok: text.teaserOk, no: text.teaserNo }[kind];
-  answers[move.from] ??= {};
-  answers[move.from][move.to] = { kind, say: fill(template, { move: localMove(move.san, lang) }) };
-}
+const extra = game.text[lang].extra as Record<string, string> & { samples: Sample[] };
+const why = ({ en: textsEn, de: textsDe } as unknown as Record<Lang, Record<string, { why: string }>>)[lang];
 const column = (square: string) => 'abcdefgh'.indexOf(square[0]);
 const row = (square: string) => 8 - Number(square[1]);
+
+/** The arrow as a path in a field of 8 × 8 squares. */
+function arrow([from, to]: string[]) {
+  const [x0, y0, x1, y1] = [column(from) + 0.5, row(from) + 0.5, column(to) + 0.5, row(to) + 0.5];
+  const length = Math.hypot(x1 - x0, y1 - y0);
+  const [dx, dy] = [(x1 - x0) / length, (y1 - y0) / length];
+  const at = (along: number, side: number) =>
+    `${(x1 - dx * along - dy * side).toFixed(3)} ${(y1 - dy * along + dx * side).toFixed(3)}`;
+  return { line: `M${x0} ${y0}L${at(0.42, 0)}`, tip: `M${at(0.58, 0.3)}L${at(0.58, -0.3)}L${at(0.1, 0)}z` };
+}
+
+const samples = SAMPLES.map(({ id, threat }, index) => {
+  const entry = responses.find((response) => response.id === id)!;
+  const values = entry.l as unknown as Record<string, number>;
+  const lines = entry.c as unknown as Record<string, string>;
+  const { title, text, hint, praise } = extra.samples[index];
+  const chess = new Chess();
+  for (const move of entry.m.split(' ')) chess.move(move);
+  const last = chess.history({ verbose: true }).at(-1)!;
+  /** For each start square: the squares that the piece can reach, and what the coach says about it. */
+  const answers: Record<string, Record<string, Answer>> = {};
+  for (const move of chess.moves({ verbose: true })) {
+    const name = move.san.replace(/[+#]$/, '');
+    const kind = name === entry.r ? 'good' : values[entry.r] - (values[name] ?? -9) < PLAYABLE ? 'ok' : 'no';
+    const reply = kind === 'no' && lines[name] ? new Chess(move.after).move(lines[name].split(' ')[0]) : undefined;
+    const said = localMove(move.san, lang);
+    const say = {
+      good: praise ?? why[id].why,
+      ok: fill(extra.teaserOk, { move: said }),
+      no: `${reply ? fill(extra.teaserReply, { move: said, reply: localMove(reply.san, lang) }) : fill(extra.teaserNo, { move: said })} ${hint}`,
+    }[kind];
+    answers[move.from] ??= {};
+    answers[move.from][move.to] = { kind, say, reply: reply && [reply.from, reply.to] };
+  }
+  const pieces = chess
+    .board()
+    .flat()
+    .filter((piece) => piece !== null)
+    .map(({ square, type, color }) => [square, `${color}${type.toUpperCase()}`]);
+  return { title, text, pieces, last: [last.from, last.to] as string[], arrow: arrow(threat), answers };
+});
+const [first] = samples;
 const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((file) => `${file}${rank}`));
 ---
 
 <section class="attack battlement" aria-labelledby="attack-title">
   <Backdrop wide={duskWide} tall={duskTall} />
-  <try-move class="inner" data-answers={JSON.stringify(answers)} data-text={text.teaserText}>
+  <try-move class="inner" data-samples={JSON.stringify(samples)} data-pieces={pieces}>
     <div class="talk">
-      <h2 id="attack-title">{text.teaserTitle}</h2>
+      <p class="lights" aria-hidden="true">{samples.map(() => <i />)}</p>
+      <h2 id="attack-title">{first.title}</h2>
       <div class="coach">
         <Image src={coach} alt="" width={300} loading="lazy" />
         <div class="bubble">
-          <p role="status">{text.teaserText}</p>
-          <button type="button" class="button quiet" data-again hidden>{text.teaserAgain}</button>
+          <p role="status">{first.text}</p>
+          <button type="button" class="button quiet" data-again hidden>{extra.teaserAgain}</button>
+          <button type="button" class="button" data-next hidden>{extra.teaserNext}</button>
         </div>
       </div>
-      <a class="button play" href={hrefOf({ kind: 'play', lang, game })}>{text.teaserLink}</a>
+      <a class="button play" href={hrefOf({ kind: 'play', lang, game })}>{extra.teaserLink}</a>
     </div>
-    <div class="board" role="group" aria-label={text.boardLabel}>
+    <div class="board" role="group" aria-label={extra.boardLabel}>
       {
         squares.map((square) => (
           <button
             type="button"
             data-square={square}
-            class:list={{ dark: (column(square) + row(square)) % 2 === 1, last: square === last.from || square === last.to }}
+            class:list={{ dark: (column(square) + row(square)) % 2 === 1, last: first.last.includes(square) }}
             aria-label={square}
           >
             {square[0] === 'a' && <span class="rank">{square[1]}</span>}
@@ -78,15 +125,15 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
         ))
       }
       {
-        setup.map(({ square, type, color }) => (
-          <svg class="piece" data-at={square} data-home={square} viewBox="0 0 45 45" aria-hidden="true" style={`--x:${column(square)};--y:${row(square)}`}>
-            <use href={`${pieces}#p${color}${type.toUpperCase()}`} />
+        first.pieces.map(([square, piece]) => (
+          <svg class="piece" data-at={square} viewBox="0 0 45 45" aria-hidden="true" style={`--x:${column(square)};--y:${row(square)}`}>
+            <use href={`${pieces}#p${piece}`} />
           </svg>
         ))
       }
       <svg class="arrow" viewBox="0 0 8 8" aria-hidden="true">
-        <path d="M1.500 2.500V6.050" />
-        <path class="tip" d="M1.200 5.900h.6L1.500 6.400z" />
+        <path class="line" d={first.arrow.line} />
+        <path class="tip" d={first.arrow.tip} />
       </svg>
     </div>
   </try-move>
@@ -96,30 +143,109 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
   interface Answer {
     kind: 'good' | 'ok' | 'no';
     say: string;
+    reply?: [string, string];
+  }
+  interface Sample {
+    title: string;
+    text: string;
+    pieces: [string, string][];
+    last: string[];
+    arrow: { line: string; tip: string };
+    answers: Record<string, Record<string, Answer>>;
   }
 
+  const SVG = 'http://www.w3.org/2000/svg';
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
   class TryMove extends HTMLElement {
-    answers: Record<string, Record<string, Answer>> = JSON.parse(this.dataset.answers!);
+    samples: Sample[] = JSON.parse(this.dataset.samples!);
+    index = 0;
     from = '';
-    done = false;
+    state: 'open' | 'busy' | 'missed' | 'solved' = 'open';
+    drag?: { from: string; x: number; y: number; piece: SVGElement; moving: boolean };
+    skipClick = false;
+    board!: HTMLElement;
 
     connectedCallback() {
+      this.board = this.querySelector<HTMLElement>('.board')!;
       this.addEventListener('click', (event) => {
         const target = event.target as HTMLElement;
-        if (target.closest('[data-again]')) return this.reset();
+        if (target.closest('[data-again]')) return this.show(this.index);
+        if (target.closest('[data-next]')) return this.show(this.index + 1);
+        if (this.skipClick) {
+          this.skipClick = false;
+          return;
+        }
         const square = target.closest<HTMLElement>('[data-square]')?.dataset.square;
-        if (square && !this.done) this.pick(square);
+        if (square) this.pick(square);
       });
+      // Pieces can also be dragged with the mouse. On touch screens a swipe over the board scrolls the page.
+      this.board.addEventListener('pointerdown', (event) => event.pointerType !== 'touch' && event.button === 0 && this.lift(event));
+      addEventListener('pointermove', (event) => this.pull(event));
+      addEventListener('pointerup', (event) => this.drop(event));
+      addEventListener('pointercancel', () => this.drop());
     }
 
+    get sample() {
+      return this.samples[this.index];
+    }
     piece = (square: string) => this.querySelector<SVGElement>(`.piece[data-at="${square}"]`);
     button = (square: string) => this.querySelector<HTMLElement>(`[data-square="${square}"]`)!;
+    place(piece: SVGElement, square: string) {
+      piece.dataset.at = square;
+      piece.style.setProperty('--x', String('abcdefgh'.indexOf(square[0])));
+      piece.style.setProperty('--y', String(8 - Number(square[1])));
+    }
+    clear() {
+      this.querySelectorAll('.target, .chosen').forEach((button) => button.classList.remove('target', 'chosen'));
+    }
+
+    lift(event: PointerEvent) {
+      this.skipClick = false;
+      const from = (event.target as HTMLElement).closest<HTMLElement>('[data-square]')?.dataset.square;
+      const piece = from && this.piece(from);
+      if (!piece || !this.sample.answers[from] || this.state === 'busy' || this.state === 'solved') return;
+      this.drag = { from, piece, x: event.clientX, y: event.clientY, moving: false };
+    }
+    pull(event: PointerEvent) {
+      const { drag } = this;
+      if (!drag) return;
+      const [x, y] = [event.clientX - drag.x, event.clientY - drag.y];
+      if (!drag.moving) {
+        if (Math.hypot(x, y) < 5) return;
+        if (this.state === 'missed') this.show(this.index, false);
+        drag.piece = this.piece(drag.from)!;
+        drag.moving = true;
+        drag.piece.classList.add('lifted');
+        this.from = '';
+        this.clear();
+        this.pick(drag.from);
+      }
+      drag.piece.style.translate = `${x}px ${y}px`;
+    }
+    drop(event?: PointerEvent) {
+      const { drag } = this;
+      this.drag = undefined;
+      if (!drag?.moving) return;
+      drag.piece.classList.remove('lifted');
+      drag.piece.style.translate = '';
+      this.skipClick = true;
+      setTimeout(() => (this.skipClick = false));
+      if (!event) return;
+      const box = this.board.getBoundingClientRect();
+      const [x, y] = [((event.clientX - box.left) / box.width) * 8, ((event.clientY - box.top) / box.height) * 8].map(Math.floor);
+      const to = `${'abcdefgh'[x]}${8 - y}`;
+      if (this.sample.answers[drag.from][to]) this.pick(to);
+    }
 
     pick(square: string) {
-      const answer = this.answers[this.from]?.[square];
-      this.querySelectorAll('.target, .chosen').forEach((button) => button.classList.remove('target', 'chosen'));
+      if (this.state === 'busy' || this.state === 'solved') return;
+      // After a wrong move, a tap on the board starts the next try.
+      if (this.state === 'missed') this.show(this.index, false);
+      const answer = this.sample.answers[this.from]?.[square];
+      this.clear();
       if (answer) return this.play(this.from, square, answer);
-      const targets = this.answers[square];
+      const targets = this.sample.answers[square];
       this.from = targets ? square : '';
       if (!targets) return this.piece(square)?.animate([{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '6deg' }, { rotate: '0deg' }], 260);
       this.button(square).classList.add('chosen');
@@ -127,43 +253,63 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
     }
 
     move(from: string, to: string) {
-      const piece = this.piece(from)!;
       const taken = this.piece(to);
       if (taken) {
         taken.dataset.at = '';
         taken.classList.add('taken');
       }
-      piece.dataset.at = to;
-      piece.style.setProperty('--x', String('abcdefgh'.indexOf(to[0])));
-      piece.style.setProperty('--y', String(8 - Number(to[1])));
+      this.place(this.piece(from)!, to);
     }
 
-    play(from: string, to: string, { kind, say }: Answer) {
-      this.done = true;
+    async play(from: string, to: string, { kind, say, reply }: Answer) {
+      const round = this.index;
+      this.state = 'busy';
       this.from = '';
       this.move(from, to);
       this.classList.add('moved', kind);
-      setTimeout(() => {
-        if (!this.done) return;
-        if (kind === 'no') this.move('b6', 'b2');
-        this.querySelector('.bubble p')!.textContent = say;
-        this.querySelector<HTMLElement>('[data-again]')!.hidden = false;
-        this.classList.add('told');
-      }, 520);
+      await wait(520);
+      if (reply) this.move(...reply);
+      this.querySelector('.bubble p')!.textContent = say;
+      this.classList.add('told');
+      this.state = kind === 'good' ? 'solved' : 'missed';
+      this.querySelector<HTMLElement>('[data-again]')!.hidden = kind === 'good';
+      if (kind !== 'good') return;
+      this.querySelectorAll('.lights i')[round].classList.add('lit');
+      const more = round + 1 < this.samples.length;
+      this.querySelector<HTMLElement>('[data-next]')!.hidden = !more;
+      this.classList.toggle('finished', !more);
     }
 
-    reset() {
-      this.done = false;
+    show(index: number, focus = true) {
+      const isNew = index !== this.index;
+      this.index = index;
+      this.state = 'open';
+      this.from = '';
+      this.clear();
       this.classList.remove('moved', 'told', 'good', 'ok', 'no');
-      this.querySelectorAll<SVGElement>('.piece').forEach((piece) => {
-        const home = piece.dataset.home!;
-        piece.classList.remove('taken');
-        piece.dataset.at = home;
-        piece.style.setProperty('--x', String('abcdefgh'.indexOf(home[0])));
-        piece.style.setProperty('--y', String(8 - Number(home[1])));
+      const { title, text, pieces, last, arrow } = this.sample;
+      this.querySelector('h2')!.textContent = title;
+      this.querySelector('.bubble p')!.textContent = text;
+      this.querySelectorAll('.board .last').forEach((button) => button.classList.remove('last'));
+      last.forEach((square) => this.button(square).classList.add('last'));
+      this.querySelector('.arrow .line')!.setAttribute('d', arrow.line);
+      this.querySelector('.arrow .tip')!.setAttribute('d', arrow.tip);
+      this.querySelectorAll('.piece').forEach((piece) => piece.remove());
+      pieces.forEach(([square, name], order) => {
+        const piece = document.createElementNS(SVG, 'svg');
+        piece.setAttribute('class', 'piece');
+        piece.setAttribute('viewBox', '0 0 45 45');
+        piece.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS(SVG, 'use');
+        use.setAttribute('href', `${this.dataset.pieces}#p${name}`);
+        piece.append(use);
+        this.place(piece, square);
+        this.querySelector('.arrow')!.before(piece);
+        if (isNew && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          piece.animate([{ opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.94, offset: 0.7 }, { opacity: 1, scale: 1 }], { duration: 340, delay: order * 16, fill: 'backwards' });
       });
-      this.querySelector('.bubble p')!.textContent = this.dataset.text!;
-      this.querySelector<HTMLElement>('[data-again]')!.hidden = true;
+      for (const name of ['again', 'next']) this.querySelector<HTMLElement>(`[data-${name}]`)!.hidden = true;
+      if (focus) this.button(pieces.find(([, name]) => name === 'wK')![0]).focus({ preventScroll: true });
     }
   }
   customElements.define('try-move', TryMove);
@@ -238,6 +384,37 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
   .attack .talk > .button {
     --face: #e8412f;
   }
+  /* One window for each position. The light goes on when it is solved, like in the camp. */
+  .lights {
+    display: flex;
+    gap: 10px;
+    margin-bottom: -12px;
+  }
+  .lights i {
+    position: relative;
+    width: 26px;
+    height: 34px;
+    border: 3px solid #ffffff8c;
+    border-radius: 4px;
+    background:
+      linear-gradient(#ffffff8c, #ffffff8c) 50% 0 / 3px 100% no-repeat,
+      linear-gradient(#ffffff8c, #ffffff8c) 0 50% / 100% 3px no-repeat;
+    transition:
+      background-color 0.3s,
+      box-shadow 0.6s;
+  }
+  .lights i.lit {
+    border-color: #0b1f36;
+    background-color: #ffd25e;
+    background-image: linear-gradient(#0b1f36, #0b1f36), linear-gradient(#0b1f36, #0b1f36);
+    box-shadow: 0 0 34px 8px #ffd25ea6;
+    animation: light 0.7s var(--spring);
+  }
+  @keyframes light {
+    from {
+      transform: scale(0.6);
+    }
+  }
   .board {
     position: relative;
     display: grid;
@@ -257,6 +434,7 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
     border-radius: 0;
     background: #dfe9e6;
     cursor: pointer;
+    user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
   .board button.dark {
@@ -304,7 +482,8 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
     outline-offset: -4px;
     box-shadow: none;
   }
-  .piece {
+  /* Global, because the script creates pieces for the next position. */
+  .board :global(.piece) {
     position: absolute;
     left: 0;
     top: 0;
@@ -316,7 +495,19 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
       opacity 0.2s 0.2s;
     pointer-events: none;
   }
-  .piece.taken {
+  .board :global(.piece.lifted) {
+    z-index: 2;
+    filter: drop-shadow(0 8px 6px #07192d73);
+    transition: none;
+  }
+  .board :global(.piece use) {
+    transform-origin: 50% 50%;
+    transition: scale 0.15s;
+  }
+  .board :global(.piece.lifted use) {
+    scale: 1.18;
+  }
+  .board :global(.piece.taken) {
     opacity: 0;
   }
   .arrow {
@@ -334,7 +525,8 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
   }
   .arrow .tip {
     fill: #e8412f;
-    stroke-width: 0.1;
+    stroke-width: 0.06;
+    stroke-linejoin: round;
   }
   @keyframes aim {
     from {
@@ -391,6 +583,14 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
   .no.told .board {
     animation: shake 0.4s;
   }
+  .finished .talk > .button {
+    animation: ready 1.1s var(--spring) 0.5s 2;
+  }
+  @keyframes ready {
+    30% {
+      transform: scale(1.09) rotate(-1.5deg);
+    }
+  }
   @keyframes shake {
     25% {
       transform: translateX(-7px);
@@ -421,6 +621,11 @@ const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((
     }
     .talk > .button {
       order: 3;
+    }
+    .lights {
+      position: absolute;
+      top: -54px;
+      right: 0;
     }
   }
 </style>

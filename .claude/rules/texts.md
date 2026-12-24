@@ -1,10 +1,7 @@
 ---
-
 paths:
-
-- "**/locales/**"
-- "games/_/site/_.json"
-
+  - "**/locales/**"
+  - "games/*/site/*.json"
 ---
 
 # Texts and translations

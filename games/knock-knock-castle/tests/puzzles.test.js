@@ -54,6 +54,20 @@ describe('chess puzzles', () => {
   });
 });
 
+describe('pawn race', () => {
+  test('the hint never gives away a won or an even race', () => {
+    // Pip's a-pawn is blocked here. A child was once told to move it although the other way was right.
+    const best = (rows) => {
+      const board = chess.lies(rows.split('|'), { rennen: true });
+      const { i, j } = chess.antwort(board, true, 1, () => 0);
+      return [i, j];
+    };
+    expect(best('ppp.|...p|....|..P.|PP.P')).not.toEqual([16, 12]);
+    expect(best('ppp.|....|...p|P..P|.PP.')).not.toEqual([12, 8]);
+    expect(best('....|p...|...P|P...|....')).toEqual([11, 7]);
+  });
+});
+
 describe('story', () => {
   test('every door has one mouse, and every door but the last has one star', () => {
     story.TAGE.forEach((door, index) => {

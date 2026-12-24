@@ -744,7 +744,7 @@
       "You can defend passively. Or is there a check that attacks something itself?",
       "The queen gives check and hits the knight on b4 at the same time."
     ],
-    "why": "Qa4+! A check comes first. If the knight goes back to c6, it is pinned, and cxd5 wins material. After …c6 you simply take the knight on b4.",
+    "why": "Qa4+! A check comes first. If the knight goes back to c6, it is pinned, and cxd5 wins material. After …c6 you take the knight with Qxb4. Then stay awake: …e5 attacks your queen and your bishop. Only Qxb7! keeps your big advantage.",
     "good": {},
     "weak": {
       "Na3": "Protects c2, but you miss the strong check on a4.",

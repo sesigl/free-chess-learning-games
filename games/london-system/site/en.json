@@ -58,7 +58,7 @@
       "title": "What does a training day look like?",
       "paragraphs": [
         "Each day has one topic, for example the queen on b6 or the bishop sacrifice on h7. You begin with a short lesson on the board. Then you play the line from memory, solve positions with the coach and finish with tactics or a game against the engine.",
-        "One exercise takes three to ten minutes. You can stop at any time. The camp remembers where you were."
+        "One exercise takes three to ten minutes, a whole day 45 to 60. You can stop at any time and spread a day over a week. The camp remembers where you were."
       ]
     }
   ],
@@ -82,15 +82,16 @@
     {
       "question": "Is my progress saved?",
       "answer": "Yes, in the browser on your device. If you change the device or delete the website data, you start again."
+    },
+    {
+      "question": "Who checks the chess?",
+      "answer": "The chess engine Stockfish has calculated every evaluation, and the frequencies come from real Lichess games. The texts and pictures are made with artificial intelligence. Automatic tests compare the explanations of the coach with the position on the board."
     }
   ],
   "extra": {
     "kicker": "Opening trainer",
-    "teaserTitle": "Black attacks b2. What now?",
-    "teaserText": "The queen on b6 looks at your pawn on b2. This is the most annoying reply to the London System. Find your move on the board.",
-    "teaserGood": "Exactly, Qb3! You protect b2 and offer a queen trade. If Black takes, you recapture with the a-pawn, and your rook gets an open file.",
-    "teaserOk": "{move} is playable. But there is a move that protects b2 and puts a question to the black queen at the same time.",
-    "teaserNo": "{move} leaves b2 undefended. The queen takes the pawn. Which of your pieces can protect it?",
+    "teaserOk": "{move} is playable. But another move protects b2 and attacks the black queen at the same time.",
+    "teaserNo": "{move}? There is something better.",
     "teaserAgain": "Try again",
     "boardLabel": "Chess position: White to move",
     "teaserLink": "Train all 130 replies",
@@ -105,17 +106,21 @@
       "yourMove": "Your move: {move}",
       "alsoGood": "Other moves that work",
       "careful": "Be careful with",
-      "share": "In about {share} of 100 London games you get exactly this position.",
+      "weaker": "about half a pawn weaker",
+      "share": "If you play the camp moves, you get exactly this position in about {share} of 100 games.",
       "board": "Position after {moves}",
       "train": "Train these positions",
       "other": "More about the London System",
-      "question": "Question from the coach",
+      "question": "The coach asks",
       "try": "Play this position",
       "yourTurn": "Your turn: which move do you play?",
       "contents": "Positions on this page",
       "positions": "{count} positions at a glance",
       "showAll": "Show all answers",
-      "hideAll": "Hide all answers"
+      "hideAll": "Hide all answers",
+      "hint": "Hint: {text}",
+      "rare": "rare",
+      "motif": "This exact position is rare. But the idea comes up in about {share} of 100 London games."
     },
     "guides": {
       "first-moves": {
@@ -152,7 +157,7 @@
         "title": "London System Against …c5 and …Qb6: How to Protect b2",
         "short": "Against …c5 and …Qb6",
         "description": "The most annoying reply to the London System: …c5 and …Qb6 with pressure on b2. Learn why Qb3 is the answer and what happens after a queen trade.",
-        "intro": "With …c5 Black attacks your center, and with …Qb6 the pawn on b2. Many London players dislike this. But if you know Qb3, it becomes a comfortable position for you."
+        "intro": "With …c5 Black attacks your center, and with …Qb6 the pawn on b2. Many London players dislike this. Remember one rule: if your pawn is on c3, the queen goes to b3 and offers a trade. If c3 is still free, the knight goes there, and the pawn on b2 is poisoned."
       },
       "kings-indian": {
         "title": "London System Against the King's Indian, Pirc and Dutch",
@@ -178,7 +183,27 @@
         "description": "The pieces are out, and now? Typical London System plans with diagrams: the knight on e5, f4, the attack on the king and play on the queenside.",
         "intro": "Your pieces are developed. Now you need a plan. In the London System it often starts with the knight on e5, supported by f4. These positions show when it works."
       }
-    }
+    },
+    "teaserReply": "{move}? Black answers {reply}.",
+    "teaserNext": "Next position",
+    "samples": [
+      {
+        "title": "Black attacks b2. What now?",
+        "text": "The queen on b6 looks at your pawn on b2. This is the most annoying reply to the London System. Find your move on the board.",
+        "hint": "Which of your pieces can protect b2?",
+        "praise": "Exactly, Qb3! You protect b2 and offer a queen trade. If Black takes, you recapture with the a-pawn, and your rook gets an open file."
+      },
+      {
+        "title": "The knight attacks your bishop. What now?",
+        "text": "Black’s knight has just jumped to h5 and attacks your bishop on f4. Four out of ten players move the bishop away. Can you do better?",
+        "hint": "Look at h5 again. Which of your pieces sees the knight?"
+      },
+      {
+        "title": "Black strikes in the center. What now?",
+        "text": "The pawn on e5 attacks your bishop on f4 and your pawn on d4. It also wants to go to e4. One move wins a piece for you.",
+        "hint": "Look for a pawn move that attacks two pieces at once."
+      }
+    ]
   },
   "shortName": "London System"
 }

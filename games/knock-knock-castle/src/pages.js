@@ -2,6 +2,7 @@
 import { locale, tr } from '../../../src/kit/i18n.js';
 import { Brett } from './board.js';
 import * as C from './chess.js';
+import { PFIG } from './lines.js';
 import { img } from './media.js';
 import * as R from './rules.js';
 import { fx, musik, sag, spiele, still } from './sound.js';
@@ -33,7 +34,7 @@ import {
   zuf,
   zustand,
 } from './stage.js';
-import { ALLGEMEIN, FIG, HELDEN } from './story.js';
+import { ALLGEMEIN, FIG, HELDEN, POOLWER } from './story.js';
 
 const nm = (w) => (w === 'erzaehler' ? '' : (zustand.frueh && FIG[w].vorher) || FIG[w].name);
 // Arranges things again when the device is turned
@@ -61,13 +62,43 @@ const allg = (k, t) => {
   const i = Math.floor(Math.random() * z.length);
   return [`x.${k}.${t}.${i}`, z[i]];
 };
-export const ruf = (k, t) => sag(...allg(k, t));
+// Why was that wrong? The bubble shows the reason for a moment, also for families without sound.
+const GRUND = new Set(
+  'nein doppelt andere aua zurueck kette achtung fastschach fastmatt fastgabel fastrette nochschach'.split(' '),
+);
+function zeigGrund(k, t, text) {
+  const b = $('.spielseite .blase');
+  if (!b || !GRUND.has(k)) return;
+  const wer = b.dataset.wer === 'zack' && t === 'B' ? 'zack' : t ? PFIG[t] : POOLWER[k];
+  if (!b.vorher) {
+    b.vorher = b.innerHTML;
+    b.style.height = `${b.offsetHeight}px`; // The board must not move
+  }
+  b.innerHTML = innenblase(wer, text);
+  b.classList.add('grund');
+  for (let g = 100; g > 70 && b.scrollHeight > b.clientHeight; g -= 5) b.lastElementChild.style.fontSize = `${g}%`;
+  clearTimeout(b.uhr);
+  b.uhr = setTimeout(() => ohneGrund(b), 3600);
+}
+function ohneGrund(b) {
+  clearTimeout(b.uhr);
+  if (b.vorher) b.innerHTML = b.vorher;
+  b.vorher = null;
+  b.style.height = '';
+  b.classList.remove('grund');
+}
+export const ruf = (k, t) => {
+  const [id, text] = allg(k, t);
+  zeigGrund(k, t, text);
+  return sag(id, text);
+};
 
-const blase = (wer, text) =>
-  `<div class="blase" aria-live="polite">${nm(wer) ? `<b>${esc(nm(wer))}</b>` : ''}<span>${esc(text)}</span></div>`;
+const innenblase = (wer, text) => `${nm(wer) ? `<b>${esc(nm(wer))}</b>` : ''}<span>${esc(text)}</span>`;
+const blase = (wer, text) => `<div class="blase" data-wer="${wer}" aria-live="polite">${innenblase(wer, text)}</div>`;
 const sage = (ui, wer, text) => {
   const b = $('.blase', ui);
-  b.innerHTML = `${nm(wer) ? `<b>${esc(nm(wer))}</b>` : ''}<span>${esc(text)}</span>`;
+  ohneGrund(b);
+  b.innerHTML = innenblase(wer, text);
 };
 const figur = (src, kl) => `<div class="fig ${kl}"><div class="atmet"><img src="${src}" alt=""></div></div>`;
 // Speaks a line and lets the character wobble
@@ -224,6 +255,7 @@ async function sagen(p, X) {
           `<div class="fig" style="left:${i * 9.6 - 3}%;bottom:${i % 2 ? 24 : 12}%;width:24%;height:42%;z-index:${i % 2 ? 1 : 2}"><div class="atmet"><img src="${img(n)}" alt=""></div></div>`,
       )
       .join('');
+  if (p.felder) f += '<div class="felder"><i class="hell"></i><i class="dunkel"></i></div>';
   if (p.mit) f += figur(figbild(p.mit), 'links');
   if (p.mit2) f += figur(figbild(p.mit2), 'rechts');
   if (haupt) f += figur(haupt, `haupt${p.fx === 'huepfen' || p.fx === 'disko' ? ' huepft' : ''}`);
@@ -236,6 +268,17 @@ async function sagen(p, X) {
   const h = $('.haupt', ui);
   await X.h(Promise.race([Promise.all(figs.map((g) => hol($('img', g).src))), warte(900)]));
   if (p.dunkel) ui.append(mach('<div class="dunkelheit" style="transform:translate(50vw,62vh)"></div>'));
+  // Each square lies exactly under the feet of its character, whatever the size of the screen
+  const flaeche = $('.felder', ui);
+  if (flaeche)
+    beiGroesse(flaeche.parentElement, () =>
+      [$('.links', ui), h].forEach((g, i) => {
+        const q = flaeche.children[i];
+        const breit = Math.min(g.offsetWidth, g.offsetHeight * 0.62) * 1.05;
+        q.style.width = `${breit}px`;
+        q.style.left = `${g.offsetLeft + g.offsetWidth / 2 - breit / 2}px`;
+      }),
+    );
   figs.forEach((g, i) => {
     tick(g);
     pop(g, g.classList.contains('ding') ? 380 : i * 70);
@@ -306,6 +349,7 @@ async function raetsel(p, X, ui, textid) {
   let stufe = 0;
   let fehler = 0;
   let h = null;
+  let gezeigt = -1; // Square under the hand
   let hilf; // Every kind of puzzle has its own help. Declare it here, because `tipp()` starts before the end of this function.
   let ok;
   const fertig = new Promise((r) => (ok = r));
@@ -319,6 +363,7 @@ async function raetsel(p, X, ui, textid) {
   };
   const zeigauf = (i) => {
     weghand();
+    gezeigt = i;
     h = hand(B.el);
     const w = B.S.w;
     h.style.left = `calc(var(--q)*${(i % w) + 0.35})`;
@@ -374,10 +419,20 @@ async function raetsel(p, X, ui, textid) {
     }
   };
   const zurueck = async () => {
-    await X.h(Promise.all([ruf('zurueck'), warte(900)]));
+    ruf('zurueck');
+    await X.h(warte(1000));
     B.neu(S0);
     if (p.zeig) B.rot(true);
     auswahl();
+  };
+  B.gewaehlt = (i) => {
+    if (!h || B.sperre) return;
+    if (gezeigt === i) return hilf(); // The child took the piece under the hand: now show the square
+    const l = R.weg(p, B.S);
+    if (l && l[0][0] === i) return;
+    weghand();
+    stufe = 0;
+    start();
   };
   B.ruf = async (i, j) => {
     const S = B.S;
@@ -410,22 +465,25 @@ async function raetsel(p, X, ui, textid) {
       if (z.nein === 'aua') {
         B.rot(true);
         if (z.von !== undefined) B.stups(z.von, j);
-        await X.h(Promise.all([ruf('aua', T), warte(1100)]));
+        ruf('aua', T);
+        await X.h(warte(1100));
       } else if (z.nein === 'fastmatt') {
         const m = C.alle(z.n, false);
         const f = m.find((m) => z.n.b[m[0]] === 'k') || m[0];
-        const s = ruf('fastmatt');
+        const s = Promise.race([ruf('fastmatt'), warte(2200)]);
         await X.h(warte(500));
         if (f && f[1] !== j) await X.h(B.stups(f[0], f[1], 1));
         else if (f) await X.h(B.stups(f[0], j));
         await X.h(s);
       } else if (z.nein === 'schraeg') {
-        await X.h(Promise.all([Promise.race([X.letzte(), warte(1600)]), warte(700)]));
+        X.letzte();
+        await X.h(warte(1000));
         fehler = geduld;
       } else {
         const k = z.nein === 'fastmatt2' ? 'fastschach' : z.nein;
         if (z.von !== undefined) B.stups(z.von, j);
-        await X.h(Promise.all([ruf(k), warte(900)]));
+        ruf(k);
+        await X.h(warte(900));
       }
       await X.h(zur());
       if (z.nein === 'aua' && !p.zeig) setTimeout(() => B.el.isConnected && B.rot(false), 1400);
@@ -1127,9 +1185,27 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
     pop(x.firstElementChild);
     fx('blubb');
   };
+  const erreichbar = () => C.zuege(B.S, ich()).some((i) => B.S.b[i] === 'p');
   const voll = () => {
-    while (dreck().length < 3) dazu();
+    const soll = endlos ? 3 : Math.min(3, p.treffer - n);
+    while (dreck().length < soll) dazu();
+    if (!erreichbar()) dazu();
   };
+  // The last ones run away
+  const flucht = () =>
+    Promise.all(
+      dreck().map((i, k) =>
+        anim(
+          B.fg[i].firstElementChild,
+          [
+            { transform: 'none', opacity: 1 },
+            { transform: 'translateY(-30%) scale(1.1,.9)', opacity: 1, offset: 0.3 },
+            { transform: `translate(${i % g < g / 2 ? '-' : ''}300%,20%) rotate(40deg)`, opacity: 0 },
+          ],
+          { duration: 700, delay: k * 120, easing: 'ease-in', fill: 'forwards' },
+        ),
+      ),
+    );
   B.tippe = async (i) => {
     if (B.sperre || ende) return;
     const a = ich();
@@ -1155,7 +1231,13 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
     if (endlos) {
       $('#punkte', ui).textContent = n;
     } else bar.style.setProperty('--p', n / p.treffer);
-    if (!endlos && n >= p.treffer) return ok();
+    if (!endlos && n >= p.treffer) {
+      if (dreck().length) {
+        fx('blubb');
+        await X.h(flucht());
+      }
+      return ok();
+    }
     voll();
     B.sperre = false;
     warten();
@@ -1407,6 +1489,52 @@ const trenn = (w) =>
     /(Bananen|Kissen|Kuschel|Box|Taschen|Regen|Zauber|Sternen|Fliegen|Stinke|Ab|ab)(?=schale|schlacht|socke|handschuh|tuch|schirm|wolke|trank|staub|pilz|klatschen)/g,
     '$1\u00AD',
   );
+/** What the character does after a choice (`tut` in the story data). */
+const TUT = {
+  // Slides out of the picture on a banana peel and comes back from the other side
+  rutsch: (e) => {
+    fx('saus');
+    return anim(
+      e,
+      [
+        { transform: 'none' },
+        { transform: 'translateX(12%) rotate(-24deg)', offset: 0.12 },
+        { transform: 'translateX(420%) rotate(-38deg)', offset: 0.45, easing: 'steps(1)' },
+        { transform: 'translateX(-240%) rotate(-30deg)', offset: 0.46 },
+        { transform: 'translateX(14%) rotate(16deg)', offset: 0.8 },
+        { transform: 'none' },
+      ],
+      { duration: 1900 },
+    );
+  },
+  // Somebody pulls, and at the third time it works
+  zieh: (e) =>
+    anim(
+      e,
+      [
+        { transform: 'none' },
+        { transform: 'translateX(9%) rotate(5deg) scale(1.08,.96)', offset: 0.2 },
+        { transform: 'none', offset: 0.32 },
+        { transform: 'translateX(12%) rotate(7deg) scale(1.1,.95)', offset: 0.52 },
+        { transform: 'none', offset: 0.64 },
+        { transform: 'translateX(26%) translateY(-22%) rotate(14deg)', offset: 0.82 },
+        { transform: 'none' },
+      ],
+      { duration: 1800 },
+    ),
+  hops: (e) =>
+    anim(
+      e,
+      [
+        { transform: 'none' },
+        { transform: 'scale(1.12,.84)', offset: 0.15 },
+        { transform: 'translateY(-34%) scale(.94,1.08)', offset: 0.45 },
+        { transform: 'scale(1.14,.86)', offset: 0.75 },
+        { transform: 'none' },
+      ],
+      { duration: 760 },
+    ),
+};
 async function wahl(p, X) {
   const ui = setz(
     X,
@@ -1434,7 +1562,8 @@ async function wahl(p, X) {
     k.classList.add('hell');
     anim(k, [{ transform: 'scale(.9)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260 });
     const st = o.stimme || p.wer;
-    if (p.frei) pop(w);
+    if (o.tut) TUT[o.tut]($('.atmet', w));
+    else if (p.frei) pop(w);
     if (st !== p.wer || p.bildwer || p.frei)
       $('img', w).src = ['grummel', 'fies'].includes(st) ? img(`${st}_lieb`) : figbild(st);
     sage(ui, st, o.antwort);
@@ -1479,7 +1608,12 @@ async function held(p, X) {
   $('.blase', ui).style.setProperty('--zipfel', '-99px');
   $$('.karte', ui).forEach((k, i) => pop(k, i * 110));
   sprich(X, X.id, p.text);
-  const h = await X.h2(new Promise((r) => $$('.karte', ui).forEach((k) => (k.onclick = () => r(k.dataset.h)))));
+  const t0 = performance.now();
+  const h = await X.h2(
+    new Promise((r) =>
+      $$('.karte', ui).forEach((k) => (k.onclick = () => performance.now() - t0 > 900 && r(k.dataset.h))),
+    ),
+  );
   X.app.setzeHeld(h);
   fx('tada');
   blitzheld(h);
@@ -1577,7 +1711,8 @@ async function spiel(p, X) {
           const z = await X.h2(B.gehe(i, j, n, { zurueck: true }));
           fx('falsch');
           B.stups(a[0], j);
-          await X.h(Promise.all([ruf('achtung'), warte(1000)]));
+          ruf('achtung');
+          await X.h(warte(1400));
           await X.h(zuruf(z));
           B.sperre = false;
           B.waehle(i);

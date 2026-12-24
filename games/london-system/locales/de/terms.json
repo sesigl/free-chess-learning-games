@@ -98,5 +98,20 @@
     "words": "Gambit",
     "name": "Gambit",
     "text": "Eine Eröffnung, in der eine Seite einen Bauern für schnelles Spiel opfert."
+  },
+  "hanging": {
+    "words": "häng(?:t|en)",
+    "name": "Hängen",
+    "text": "Eine Figur hängt, wenn man sie umsonst schlagen kann, weil nichts sie deckt."
+  },
+  "pawn-chain": {
+    "words": "Bauernketten?",
+    "name": "Bauernkette",
+    "text": "Bauern auf einer Diagonale, die sich gegenseitig decken. Der schwache Punkt ist der letzte Bauer, denn ihn deckt kein Bauer."
+  },
+  "slav": {
+    "words": "[Ss]lawisch\\w*",
+    "name": "Slawisch",
+    "text": "Ein Aufbau für Schwarz mit Bauern auf d5 und c6."
   }
 }

@@ -212,10 +212,15 @@ export class Board {
     return `<polygon points="${P(sx, sy, w)} ${P(mx, my, w)} ${P(mx, my, q)} ${ex.toFixed(3)},${ey.toFixed(3)} ${P(mx, my, -q)} ${P(mx, my, -w)} ${P(sx, sy, -w)}"/>`;
   }
   tap(s) {
-    if (this.st.pick) return this.st.pick(s);
     const l = this.st.legal;
+    if (l && this.sel && this.sel !== s && l(this.sel).includes(s)) return this.go(this.sel, s);
+    if (this.st.pick) {
+      // The coach asks for a square. A tap on an own piece can also be the start of a move.
+      this.sel = l?.(s).length ? s : null;
+      this.paint();
+      return this.st.pick(s, Boolean(this.sel));
+    }
     if (!l) return;
-    if (this.sel && this.sel !== s && l(this.sel).includes(s)) return this.go(this.sel, s);
     this.sel = this.sel !== s && l(s).length ? s : null;
     this.paint();
   }

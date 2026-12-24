@@ -18,7 +18,7 @@
     "ages": "Ages {from}+",
     "nextTitle": "This square is still under construction",
     "nextText": "The next chess game is being built here. Do you have an idea for it?",
-    "nextLink": "Suggest a game",
+    "nextLink": "Suggest a game on GitHub",
     "offTitle": "What we took off the board",
     "offItems": [
       {
@@ -70,7 +70,7 @@
     "film": "Film: {title}"
   },
   "footer": {
-    "about": "Free chess games, made with care. They run in the browser on phones, tablets and computers.",
+    "about": "Free chess games that run in the browser on phones, tablets and computers. Texts, pictures and voices are made with artificial intelligence. Programs check the chess.",
     "games": "Games",
     "site": "Website",
     "source": "Source code",

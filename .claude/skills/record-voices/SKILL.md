@@ -1,5 +1,4 @@
 ---
-
 name: record-voices
 description: Records the spoken lines of a game again after texts changed, or for a new language. Use when the check reports "new or changed line(s)", or when a game needs voices.
 ---

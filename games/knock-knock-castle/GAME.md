@@ -39,6 +39,9 @@ move, how to capture and protect, check, the three ways out of check, promotion,
 `sag` somebody speaks · `schach` puzzle · `spiel` tiny game against a character · `kampf` superhero fight with puzzles as rounds · `such` find something ·
 `wahl` choose an answer · `wurf` throw · `alarm` splat attack · `tanz` repeat the dance · `huetchen` shell game · `hau` big punch · `krone` crown · `urkunde` certificate
 
+An answer of `wahl` can move the character with `tut`: `zieh` somebody pulls, `rutsch` slides on a banana peel, `hops` jumps. `felder` in `sag` puts
+a light and a dark square under two characters.
+
 ## Kinds of puzzles (`art` in story.json)
 
 `sammeln` collect all stars · `schlag` capture all villains · `ziel` reach the goal · `tipp` tap the right squares · `rette` save a piece · `deck` protect a piece ·

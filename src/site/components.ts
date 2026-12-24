@@ -13,6 +13,8 @@ export interface GameComponents {
   Teaser?: AstroComponentFactory;
   /** Extra content on the game page. */
   Extra?: AstroComponentFactory;
+  /** The introduction of a guide (`text`), for example spoken by a character. */
+  GuideIntro?: AstroComponentFactory;
   /** Page body for guides. */
   GuidePage?: AstroComponentFactory;
 }
@@ -21,5 +23,8 @@ const files = import.meta.glob<AstroComponentFactory>('/games/*/site/*.astro', {
 
 export const componentsOf = (id: string): GameComponents =>
   Object.fromEntries(
-    ['Scene', 'Hero', 'Teaser', 'Extra', 'GuidePage'].map((name) => [name, files[`/games/${id}/site/${name}.astro`]]),
+    ['Scene', 'Hero', 'Teaser', 'Extra', 'GuideIntro', 'GuidePage'].map((name) => [
+      name,
+      files[`/games/${id}/site/${name}.astro`],
+    ]),
   );

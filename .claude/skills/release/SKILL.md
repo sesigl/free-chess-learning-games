@@ -1,5 +1,4 @@
 ---
-
 name: release
 description: Checks, commits, pushes and publishes the website to Cloudflare Pages and tests the live address. Use when the user wants changes online.
 disable-model-invocation: false

@@ -151,6 +151,7 @@ export class Brett {
     if (laut && this.wahl !== i) fx('tipp');
     this.wahl = i;
     this.licht();
+    if (laut) this.gewaehlt?.(i);
   }
   licht() {
     const S = this.S;

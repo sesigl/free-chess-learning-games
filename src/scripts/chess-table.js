@@ -2,6 +2,7 @@
 
 import { knightPath, squareAt, toPoint } from '../kit/knight.js';
 import { readProgress } from '../kit/progress.js';
+import { hopTogether } from './hop.js';
 import { leanToPointer } from './lean.js';
 
 const HOP = 390;
@@ -29,10 +30,17 @@ class ChessTable extends HTMLElement {
 
   onClick(event) {
     if (event.target.closest('.close')) return this.closeCard(true);
+    // A tap on a name sign does the same as a tap on the figures. The keyboard and "open in a new tab" use the link.
+    if (event.target.closest('.sign')) {
+      if (event.detail === 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+    }
     const world = event.target.closest('.world');
-    if (world) this.greet(world, event.target.closest('.standee'));
     const square = event.target.closest('[data-square]')?.dataset.square;
-    if (square) this.go(square, event.detail === 0);
+    if (!square) return;
+    const goal = world ?? this.worldOn(square);
+    if (goal) hopTogether(goal, event.target.closest('.standee'));
+    this.go(square, event.detail === 0);
   }
 
   onKey(event) {
@@ -47,28 +55,6 @@ class ChessTable extends HTMLElement {
     button.tabIndex = -1;
     next.tabIndex = 0;
     next.focus({ preventScroll: true });
-  }
-
-  /** Whoever a visitor pokes hops at once. The others in this world follow. The knight needs a moment to arrive. */
-  greet(world, poked) {
-    if (still.matches) return;
-    const all = [...world.querySelectorAll('.standee')];
-    const first = Math.max(0, all.indexOf(poked));
-    all.forEach((figure, index) => {
-      const height = figure === poked ? 14 : 6;
-      figure
-        .querySelector('img')
-        .animate(
-          [
-            { transform: 'none' },
-            { transform: 'scale(1.07, .9)', offset: 0.18, easing: 'cubic-bezier(.1,.7,.4,1)' },
-            { transform: `translateY(-${height}%) scale(.96, 1.05)`, offset: 0.5, easing: 'cubic-bezier(.6,0,.9,.5)' },
-            { transform: 'scale(1.05, .93)', offset: 0.82 },
-            { transform: 'none' },
-          ],
-          { duration: 520, delay: Math.abs(index - first) * 45 },
-        );
-    });
   }
 
   /** The world that stands on a square. The knight stops in front of it. */
@@ -95,8 +81,10 @@ class ChessTable extends HTMLElement {
     for (let i = 1; i < path.length; i++) {
       await this.hop(path[i - 1], path[i], i === path.length - 1);
       if (this.run !== run) return;
+      // Nobody has to wait for the last hop: the card comes after the first one.
+      if (world && i === 1) this.openCard(world.dataset.game, focusCard);
     }
-    if (world) this.openCard(world.dataset.game, focusCard);
+    if (world && path.length === 1) this.openCard(world.dataset.game, focusCard);
   }
 
   say(count, from, to) {
@@ -114,7 +102,8 @@ class ChessTable extends HTMLElement {
     const [x, y] = toPoint(to);
     const { knight } = this;
     if (x !== x0) knight.classList.toggle('right', x > x0);
-    knight.classList.toggle('far-right', x > 4);
+    knight.classList.toggle('far-right', Math.max(x, x0) > 4);
+    knight.classList.toggle('first-rank', y === 7);
     const start = getComputedStyle(knight).transform;
     knight.style.setProperty('--x', x + 0.5);
     knight.style.setProperty('--y', y + 0.5);

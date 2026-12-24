@@ -1,5 +1,4 @@
 ---
-
 name: generate-art
 description: Draws characters, objects and scenes for games and for the pop-up board with scripts/art.mjs. Use when a game or a page needs a new picture.
 ---

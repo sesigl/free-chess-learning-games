@@ -1,7 +1,7 @@
 {
   "lever": {
-    "words": "levers?",
-    "name": "Lever",
+    "words": "(?:levers?|pawn breaks?)",
+    "name": "Pawn break",
     "text": "A pawn move that attacks an enemy pawn, so that lines open."
   },
   "develop": {
@@ -98,5 +98,20 @@
     "words": "gambit",
     "name": "Gambit",
     "text": "An opening in which one side gives up a pawn for quick play."
+  },
+  "hanging": {
+    "words": "hang(?:s|ing)?",
+    "name": "Hanging",
+    "text": "A piece that can be taken for free, because nothing protects it."
+  },
+  "pawn-chain": {
+    "words": "pawn chains?",
+    "name": "Pawn chain",
+    "text": "Pawns on a diagonal that protect each other. The weak point is the last pawn, because no pawn protects it."
+  },
+  "slav": {
+    "words": "Slav",
+    "name": "Slav",
+    "text": "A setup for Black with pawns on d5 and c6."
   }
 }

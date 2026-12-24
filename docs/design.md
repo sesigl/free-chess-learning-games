@@ -31,6 +31,15 @@ Movement explains something: where a piece came from, what was captured, what is
 - Stop endless movement when it is not visible (class `asleep`, see `src/scripts/lean.js`).
 - With `prefers-reduced-motion: reduce`, show the final state at once.
 
+## The pop-up board
+
+`src/styles/pop-up.css` builds the board from squares: `--square` is the width of one square, and everything else follows from it.
+Pages set only `--square`. Worlds, signs and the knight are drawn at double size on sharp screens (`--sharp`) and scaled down.
+
+- Decoration above the board needs `pointer-events: none`. In 3D, an invisible plane can lie in front of the far half of the board.
+- A tap on a figure does the same as a tap on its sign: the knight hops there, then the card opens or the game starts.
+- `tests/browser/site.spec.js` taps on the figures. Add a figure to a `Scene`, and the test covers it.
+
 ## Films on the game page
 
 The highlights of a game are a comic strip (`src/components/FilmStrip.astro`). Each panel shows a short film of the real game.

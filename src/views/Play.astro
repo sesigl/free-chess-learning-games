@@ -106,6 +106,10 @@ const theme = `--ground:${game.theme.ground};--ink:${game.theme.ink};--accent:${
     visibility: hidden;
     animation: late 0s 15s forwards;
   }
+  /* The game runs: the message must not come back for the keyboard and for screen readers. */
+  :global([data-ready]) ~ .curtain [data-when='failed'] {
+    display: none;
+  }
   .curtain [data-when='failed'] a {
     margin-top: 12px;
   }
