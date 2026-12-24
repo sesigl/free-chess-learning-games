@@ -1,0 +1,79 @@
+---
+/** One page for all languages, because the host serves the same file for every unknown address. */
+import { Image } from 'astro:assets';
+import knight from '../assets/knight.webp';
+import { hrefOf, languages } from '../site/routes.ts';
+import { siteText } from '../site/text.ts';
+import '../styles/site.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404: {siteText('en').notFound.title}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffc62e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <div class="hole"><Image src={knight} alt="" width={260} loading="eager" /></div>
+      {
+        languages.map((lang) => (
+          <section lang={lang}>
+            <h1>{siteText(lang).notFound.title}</h1>
+            <p>{siteText(lang).notFound.text}</p>
+            <a class="button" href={hrefOf({ kind: 'home', lang })}>{siteText(lang).notFound.home}</a>
+          </section>
+        ))
+      }
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px clamp(28px, 6vw, 90px);
+    align-content: center;
+    width: min(100%, 1040px);
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 40px var(--gutter);
+  }
+  h1 {
+    font-size: clamp(30px, 3.6vw, 46px);
+  }
+  p {
+    margin: 12px 0 22px;
+  }
+  .hole {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 190px;
+    height: 230px;
+    border-bottom: 12px solid var(--ink);
+    overflow: hidden;
+  }
+  .hole img {
+    width: 78%;
+    height: auto;
+    margin: 0 auto;
+    animation: peep 4.5s infinite;
+  }
+  @keyframes peep {
+    0%,
+    100% {
+      transform: translateY(64%);
+      animation-timing-function: var(--spring);
+    }
+    34%,
+    76% {
+      transform: translateY(12%);
+      animation-timing-function: ease-in;
+    }
+  }
+</style>

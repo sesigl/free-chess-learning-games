@@ -1,0 +1,176 @@
+{
+  "name": "Knock-Knock Castle",
+  "metaTitle": "Knock-Knock Castle: Chess Game for Kids Aged 4 and Up",
+  "metaDescription": "A chess adventure for children from age 4: 30 doors, funny heroes, voices and small puzzles. Kids learn how all pieces move without reading. Free, no ads.",
+  "tagline": "30 doors. And somebody lives behind each one.",
+  "lead": "Count Grumble broke the Star Crown. Pip the pawn, Boomer the rook and their friends help your child to find all 30 stars. On the way, children learn chess, five minutes at a time.",
+  "audience": "For children from 4 to 8 years, together with a grown-up or alone",
+  "play": "Into the castle",
+  "facts": [
+    {
+      "value": "30",
+      "label": "doors, each with a small adventure"
+    },
+    {
+      "value": "5",
+      "label": "minutes for one door"
+    },
+    {
+      "value": "30",
+      "label": "characters with their own voices"
+    },
+    {
+      "value": "0",
+      "label": "words that your child has to read"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Every piece is a hero",
+      "text": "Pip walks straight ahead and bops the slanty way. Boomer zooms in straight lines. Hopscotch jumps: one, two and round the corner! Children remember the characters, and with them the rules of chess."
+    },
+    {
+      "title": "No reading needed",
+      "text": "All characters speak. If you like, turn the voices off and read the story aloud yourself. A hand shows the next step when a child gets stuck."
+    },
+    {
+      "title": "Chess, and a lot of silliness",
+      "text": "Between the puzzles, children search for stars, throw cakes at Splats, dance with a robot and cook with a mouse. Nobody has to concentrate for a long time."
+    },
+    {
+      "title": "No screen marathon",
+      "text": "One door opens every day. After about five minutes the story ends with a star and a question: who is waiting behind the next door?"
+    }
+  ],
+  "sections": [
+    {
+      "title": "What does my child learn?",
+      "paragraphs": [
+        "The first five doors introduce pawn, rook, bishop and knight, each alone on a small board. The queen and the king follow. Then come dangerous squares, protecting friends, check, the three ways out of check and pawn promotion.",
+        "From door 21 on, children find their first checkmates. Behind doors 17, 23, 28 and 30 there are tiny complete games against Rudy the Giant, Miss Flurry, Professor Hoot and Count Grumble himself."
+      ]
+    },
+    {
+      "title": "Playing together",
+      "paragraphs": [
+        "The page for grown-ups shows what each door teaches and gives you a question that you can ask while playing, for example: \"Who can the bad ninja see?\" Thinking out loud helps more than tapping fast.",
+        "You also decide there whether one door opens per day or all at once, and whether the pieces look like superheroes or like real chess pieces. After door 20 it is a good idea to switch and get out the wooden board."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "At what age can children start?",
+      "answer": "From about 4 years. Your child only needs to tap or drag. Reading and counting are not necessary, because all characters speak."
+    },
+    {
+      "question": "Do I need to know chess myself?",
+      "answer": "No. The characters explain every rule, and the page for grown-ups tells you what each door is about."
+    },
+    {
+      "question": "Can the game make my child sad or scared?",
+      "answer": "The villains are funny and turn into friends in the end. When a child loses one of the small games, the next round gets easier. The game never takes stars away."
+    },
+    {
+      "question": "Are there ads, purchases or links in the game?",
+      "answer": "No. There are no ads and nothing to buy. The links to other pages are behind a small math question for grown-ups."
+    },
+    {
+      "question": "Does it work on a tablet?",
+      "answer": "Yes, on tablets, phones and computers. It runs in the browser, so you do not need to install anything. If you cannot hear anything on an iPad or iPhone, check the silent switch."
+    }
+  ],
+  "extra": {
+    "kicker": "Chess adventure for kids",
+    "teaserTitle": "Knock three times!",
+    "teaserText": "Somebody is peeping behind this door. Who could it be?",
+    "teaserKnock": "Knock on the door",
+    "teaserAgain": "Knock on the next door",
+    "teaserLink": "Into the castle",
+    "guests": [
+      {
+        "id": "pieps_jubel",
+        "name": "Pip",
+        "text": "I am Pip. I am a pawn. The smallest superhero in the whole castle!"
+      },
+      {
+        "id": "hoppla",
+        "name": "Hopscotch",
+        "text": "Boing! I jump like this: one, two and round the corner!"
+      },
+      {
+        "id": "moppel_froh",
+        "name": "Flump",
+        "text": "Under the bed is the best place to be!"
+      },
+      {
+        "id": "uhu",
+        "name": "Professor Hoot",
+        "text": "Hoo-hoo! Look first, then hop!"
+      },
+      {
+        "id": "schnief",
+        "name": "Sniffles",
+        "text": "Aaah … aaah … oh, never mind."
+      },
+      {
+        "id": "kaesefuss",
+        "name": "Captain Cheesefoot",
+        "text": "Ahoy! Hold your nose and hoist the sails!"
+      }
+    ],
+    "friendsTitle": "Meet the heroes",
+    "friendsText": "Each hero moves like a chess piece. Tap a hero to see how.",
+    "heroes": [
+      {
+        "id": "pieps",
+        "piece": "P",
+        "name": "Pip",
+        "role": "The pawn",
+        "text": "One step forward, never back. But he bops the slanty way."
+      },
+      {
+        "id": "rumms",
+        "piece": "R",
+        "name": "Boomer",
+        "role": "The rook",
+        "text": "Zooms in straight lines, as far as he wants. He loves pancakes."
+      },
+      {
+        "id": "zick",
+        "piece": "B",
+        "name": "Zig",
+        "role": "The bishop",
+        "text": "A ninja who only zooms the slanty way and always stays on his color."
+      },
+      {
+        "id": "hoppla",
+        "piece": "N",
+        "name": "Hopscotch",
+        "role": "The knight",
+        "text": "One, two and round the corner! Jumps over everybody."
+      },
+      {
+        "id": "donna",
+        "piece": "Q",
+        "name": "Donna Thunder",
+        "role": "The queen",
+        "text": "Straight or slanty, as far as she likes. The strongest of them all."
+      },
+      {
+        "id": "gaehn",
+        "piece": "K",
+        "name": "King Yawn",
+        "role": "The king",
+        "text": "The most important one. Takes one little step and needs a nap."
+      }
+    ],
+    "boardLabel": "{name} on a small board. The marked squares show the possible moves.",
+    "doorsTitle": "What is behind the 30 doors?",
+    "doorsText": "One new idea for each door. The game grows with your child, from the first pawn move to a small complete game.",
+    "door": "Door",
+    "topic": "What your child learns",
+    "teaserNoise": "Knock!"
+  },
+  "shortName": "Knock-Knock Castle"
+}

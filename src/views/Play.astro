@@ -1,0 +1,121 @@
+---
+import { LANGUAGES } from '../kit/languages.js';
+import Base from '../layouts/Base.astro';
+import { ogImage } from '../site/images.ts';
+import { hrefOf, type Route, translationsOf } from '../site/routes.ts';
+import { fill, siteText } from '../site/text.ts';
+
+interface Props {
+  route: Extract<Route, { kind: 'play' }>;
+}
+
+/** Style sheets of the games. Only the sheet of this game goes into the page. */
+const styles = import.meta.glob<string>('/games/*/src/style.css', { eager: true, query: '?url', import: 'default' });
+
+const { route } = Astro.props;
+const { game, lang } = route;
+const text = siteText(lang).game;
+const page = game.text[lang];
+/** Everything that a game may know about the website around it. */
+const context = {
+  home: hrefOf({ kind: 'home', lang }),
+  about: hrefOf({ kind: 'game', lang, game }),
+  translations: translationsOf(route)
+    .filter((other) => other.lang !== lang)
+    .map((other) => ({ lang: other.lang, name: LANGUAGES[other.lang].name, href: hrefOf(other) })),
+};
+const theme = `--ground:${game.theme.ground};--ink:${game.theme.ink};--accent:${game.theme.accent};--on-accent:${game.theme.onAccent}`;
+---
+
+<Base
+  route={route}
+  title={fill(text.playTitle, { name: page.name })}
+  description={page.metaDescription}
+  image={ogImage(game.id, lang)}
+  color={game.theme.ground}
+  preloadDisplayFont={false}
+>
+  <link rel="stylesheet" href={styles[`/games/${game.id}/src/style.css`]} slot="head" />
+  <div data-game={game.id} data-lang={lang} data-context={JSON.stringify(context)}></div>
+  <div class="curtain" style={theme} role="status">
+    <svg viewBox="0 0 45 45" aria-hidden="true"><path d="M22 10c10.500 1 16.500 8 16 29H15c0-9 10-6.500 8-21" /><path d="M24 18c.380 2.910-5.550 7.370-8 9-3 2-2.820 4.340-5 4-1.042-.940 1.410-3.040 0-3-1 0 .190 1.230-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.890-1.900 2-3.500c-.730-.994-.500-2-.500-3 1-1 3 2.500 3 2.500h2s.780-1.992 2.500-3c1 0 1 3 1 3" /></svg>
+    <p data-when="loading">{text.loading}</p>
+    <p data-when="failed" hidden>{text.failed} <a href="">{text.reload}</a></p>
+    <noscript><p>{text.noscript}</p></noscript>
+  </div>
+</Base>
+
+<style>
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    padding: 24px;
+    background: var(--ground);
+    color: var(--ink);
+    text-align: center;
+    font-size: 18px;
+  }
+  .curtain svg {
+    width: 96px;
+    fill: #fff;
+    stroke: #16110a;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    animation: hop 0.9s infinite;
+  }
+  .curtain a {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+  }
+  @keyframes hop {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1.08, 0.9);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    45% {
+      transform: translate(0, -34px) scale(0.96, 1.05);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+    }
+  }
+  :global([data-ready]) ~ .curtain {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.55s, opacity 0s 0.55s;
+  }
+  :global([data-failed]) ~ .curtain svg {
+    animation: none;
+    rotate: 100deg;
+  }
+  :global([data-failed]) ~ .curtain [data-when='loading'] {
+    display: none;
+  }
+  :global([data-failed]) ~ .curtain [data-when='failed'] {
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .curtain svg {
+      animation: none;
+    }
+    :global([data-ready]) ~ .curtain {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import '../kit/player.js';
+</script>

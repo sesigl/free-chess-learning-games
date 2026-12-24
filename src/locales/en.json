@@ -1,0 +1,123 @@
+{
+  "home": {
+    "metaTitle": "Free Chess Learning Games for Kids and Club Players",
+    "metaDescription": "Learn chess by playing: a castle adventure for children from age 4 and a London System training camp for club players. Free, no ads, no sign-up.",
+    "title": "Learn chess by playing",
+    "lead": "Free games for small knights and club players. No ads, no sign-up, no download.",
+    "boardLabel": "Chessboard with all games",
+    "boardHint": "Tap any square. The knight finds the shortest way.",
+    "hops": {
+      "one": "{from} to {to}: 1 hop",
+      "other": "{from} to {to}: {count} hops"
+    },
+    "already": "The knight is already on {to}. Pick another square!",
+    "close": "Close",
+    "play": "Play",
+    "continue": "Continue",
+    "more": "What is it?",
+    "ages": "Ages {from}+",
+    "nextTitle": "This square is still under construction",
+    "nextText": "The next chess game is being built here. Do you have an idea for it?",
+    "nextLink": "Suggest a game",
+    "offTitle": "What we took off the board",
+    "offItems": [
+      {
+        "piece": "bQ",
+        "title": "Ads",
+        "text": "There are none. Not even small ones."
+      },
+      {
+        "piece": "bR",
+        "title": "Accounts",
+        "text": "Open a game and play. Nobody asks for your name."
+      },
+      {
+        "piece": "bB",
+        "title": "Tracking",
+        "text": "No cookies and no analytics. Your progress stays in your browser."
+      },
+      {
+        "piece": "bN",
+        "title": "Costs",
+        "text": "All games are free, and the code is open source."
+      }
+    ],
+    "nextMore": "What is being built here?"
+  },
+  "nav": {
+    "skip": "Skip to the content",
+    "home": "All games",
+    "language": "Language",
+    "breadcrumb": "You are here",
+    "footer": "Footer",
+    "brand": "Free Chess Games"
+  },
+  "language": {
+    "suggest": "This page is also available in English.",
+    "switch": "Read it in English",
+    "dismiss": "No, thanks"
+  },
+  "game": {
+    "loading": "Setting up the board …",
+    "failed": "The game could not be loaded. Check your internet connection and reload the page.",
+    "reload": "Reload",
+    "noscript": "This game needs JavaScript. Please turn it on in your browser.",
+    "faq": "Questions and answers",
+    "guides": "Read and look up",
+    "otherGames": "More chess games",
+    "minutes": "{count} minutes at a time",
+    "playTitle": "{name}: play for free"
+  },
+  "footer": {
+    "about": "Free chess games, made with care. They run in the browser on phones, tablets and computers.",
+    "games": "Games",
+    "site": "Website",
+    "source": "Source code",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "licenses": "Licenses"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "metaTitle": "Privacy: What This Website Stores (Almost Nothing)",
+    "metaDescription": "This website uses no cookies, no analytics and no external services. Your game progress stays in your own browser. Here is what that means in detail.",
+    "sections": [
+      {
+        "title": "The short version",
+        "paragraphs": [
+          "No cookies, no analytics, no ads, no accounts. The games do not send your moves, answers or progress anywhere."
+        ]
+      },
+      {
+        "title": "What stays in your browser",
+        "paragraphs": [
+          "The games remember your progress, for example solved puzzles or collected stars, and your settings. This data is in the local storage of your browser and never leaves your device. You can delete it at any time in the settings of your browser (delete website data)."
+        ]
+      },
+      {
+        "title": "What the host sees",
+        "paragraphs": [
+          "The website is delivered by Cloudflare. When you open a page, your browser sends technical data, such as your IP address, the address of the page and the type of your browser. Cloudflare needs this data to deliver the page and to protect the service against attacks. We do not analyze it to identify visitors."
+        ]
+      },
+      {
+        "title": "No external content",
+        "paragraphs": [
+          "Fonts, pictures, voices and the chess engine come from this website itself. The pages do not load anything from other companies. Links to other websites, for example to the source code on GitHub, only open when you click them."
+        ]
+      }
+    ]
+  },
+  "imprint": {
+    "title": "Imprint",
+    "metaTitle": "Imprint: Who Runs This Website",
+    "metaDescription": "Contact details of the person who is responsible for the free chess learning games on this website, with address and email.",
+    "responsible": "Responsible for this website",
+    "email": "Email"
+  },
+  "notFound": {
+    "title": "This square is empty",
+    "text": "There is no page at this address. The knight will gladly take you back.",
+    "home": "Back to the games"
+  }
+}

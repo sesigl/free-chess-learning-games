@@ -1,0 +1,3 @@
+#!/bin/sh
+# Seconds. The complete checks run before a push.
+exec npm run --silent check:quick

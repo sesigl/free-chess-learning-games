@@ -1,0 +1,124 @@
+---
+/**
+ * The pop-up chessboard of the start page. It unfolds like a travel chess set, then the worlds of the games
+ * rise from it. A knight hops to every square that a visitor taps. When it reaches a world, a card with the
+ * play button opens. Without JavaScript the board is open, and the name signs are normal links.
+ */
+import { Image } from 'astro:assets';
+import builder from '../assets/builder.webp';
+import knight from '../assets/knight.webp';
+import { componentsOf } from '../site/components.ts';
+import type { Game } from '../site/games.ts';
+import { hrefOf, type Lang } from '../site/routes.ts';
+import { fill, siteText } from '../site/text.ts';
+import Standee from './Standee.astro';
+import '../styles/pop-up.css';
+
+interface Props {
+  lang: Lang;
+  /** One or two games. Every board has room for two worlds. */
+  games: Game[];
+  /** Show the construction site for the next game. */
+  building?: boolean;
+}
+
+/** Squares in front of the two worlds. A world covers its square, the two squares behind it and one file on each side. */
+const PLACES = ['c5', 'f5'];
+const START = 'g2';
+const SITE = 'c2';
+
+const { lang, games, building = false } = Astro.props;
+const text = siteText(lang).home;
+const files = [...'abcdefgh'];
+const spot = (square: string) => ({ x: files.indexOf(square[0]) + 0.5, y: 8.5 - Number(square[1]) });
+const placed = games.map((game, index) => ({
+  game,
+  square: PLACES[index],
+  ...spot(PLACES[index]),
+  copy: game.text[lang],
+  Scene: componentsOf(game.id).Scene,
+}));
+const site = spot(SITE);
+const start = spot(START);
+const half = (ranks: number[]) =>
+  ranks.flatMap((rank) => files.map((file, index) => ({ name: `${file}${rank}`, dark: (index + rank) % 2 === 1 })));
+const messages = { one: text.hops.one, other: text.hops.other, already: text.already };
+---
+
+<chess-table class="chess-table" data-start={START} data-messages={JSON.stringify(messages)}>
+  <div class="scene">
+    <div class="sway">
+      <div class="table">
+        <div class="shadow"></div>
+        <div class="rim">
+          {files.map((file, index) => <span class="file" style={`--at:${index}`} aria-hidden="true">{file}</span>)}
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((rank) => <span class="rank" style={`--at:${8 - rank}`} aria-hidden="true">{rank}</span>)}
+        </div>
+        <div class="front" aria-hidden="true"></div>
+        <div class="squares near" role="group" aria-label={text.boardLabel}>
+          {half([4, 3, 2, 1]).map(({ name, dark }) => <button type="button" class:list={{ dark }} data-square={name} tabindex="-1" aria-label={name}></button>)}
+        </div>
+        <div class="far">
+          <div class="lid" aria-hidden="true"><span></span></div>
+          <div class="squares">
+            {half([8, 7, 6, 5]).map(({ name, dark }) => <button type="button" class:list={{ dark }} data-square={name} tabindex="-1" aria-label={name}></button>)}
+          </div>
+        </div>
+        {
+          placed.map(({ game, square, x, y, copy, Scene }, index) => (
+            <div class="world" data-game={game.id} data-square={square} data-ranks="3" style={`--cx:${x};--cy:${y - 1};--first:${index * 3}`}>
+              {Scene && <Scene lang={lang} />}
+              <a class="sign" href={hrefOf({ kind: 'game', lang, game })} style={`--ground:${game.theme.ground};--on:${game.theme.ink}`}>
+                <strong>{copy.shortName}</strong>
+                <span>{fill(text.ages, { from: game.ages.from })}</span>
+              </a>
+            </div>
+          ))
+        }
+        {
+          building && (
+            <div class="world" data-game="next" data-square={SITE} data-ranks="1" style={`--cx:${site.x};--cy:${site.y};--first:7`}>
+              <Standee src={builder} height={1.25} motion="breathe" />
+            </div>
+          )
+        }
+        <div class="knight" style={`--x:${start.x};--y:${start.y}`} aria-hidden="true">
+          <div class="spot"></div>
+          <div class="body"><div class="turn"><Image src={knight} alt="" width={260} loading="eager" /></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" role="status">{text.boardHint}</p>
+
+  {
+    placed.map(({ game, copy }) => (
+      <section class="card" data-card={game.id} hidden tabindex="-1" aria-label={copy.name} style={`--ground:${game.theme.ground};--on:${game.theme.ink};--accent:${game.theme.accent};--on-accent:${game.theme.onAccent}`}>
+        <p class="ages">{fill(text.ages, { from: game.ages.from })}</p>
+        <h2>{copy.name}</h2>
+        <p>{copy.tagline}</p>
+        <p class="progress" data-progress={game.id} hidden><progress max="1" value="0"></progress><span></span></p>
+        <div class="actions">
+          <a class="button" href={hrefOf({ kind: 'play', lang, game })} data-play={game.id} data-continue={text.continue}>{text.play}</a>
+          <a class="button quiet" href={hrefOf({ kind: 'game', lang, game })}>{text.more}</a>
+        </div>
+        <button type="button" class="close" aria-label={text.close}>×</button>
+      </section>
+    ))
+  }
+  {
+    building && (
+      <section class="card" data-card="next" hidden tabindex="-1" aria-label={text.nextTitle} style="--ground:var(--ink);--on:#fff;--accent:var(--sun);--on-accent:var(--ink)">
+        <h2>{text.nextTitle}</h2>
+        <p>{text.nextText}</p>
+        <div class="actions"><a class="button" href="#next">{text.nextMore}</a></div>
+        <button type="button" class="close" aria-label={text.close}>×</button>
+      </section>
+    )
+  }
+</chess-table>
+
+<script>
+  import '../scripts/chess-table.js';
+</script>

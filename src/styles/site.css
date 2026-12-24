@@ -1,0 +1,317 @@
+@import "@fontsource/bowlby-one/latin-400.css";
+@import "@fontsource/cabin/latin-400.css";
+@import "@fontsource/cabin/latin-600.css";
+@import "@fontsource/cabin/latin-700.css";
+
+:root {
+  --sun: #ffc62e;
+  --sun-light: #ffd65f;
+  --ink: #16110a;
+  --paper: #fff4d6;
+  --teal: #0c7a74;
+  --teal-dark: #075450;
+  --red: #dd2119;
+  --display: "Bowlby One", "Arial Black", sans-serif;
+  --body: Cabin, "Trebuchet MS", sans-serif;
+  /** Overshoots and settles like a piece that somebody puts on a board. */
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --page: 1240px;
+  --gutter: clamp(18px, 5vw, 64px);
+  accent-color: var(--red);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--ink);
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--sun);
+  color: var(--ink);
+  font: 400 clamp(17px, 0.95rem + 0.25vw, 19px) / 1.6 var(--body);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--heading, var(--display));
+  font-weight: var(--heading-weight, 400);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button {
+  color: inherit;
+  font: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.unbroken {
+  white-space: nowrap;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+  translate: 0 -200%;
+}
+.skip:focus {
+  translate: 0 0;
+}
+.wrap {
+  width: min(100%, var(--page));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Buttons look like thick wooden pieces: a press moves them down to the board. */
+.button {
+  --face: var(--ink);
+  --text: #fff;
+  --edge: color-mix(in srgb, var(--face), #000 38%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 52px;
+  padding: 0.62em 1.35em;
+  border: 0;
+  border-radius: 10px;
+  background: var(--face);
+  color: var(--text);
+  box-shadow: 0 6px 0 var(--edge);
+  font-weight: 700;
+  font-size: 1.06em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    translate 0.16s var(--out),
+    box-shadow 0.16s var(--out);
+}
+@media (hover: hover) {
+  .button:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 0 var(--edge);
+  }
+}
+.button:active {
+  translate: 0 5px;
+  box-shadow: 0 1px 0 var(--edge);
+}
+.button.quiet {
+  min-height: 44px;
+  padding-inline: 0.9em;
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+  color: inherit;
+}
+.button.quiet:hover,
+.button.quiet:active {
+  translate: 0 0;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* The upper edge of a section is a castle wall: the rook pattern of a chessboard. */
+.battlement {
+  position: relative;
+}
+.battlement::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: clamp(16px, 2.6vw, 34px);
+  background:
+    repeating-linear-gradient(90deg, var(--wall) 0 50%, transparent 0 100%) 50% 0 / calc(clamp(16px, 2.6vw, 34px) * 2)
+    100%;
+  pointer-events: none;
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--display);
+  font-size: clamp(15px, 0.8rem + 0.5vw, 20px);
+  line-height: 1;
+  text-decoration: none;
+}
+.brand svg {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.brand:hover svg {
+  animation: brand-hop 0.6s var(--spring);
+}
+@keyframes brand-hop {
+  30% {
+    transform: translateY(-9px) rotate(-10deg);
+  }
+}
+.languages {
+  display: flex;
+  gap: 4px;
+}
+.languages a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.languages a:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* Footer */
+.site-footer {
+  --wall: var(--ink);
+  padding: clamp(48px, 7vw, 88px) 0 calc(36px + env(safe-area-inset-bottom));
+  background: var(--ink);
+  color: #f6e9c6;
+}
+.site-footer .wrap {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1fr;
+  gap: 40px;
+}
+.site-footer h2 {
+  margin-bottom: 10px;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 1em;
+  letter-spacing: 0;
+}
+.site-footer ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.site-footer p {
+  max-width: 34ch;
+}
+.site-footer .brand {
+  margin-bottom: 12px;
+  color: var(--sun);
+}
+@media (max-width: 760px) {
+  .site-footer .wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Things that come in when they reach the screen. Without scroll timelines they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 65%;
+    }
+    @keyframes rise {
+      from {
+        transform: translateY(54px);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

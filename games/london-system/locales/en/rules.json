@@ -1,0 +1,428 @@
+{
+  "zentrum": {
+    "name": "The Center",
+    "rule": "Fight for the squares d4, e4, d5 and e5.",
+    "why": "A piece in the middle reaches more squares than one on the edge: a knight on e5 has eight moves, on h1 only two. Whoever owns the center gets to either wing faster.",
+    "except": "A big center is only strong if you can hold it. Pawns without support become targets.",
+    "question": "Black leaves the center to you. Which move takes all of it?",
+    "hints": ["There is still a pawn missing next to d4.", "The e-pawn goes two squares."],
+    "explain": "e4 puts two pawns side by side. When Black plays moves on the edge, you can take more than your system normally asks for.",
+    "weak": {
+      "Bf4": "A good move. But Black has left e4 free, and you can take it right away.",
+      "c4": "This gains space, but e4 is the more important square.",
+      "Nf3": "This develops a piece, but you leave e4 on the table.",
+      "Nc3": "This develops a piece, but you can take e4 right away."
+    }
+  },
+  "entw": {
+    "name": "Development and Tempo",
+    "rule": "In the opening, bring a new piece into play with every move.",
+    "why": "A tempo is one move. If you have three pieces out and your opponent has only one, you attack three against one.",
+    "except": "You may move a piece twice if it wins material or prevents something concrete.",
+    "question": "How many pieces has each side developed?",
+    "answers": ["White two, Black none", "White three, Black three", "White two, Black three"],
+    "hints": ["Pawn moves do not count as development.", "Look at which pieces have left the back rank."],
+    "explain": "Your bishop and knight are out, and Black has not developed a single piece. In a situation like this you should open the position, for example with c4."
+  },
+  "koenig": {
+    "name": "King Safety",
+    "rule": "Castle before the center opens, and move the pawns in front of your king only for a good reason.",
+    "why": "A king in the middle stands on the files that open first. Every pawn move in front of it leaves a hole that never goes away.",
+    "except": "When the center is closed, you can take your time and attack first.",
+    "question": "Black has moved two pawns in front of the king. What comes next?",
+    "hints": ["Check the diagonal that leads to the black king.", "Your queen can come out."],
+    "explain": "Qh5 is mate. Nothing can block, and the king has no square. That is how much moves with the f- and g-pawns can cost."
+  },
+  "zaehl": {
+    "name": "Counting: Attackers vs. Defenders",
+    "rule": "If you have more attackers on a square than your opponent has defenders, you can capture there. Start with your least valuable attacker.",
+    "why": "In a series of captures, the last word goes to the side that still has something left to capture with. Counting takes three seconds and prevents most mistakes.",
+    "except": "Counting is not enough when the pieces have different values or a defender is pinned.",
+    "question": "How many white pieces and pawns attack e5, and how many black ones defend it?",
+    "answers": ["Three against one", "Two against two", "Three against three"],
+    "hints": ["Find every white piece or pawn that can capture on e5.", "Pawn, knight, bishop. And for Black?"],
+    "explain": "The pawn on d4, the knight on f3 and the bishop on f4 against the knight on c6. You win at least a pawn."
+  },
+  "wert": {
+    "name": "What the Pieces Are Worth",
+    "rule": "Pawn 1, knight 3, bishop 3, rook 5, queen 9.",
+    "why": "These numbers help you judge a trade in seconds. The difference between a rook and a minor piece is called “the exchange”. It is worth about two pawns.",
+    "except": "The position can matter more. A knight on e5 is often stronger than a rook in the corner.",
+    "question": "Count the material. Who has more?",
+    "answers": [
+      "Black has an extra bishop, White an extra pawn",
+      "White has an extra rook",
+      "Both sides have the same"
+    ],
+    "hints": ["Compare piece by piece.", "Rooks and knights are equal. Look at the bishops and pawns."],
+    "explain": "The bishop counts three points, the pawn one. So Black is ahead by about two points."
+  },
+  "ungedeckt": {
+    "name": "Loose Pieces",
+    "rule": "Loose pieces get lost. Before every move, look for pieces without a protector, on both sides.",
+    "why": "Almost every combination needs an undefended piece: for the double attack, the check that wins something, or the discovered attack.",
+    "except": "An undefended piece is not a problem as long as nobody can get at it.",
+    "question": "Black attacks your queen. What did Black miss?",
+    "hints": ["Who protects the bishop on g4?", "Your queen can take it."],
+    "explain": "Nobody protects g4. Before you step aside, always ask: can I simply take the attacker?",
+    "weak": {
+      "f3": "You stop the attack, but the bishop was free.",
+      "Nf3": "You stop the attack, but the bishop was free.",
+      "Be2": "You stop the attack, but the bishop was free.",
+      "Ne2": "You stop the attack, but the bishop was free."
+    }
+  },
+  "dame": {
+    "name": "Don't Bring the Queen Out Too Early",
+    "rule": "Bring out the minor pieces first, then the queen.",
+    "why": "Every piece that is worth less can chase the queen away. Your opponent develops for free while doing it.",
+    "except": "The queen may come out early if it wins something or hits a weakness, for example with Qb3 against b7.",
+    "question": "Which move develops a piece and gains time?",
+    "hints": ["Attack the queen with a minor piece.", "The king's knight."],
+    "explain": "Nf3 attacks the queen and protects e5. Black has to move it again, and you are a move ahead."
+  },
+  "rochade": {
+    "name": "Castling: The Exact Rules",
+    "rule": "You may castle only if the king and rook have never moved and nothing stands between them. The king may not be in check, and it may not cross or land on an attacked square.",
+    "why": "Castling is the only move with two pieces: the king gets to safety, and the rook comes into play.",
+    "except": "The rook itself may be under attack. The ban applies only to the king.",
+    "question": "Everything is ready. Can you castle right now?",
+    "answers": ["No, the king is in check", "Yes, the path is clear", "No, the bishop on f4 has already moved"],
+    "hints": ["See where the black queen is looking.", "It gives check from a5."],
+    "explain": "You may not castle out of check. After c3 the check is gone, and castling is allowed again."
+  },
+  "enpassant": {
+    "name": "En Passant",
+    "rule": "If a pawn moves two squares and lands next to your pawn, you may capture it as if it had moved only one square. But only right away.",
+    "why": "The rule stops a pawn from sneaking past an enemy pawn with a double step.",
+    "except": "It is a right, not a duty. Often another move is better.",
+    "question": "Black has just played a7–a5 to get past your pawn. Will you allow that?",
+    "hints": [
+      "The last move was a double step next to your pawn.",
+      "Your b-pawn may capture the a-pawn as if it stood on a6."
+    ],
+    "explain": "bxa6 en passant. Now your pawn is faster than the black king. One move later the right is gone, and the game ends in a draw.",
+    "weak": {
+      "b6": "The black king stops the pawn. And your right to capture en passant is gone."
+    }
+  },
+  "kand": {
+    "name": "Checks, Captures, Threats",
+    "rule": "On every move, look at all checks first, then all captures, then all threats.",
+    "why": "These moves leave your opponent the fewest replies. That is why you can calculate them far ahead, and why they decide games.",
+    "except": "A check without a purpose often only helps your opponent. Looking at a move does not mean playing it.",
+    "question": "You have two captures. Which one comes first?",
+    "hints": ["What happens if you take on e5 first?", "Look at the check first."],
+    "explain": "Qxd8+ first: after Kxd8 you take on e5. The other way around, Black trades on d1 and your king loses the right to castle.",
+    "weak": {
+      "Bxe5": "Then Black trades with …Qxd1+, and your king loses the right to castle."
+    }
+  },
+  "gabel": {
+    "name": "Fork",
+    "rule": "One piece or pawn attacks two targets at the same time.",
+    "why": "Your opponent has only one move. Saving one target loses the other. Knights and pawns make the best forks because they are worth so little.",
+    "except": "The fork fails if one of the attacked pieces can move away with a bigger threat.",
+    "question": "Your knight is under attack. Does it have something better than a retreat?",
+    "hints": ["Which black pawn do your knight and your bishop attack together?", "A check that also hits the rook."],
+    "explain": "Nxc7+ gives check and attacks the rook on a8. If the queen takes, the bishop on f4 captures it. This fork is lurking in many London positions.",
+    "weak": {
+      "Nc3": "The knight is safe, but you missed the fork. Look for a check that attacks something else too.",
+      "Na3": "The knight is safe, but you missed the fork. Look for a check that attacks something else too.",
+      "Bxc7": "Then the queen moves away, and your knight on b5 still hangs. Start with the piece that gives check.",
+      "Nd6": "Black simply takes the piece that gives check. Look for the other check."
+    }
+  },
+  "fessel": {
+    "name": "Pin",
+    "rule": "A pinned piece cannot move without exposing something more valuable behind it. Attack it a second time.",
+    "why": "A pinned piece is a poor defender and an easy target. The best attacker for the job is a pawn.",
+    "except": "If only the queen stands behind it, the pinned piece is allowed to move. Sometimes that is exactly the combination.",
+    "question": "The knight on c6 is pinned to the king. How do you take advantage?",
+    "hints": ["Attack the knight with your least valuable unit.", "A pawn captures."],
+    "explain": "cxd5 attacks the knight with a pawn, and it is not allowed to move. If the queen takes on d5, you attack it with Nc3."
+  },
+  "spiess": {
+    "name": "Skewer",
+    "rule": "Attack a valuable piece that has another one behind it. When the first one moves away, you take the second.",
+    "why": "A skewer is a pin in reverse: the more valuable target stands in front.",
+    "except": "It fails if the front piece can move away with check or with a counterattack.",
+    "question": "The king and queen stand on the same line. What comes next?",
+    "hints": ["Which line do the two share?", "The rook goes to the d-file."],
+    "explain": "Rd1+: the king has to move, and the rook takes the queen."
+  },
+  "abzug": {
+    "name": "Discovered Attack",
+    "rule": "One piece moves away and opens the line of another.",
+    "why": "You make two threats with one move. The strongest version is the discovered check, because your opponent has to deal with the check first.",
+    "except": "Watch for your opponent's discovered attacks too: what stands behind their pawns and knights?",
+    "question": "Black has made two threats with one pawn move. Click one of the white pieces under attack.",
+    "hints": ["The pawn itself attacks something.", "And it has opened the diagonal for the bishop on f8."],
+    "explain": "The pawn attacks f4, and the bishop on f8 suddenly sees your queen on b4. With Qxb7! you save the queen and keep your advantage."
+  },
+  "ablenk": {
+    "name": "Deflection",
+    "rule": "Force a defender to give up its job.",
+    "why": "Many pieces guard two things at once. Lure them to one, and the other falls.",
+    "except": "Always check whether your opponent can decline the sacrifice.",
+    "question": "The rook on d8 has two jobs. How do you take advantage?",
+    "hints": ["It protects d5 and the back rank.", "Sacrifice something on d5."],
+    "explain": "Qxd5! If the rook recaptures, Re8 is mate. If it does not, you have won a knight."
+  },
+  "zwischen": {
+    "name": "In-Between Move (Zwischenzug)",
+    "rule": "Before you play the expected move, look for a stronger one: a check or a bigger threat.",
+    "why": "Your opponent expects you to retreat or recapture. A bigger threat of your own ruins their calculation.",
+    "except": "An in-between move must threaten more than your opponent does. Otherwise you simply lose the first piece.",
+    "question": "Black attacks your bishop instead of saving their own. What do you do?",
+    "hints": ["Does your bishop really have to move first?", "Count who has captured more at the end."],
+    "explain": "cxb4! Black takes on f4, and you recapture with the e-pawn. You have captured two pieces, Black only one.",
+    "weak": {
+      "Bg3": "The bishop is safe, but you missed that the bishop on b4 is hanging.",
+      "Be5": "The bishop is safe, but you missed that the bishop on b4 is hanging."
+    }
+  },
+  "falle": {
+    "name": "Trapping Pieces",
+    "rule": "A piece without a retreat square is in danger, even if nobody attacks it yet.",
+    "why": "Bishops on the edge and queens deep in enemy territory often have only one or two squares. Take those squares away before you attack.",
+    "except": "Ask yourself the same thing before your own moves: can my piece get back out of there?",
+    "question": "The bishop on g6 has hardly any squares left. How do you trap it?",
+    "hints": ["Which squares does it still have? Which ones do you already cover?", "A pawn attacks it."],
+    "explain": "h5! Only e4 is not covered by you, and there f3 traps it. The same thing can happen to your own bishop after …g5 and …h5 if you forget h3."
+  },
+  "opfer": {
+    "name": "Sacrifice",
+    "rule": "Give up material only if you get something concrete for it: mate, more material, or an attack with enough pieces.",
+    "why": "A sacrifice buys time or opens up the king. Count your attackers: you usually need one more than your opponent has defenders.",
+    "except": "If you say “some kind of attack” but cannot name two follow-up moves, don't do it.",
+    "question": "You have sacrificed a pawn. What did you get for it?",
+    "answers": ["Time: three pieces in play against one", "The black king in check", "A trapped rook"],
+    "hints": ["Compare the developed pieces.", "Count your pieces that are no longer on the back rank."],
+    "explain": "Three developed pieces, and it is your move. Now you have to use that before Black catches up, for example with e4."
+  },
+  "grund": {
+    "name": "Back-Rank Mate",
+    "rule": "If a king has no escape square behind its pawns, a single rook on the back rank is enough for mate.",
+    "why": "Its own pawns lock it in. That is why h3 is often a useful move in the middlegame.",
+    "except": "Early in the opening the escape square is not worth a move yet. Development counts more there.",
+    "question": "The black king has no escape square. How do you take advantage?",
+    "hints": ["Which rank is unguarded?", "Your rook goes all the way to the end."],
+    "explain": "Rd8 is mate. Your own king has an escape square thanks to h3, so this cannot happen to you."
+  },
+  "laeufer": {
+    "name": "Good and Bad Bishops",
+    "rule": "A bishop is good when its own pawns are not in its way.",
+    "why": "Pawns are walls. Your bishop on f4 stands in front of the wall, while Black's on c8 is usually behind it. That is the core idea of the London System. By color it would be a bad bishop, because c3, d4 and e3 are dark squares just like its own. It is strong anyway because it stands outside the chain.",
+    "except": "Even a bad bishop can protect important pawns. Bad does not mean useless.",
+    "question": "Which black piece is the worst right now?",
+    "hints": [
+      "Black pawns stand on c6, d5, e6 and f5. What color are these squares?",
+      "Find the piece that moves only on that color."
+    ],
+    "explain": "The bishop on c8 moves on light squares, and that is where its own pawns stand. Don't trade it off. Let it suffer."
+  },
+  "paar": {
+    "name": "The Bishop Pair",
+    "rule": "Two bishops against a bishop and knight are a small but lasting advantage. When you have them, open the position.",
+    "why": "Together they cover both colors. The fewer pawns are in the way, the farther they reach.",
+    "except": "In closed positions the knight jumps over the walls, and the bishops can only watch.",
+    "question": "You have kept both bishops. What kind of position do you want?",
+    "answers": ["An open one, so c4 soon", "A closed one, so c5 soon", "It makes no difference"],
+    "hints": ["What do bishops need: open paths or walls?", "Look for the pawn break that opens lines."],
+    "explain": "Bishops need open diagonals. With c4 you open the center."
+  },
+  "vorposten": {
+    "name": "Outpost",
+    "rule": "An outpost is a square in your opponent's half where no pawn can easily chase your knight away.",
+    "why": "A knight on e5 attacks f7 and c6, holds back …e5 and disrupts the whole defense. Support it with f4.",
+    "except": "An outpost without support gets traded off. First the helpers, then the jump.",
+    "question": "Black is only preparing to develop the bishop. Which move occupies your outpost?",
+    "hints": [
+      "Which square do the pawn on d4 and the bishop on g3 cover together?",
+      "The king's knight jumps forward."
+    ],
+    "explain": "Ne5. Next come f4 and Qf3. If the knight on d7 takes on e5, your pawn recaptures and forks the bishop on d6 and the knight on f6."
+  },
+  "felder": {
+    "name": "Weak Squares",
+    "rule": "A square is weak when no pawn can guard it anymore.",
+    "why": "Pawns cannot move backward. Every pawn move gives up one or two squares for good, and pieces love holes like that.",
+    "except": "A hole only hurts if your opponent can reach it with a piece.",
+    "question": "The bishop on g7 has been traded off. Click the square next to the king that a pawn used to protect and that no pawn protects now.",
+    "hints": [
+      "The pawn is on g6. Which squares did it guard before?",
+      "Two dark squares are candidates. One of them is still protected by the pawn on e7."
+    ],
+    "explain": "No pawn can protect h6 anymore, and the bishop is gone. f6 is still protected by the pawn on e7. Queens and knights like to invade on weak squares."
+  },
+  "linie": {
+    "name": "Open Files",
+    "rule": "Rooks belong on files with none of your own pawns on them.",
+    "why": "Behind its own pawn, a rook is an expensive guard. On an open file it can get all the way to the seventh rank.",
+    "except": "Don't open a file that your opponent will take over first.",
+    "question": "Which rook move uses your half-open file?",
+    "hints": ["On which file are you missing a pawn?", "The e-file."],
+    "explain": "Re1 puts the rook on the half-open file. It supports Ne5 and holds back …e5."
+  },
+  "hebel": {
+    "name": "Pawn Breaks",
+    "rule": "A pawn break is a pawn move that attacks an enemy pawn. Without a break you cannot get through.",
+    "why": "Pieces need open lines, and only pawns open lines. Your most important breaks in the London System are c4 and e4, later h4–h5.",
+    "except": "Don't play the break until your pieces are ready. Otherwise you open the position for your opponent.",
+    "question": "The bishop has left c8. Which pawn break attacks d5?",
+    "hints": ["Which of your pawns can attack d5?", "The c-pawn goes two squares."],
+    "explain": "c4 attacks d5 and clears the way to b3 for your queen. Black has to look after d5 and b7 at the same time."
+  },
+  "doppel": {
+    "name": "Doubled Pawns",
+    "rule": "Doubled pawns are not always bad. Look at what you get for them.",
+    "why": "They cannot protect each other. On the other hand, every pawn capture opens a file.",
+    "except": "Doubled pawns are really weak when they have no neighbors and stand on a file where your opponent can attack them.",
+    "question": "You have doubled pawns on the g-file. What did you get for them?",
+    "answers": ["A half-open h-file for the rook", "An extra pawn", "Nothing, they are just weak"],
+    "hints": ["Which file no longer has a white pawn?", "Look at your rook on h1."],
+    "explain": "The rook on h1 is aiming at h7 without having moved. And the pawn on g3 can chase away the knight on f6 with g4–g5."
+  },
+  "raum": {
+    "name": "Space Advantage",
+    "rule": "If you have more space, avoid trades. If you have less, trade.",
+    "why": "With many pieces on the board, the cramped side gets in its own way. Every trade gives it more room.",
+    "except": "If you push too far, you leave holes behind.",
+    "question": "You have more space. Black wants to trade pieces. What do you do?",
+    "answers": ["I tend to avoid offers to trade", "I trade as much as possible", "I move my pawns back"],
+    "hints": ["Who benefits when there are fewer pieces on the board?", "Imagine a small room full of people."],
+    "explain": "Black has little room for the pieces. If you keep them all on the board, they stay in each other's way."
+  },
+  "isolani": {
+    "name": "The Isolated Pawn",
+    "rule": "A pawn with no neighbors on the files beside it has to be protected by pieces. Your opponent will blockade it.",
+    "why": "The square in front of it becomes a firm base for your opponent. In return it gives you open lines and attacking chances.",
+    "except": "In the middlegame it is often a weapon, in the endgame more of a weakness.",
+    "question": "Your pawn on d4 is isolated. On which square will Black blockade it?",
+    "hints": ["To blockade means to stand directly in front of it.", "Which square is in front of d4?"],
+    "explain": "d5. A black knight is rock solid there. You have to attack before that, or break through with d5 yourself."
+  },
+  "minder": {
+    "name": "The Minority Attack",
+    "rule": "A few pawns attack a larger group to create a weakness in the opponent's camp.",
+    "why": "When two black pawns advance against your three, the trade often leaves you with a weak pawn.",
+    "except": "Your best defense is a counterattack on the other wing.",
+    "question": "Black wants to continue with …b4. Which of your pawns would that attack?",
+    "hints": ["Look at where a pawn on b4 captures.", "a3 or c3. Where is there a white pawn?"],
+    "explain": "The pawn on c3. After the trade, either it or d4 would be weak. Your answer is on the other wing: Ne5 and attack."
+  },
+  "struktur": {
+    "name": "Pawn Structure and Plan",
+    "rule": "Read your plan from the pawns: play where your pawn chain points.",
+    "why": "Pawns rarely move, and they show who has more room where. Place your pieces accordingly.",
+    "except": "After every pawn trade you have to check your plan again.",
+    "question": "What is the job of the pawns on b2, c3, d4 and e3?",
+    "answers": ["They form a pyramid that holds d4 in place", "They prepare queenside castling", "They attack e6"],
+    "hints": ["Which pawn is at the very front?", "Who protects whom?"],
+    "explain": "b2 supports c3, and c3 and e3 support d4. Because d4 stands firm, your pieces can go to e5 and to the kingside."
+  },
+  "zugfolge": {
+    "name": "Move Order",
+    "rule": "Before every setup move, ask: what does it allow my opponent to do?",
+    "why": "The same moves in a different order can cost a piece. First play the move your opponent would otherwise prevent.",
+    "except": "In quiet positions the order often doesn't matter. Save your time there.",
+    "question": "Black is chasing your bishop. Why would 3.e3 have been better for you than 3.Nf3?",
+    "answers": ["Then the queen could capture on h5", "Then the bishop would be on g3", "Then I could already castle"],
+    "hints": ["Which diagonal does e3 open?", "What does the knight on f3 block?"],
+    "explain": "With e3, the diagonal d1–h5 is open and the knight hangs. A knight on f3 closes it."
+  },
+  "initiative": {
+    "name": "Initiative",
+    "rule": "The side that makes threats runs the game. Combine your moves with threats as long as your opponent is not fully developed.",
+    "why": "If your opponent has to react every time, they never finish developing. In open positions, time is worth more than a pawn.",
+    "except": "Empty threats that your opponent can parry with a useful move only help them.",
+    "question": "Which move makes a threat and improves your position?",
+    "hints": ["Which black piece is not safe?", "The rook can attack the queen."],
+    "explain": "Rb1 attacks the queen. Rb3 and a3 come next, and Black can do nothing but react."
+  },
+  "gegen": {
+    "name": "Castling on Opposite Sides",
+    "rule": "When the kings are on opposite wings, storm your opponent's king with your pawns. Tempo counts more than material.",
+    "why": "The pawns in front of your own king stay where they are, so you don't weaken yourself. Whoever opens a line first wins.",
+    "except": "If both sides castle on the same wing, the same pawn storm is often suicide.",
+    "question": "Black has castled queenside. Which move starts your pawn storm?",
+    "hints": ["Which side is the black king on?", "Which pawn can attack the knight on c6 with tempo?"],
+    "explain": "b4, threatening b5. Every move gains time by hitting a piece."
+  },
+  "drohung": {
+    "name": "What Does Your Opponent Want?",
+    "rule": "After every move your opponent makes, ask: what does it threaten, and what does it give up?",
+    "why": "Most games are not lost to good plans but to one-move threats that somebody missed.",
+    "except": "If there is no threat, don't react to one. Play your own plan.",
+    "question": "What is the knight attacking?",
+    "hints": ["Trace the knight's jump from h5.", "Two squares to the left, one square down."],
+    "explain": "Your bishop on f4. But the knight has also given something up: from h5 it no longer guards e4 and d5."
+  },
+  "schlecht": {
+    "name": "Improve Your Worst Piece",
+    "rule": "If you don't know what to do, find your worst piece and give it a better square.",
+    "why": "Your position is only as strong as its laziest piece. This way you always find a useful move, even without calculating.",
+    "except": "First check whether there are any threats or captures.",
+    "question": "Which of your minor pieces is not doing anything yet?",
+    "hints": ["Three minor pieces are developed.", "Look at the back rank."],
+    "explain": "The knight on b1. It goes to d2, where it supports e4 and the knight on f3."
+  },
+  "tausch": {
+    "name": "Trading the Right Way",
+    "rule": "Trade when you are ahead in material, when you are cramped, or when it gets rid of an attacker. Don't trade your best piece for your opponent's worst one.",
+    "why": "Every trade changes who has the active pieces. Ask yourself: which pieces are left on the board?",
+    "except": "Even when you are ahead, trade pieces rather than pawns. You need pawns to win.",
+    "question": "Your bishop on f4 is your best minor piece. Which move makes a trade attractive for you?",
+    "hints": ["Let your opponent do the trading, not you.", "Where does a recapture open a file?"],
+    "explain": "Bg3. If Black trades, you get the h-file. If Black doesn't, you keep your best bishop.",
+    "weak": {
+      "Bxd6": "Then you are the one who trades, and Black gets an easy move with …Qxd6 or …cxd6. Let Black trade, and you get something for it."
+    }
+  },
+  "frei": {
+    "name": "Passed Pawns",
+    "rule": "A passed pawn has no enemy pawn in front of it, neither on its own file nor on the files next to it. It has to run.",
+    "why": "Your opponent needs a piece to stop it. That piece is then missing somewhere else.",
+    "except": "If it runs too far without help, it gets lost.",
+    "question": "Can your pawn get through? Play the right move.",
+    "hints": ["Draw a square from the pawn to the last rank. Is the king inside it?", "Run, don't wait."],
+    "explain": "a5! The black king can no longer reach the square a5–d8. After any other move it would get there in time."
+  },
+  "kaktiv": {
+    "name": "The King in the Endgame",
+    "rule": "Once the queens are off the board, the king becomes a fighting piece. Bring it to the center.",
+    "why": "In the endgame it is a little stronger than a knight or a bishop. When the kings face each other, the side that does not have to move has the advantage. This is called the opposition.",
+    "except": "As long as queens and rooks can give mate, the king stays under cover.",
+    "question": "Only one move wins. Which one?",
+    "hints": ["Put your king directly opposite the black king.", "Then Black has to give way."],
+    "explain": "Ke4 takes the opposition. The black king has to give way, and yours goes forward ahead of the pawn.",
+    "weak": {
+      "e4": "Then Black takes the opposition with …Kd6. That is only a draw.",
+      "Kc5": "Now the black king goes to e5 and picks up your pawn. That is only a draw."
+    }
+  },
+  "turm7": {
+    "name": "The Rook on the Seventh Rank",
+    "rule": "A rook on the seventh rank attacks pawns and locks in the king.",
+    "why": "The pawns there are still on their starting squares, and none of them can protect another.",
+    "except": "Check your own back rank first.",
+    "question": "Where does your rook belong?",
+    "hints": ["Which file is open, and where does it lead?", "To the seventh rank."],
+    "explain": "Rc7 attacks b7. Your king has an escape square thanks to h3, so you don't have to worry about your back rank."
+  },
+  "umwandeln": {
+    "name": "Converting an Advantage",
+    "rule": "When you are ahead in material: trade pieces, stop counterplay, and only then go for the win.",
+    "why": "Five against four is a small advantage, two against one a big one. Every trade makes your lead clearer.",
+    "except": "Don't trade off all the pawns. With only one extra minor piece you cannot give mate.",
+    "question": "You are two knights up. What is the best plan?",
+    "answers": [
+      "Trade queens and rooks and win calmly",
+      "Throw everything at the king right away",
+      "Sacrifice more pawns"
+    ],
+    "hints": ["What happens to your lead when there are fewer pieces?", "Your opponent needs chaos. Don't allow it."],
+    "explain": "The fewer pieces there are, the fewer tricks your opponent has. Two extra knights then decide the game by themselves."
+  }
+}

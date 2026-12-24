@@ -1,0 +1,17 @@
+{
+  "all_games": "Alle Spiele",
+  "level": "Aufgabe {0} von {1}",
+  "task": { "one": "Fang den Bauern", "other": "Fang alle {0} Bauern" },
+  "hint": "Tippe auf ein Feld, das der Springer erreicht.",
+  "wrong": "Dorthin kommt der Springer nicht. Zwei Felder geradeaus, eins zur Seite!",
+  "caught": {
+    "0": "Erwischt!",
+    "one": "Erwischt! Ein Bauer fehlt noch.",
+    "other": "Erwischt! {0} Bauern fehlen noch."
+  },
+  "solved": "Geschafft! Die nächste Aufgabe wartet.",
+  "finished": "Du hast alle Aufgaben gelöst!",
+  "next": "Weiter",
+  "piece.knight": "Springer",
+  "piece.pawn": "Bauer"
+}

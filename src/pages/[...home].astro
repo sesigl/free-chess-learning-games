@@ -1,0 +1,14 @@
+---
+import { pathsOf, type RouteOf } from '../site/routes.ts';
+import Home from '../views/Home.astro';
+
+export const getStaticPaths = () => pathsOf('home');
+
+interface Props {
+  route: RouteOf<'home'>;
+}
+
+const { route } = Astro.props;
+---
+
+<Home route={route} />

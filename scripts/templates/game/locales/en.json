@@ -1,0 +1,13 @@
+{
+  "all_games": "All games",
+  "level": "Level {0} of {1}",
+  "task": { "one": "Catch the pawn", "other": "Catch all {0} pawns" },
+  "hint": "Tap a square that the knight can reach.",
+  "wrong": "The knight cannot jump there. Two squares straight, one to the side!",
+  "caught": { "0": "Caught!", "one": "Caught! One pawn is left.", "other": "Caught! {0} pawns are left." },
+  "solved": "Solved! The next level waits.",
+  "finished": "You solved all levels!",
+  "next": "Go on",
+  "piece.knight": "knight",
+  "piece.pawn": "pawn"
+}

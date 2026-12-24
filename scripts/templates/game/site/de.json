@@ -1,0 +1,59 @@
+{
+  "name": "__NAME__",
+  "shortName": "__NAME__",
+  "metaTitle": "__NAME__: Kostenloses Schach-Lernspiel",
+  "metaDescription": "Ersetze diesen Text: Sag in 90 bis 165 Zeichen, für wen das Spiel ist, was man lernt und warum es Spaß macht. Ohne Anmeldung.",
+  "tagline": "Ersetze diese Zeile durch das Versprechen des Spiels.",
+  "lead": "Ersetze diesen Text durch zwei oder drei Sätze: Was passiert im Spiel, und was lernt man dabei?",
+  "audience": "Ersetze das: Für wen ist das Spiel?",
+  "play": "Jetzt spielen",
+  "facts": [
+    {
+      "value": "4",
+      "label": "Aufgaben"
+    },
+    {
+      "value": "5",
+      "label": "Minuten"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Erster Grund zu spielen",
+      "text": "Ersetze diesen Text."
+    },
+    {
+      "title": "Zweiter Grund zu spielen",
+      "text": "Ersetze diesen Text."
+    },
+    {
+      "title": "Dritter Grund zu spielen",
+      "text": "Ersetze diesen Text."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Was lernst du?",
+      "paragraphs": ["Ersetze diesen Text."]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Für wen ist das Spiel?",
+      "answer": "Ersetze diesen Text."
+    },
+    {
+      "question": "Was kostet es?",
+      "answer": "Nichts. Es gibt keine Werbung und keine Anmeldung."
+    },
+    {
+      "question": "Wo wird mein Fortschritt gespeichert?",
+      "answer": "Nur in diesem Browser. Nichts geht an einen Server."
+    }
+  ],
+  "extra": {
+    "teaserTitle": "Ersetze diese Überschrift.",
+    "teaserText": "Ersetze diesen Text und baue eine spielbare Kostprobe ein.",
+    "teaserLink": "Jetzt spielen"
+  }
+}

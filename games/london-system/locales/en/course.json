@@ -1,0 +1,1025 @@
+{
+  "responseGroups": [
+    "Move 1: How Black Starts",
+    "Move 2: Replies to Bf4",
+    "…Nc6 before the c-pawn",
+    "…Bf5 and …Bg4",
+    "…e6 and …Bd6",
+    "…c5 and …Qb6",
+    "…g6, …d6, …b6 and …f5",
+    "Englund Gambit 1…e5",
+    "Hunting Your Bishop",
+    "Typical Middlegame Moments"
+  ],
+  "ruleGroups": ["Basics", "Tactics", "Strategy", "Endgame and Thinking"],
+  "lines": {
+    "v0": {
+      "name": "The Basic Setup",
+      "sub": "against quiet moves like …Be7",
+      "idea": "Pawn triangle c3–d4–e3, bishops on f4 and d3, knights on f3 and d2, then castle. You should be able to build this position with your eyes closed.",
+      "notes": {
+        "0": "You take space in the center and open the way for the bishop on c1.",
+        "2": "The London move. The bishop goes out before e3 closes its diagonal.",
+        "4": "Supports d4 and makes room for the bishop on f1.",
+        "6": "Develops a piece and takes aim at the e5 square.",
+        "8": "The bishop looks at h7, the target of almost all your later attacks.",
+        "9": "Black attacks your center.",
+        "10": "The triangle is in place. If Black takes on d4, you recapture with the e-pawn and get the half-open e-file: your own pawn is no longer in the way there.",
+        "12": "The knight goes to d2 because c3 belongs to the pawn. From here it supports e4 and f3.",
+        "14": "Done. From now on you make plans: Ne5 with an attack, or e3–e4 to open the center."
+      }
+    },
+    "v1": {
+      "name": "Main Line with …Bd6",
+      "sub": "3…e6 and 4…Bd6, then …b6",
+      "idea": "Black offers a bishop trade, and you step back to g3. Then you put the knight on e5 and support it with f4.",
+      "notes": {
+        "7": "Black wants to trade off your most important attacker.",
+        "8": "You invite the trade: if Black takes, hxg3 opens your h-file.",
+        "15": "Black wants to put the bishop on b7.",
+        "16": "The knight takes the outpost. This is what the whole setup was for.",
+        "18": "The supporting pillar. If Black trades on e5, you recapture with the f-pawn and open the f-file.",
+        "20": "The queen heads for h3 and keeps an eye on e4.",
+        "22": "All your pieces are ready. Next ideas: Qh3, Bh4 and g2–g4."
+      }
+    },
+    "v2": {
+      "name": "Main Line with …Re8",
+      "sub": "Black threatens …e5",
+      "idea": "After …Re8 Black wants to break free with …e6–e5. Ne5 stops that at once.",
+      "notes": {
+        "15": "The rook prepares …e5.",
+        "16": "The square is occupied, and the …e5 advance is off the table.",
+        "17": "Black attacks e5 for the third time.",
+        "18": "Now e5 is solid. Without f4 the knight would be on shaky ground.",
+        "22": "Same plan as in the main line: queen to the kingside. The engine sees a clear advantage for White here."
+      }
+    },
+    "v3": {
+      "name": "Opening the h-File",
+      "sub": "5…Bxg3 6.hxg3",
+      "idea": "Black trades on g3 and castles kingside. You keep your king in the middle for now and storm forward with the g-pawn.",
+      "notes": {
+        "10": "Capture toward the center! The rook on h1 now looks straight at h7.",
+        "11": "Brave: Black castles right in front of your rook.",
+        "12": "Bishop and rook are both aiming at h7.",
+        "17": "Already a mistake. Black should have taken precautions with …g6 or …Qc7.",
+        "18": "The g-pawn is going to chase away the knight on f6. Without it, only the king protects the pawn on h7, and that is not enough.",
+        "20": "The knight has to go, and then h7 hangs. Don't castle kingside here: your rook belongs on the h-file."
+      }
+    },
+    "v4": {
+      "name": "…Qb6 with …c4",
+      "sub": "the attack on b2",
+      "idea": "You answer …Qb6 with Qb3. After …c4 the queen goes to c2, and you strike in the center with e3–e4.",
+      "notes": {
+        "6": "The triangle first. The pawn on c3 makes b3 a useful square for the queen.",
+        "8": "Important: Nd2 before Nf3. This way e4 is covered, and …Bf5 fails to a tactic (see Trap 4).",
+        "9": "Black attacks b2.",
+        "10": "The standard reply. b2 is protected, and you offer a queen trade.",
+        "11": "Gains space but takes the pressure off d4.",
+        "12": "The queen still protects b2 and helps with e4.",
+        "13": "Black prepares …Bf5.",
+        "14": "Now or never! The break comes before …Bf5 can prevent it.",
+        "16": "You win the pawn back and attack the queen.",
+        "18": "Threatens d4–d5. Your pieces are more active."
+      }
+    },
+    "v5": {
+      "name": "…Qb6 with a Queen Trade",
+      "sub": "6…Qxb3 7.axb3",
+      "idea": "If Black trades on b3, you get the half-open a-file. The doubled pawn is not a weakness but a battering ram: b3–b4–b5.",
+      "notes": {
+        "12": "Capture toward the center. The rook on a1 is developed without having moved.",
+        "16": "Gives the bishop on f4 the retreat square h2 against …Nh5.",
+        "18": "Next you castle and continue on the queenside with b3–b4."
+      }
+    },
+    "v6": {
+      "name": "Immediate 3…Qb6",
+      "sub": "the queen comes out too early",
+      "idea": "Black has no pieces developed, so your knight gets to b5 with tempo and attacks c7. That is why you play Nc3 here instead of Qb3, and b2 is poisoned.",
+      "notes": {
+        "5": "Black attacks b2 before developing the minor pieces.",
+        "6": "The exception to the rule! You threaten Nb5 with an eye on c7. If the queen takes on b2, Nxd5 follows (see Trap 2).",
+        "8": "Threatens Nc7+, winning the rook.",
+        "10": "Supports the knight on b5, so it can stay there.",
+        "14": "The center stands firm, and the knight on b5 is a lasting nuisance for Black."
+      }
+    },
+    "v7": {
+      "name": "The Early Trade …cxd4",
+      "sub": "Carlsbad structure",
+      "idea": "After …cxd4 exd4 you have the half-open e-file. Plan: Re1, Ne5 and pressure on the kingside.",
+      "notes": {
+        "6": "Always with the e-pawn. The e-file is yours now.",
+        "10": "Here the bishop goes first: it prevents …Bf5.",
+        "12": "Once the bishop has left c8, b7 becomes weak. Remember: …Bg4 or …Bf5 calls for Qb3.",
+        "13": "The queen protects b7.",
+        "20": "The rook on the half-open file supports the outpost on e5.",
+        "22": "The knight is ideally placed. Next come Qc2 and an attack on the kingside."
+      }
+    },
+    "v8": {
+      "name": "King's Indian",
+      "sub": "…g6, …Bg7, …d6",
+      "idea": "Black wants to play …e5 and chase your bishop. h3 creates the hideout on h2, and then you attack on the queenside with c4.",
+      "notes": {
+        "8": "A must against …d6. The bishop needs h2 as a retreat square, because …Nh5 and …e5 are sure to come.",
+        "10": "On d3 the bishop would bite on the g6 pawn and be hit by …e5–e4. e2 is the better square here.",
+        "13": "Prepares …e5.",
+        "14": "No c3 here. You need space on the queenside.",
+        "16": "Don't trade, just go back. From h2 the bishop keeps up the pressure on e5."
+      }
+    },
+    "v9": {
+      "name": "…g6 with …d5",
+      "sub": "the Grünfeld setup",
+      "idea": "After …d5 it is hard for Black to control the e5 square. You stick with the basic setup with c3.",
+      "notes": {
+        "10": "Against …g6 the bishop is safe on e2 and doesn't get in the way.",
+        "12": "With black pawns on d5 and c5, the triangle is right again.",
+        "16": "Next come Ne5 or Qb3 with pressure on d5."
+      }
+    },
+    "v10": {
+      "name": "The Bishop Comes to f5",
+      "sub": "2…Bf5, the mirror",
+      "idea": "Black copies you. That bishop is then missing on the queenside, so that is exactly where you attack: c4 and Qb3.",
+      "notes": {
+        "6": "Not c3! The bishop on f5 no longer protects b7, so you open up the queenside.",
+        "10": "Attacks b7.",
+        "11": "Black defends and lines up against b2 behind your queen.",
+        "12": "Drives the queen away or forces a trade on your terms.",
+        "14": "The a-file is half-open, and your pawns start running.",
+        "16": "The plan is b4–b5. Black will be defending for a long time."
+      }
+    },
+    "v11": {
+      "name": "The Hunt …Nh5",
+      "sub": "Black wants the bishop",
+      "idea": "When the knight attacks your bishop, you ask a question of your own: Bg5 attacks the queen.",
+      "notes": {
+        "7": "The knight wants to trade itself for the bishop on f4.",
+        "8": "With tempo against the queen. The knight on h5 is badly placed after this.",
+        "9": "After …f6 you play Bh4, and Black has weakened the king's position.",
+        "12": "With the dark-squared bishops gone, you don't need the triangle. Attack the center.",
+        "18": "The knight is back on f6: Black has lost two moves."
+      }
+    },
+    "v12": {
+      "name": "Queen's Indian with …b6",
+      "sub": "Black puts the bishop on b7",
+      "idea": "Black waits with …d5. You build your normal setup and prepare the e3–e4 advance with Qe2. This is how Carlsen played against Tomashevsky in 2016.",
+      "notes": {
+        "8": "No more …Nh5. The bishop has h2.",
+        "18": "Prepares e4 and connects the rooks."
+      }
+    },
+    "v13": {
+      "name": "Dutch",
+      "sub": "1…f5",
+      "idea": "With …f5 Black weakens the e5 square and their own king. Develop normally and then play c4.",
+      "notes": {
+        "2": "The London works here too. Black can no longer cover the e5 square with the f-pawn.",
+        "8": "Attacks f5 and stops Black from playing a comfortable …Ne4.",
+        "12": "Space on the queenside, and the knight goes to c3."
+      }
+    },
+    "v14": {
+      "name": "Englund Gambit",
+      "sub": "1…e5",
+      "idea": "A popular trick in blitz. Take the pawn, stay calm and remember one move: 6.Nc3.",
+      "notes": {
+        "1": "Black sacrifices a pawn and hopes for a trap.",
+        "2": "Take the free pawn. Bf4 comes later and protects it.",
+        "6": "Protects e5. Now comes the trap.",
+        "7": "Check, with an attack on b2 and f4.",
+        "10": "The move you need to know. 6.Bc3?? loses decisive material after …Bb4 or even gets mated.",
+        "12": "The rook attacks the queen.",
+        "14": "With tempo once again.",
+        "16": "Black has to trade. Material is even, but you are better developed."
+      }
+    },
+    "f4": {
+      "name": "Trap 1: …Nh5 Too Early",
+      "sub": "3…Nh5??",
+      "idea": "As long as your knight is not on f3, your queen sees all the way to h5.",
+      "notes": {
+        "5": "Black chases the bishop but misses the diagonal d1–h5.",
+        "6": "The knight is gone. After every …Nh5, look at this diagonal first."
+      }
+    },
+    "f1": {
+      "name": "Trap 2: b2 Is Poisoned",
+      "sub": "3…Qb6 4.Nc3 Qxb2?",
+      "idea": "The queen takes on b2, the knight takes on d5 and threatens the fork on c7.",
+      "notes": {
+        "7": "Greedy.",
+        "8": "Threatens Nc7+, winning the rook. Rb1 is in the air too.",
+        "9": "Black attacks the knight.",
+        "10": "Fork: king and rook on a8.",
+        "12": "A whole rook up."
+      }
+    },
+    "f6": {
+      "name": "Trap 3: Nb5 Punishes the Pawn Grab",
+      "sub": "5…Qb6 6.Nc3 Qxb2?",
+      "idea": "Here one knight is already on f3. After Qxb2 the other one jumps to b5 and threatens Nc7+.",
+      "notes": {
+        "10": "Invites Black to take.",
+        "12": "Threatens Nc7+, forking king and rook. The black queen is out of play."
+      }
+    },
+    "f2": {
+      "name": "Trap 4: …Bf5 Loses a Piece",
+      "sub": "after 7.Qc2 in the …Qb6 line",
+      "idea": "Black attacks your queen with the bishop. You simply take it.",
+      "notes": {
+        "13": "Looks strong: it attacks your queen, and b2 is about to fall.",
+        "14": "Take it! Black takes b2 and threatens a1, but you have an answer.",
+        "16": "Back home with the offer of a queen trade. The rook is protected, and you are a piece up.",
+        "18": "Attacks the queen. A piece for two pawns, and that is winning."
+      }
+    },
+    "f3": {
+      "name": "Trap 5: Strike on h7",
+      "sub": "Black takes on c5 with the queen",
+      "idea": "When the black queen is undefended on c5, Bxh7+ followed by Qh5+ and Ne4 wins material.",
+      "notes": {
+        "18": "The knight on f6 is gone, so h7 has lost its defender. Now you trade.",
+        "23": "The natural move, and a mistake.",
+        "24": "The king has to come out.",
+        "28": "The point! If Black takes the knight, the queen on c5 hangs. If the queen moves, Ng5 comes with a mating attack."
+      }
+    },
+    "f5": {
+      "name": "Trap 6: Rook Sacrifice on h5",
+      "sub": "Dutch with …g6",
+      "idea": "Against …f5 with …g6 your h-pawn runs. If the knight takes it, you sacrifice the rook.",
+      "notes": {
+        "6": "The h-pawn wants to go to h5 and attack the pawn on g6 from there.",
+        "9": "Black takes the pawn.",
+        "10": "The rook picks up the knight, and then the king is out in the open.",
+        "14": "You have a knight and two pawns for a rook and a pawn, and the king is exposed as well. The engine gives White an advantage of more than two pawns."
+      }
+    }
+  },
+  "lessons": {
+    "l1": {
+      "name": "The Setup and Its Idea",
+      "steps": [
+        {
+          "title": "How to Read the Moves",
+          "text": "K is the king, Q the queen, R the rook, B the bishop, N the knight. Pawns have no letter: “e3” means that a pawn moves to e3. x means capture, + check, # mate, O-O kingside castling. Three dots, as in “…Qb6”, stand in front of a black move. On the board you see 1.d4 d5 2.Bf4."
+        },
+        {
+          "title": "The Bishop First",
+          "text": "The London System starts with 1.d4 and 2.Bf4. The bishop leaves home before the pawn goes to e3. If you play e3 too early, it is stuck behind its own pawns."
+        },
+        {
+          "title": "Your Turn",
+          "text": "Which pawn move supports d4 and clears the way for the bishop on f1?",
+          "right": "Exactly, e3. The pawn can go there now because the bishop is already outside.",
+          "wrong": "You are looking for a small pawn move next to d4."
+        },
+        {
+          "title": "The Target Position",
+          "text": "The triangle c3–d4–e3 holds the center. In front of it stand two active bishops: one looks toward b8, the other at h7. The knights are on f3 and d2."
+        },
+        {
+          "title": "Your Most Important Square: e5",
+          "text": "Covered three times: the pawn on d4, the bishop on f4 and the knight on f3 control e5. A knight on e5 is the starting point for most attacks in the London System."
+        },
+        {
+          "title": "Three Plans after the Setup",
+          "text": "Plan 1: Ne5, then f2–f4 and an attack on the kingside. Plan 2: e3–e4 when your pieces control the center better. Plan 3: h2–h3 if you want to give the bishop a hideout on h2 first."
+        },
+        {
+          "title": "Three Questions before Every Move",
+          "text": "Ask yourself three questions before every move. First: is b2 hanging because the queen came to b6? Second: is Black chasing my bishop with …Nh5, …Bd6 or …e5? Third: can my knight go to e5? If you do this, you are not playing the system on autopilot."
+        }
+      ]
+    },
+    "l2": {
+      "name": "Understanding the Main Line",
+      "steps": [
+        {
+          "title": "Black Offers the Trade",
+          "text": "The bishop on d6 attacks your bishop. How do you respond so that a trade helps you?",
+          "right": "Bg3! If Black trades, you recapture with the h-pawn, and there is no pawn of your own in front of the rook on h1 anymore. This is called a half-open file.",
+          "wrong": "Move the bishop back, but in such a way that a trade helps your rook.",
+          "playable": {
+            "Bxd6": "Playable and solid, but you give up your most active bishop. Our move lets Black do the trading and opens the h-file for you.",
+            "Ne5": "Also playable. We take the simpler path and retreat the bishop.",
+            "Bd3": "Also possible. After …Bxf4 exf4 you get a different structure. Our repertoire move is a retreat."
+          }
+        },
+        {
+          "title": "The Moment for the Outpost",
+          "text": "Black is preparing …Bb7. Your setup is almost complete. Which move starts the attack?",
+          "right": "Ne5. The knight attacks c6 and makes room for the f-pawn.",
+          "wrong": "Think of your most important square.",
+          "playable": {
+            "O-O": "Solid, but then Black can fight for the e5 square with …Bb7 and …Ne4. There is a more active move.",
+            "e4": "This push is an idea too. In our repertoire, the knight comes first."
+          }
+        },
+        {
+          "title": "Why f4 Is Part of It",
+          "text": "The f-pawn holds the knight in place. If Black trades on e5, you recapture with the f-pawn and get the f-file for your rook. The queen goes via f3 to h3."
+        },
+        {
+          "title": "What Black Does about It",
+          "text": "Good opponents play …Ne7–f5 or …Ne4. Against …Ne7, Qf3 helps: the queen keeps e4 under control. If you castle right away here, Black gets the better game with …Nf5 and …Ne4."
+        },
+        {
+          "title": "Find the Precise Move",
+          "text": "Black wants to get to f5 and e4. Which queen move controls e4 and looks toward the kingside?",
+          "right": "Qf3. After …Nf5 the bishop goes to f2, and g2–g4 follows later.",
+          "wrong": "Look for a square on the third rank."
+        },
+        {
+          "title": "The Freeing Break …e5",
+          "text": "Black always dreams of …e6–e5. Watch for the warning signs …Re8, …Qe7 or …Qc7. Then Ne5 is especially good, because the knight blocks the pawn."
+        }
+      ]
+    },
+    "l3": {
+      "name": "The Black Queen on b6",
+      "steps": [
+        {
+          "title": "The Most Annoying Reply",
+          "text": "Your bishop has gone to f4, so it no longer protects b2. With …Qb6 Black attacks exactly there. How do you protect b2 and ask a question of your own at the same time?",
+          "right": "Qb3. The two queens face each other. Every path Black takes gives you a clear plan.",
+          "wrong": "Put your queen face to face with the black queen.",
+          "playable": {
+            "Qc2": "Protects b2 and is playable. Qb3 also offers the trade and gives you clear plans in the repertoire.",
+            "Qc1": "This protects b2, but the queen stands passively."
+          }
+        },
+        {
+          "title": "Path 1: Black Trades",
+          "text": "The doubled pawn on the b-file is no problem. You have the half-open a-file and a plan: b3–b4–b5 drives away the knight on c6."
+        },
+        {
+          "title": "Path 2: Black Pushes Forward",
+          "text": "Your queen is under attack. Where does it go so that b2 stays protected and e4 is prepared?",
+          "right": "Qc2. It protects b2 and supports e3–e4.",
+          "wrong": "A square from which it sees both b2 and e4.",
+          "playable": {
+            "Qxb6": "After …axb6 Black gets the half-open a-file. We want that file for ourselves, not give it away."
+          }
+        },
+        {
+          "title": "Now Strike",
+          "text": "After …c4 there is no more pressure on d4. Black wants to play …Bf5. What do you do first?",
+          "right": "e4! The break against the pawn chain. After …dxe4 the knight takes on c4 and attacks the queen.",
+          "wrong": "Attack the center with a pawn."
+        },
+        {
+          "title": "The Exception: 3…Qb6",
+          "text": "Here the queen came out right away, without …Nc6. Your bishop on f1 looks at b5, where a knight can soon land and attack c7. Which developing move takes advantage of this even though b2 is hanging?",
+          "right": "Nc3! It threatens Nb5, supported by the bishop on f1. If the queen takes on b2, Nxd5 wins.",
+          "wrong": "Which knight can get to b5 quickly?",
+          "playable": {
+            "Qc1": "Protects b2, but it is far too timid.",
+            "Nf3": "A good developing move. But there is one that sets up a threat right away."
+          }
+        },
+        {
+          "title": "Remember This",
+          "text": "Queen on b6 after …Nc6: Qb3. Queen on b6 without …Nc6: Nc3. In both cases, don't protect b2 in a panic. Ask a question of your own instead."
+        }
+      ]
+    },
+    "l4": {
+      "name": "Attacking the King",
+      "steps": [
+        {
+          "title": "The Half-Open h-File",
+          "text": "Rook and bishop attack h7: two attackers. The knight on f6 and the king on g8 defend it: two defenders. If you drive the knight away, the king alone is not enough. Which pawn does that?",
+          "right": "g4, then g5. The defender has to go.",
+          "wrong": "Attack the knight on f6 with a pawn from the kingside.",
+          "playable": {
+            "e4": "Black simply trades in the center with …dxe4, and your attack is gone. Attack the knight with a pawn from the kingside.",
+            "Ne5": "Also good. But there is a more direct way to attack the defender.",
+            "Qc2": "Well meant, but …c4 immediately drives your bishop off the diagonal. There is a more direct way."
+          }
+        },
+        {
+          "title": "The Bishop Sacrifice on h7",
+          "text": "From a real game. There is no black knight on f6, your knight can go to g5, and your queen can go to h5. Strike!",
+          "right": "Bxh7+! The king is dragged out.",
+          "wrong": "Sacrifice the bishop."
+        },
+        {
+          "title": "Step 2",
+          "text": "The king is on h7. Which check brings the next piece into the attack?",
+          "right": "Ng5+. The h-pawn protects the knight, and the queen's path to h5 is clear. If the king goes to h6 or g6, it gets hunted in the middle of the board.",
+          "wrong": "The knight gives check."
+        },
+        {
+          "title": "Step 3",
+          "text": "The king went back to g8. What threatens mate on h7?",
+          "right": "Qh5. Black can only delay the mate at a heavy price.",
+          "wrong": "The queen belongs on the h-file."
+        },
+        {
+          "title": "When It Doesn't Work",
+          "text": "Here there is a knight on f6. After Bxh7+ it simply recaptures, and you have given away a piece. Before every sacrifice, ask yourself: Is f6 empty? Can the knight get to g5 with check? Can the queen get to h5?"
+        }
+      ]
+    },
+    "l5": {
+      "name": "The Structure after …cxd4",
+      "steps": [
+        {
+          "title": "What Do You Recapture With?",
+          "text": "Black trades on d4 early. What do you take back with?",
+          "right": "exd4. You get the half-open e-file, and luckily your bishop from c1 is already outside.",
+          "wrong": "With the pawn.",
+          "playable": {
+            "Qxd4": "Then …Nc6 gains a tempo against your queen."
+          }
+        },
+        {
+          "title": "The Bishop Has Abandoned b7",
+          "text": "Black has developed the bishop from c8. Which queen move takes advantage of that?",
+          "right": "Qb3 attacks b7. Black has to defend.",
+          "wrong": "Attack the pawn on b7.",
+          "playable": {
+            "f3": "Drives the bishop away, but weakens e3.",
+            "Qc2": "Decent, but b7 is the target."
+          }
+        },
+        {
+          "title": "What the Plan Looks Like",
+          "text": "The rook on e1 and the bishop on f4 support the knight on e5. From here you bring the queen over to the kingside and attack."
+        },
+        {
+          "title": "Black's Plan",
+          "text": "Black plays on the queenside: …b7–b5–b4 is meant to weaken c3. This is called a minority attack. You are faster on the kingside, so don't waste any time there."
+        }
+      ]
+    },
+    "l6": {
+      "name": "Against …g6 and …Bg7",
+      "steps": [
+        {
+          "title": "The Bishop Gets Chased",
+          "text": "Black is planning …Nh5 or …e5. Which small move keeps your bishop safe?",
+          "right": "h3. Now the bishop has a hideout on h2.",
+          "wrong": "Create a retreat square.",
+          "playable": {
+            "Be2": "A normal move, but …Nh5 becomes annoying. Secure the bishop first."
+          }
+        },
+        {
+          "title": "Careful, Don't Get Greedy",
+          "text": "The pawn on e5 attacks your bishop. Can you take it? Count attackers and defenders, then make your move.",
+          "right": "Correct, the bishop goes back. e5 is protected twice, by the knight on d7 and the bishop on g7. This is exactly what h3 was for.",
+          "wrong": "Count how many times Black protects e5.",
+          "mistakes": {
+            "Nxe5": "Loses a piece! After …Nxe5 and Bxe5, the bishop on g7 takes back. e5 was protected twice.",
+            "Bxe5": "Loses material: Black takes with the knight, and e5 is protected twice."
+          }
+        },
+        {
+          "title": "Your Play on the Queenside",
+          "text": "Against the King's Indian the bishop has nothing to do on d3: it bites on g6. Put it on e2, play c4 and then b4 and c5. Black attacks on the kingside, you attack on the queenside."
+        },
+        {
+          "title": "…d5 or …d6?",
+          "text": "After …d5 Black has less control over e5. Then the basic setup with c3 fits, and Ne5 becomes your goal again. Against …d6 you choose c4."
+        }
+      ]
+    },
+    "l7": {
+      "name": "…Bf5 and …Nh5: The Bishop Hunt",
+      "steps": [
+        {
+          "title": "The Mirror",
+          "text": "Black copies everything you do. But the black bishop has abandoned b7. Which pawn move opens the queenside?",
+          "right": "c4! Against a bishop on f5, c4 is almost always right.",
+          "wrong": "Not c3, something more energetic.",
+          "playable": {
+            "c3": "The autopilot. Playable, but without any pressure.",
+            "Nf3": "Not a mistake, but here you can get active right away."
+          }
+        },
+        {
+          "title": "The Target on b7",
+          "text": "How do you attack the weakness?",
+          "right": "Qb3. Black has to protect b7.",
+          "wrong": "It's the queen's turn.",
+          "playable": {
+            "Nf3": "Natural and good, but b7 can be attacked now."
+          }
+        },
+        {
+          "title": "Queens Face to Face",
+          "text": "Which move gives Black an unpleasant problem?",
+          "right": "c5! If Black trades, the a-file is yours. If Black steps aside, b7 stays weak.",
+          "wrong": "Chase the queen away with a pawn.",
+          "playable": {
+            "Qxb6": "Then Black gets the half-open a-file. Let Black do the trading!"
+          }
+        },
+        {
+          "title": "The Knight on the Rim",
+          "text": "Black attacks your bishop. Which bishop move creates a threat of your own?",
+          "right": "Bg5 attacks the queen. The knight on h5 will have to go back later.",
+          "wrong": "Attack the queen.",
+          "playable": {
+            "Be5": "Also good! After …f6 the bishop goes to g3, and Black has weakened the kingside. Our repertoire move attacks the queen right away.",
+            "Bg3": "Playable: After …Nxg3 hxg3 you have the h-file. There is a move that gains a tempo."
+          }
+        }
+      ]
+    },
+    "l8": {
+      "name": "Mistakes White Must Avoid",
+      "steps": [
+        {
+          "title": "The Englund Trap",
+          "text": "The queen attacks the rook on a1. The obvious move Bc3 loses. What is correct?",
+          "right": "Nc3! The rook is protected, and Rb1 comes next with an attack on the queen.",
+          "wrong": "Protect the rook by developing a piece.",
+          "mistakes": {
+            "Bc3": "Exactly the trap! After …Bb4 the bishop is pinned. If you protect it with Qd2, …Bxc3 follows, and Qxc3 is answered by …Qc1 mate."
+          }
+        },
+        {
+          "title": "What the Mate Looks Like",
+          "text": "After 6.Bc3?? Bb4 7.Qd2 Bxc3 8.Qxc3 the black queen lands on c1 and gives mate. If you know 6.Nc3, you avoid all that and are simply better developed."
+        },
+        {
+          "title": "The Lonely Knight",
+          "text": "Black is already attacking e5 with knight and bishop. Which move holds the outpost for good?",
+          "right": "f4. Remember: Ne5 and f4 belong together.",
+          "wrong": "A pawn is the best protector.",
+          "playable": {
+            "Qf3": "Active, but the knight needs its pawn first.",
+            "O-O": "The king can wait. Support the knight first.",
+            "Ndf3": "This supports e5 too, but it blocks your queen's way to f3."
+          }
+        },
+        {
+          "title": "Autopilot Off",
+          "text": "One last rule: after every black move, check whether a pawn can attack your bishop on d3 with …c4 or your bishop on f4 with …e5 or …g5. If the bishop has a retreat square, all is well. If it doesn't, create one now."
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q1": {
+      "name": "Test Your Foundation",
+      "questions": [
+        {
+          "question": "Why does White play 2.Bf4 before e2–e3?",
+          "options": [
+            "Because e3 would block the bishop's path",
+            "Because the bishop captures on c7 right away",
+            "Because e3 is a bad move"
+          ],
+          "explain": "After e3 the bishop on c1 could no longer get to f4. With the bishop outside, e3 is a very good move."
+        },
+        {
+          "question": "Where does the knight on b1 belong in the basic setup?",
+          "options": ["On c3", "On d2", "On a3"],
+          "explain": "c3 belongs to the pawn. From d2 the knight supports e4 and can follow up to f3."
+        },
+        {
+          "question": "What do you recapture with on d4?",
+          "options": ["With the queen", "With the e-pawn", "I don't, I play Nf3"],
+          "explain": "exd4 clears your pawn off the e-file and keeps control of e5."
+        },
+        {
+          "question": "Black has traded on g3. How do you recapture?",
+          "options": ["hxg3", "fxg3"],
+          "explain": "hxg3 opens the h-file for the rook and captures toward the center. fxg3 weakens e3."
+        }
+      ]
+    },
+    "q4": {
+      "name": "Does Bxh7+ Work?",
+      "questions": [
+        {
+          "question": "White to move. Does Bxh7+ work?",
+          "options": ["Yes", "No"],
+          "explain": "f6 is empty, Ng5+ comes with protection from the h-pawn, and Qh5 follows. All three conditions are met."
+        },
+        {
+          "question": "White to move. Does Bxh7+ work?",
+          "options": ["Yes", "No"],
+          "explain": "The knight on f6 recaptures on h7. You would have given a piece for a pawn."
+        },
+        {
+          "question": "No knight can get to g5. Does Bxh7+ work anyway?",
+          "options": ["Yes, because of Qh5+ and Ne4", "No, the knight is missing"],
+          "explain": "The knight on d2 gets to e4 with tempo because the queen on c5 is hanging. After that it reaches g5 after all."
+        },
+        {
+          "question": "White to move. What is the right next step?",
+          "options": ["Bxh7+ right away", "First g5 to chase away the knight on f6", "Castle kingside"],
+          "explain": "The defender has to go first. Castling takes your rook off the h-file."
+        }
+      ]
+    },
+    "q6": {
+      "name": "Which Plan Fits?",
+      "questions": [
+        {
+          "question": "Where does the bishop on f1 belong against the King's Indian?",
+          "options": ["On e2", "On d3", "On b5"],
+          "explain": "On d3 it bites on g6, and the advance …e5–e4 would fork the bishop and the knight on f3. e2 is quiet and safe."
+        },
+        {
+          "question": "Black has put the bishop on f5. What is your plan?",
+          "options": ["c3 and wait", "c4 and Qb3 against b7", "h4 and g4"],
+          "explain": "The bishop from c8 is missing on the queenside. That is why you attack there."
+        },
+        {
+          "question": "Black attacks b2. Your move?",
+          "options": ["b3", "Qb3", "Rb1"],
+          "explain": "Qb3 protects and offers a trade. b3 weakens c3, and Rb1 costs you queenside castling and the a-file."
+        },
+        {
+          "question": "The queens are off. Where do you play for an advantage?",
+          "options": [
+            "On the kingside with g4",
+            "On the queenside with b4–b5 and the a-file",
+            "Nowhere, this is a draw"
+          ],
+          "explain": "The half-open a-file and the pawn on b3 give you clear play on the queenside."
+        },
+        {
+          "question": "What is Black threatening to play?",
+          "options": ["…e5, breaking free", "…Bxg3, winning a piece", "…b5, attacking d3"],
+          "explain": "The rook on e8 prepares …e6–e5. Answer with Ne5."
+        }
+      ]
+    }
+  },
+  "games": {
+    "ding": {
+      "name": "Ding Liren – Nepomniachtchi",
+      "sub": "World Championship, Astana 2023, Game 6, White wins",
+      "intro": "The London System in a World Championship match. Ding plays against the structure after …cxd4 and wins with a mating net. From move 9 on, you guess Ding's moves.",
+      "notes": {
+        "17": "Ding trades the dark-squared bishops. After that Black has less control over the e5 square.",
+        "21": "The rook goes to the half-open e-file. You know this from Day 5.",
+        "23": "The outpost on e5.",
+        "25": "Gaining space on the queenside.",
+        "31": "The pawn on a5 stops …b7–b6 in its tracks.",
+        "35": "The rook enters the game along the third rank instead of waiting on a1.",
+        "37": "The knight is heading for c5.",
+        "41": "The h-pawn goes after the bishop on g6.",
+        "43": "From c5 the knight attacks b7.",
+        "45": "The rook attacks b7 a second time.",
+        "47": "Ding takes the center pawn.",
+        "53": "Attacks the bishop on g6.",
+        "55": "The pawn on b7 falls.",
+        "61": "Not the only way, but the rook becomes active.",
+        "63": "Inaccurate according to commentators: after …Qxc3 Black could still have put up a defense.",
+        "69": "An important pawn. The knight is centralized and heads for the king.",
+        "73": "The rook invades the seventh rank.",
+        "75": "The knight takes aim at e7.",
+        "79": "All of White's pieces are aiming at the king.",
+        "81": "The quiet key move! The d-pawn takes the escape square e6 away from the king. Ding thought for 20 minutes here.",
+        "83": "Lets the black pawn run, because the mate comes first.",
+        "85": "The knight on g6, the queen on c7 and the rook on a7 form the net.",
+        "87": "Black resigned. The threat is 45.Qxg8+ Kxg8 46.Ra8+ with mate."
+      }
+    },
+    "carlsen": {
+      "name": "Carlsen – Tomashevsky",
+      "sub": "Wijk aan Zee 2016, Round 6, White wins",
+      "intro": "The world champion at the time sets up the system from Day 5, sacrifices a pawn and wins in the endgame. From move 6 on, you guess along.",
+      "notes": {
+        "11": "The second bishop comes to d3 and looks at h7.",
+        "19": "Prepares e3–e4. All the pieces work together.",
+        "21": "The rook supports e3–e4.",
+        "23": "Both rooks are in the center.",
+        "25": "A surprise: Carlsen gives up the strong bishop. In return, the knight that guards e5 disappears.",
+        "27": "The second bishop is traded too. It is all about e5.",
+        "29": "The knight on e5 stands as if it were bolted down.",
+        "31": "A pawn sacrifice! White opens the f-file.",
+        "33": "The rook goes to the f-file, and the pawn doesn't matter.",
+        "35": "The queen goes to the king.",
+        "37": "Keeps the queen on the h-file.",
+        "39": "The rook wins the pawn back and makes threats on the h-file.",
+        "41": "The precise move. 21.Ndf3 would have been a mistake.",
+        "45": "In the endgame the black pawns on e4 and c5 are weak.",
+        "47": "The rook on the seventh rank decides the game.",
+        "49": "Black can hardly move anymore.",
+        "51": "Attacks the bishop on b7 and the pawn on c5.",
+        "59": "Two extra pawns and active pieces. Black resigned."
+      }
+    }
+  },
+  "sparring": {
+    "frei": {
+      "name": "From Move 1, Black Surprises You"
+    },
+    "v1": {
+      "name": "Main Line: Knight on e5",
+      "plan": "Bring the queen to f3, castle and attack on the kingside."
+    },
+    "v3": {
+      "name": "Half-Open h-File",
+      "plan": "Chase away the knight on f6 and use the h-file. Don't castle kingside."
+    },
+    "v5": {
+      "name": "Queen Trade on b3",
+      "plan": "Finish developing and play b3–b4–b5. The a-file is yours."
+    },
+    "v7": {
+      "name": "Structure after …cxd4",
+      "plan": "Re1, Ne5 and then go for the king."
+    },
+    "v8": {
+      "name": "King's Indian",
+      "plan": "Play on the queenside with b4 and c5. Leave the bishop on h2."
+    },
+    "v10": {
+      "name": "Space Advantage after c5",
+      "plan": "b4–b5 opens the queenside for your rook on a1."
+    }
+  },
+  "days": [
+    {
+      "title": "The Foundation",
+      "text": "You learn the setup and play it from memory.",
+      "steps": {
+        "5": "First game: play the setup"
+      }
+    },
+    {
+      "title": "The Main Line",
+      "text": "Bg3, Ne5 and f4 against Black's most common setup.",
+      "steps": {
+        "4": "Play out the attack"
+      }
+    },
+    {
+      "title": "Queen on b6",
+      "text": "The most annoying reply stops being scary.",
+      "steps": {}
+    },
+    {
+      "title": "Attack on the King",
+      "text": "The half-open h-file and the bishop sacrifice on h7.",
+      "steps": {
+        "5": "Play out the h-file attack"
+      }
+    },
+    {
+      "title": "Structures after …c5",
+      "text": "The half-open e-file and the quiet setup with …b6.",
+      "steps": {
+        "4": "Play out the plan"
+      }
+    },
+    {
+      "title": "King's Indian",
+      "text": "Against …g6 you need h3, Be2 and often c4.",
+      "steps": {
+        "5": "Play on the queenside"
+      }
+    },
+    {
+      "title": "Bishop Hunt",
+      "text": "How to punish …Bf5 and …Nh5.",
+      "steps": {
+        "6": "Convert the space advantage"
+      }
+    },
+    {
+      "title": "Traps on Both Sides",
+      "text": "Six traps for you, plus the mistakes White must avoid.",
+      "steps": {}
+    },
+    {
+      "title": "Learning from the Masters",
+      "text": "Guess the moves of Ding Liren and Magnus Carlsen.",
+      "steps": {}
+    },
+    {
+      "title": "Final Exam",
+      "text": "Unannounced lines, hard tactics and a complete game.",
+      "steps": {
+        "0": "Five unannounced lines",
+        "1": "Three games like in real life",
+        "3": "Exam game"
+      }
+    }
+  ],
+  "puzzles": {
+    "8ap1U": {
+      "hint": "Two bishops cross.",
+      "explain": "The bishop on f4 takes c7 and b8 away from the king. The other bishop gives mate on a6. This pattern is called Boden's Mate."
+    },
+    "5SgYa": {
+      "hint": "Which square is protected only by the king?",
+      "explain": "f7 is the weak spot before castling. The queen on b3 protects the bishop, and the king has no square."
+    },
+    "HFkab": {
+      "hint": "The knight on e5 helps out.",
+      "explain": "The knight on e5 protects f7 and takes d7 away from the king. That is why the outpost is so valuable."
+    },
+    "EWnJ9": {
+      "hint": "What do you have that protects d6?",
+      "explain": "The pawn on c5 protects the bishop on d6. All escape squares are occupied or guarded."
+    },
+    "52fMy": {
+      "hint": "Your pawn on g6 has a job.",
+      "explain": "The pawn on g6 protects the queen on h7. In an attack, a pawn this far advanced is often worth as much as a piece."
+    },
+    "Qaqk1": {
+      "hint": "Look for a double attack with the queen.",
+      "explain": "Check on a4 and an attack on the bishop on b4 at the same time. Black can only parry one of them."
+    },
+    "ODFY7": {
+      "hint": "The knight on c6 is undefended.",
+      "explain": "After Nxc6 your knight attacks queen and bishop. The in-between check on c3 doesn't save anything."
+    },
+    "2Zafn": {
+      "hint": "A knight check brings the fork.",
+      "explain": "On e7 the knight gives check and attacks the rook on c6. First the bishop, then the rook."
+    },
+    "WOlck": {
+      "hint": "The bishop on f4 and the knight on b5 look at the same square.",
+      "explain": "c7 is the dream square in the London System. The fork of king and rook wins the rook."
+    },
+    "5CM5O": {
+      "hint": "Can the black queen move at all?",
+      "explain": "The bishop on f4 covers c7, and all other squares are blocked by Black's own pieces. The knight on c6 traps the queen."
+    },
+    "849ZL": {
+      "hint": "Attack the queen and protect the attacker.",
+      "explain": "The bishop is safe on c7 because the knight on b5 protects it. The queen has no escape square."
+    },
+    "4UmEN": {
+      "hint": "The queen is out grabbing pawns on b2.",
+      "explain": "Na4 takes away the queen's last square. Remember: if you take on b2, you need a way back."
+    },
+    "01V4g": {
+      "hint": "The queen is on the edge of the board.",
+      "explain": "b3–b4 attacks the queen, and every escape square is guarded. On b5 the bishop is waiting."
+    },
+    "BlHVO": {
+      "hint": "The pawn on g7 is only the beginning.",
+      "explain": "After Bxg7, Qh7 attacks the rook once more. It is trapped."
+    },
+    "J1SWy": {
+      "hint": "A queen check pins a pawn.",
+      "explain": "After …g6 the h-pawn is pinned, because the rook on h8 stands behind it."
+    },
+    "2HcmN": {
+      "hint": "Trade queens first. What is hanging then?",
+      "explain": "After the trade, Be5 attacks the rook on h8. It cannot get away, because its own knight and h-pawn lock it in."
+    },
+    "OOwe6": {
+      "hint": "Two pieces attack h7.",
+      "explain": "The bishop clears the way with check. The knight on g5 protects the queen on h7."
+    },
+    "3DzOZ": {
+      "hint": "First a check, then the other piece jumps in.",
+      "explain": "The bishop on h7 takes g8 away from the king. The knight gives mate on f7."
+    },
+    "DnBOA": {
+      "hint": "Queen and knight work together.",
+      "explain": "After Qxf7+ the king has only h8. The knight gives mate on g6."
+    },
+    "FEnP6": {
+      "hint": "Your knight on e5 already covers f7.",
+      "explain": "The check on h5 drives the king to f8. Then the queen gives mate on f7, protected by the knight."
+    },
+    "JrPUA": {
+      "hint": "The knight on e5 is waiting for its queen.",
+      "explain": "The queen captures on g6 with check and then gives mate on f7 with the knight's help."
+    },
+    "8mY3i": {
+      "hint": "Who defends h7?",
+      "explain": "The knight on f6 and the king protect h7. Once the knight is gone, only the king is left, and it may not take the queen because the bishop on b1 protects it."
+    },
+    "EMNDP": {
+      "hint": "A quiet move that threatens mate.",
+      "explain": "Ng5 threatens mate on f7. If the queen defends from e8, Nxe6+ comes with mate on g7."
+    },
+    "MsTxG": {
+      "hint": "Who is holding f7? Deflect that piece.",
+      "explain": "The bishop pins the queen on e7 to the king. If it captures on d6, mate on f7 follows."
+    },
+    "RjuCr": {
+      "hint": "Which black pawn is undefended?",
+      "explain": "The pawn on h5 is undefended. First you pick up the pawn on h7 with check, then the queen takes the other one, and the king is left with no cover."
+    },
+    "JnZ1b": {
+      "hint": "The classic bishop sacrifice. Keep an eye on the knight on h5 too.",
+      "explain": "After Ng5+ knight and queen attack together: h5 hangs, and the king is exposed. Black prefers to give up the queen."
+    },
+    "68nnv": {
+      "hint": "A pawn can fork too.",
+      "explain": "dxe5 attacks the bishop on d6 and the knight on f6 at the same time. One of them is lost."
+    },
+    "KDfxH": {
+      "hint": "The knight on f6 has two jobs.",
+      "explain": "After the queen trade the knight has to recapture on d7. Then it no longer shields the bishop on e7."
+    },
+    "50rTR": {
+      "hint": "The rook on g2 is undefended.",
+      "explain": "The queen check on h3 attacks king and rook at the same time."
+    },
+    "HKYaB": {
+      "hint": "Queen and king stand on the same diagonal.",
+      "explain": "The bishop on b5 pins the queen to the king. Your queen on b3 protects it."
+    },
+    "2Nwy3": {
+      "hint": "Two black pieces stand close together on the same rank.",
+      "explain": "g2–g4 attacks queen and knight. The queen moves, the knight falls."
+    },
+    "SM4qo": {
+      "hint": "On the c-file a bishop is in the way.",
+      "explain": "Be5 attacks the queen and opens the c-file at the same time. The rook on c8 is attacked twice."
+    },
+    "IXE4M": {
+      "hint": "Your queen is hanging. Move it with tempo.",
+      "explain": "The knight on f2 is attacking, and the bishop on f5 looks at c2. The check on a4 saves the queen, and then the knight falls."
+    },
+    "BMwFG": {
+      "hint": "Check and an attack on a bishop.",
+      "explain": "On b5 the queen forks the king and the bishop on b4."
+    },
+    "6sfB0": {
+      "hint": "Don't recapture on g3 right away.",
+      "explain": "An in-between move: Bxh7+ picks up a pawn with check, and then you take the knight on g3."
+    },
+    "QXnOf": {
+      "hint": "The pawn on b5 is not as safe as it looks.",
+      "explain": "The bishop takes on b5 and immediately attacks the pinned knight on c6."
+    },
+    "SDPu9": {
+      "hint": "The black king has no air.",
+      "explain": "The bishop sacrifices itself on h5. The queen recaptures and gives mate on g6."
+    },
+    "9DCEN": {
+      "hint": "The king is missing its pawn on b7.",
+      "explain": "The bishop drives the king to b8, then queen and bishop give mate on b7."
+    },
+    "Pbpjo": {
+      "hint": "g7 is under attack. The knight helps.",
+      "explain": "Ne6 gives check and takes aim at g7. The queen gives mate there."
+    },
+    "AvCBD": {
+      "hint": "The queen on f3 looks all the way through to f7.",
+      "explain": "The knight sacrifices itself, then the bishop goes to c7 with discovered check and wins the queen."
+    },
+    "B7hAg": {
+      "hint": "The bishop on a6 is protected only by the knight.",
+      "explain": "After the trade on a6, the check from a4 forks king and knight."
+    },
+    "8omOm": {
+      "hint": "What protects the bishop on d6?",
+      "explain": "Only the queen protects d6. After the queen trade the bishop hangs."
+    },
+    "2ra3k": {
+      "hint": "The black queen has two jobs.",
+      "explain": "It has to recapture on d7, where it is pinned and no longer protects c8. The rook gives mate."
+    },
+    "BlAty": {
+      "hint": "A familiar picture: queen on g6, knight on g5.",
+      "explain": "The queen invades on g6. Then the knight comes in via g5 and e6, and g7 falls."
+    },
+    "QuV0E": {
+      "hint": "Sacrifice the queen and count again.",
+      "explain": "Qh8+ pulls the bishop away. The rook gives check and skewers king and queen. You come out ahead in material."
+    },
+    "Ny0au": {
+      "hint": "Trade, then the second knight jumps in.",
+      "explain": "Ne5 attacks the queen and opens the diagonal to h5 for your own queen. One of the two falls."
+    }
+  },
+  "puzzleSets": {
+    "A": "Warm-Up: Mate in 1 and Double Attack",
+    "B": "The London Bishop and Trapped Pieces",
+    "C": "Mating Attacks and Sacrifices",
+    "D": "Fork, Pin and In-Between Move",
+    "E": "Exam: Mixed Puzzles"
+  },
+  "moveNotes": {
+    "n01": "After …axb6 Black gets the half-open a-file. Let Black trade on b3 instead, and the file is yours.",
+    "n02": "After …axb6 Black gets the half-open a-file. Move the queen to c2, where it helps with e4.",
+    "n03": "Black is offering you a pawn. Take it with dxe5, and Bf4 follows later.",
+    "n04": "The pawn on e5 takes the bishop. Take the free pawn with dxe5, and then Bf4 comes.",
+    "n05": "Nf3 is not a bad move, but then after …Qb6, Qb3 c4, Qc2 Black gets a comfortable …Bf5 with an attack on the queen. If the knight is already on d2, …Bf5 fails and you can play e4.",
+    "n06": "The trade is solid but gives away your most active bishop. After Bg3 Black has to do the trading and opens the h-file for you.",
+    "n07": "Too tame. The bishop on f5 has abandoned b7, so you attack the queenside right away with c4.",
+    "n08": "Against the pawn on g6, the bishop on d3 bites on granite. You are also missing h3 as a precaution against …Nh5.",
+    "n09": "Against …d6 you want to play c4 later. First the bishop needs its hideout: h3.",
+    "n10": "Protects b2 but weakens the pawn on c3.",
+    "n11": "Protects b2 but ties down your rook. Qb3 protects and asks a question of its own right away."
+  }
+}

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+/**
+ * A cardboard figure that stands on the pop-up chessboard.
+ *
+ * All sizes are in squares. `x` and `y` are the distance of its foot from the center of the scene:
+ * `x` to the right, `y` towards the viewer. Figures further back need a lower `y`.
+ */
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  x?: number;
+  y?: number;
+  height: number;
+  /** Order in which the figures pop up: 0, 1, 2 … */
+  step?: number;
+  /** Movement while the board is open. */
+  motion?: 'sway' | 'peek' | 'drive' | 'breathe';
+  /** Delay of the movement in seconds, so that not everybody moves at the same time. */
+  delay?: number;
+  /** Mirror the picture. */
+  flip?: boolean;
+}
+
+const { src, x = 0, y = 0, height, step = 0, motion, delay = 0, flip = false } = Astro.props;
+const ratio = src.width / src.height;
+/** Largest width on a big screen: one square is about 140 CSS pixels wide. */
+const width = Math.min(src.width, Math.round(140 * height * ratio * 1.6));
+---
+
+<div
+  class="standee"
+  style={`--x:${x};--y:${y};--h:${height};--w:${(height * ratio).toFixed(3)};--step:${step};--delay:${delay}s`}
+  data-motion={motion}
+>
+  <div class="standee-lift">
+    <Image src={src} alt="" widths={[Math.round(width / 2), width]} sizes={`(max-width: 700px) ${Math.round(70 * height * ratio)}px, ${Math.round(140 * height * ratio)}px`} class:list={{ flip }} loading="eager" decoding="async" quality={82} />
+  </div>
+</div>

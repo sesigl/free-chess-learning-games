@@ -1,0 +1,67 @@
+---
+/** Static chess diagram. It is part of the HTML, so it needs no JavaScript. */
+import { Chess } from 'chess.js';
+import pieces from '../kit/assets/pieces.svg?url';
+
+interface Props {
+  /** Moves in English notation, for example `d4 d5 Bf4`. */
+  moves: string;
+  /** Move that the arrow shows. */
+  arrow?: string;
+  label: string;
+}
+
+const { moves, arrow, label } = Astro.props;
+const chess = new Chess();
+for (const move of moves.split(' ')) chess.move(move);
+const last = chess.history({ verbose: true }).at(-1);
+const next = arrow ? new Chess(chess.fen()).move(arrow) : null;
+const x = (square: string) => 'abcdefgh'.indexOf(square[0]);
+const y = (square: string) => 8 - Number(square[1]);
+const men = chess
+  .board()
+  .flat()
+  .filter((piece) => piece !== null);
+/** The arrow ends a little before the center of the target square. */
+const line =
+  next &&
+  (() => {
+    const [x1, y1, x2, y2] = [x(next.from) + 0.5, y(next.from) + 0.5, x(next.to) + 0.5, y(next.to) + 0.5];
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+    const at = (along: number, side: number) =>
+      `${(x1 + ux * along - uy * side).toFixed(3)} ${(y1 + uy * along + ux * side).toFixed(3)}`;
+    return `M${at(0.18, 0.09)}L${at(length - 0.34, 0.09)}L${at(length - 0.34, 0.24)}L${at(length + 0.1, 0)}L${at(length - 0.34, -0.24)}L${at(length - 0.34, -0.09)}L${at(0.18, -0.09)}z`;
+  })();
+---
+
+<svg class="diagram" viewBox="0 0 8 8" role="img" aria-label={label}>
+  <rect width="8" height="8" class="light" />
+  <path class="dark" d={Array.from({ length: 32 }, (_, i) => `M${((i % 4) * 2 + ((i >> 2) % 2 ? 0 : 1))} ${i >> 2}h1v1h-1z`).join('')} />
+  {last && [last.from, last.to].map((square) => <rect class="last" x={x(square)} y={y(square)} width="1" height="1" />)}
+  {men.map(({ square, type, color }) => <use href={`${pieces}#p${color}${type.toUpperCase()}`} x={x(square)} y={y(square)} width="1" height="1" />)}
+  {line && <path class="arrow" d={line} />}
+</svg>
+
+<style>
+  .diagram {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 5px solid var(--ink);
+    border-radius: 10px;
+  }
+  .light {
+    fill: #f3eee2;
+  }
+  .dark {
+    fill: #6e9dc0;
+  }
+  .last {
+    fill: #f0b91f;
+    opacity: 0.6;
+  }
+  .arrow {
+    fill: #e8412f;
+    opacity: 0.9;
+  }
+</style>

@@ -1,0 +1,48 @@
+{
+  "name": "free-chess-learning-games",
+  "version": "1.0.0",
+  "description": "Free chess learning games for children and club players. Static, fast, without tracking.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && astro preview",
+    "check": "node scripts/check.mjs",
+    "check:quick": "node scripts/check.mjs quick",
+    "fix": "biome check --write .",
+    "test": "vitest run",
+    "test:browser": "playwright test --trace off",
+    "verify": "npm run check && npm run test:browser",
+    "pictures": "node scripts/pictures.mjs",
+    "new:game": "node scripts/new-game.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/bowlby-one": "^5.3.1",
+    "@fontsource/cabin": "^5.3.1",
+    "@fontsource/hammersmith-one": "^5.3.1",
+    "astro": "^7.5.3",
+    "chess.js": "^1.4.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.63.0",
+    "node-html-parser": "^9.0.23",
+    "stockfish": "^19.0.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

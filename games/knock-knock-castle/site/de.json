@@ -1,0 +1,176 @@
+{
+  "name": "Burg Klopfklopf",
+  "metaTitle": "Burg Klopfklopf: Schachspiel für Kinder ab 4 Jahren",
+  "metaDescription": "Ein Schach-Abenteuer für Kinder ab 4: 30 Türen, lustige Helden, Stimmen und kleine Rätsel. Kinder lernen alle Figuren, ganz ohne Lesen. Kostenlos, ohne Werbung.",
+  "tagline": "30 Türen. Und hinter jeder ist jemand.",
+  "lead": "Graf Grummel hat die Sternenkrone kaputt gemacht. Pieps der Bauer, Rumms der Turm und ihre Freunde helfen deinem Kind, alle 30 Sterne zu finden. Unterwegs lernt es Schach, immer fünf Minuten am Stück.",
+  "audience": "Für Kinder von 4 bis 8 Jahren, zusammen mit einem Großen oder allein",
+  "play": "In die Burg",
+  "facts": [
+    {
+      "value": "30",
+      "label": "Türen, jede mit einem kleinen Abenteuer"
+    },
+    {
+      "value": "5",
+      "label": "Minuten für eine Tür"
+    },
+    {
+      "value": "30",
+      "label": "Figuren mit eigener Stimme"
+    },
+    {
+      "value": "0",
+      "label": "Wörter, die dein Kind lesen muss"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Jede Figur ist ein Held",
+      "text": "Pieps läuft geradeaus und haut schräg. Rumms saust in geraden Linien. Hoppla springt: eins, zwei und um die Ecke! Kinder merken sich die Figuren und mit ihnen die Schachregeln."
+    },
+    {
+      "title": "Ganz ohne Lesen",
+      "text": "Alle Figuren sprechen. Wer mag, schaltet die Stimmen aus und liest die Geschichte selbst vor. Kommt ein Kind nicht weiter, zeigt eine Hand den nächsten Schritt."
+    },
+    {
+      "title": "Schach und viel Quatsch",
+      "text": "Zwischen den Aufgaben suchen Kinder Sterne, werfen Torten auf Kleckse, tanzen mit einem Roboter und kochen mit einer Maus. So muss sich niemand lange konzentrieren."
+    },
+    {
+      "title": "Kein Dauerspielen",
+      "text": "Jeden Tag geht eine Tür auf. Nach etwa fünf Minuten endet die Geschichte mit einem Stern und einer Frage: Wer wartet wohl hinter der nächsten Tür?"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Was lernt mein Kind?",
+      "paragraphs": [
+        "Die ersten fünf Türen zeigen Bauer, Turm, Läufer und Springer, jede Figur allein auf einem kleinen Brett. Dame und König folgen. Danach geht es um gefährliche Felder, um Freunde beschützen, um Schach, die drei Wege aus dem Schach und die Umwandlung des Bauern.",
+        "Ab Tür 21 finden Kinder die ersten Schachmatts. Hinter den Türen 17, 23, 28 und 30 warten winzige ganze Partien gegen Rudi Riese, Frau Flocke, Professor Uhu und Graf Grummel persönlich."
+      ]
+    },
+    {
+      "title": "Zusammen spielen",
+      "paragraphs": [
+        "Die Seite für Große zeigt, was hinter jeder Tür gelernt wird, und nennt dir eine Frage, die du beim Spielen stellen kannst, zum Beispiel: „Wen kann der böse Ninja sehen?“ Laut denken hilft mehr als schnell tippen.",
+        "Dort stellst du auch ein, ob jeden Tag eine Tür aufgeht oder alle auf einmal und ob die Figuren wie Superhelden oder wie echte Schachfiguren aussehen. Nach Tür 20 lohnt es sich zu wechseln und das Holzbrett herauszuholen."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ab welchem Alter können Kinder anfangen?",
+      "answer": "Ab etwa 4 Jahren. Dein Kind muss nur tippen oder ziehen. Lesen und Zählen sind nicht nötig, denn alle Figuren sprechen."
+    },
+    {
+      "question": "Muss ich selbst Schach können?",
+      "answer": "Nein. Die Figuren erklären jede Regel, und die Seite für Große verrät dir, worum es hinter jeder Tür geht."
+    },
+    {
+      "question": "Kann das Spiel mein Kind traurig machen oder erschrecken?",
+      "answer": "Die Bösewichte sind lustig und werden am Ende Freunde. Verliert ein Kind eine der kleinen Partien, wird die nächste Runde leichter. Sterne nimmt das Spiel nie weg."
+    },
+    {
+      "question": "Gibt es Werbung, Käufe oder Links im Spiel?",
+      "answer": "Nein. Es gibt keine Werbung und nichts zu kaufen. Die Links zu anderen Seiten liegen hinter einer kleinen Rechenaufgabe für Große."
+    },
+    {
+      "question": "Läuft es auf dem Tablet?",
+      "answer": "Ja, auf Tablet, Handy und Computer. Es läuft im Browser, du musst nichts installieren. Wenn du auf iPad oder iPhone nichts hörst, prüfe den Stummschalter."
+    }
+  ],
+  "extra": {
+    "kicker": "Schach-Abenteuer für Kinder",
+    "teaserTitle": "Klopf dreimal!",
+    "teaserText": "Hinter dieser Tür piepst jemand. Wer ist das wohl?",
+    "teaserKnock": "An die Tür klopfen",
+    "teaserAgain": "An die nächste Tür klopfen",
+    "teaserLink": "In die Burg",
+    "guests": [
+      {
+        "id": "pieps_jubel",
+        "name": "Pieps",
+        "text": "Ich bin Pieps. Ich bin ein Bauer. Der kleinste Superheld der ganzen Burg!"
+      },
+      {
+        "id": "hoppla",
+        "name": "Hoppla",
+        "text": "Boing! Ich springe so: eins, zwei und um die Ecke!"
+      },
+      {
+        "id": "moppel_froh",
+        "name": "Moppel",
+        "text": "Unter dem Bett ist es am nettesten!"
+      },
+      {
+        "id": "uhu",
+        "name": "Professor Uhu",
+        "text": "Huhu! Erst gucken, dann hüpfen!"
+      },
+      {
+        "id": "schnief",
+        "name": "Schnief",
+        "text": "Haaa … haaa … ach, doch nicht."
+      },
+      {
+        "id": "kaesefuss",
+        "name": "Käpt’n Käsefuß",
+        "text": "Ahoi! Nase zu und Segel hoch!"
+      }
+    ],
+    "friendsTitle": "Das sind die Helden",
+    "friendsText": "Jeder Held zieht wie eine Schachfigur. Tipp auf einen Helden und sieh, wie.",
+    "heroes": [
+      {
+        "id": "pieps",
+        "piece": "P",
+        "name": "Pieps",
+        "role": "Der Bauer",
+        "text": "Ein Schritt nach vorne, nie zurück. Aber hauen kann er schräg."
+      },
+      {
+        "id": "rumms",
+        "piece": "R",
+        "name": "Rumms",
+        "role": "Der Turm",
+        "text": "Saust geradeaus, so weit er will. Er liebt Pfannkuchen."
+      },
+      {
+        "id": "zick",
+        "piece": "B",
+        "name": "Zick",
+        "role": "Der Läufer",
+        "text": "Ein Ninja, der nur schräg saust und immer auf seiner Farbe bleibt."
+      },
+      {
+        "id": "hoppla",
+        "piece": "N",
+        "name": "Hoppla",
+        "role": "Der Springer",
+        "text": "Eins, zwei und um die Ecke! Springt über alle drüber."
+      },
+      {
+        "id": "donna",
+        "piece": "Q",
+        "name": "Donna Donner",
+        "role": "Die Dame",
+        "text": "Gerade oder schräg, so weit sie will. Die Stärkste von allen."
+      },
+      {
+        "id": "gaehn",
+        "piece": "K",
+        "name": "König Gähn",
+        "role": "Der König",
+        "text": "Der Wichtigste. Macht einen kleinen Schritt und braucht dann ein Nickerchen."
+      }
+    ],
+    "boardLabel": "{name} auf einem kleinen Brett. Die markierten Felder zeigen die möglichen Züge.",
+    "doorsTitle": "Was steckt hinter den 30 Türen?",
+    "doorsText": "Hinter jeder Tür eine neue Idee. Das Spiel wächst mit deinem Kind, vom ersten Bauernzug bis zur kleinen ganzen Partie.",
+    "door": "Tür",
+    "topic": "Das lernt dein Kind",
+    "teaserNoise": "Klopf!"
+  },
+  "shortName": "Burg Klopfklopf"
+}

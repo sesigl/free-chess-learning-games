@@ -1,0 +1,56 @@
+---
+/** Page of the website: header, content, footer. The play page uses `Base.astro` directly. */
+import type { ComponentProps } from 'astro/types';
+import settings from '../../site.config.js';
+import Mark from '../components/Mark.astro';
+import { LANGUAGES } from '../kit/languages.js';
+import { games } from '../site/games.ts';
+import { hrefOf, translationsOf } from '../site/routes.ts';
+import { siteText } from '../site/text.ts';
+import Base from './Base.astro';
+import '../styles/site.css';
+
+type Props = ComponentProps<typeof Base>;
+
+const { route } = Astro.props;
+const { lang } = route;
+const text = siteText(lang);
+const others = translationsOf(route).filter((other) => other.lang !== lang);
+---
+
+<Base {...Astro.props}>
+  <slot name="head" slot="head" />
+  <a class="skip" href="#content">{text.nav.skip}</a>
+  <header class="site-header">
+    <a class="brand" href={hrefOf({ kind: 'home', lang })}><Mark /><span>{text.nav.brand}</span></a>
+    <nav class="languages" aria-label={text.nav.language}>
+      {others.map((other) => <a href={hrefOf(other)} hreflang={other.lang} lang={other.lang}>{LANGUAGES[other.lang].name}</a>)}
+    </nav>
+  </header>
+  <main id="content">
+    <slot />
+  </main>
+  <footer class="site-footer battlement">
+    <div class="wrap">
+      <div>
+        <a class="brand" href={hrefOf({ kind: 'home', lang })}><Mark /><span>{text.nav.brand}</span></a>
+        <p>{text.footer.about}</p>
+      </div>
+      <nav aria-labelledby="footer-games">
+        <h2 id="footer-games">{text.footer.games}</h2>
+        <ul>
+          {games.map((game) => <li><a href={hrefOf({ kind: 'game', lang, game })}>{game.text[lang].name}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-site">
+        <h2 id="footer-site">{text.footer.site}</h2>
+        <ul>
+          <li><a href={hrefOf({ kind: 'privacy', lang })}>{text.footer.privacy}</a></li>
+          {settings.operator && <li><a href={hrefOf({ kind: 'imprint', lang })}>{text.footer.imprint}</a></li>}
+          <li><a href={settings.repository}>{text.footer.source}</a></li>
+          <li><a href={`${settings.repository}/blob/main/THIRD_PARTY_NOTICES.md`}>{text.footer.licenses}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</Base>

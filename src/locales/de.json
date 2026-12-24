@@ -1,0 +1,123 @@
+{
+  "home": {
+    "metaTitle": "Kostenlose Schach-Lernspiele für Kinder und Vereinsspieler",
+    "metaDescription": "Schach spielend lernen: ein Burg-Abenteuer für Kinder ab 4 und ein Trainingscamp zum London-System für Vereinsspieler. Kostenlos, ohne Werbung, ohne Anmeldung.",
+    "title": "Spielend Schach lernen",
+    "lead": "Kostenlose Spiele für kleine Springer und Vereinsspieler. Ohne Werbung, ohne Anmeldung, ohne Download.",
+    "boardLabel": "Schachbrett mit allen Spielen",
+    "boardHint": "Tippe auf ein Feld. Der Springer findet den kürzesten Weg.",
+    "hops": {
+      "one": "{from} nach {to}: 1 Sprung",
+      "other": "{from} nach {to}: {count} Sprünge"
+    },
+    "already": "Auf {to} steht der Springer schon. Such ein anderes Feld aus!",
+    "close": "Schließen",
+    "play": "Spielen",
+    "continue": "Weiterspielen",
+    "more": "Was ist das?",
+    "ages": "Ab {from} Jahren",
+    "nextTitle": "Dieses Feld ist noch eine Baustelle",
+    "nextText": "Hier entsteht das nächste Schachspiel. Hast du eine Idee dafür?",
+    "nextLink": "Spiel vorschlagen",
+    "offTitle": "Was wir vom Brett genommen haben",
+    "offItems": [
+      {
+        "piece": "bQ",
+        "title": "Werbung",
+        "text": "Gibt es nicht. Auch keine kleine."
+      },
+      {
+        "piece": "bR",
+        "title": "Konten",
+        "text": "Spiel öffnen und loslegen. Niemand fragt nach deinem Namen."
+      },
+      {
+        "piece": "bB",
+        "title": "Tracking",
+        "text": "Keine Cookies, keine Statistik. Dein Fortschritt bleibt in deinem Browser."
+      },
+      {
+        "piece": "bN",
+        "title": "Kosten",
+        "text": "Alle Spiele sind kostenlos, und der Code ist offen."
+      }
+    ],
+    "nextMore": "Was entsteht hier?"
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "home": "Alle Spiele",
+    "language": "Sprache",
+    "breadcrumb": "Du bist hier",
+    "footer": "Fußzeile",
+    "brand": "Freie Schachspiele"
+  },
+  "language": {
+    "suggest": "Diese Seite gibt es auch auf Deutsch.",
+    "switch": "Auf Deutsch lesen",
+    "dismiss": "Nein, danke"
+  },
+  "game": {
+    "loading": "Das Brett wird aufgebaut …",
+    "failed": "Das Spiel konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu.",
+    "reload": "Neu laden",
+    "noscript": "Dieses Spiel braucht JavaScript. Bitte schalte es in deinem Browser ein.",
+    "faq": "Fragen und Antworten",
+    "guides": "Lesen und nachschlagen",
+    "otherGames": "Weitere Schachspiele",
+    "minutes": "{count} Minuten am Stück",
+    "playTitle": "{name}: kostenlos spielen"
+  },
+  "footer": {
+    "about": "Kostenlose Schachspiele, mit Sorgfalt gemacht. Sie laufen im Browser auf Handy, Tablet und Computer.",
+    "games": "Spiele",
+    "site": "Website",
+    "source": "Quellcode",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "licenses": "Lizenzen"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "metaTitle": "Datenschutz: Was diese Website speichert (fast nichts)",
+    "metaDescription": "Diese Website nutzt keine Cookies, keine Statistik und keine fremden Dienste. Dein Spielstand bleibt in deinem Browser. Hier steht, was das genau heißt.",
+    "sections": [
+      {
+        "title": "Kurz gesagt",
+        "paragraphs": [
+          "Keine Cookies, keine Statistik, keine Werbung, keine Konten. Die Spiele senden deine Züge, Antworten und Fortschritte nirgendwohin."
+        ]
+      },
+      {
+        "title": "Was in deinem Browser bleibt",
+        "paragraphs": [
+          "Die Spiele merken sich deinen Fortschritt, zum Beispiel gelöste Aufgaben oder gesammelte Sterne, und deine Einstellungen. Diese Daten liegen im lokalen Speicher deines Browsers und verlassen dein Gerät nicht. Du kannst sie jederzeit in den Einstellungen deines Browsers löschen (Websitedaten löschen)."
+        ]
+      },
+      {
+        "title": "Was der Hoster sieht",
+        "paragraphs": [
+          "Die Website wird von Cloudflare ausgeliefert. Wenn du eine Seite öffnest, sendet dein Browser technische Daten, zum Beispiel deine IP-Adresse, die Adresse der Seite und die Art deines Browsers. Cloudflare braucht diese Daten, um die Seite auszuliefern und den Dienst vor Angriffen zu schützen. Wir werten sie nicht aus, um Besucher zu erkennen."
+        ]
+      },
+      {
+        "title": "Keine fremden Inhalte",
+        "paragraphs": [
+          "Schriften, Bilder, Stimmen und die Rechenmaschine kommen von dieser Website selbst. Die Seiten laden nichts von anderen Firmen. Links zu anderen Websites, zum Beispiel zum Quellcode bei GitHub, öffnen sich erst, wenn du sie anklickst."
+        ]
+      }
+    ]
+  },
+  "imprint": {
+    "title": "Impressum",
+    "metaTitle": "Impressum: Wer diese Website betreibt",
+    "metaDescription": "Kontaktdaten der Person, die für die kostenlosen Schach-Lernspiele auf dieser Website verantwortlich ist, mit Anschrift und E-Mail.",
+    "responsible": "Verantwortlich für diese Website",
+    "email": "E-Mail"
+  },
+  "notFound": {
+    "title": "Dieses Feld ist leer",
+    "text": "Unter dieser Adresse gibt es keine Seite. Der Springer bringt dich gerne zurück.",
+    "home": "Zurück zu den Spielen"
+  }
+}

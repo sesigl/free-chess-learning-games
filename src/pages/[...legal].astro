@@ -1,0 +1,15 @@
+---
+import { pathsOf, type RouteOf } from '../site/routes.ts';
+import Imprint from '../views/Imprint.astro';
+import Privacy from '../views/Privacy.astro';
+
+export const getStaticPaths = () => pathsOf('privacy', 'imprint');
+
+interface Props {
+  route: RouteOf<'privacy' | 'imprint'>;
+}
+
+const { route } = Astro.props;
+---
+
+{route.kind === 'privacy' ? <Privacy route={route} /> : <Imprint route={route} />}

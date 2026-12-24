@@ -1,0 +1,121 @@
+---
+import { LANGUAGES } from '../../../src/kit/languages.js';
+/** Game page: Black's first moves with their frequency and the answer from the camp. */
+import { localMove } from '../../../src/kit/notation.js';
+import type { Game } from '../../../src/site/games.ts';
+import { hrefOf, type Lang } from '../../../src/site/routes.ts';
+import responsesDe from '../locales/de/responses.json';
+import responsesEn from '../locales/en/responses.json';
+import frequency from '../src/data/frequency.json';
+import responses from '../src/data/responses.json';
+
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+
+const { game, lang } = Astro.props;
+const text = game.text[lang].extra as Record<string, string>;
+const texts = ({ en: responsesEn, de: responsesDe } as Record<Lang, Record<string, { title: string; idea: string }>>)[
+  lang
+];
+const guide = game.guides.find((entry) => entry.key === 'first-moves')!;
+const percent = new Intl.NumberFormat(LANGUAGES[lang].locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const most = Math.max(...frequency.first.map(([, share]) => Number(share)));
+const rows = frequency.first.map(([move, share, id]) => ({
+  id: String(id),
+  move: `1…${localMove(String(move), lang)}`,
+  share: Number(share),
+  answer: `2.${localMove(responses.find((entry) => entry.id === id)!.r, lang)}`,
+  idea: texts[String(id)].idea,
+}));
+---
+
+<section class="wrap block first" aria-labelledby="first-title">
+  <h2 class="section-title" id="first-title">{text.firstTitle}</h2>
+  <p>{text.firstText}</p>
+  <table>
+    <thead><tr><th scope="col">{text.firstMove}</th><th scope="col">{text.firstShare}</th><th scope="col">{text.firstAnswer}</th></tr></thead>
+    <tbody>
+      {
+        rows.map((row, index) => (
+          <tr style={`--share:${row.share / most};--n:${index}`}>
+            <th scope="row"><a href={`${hrefOf({ kind: 'guide', lang, game, guide })}#${row.id}`}>{row.move}</a></th>
+            <td class="share"><span class="bar" /><span>{percent.format(row.share)}</span></td>
+            <td><strong>{row.answer}</strong></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="source">{text.source}</p>
+</section>
+
+<style>
+  .first > p {
+    margin-top: 12px;
+    max-width: 62ch;
+  }
+  table {
+    width: 100%;
+    margin-top: 26px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    height: 48px;
+    padding: 4px 18px 4px 0;
+    border-bottom: 2px solid #16110a26;
+    text-align: left;
+  }
+  thead th {
+    border-color: var(--ink);
+  }
+  tbody th {
+    width: 9ch;
+    font-size: 1.15em;
+  }
+  tbody a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .share {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+  }
+  .bar {
+    height: 26px;
+    width: calc(var(--share) * (100% - 5ch));
+    min-width: 5px;
+    border-radius: 0 5px 5px 0;
+    background: #0e2a47;
+    transform-origin: 0 50%;
+  }
+  tbody tr:first-child .bar {
+    background: #e8412f;
+  }
+  td:last-child {
+    width: 10ch;
+  }
+  .source {
+    font-size: 0.86em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bar {
+        animation: grow linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>

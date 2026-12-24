@@ -1,0 +1,43 @@
+{
+  "effects": {
+    "metal": "aecho=0.8:0.7:9|17:0.45|0.25",
+    "helmet": "aecho=0.8:0.6:22|34:0.28|0.18",
+    "ghost": "aecho=0.8:0.75:80|160:0.22|0.12",
+    "mirror": "aecho=0.8:0.75:60:0.3",
+    "blob": "tremolo=f=7:d=0.35",
+    "giant": "tremolo=f=5:d=0.4"
+  },
+  "speakers": {
+    "erzaehler": { "voice": "ara", "semitones": 0, "tempo": 1 },
+    "pieps": { "voice": "eve", "semitones": 4.5, "tempo": 1 },
+    "rumms": { "voice": "leo", "semitones": -3, "tempo": 0.97 },
+    "zick": { "voice": "lumen", "semitones": 3.5, "tempo": 1.03 },
+    "zack": { "voice": "zenith", "semitones": 0.5, "tempo": 1.03 },
+    "hoppla": { "voice": "naksh", "semitones": 3, "tempo": 1.05 },
+    "klecksi": { "voice": "ursa", "semitones": 4, "tempo": 1 },
+    "kruemel": { "voice": "helix", "semitones": 5, "tempo": 1 },
+    "donna": { "voice": "aurora", "semitones": 0, "tempo": 1 },
+    "moppel": { "voice": "castor", "semitones": -4, "tempo": 0.95 },
+    "kaesefuss": { "voice": "rex", "semitones": -2, "tempo": 1 },
+    "stampfer": { "voice": "helios", "semitones": -3, "tempo": 0.95, "effect": "metal" },
+    "uhu": { "voice": "cosmo", "semitones": 1.5, "tempo": 0.97 },
+    "gaehn": { "voice": "atlas", "semitones": -2, "tempo": 0.9 },
+    "wirrwarr": { "voice": "iris", "semitones": 1.5, "tempo": 1.03 },
+    "achtbein": { "voice": "celeste", "semitones": -1, "tempo": 0.95 },
+    "huschi": { "voice": "sirius", "semitones": 1.5, "tempo": 1.08 },
+    "schnief": { "voice": "altair", "semitones": 4.5, "tempo": 0.97 },
+    "rudi": { "voice": "orion", "semitones": -4, "tempo": 0.9 },
+    "klapper": { "voice": "perseus", "semitones": 1, "tempo": 1, "effect": "helmet" },
+    "muemmel": { "voice": "lux", "semitones": 4, "tempo": 1 },
+    "wieher": { "voice": "carina", "semitones": -3, "tempo": 0.97 },
+    "fluester": { "voice": "luna", "semitones": 1, "tempo": 0.95, "effect": "ghost" },
+    "blech": { "voice": "rigel", "semitones": 0, "tempo": 0.95, "effect": "metal" },
+    "flocke": { "voice": "liora", "semitones": 1.5, "tempo": 1 },
+    "spiegelheld": { "voice": "eve", "semitones": 2.5, "tempo": 1, "effect": "mirror" },
+    "fies": { "voice": "carina", "semitones": 1.5, "tempo": 1 },
+    "goldmaus": { "voice": "iris", "semitones": 7, "tempo": 1 },
+    "grummel": { "voice": "zagan", "semitones": -2.5, "tempo": 0.97 },
+    "klecks": { "voice": "kepler", "semitones": -2.5, "tempo": 1, "effect": "blob" },
+    "riesenklecks": { "voice": "kepler", "semitones": -5, "tempo": 0.95, "effect": "giant" }
+  }
+}

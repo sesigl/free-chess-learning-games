@@ -1,0 +1,66 @@
+---
+import { componentsOf } from '../site/components.ts';
+/** The pop-up world of one game on its own piece of chessboard, for the top of the game page. */
+import type { Game } from '../site/games.ts';
+import type { Lang } from '../site/routes.ts';
+import '../styles/pop-up.css';
+
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+
+const { game, lang } = Astro.props;
+const { Scene } = componentsOf(game.id);
+---
+
+<pop-up class="chess-table single" aria-hidden="true">
+  <div class="scene">
+    <div class="sway">
+      <div class="table">
+        <div class="shadow"></div>
+        <div class="rim"></div>
+        <div class="front"></div>
+        <div class="field"></div>
+        <div class="world" style="--cx:2;--cy:1.75">{Scene && <Scene lang={lang} />}</div>
+      </div>
+    </div>
+  </div>
+</pop-up>
+
+<script>
+  import { leanToPointer } from '../scripts/lean.js';
+
+  class PopUp extends HTMLElement {
+    connectedCallback() {
+      leanToPointer(this);
+    }
+  }
+  customElements.define('pop-up', PopUp);
+</script>
+
+<style>
+  .single {
+    --size: 4;
+    --u: clamp(76px, min(10.4vw, 17svh), 158px);
+    --lean: 56deg;
+    --rise: 0.25s;
+  }
+  .single .scene {
+    height: calc(var(--u) * 4.9);
+    padding-top: calc(var(--u) * 1.5);
+    perspective: calc(var(--u) * 11);
+    perspective-origin: 50% 20%;
+  }
+  .single .field {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(var(--teal) 25%, #ffeec2 0 50%, var(--teal) 0 75%, #ffeec2 0) 0 0 / 50% 50%;
+    transform: translateZ(0.5px);
+  }
+  @media (max-width: 860px) {
+    .single {
+      --u: min(20.5vw, 13svh);
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+{
+  "name": "Free Chess Learning Games",
+  "short_name": "Chess Games",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffc62e",
+  "theme_color": "#ffc62e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

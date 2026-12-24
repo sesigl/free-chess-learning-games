@@ -1,0 +1,175 @@
+{
+  "name": "London-System Trainingscamp",
+  "metaTitle": "London-System lernen: kostenloses Trainingscamp mit Coach",
+  "metaDescription": "Lerne das London-System mit einem Coach, der Fragen stellt: 130 häufige Antworten von Schwarz, 21 Varianten, Taktik und Sparring gegen Stockfish. Kostenlos.",
+  "tagline": "Der Coach fragt. Du findest den Zug.",
+  "lead": "Zehn Trainingstage für Weiß mit 1.d4 und 2.Lf4. Du lernst, was Schwarz im Verein wirklich spielt, warum dein Zug gut ist und was du tust, wenn dich Schwarz überrascht.",
+  "audience": "Für alle, die die Regeln kennen, bis etwa Wertungszahl 1800",
+  "play": "Training starten",
+  "facts": [
+    {
+      "value": "130",
+      "label": "Antworten von Schwarz, sortiert nach Häufigkeit"
+    },
+    {
+      "value": "21",
+      "label": "Varianten, die wiederkommen, bevor du sie vergisst"
+    },
+    {
+      "value": "40",
+      "label": "Schachregeln, jede mit einer Übung"
+    },
+    {
+      "value": "10",
+      "label": "Trainingstage mit klarem Plan"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Ein Coach, der zuerst fragt",
+      "text": "Bevor du ziehst, fragt der Coach, was sich auf dem Brett geändert hat. Kommst du nicht weiter, hol dir mehr Hilfe. Die Hinweise werden Schritt für Schritt deutlicher, bis du die Idee selbst siehst."
+    },
+    {
+      "title": "Was Schwarz wirklich spielt",
+      "text": "Die Häufigkeiten stammen aus 50.992 London-Partien auf Lichess zwischen Spielern mit Wertungszahl 800 bis 1800. Du übst also genau das, was in deiner nächsten Partie kommt."
+    },
+    {
+      "title": "Eine Antwort auf jeden Zug",
+      "text": "Du darfst jeden Zug ausprobieren. Stockfish prüft ihn, und der Coach erklärt in einfachen Worten, was er bringt, was er aufgibt und was Schwarz jetzt tun kann."
+    },
+    {
+      "title": "Üben, bis es sitzt",
+      "text": "Varianten und Antworten kommen nach einem Tag wieder, dann nach ein paar Tagen, dann nach Wochen. Was dir schwerfiel, kommt früher."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Was ist das London-System?",
+      "paragraphs": [
+        "Das London-System ist eine Eröffnung für Weiß. Du beginnst mit 1.d4 und stellst im nächsten Zug den Läufer nach f4. Danach kommen e3, c3, die Springer nach f3 und d2 und der andere Läufer nach d3. Die Bauern auf c3, d4 und e3 bilden ein festes Dreieck im Zentrum.",
+        "Diesen Aufbau kannst du gegen fast alles spielen. Das erspart dir viel Auswendiglernen. Aber er spielt sich nicht von allein: Wenn Schwarz mit der Dame b2 angreift, deinen Läufer jagt oder früh im Zentrum zuschlägt, musst du wissen, was zu tun ist. Genau das trainiert das Camp."
+      ]
+    },
+    {
+      "title": "Wie sieht ein Trainingstag aus?",
+      "paragraphs": [
+        "Jeder Tag hat ein Thema, zum Beispiel die Dame auf b6 oder das Läuferopfer auf h7. Du beginnst mit einer kurzen Lektion am Brett. Dann spielst du die Variante aus dem Kopf, löst Stellungen mit dem Coach und schließt mit Taktik oder einer Partie gegen die Maschine ab.",
+        "Eine Übung dauert drei bis zehn Minuten. Du kannst jederzeit aufhören. Das Camp merkt sich, wo du warst."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ist das London-System gut für Anfänger?",
+      "answer": "Ja. Der Aufbau ist leicht zu merken, dein König steht schnell sicher, und du bekommst immer wieder ähnliche Stellungen. So bleibt Zeit, das Schachspiel selbst zu verstehen. Das Camp erklärt die Ideen hinter den Zügen, damit du nicht nur ein Muster abspielst."
+    },
+    {
+      "question": "Für welche Spielstärke ist das Camp?",
+      "answer": "Du solltest wissen, wie die Figuren ziehen. Die Übungen sind für Spieler mit einer Wertungszahl von etwa 800 bis 1800 gemacht. Aus diesem Bereich stammt auch die Statistik."
+    },
+    {
+      "question": "In welcher Reihenfolge spiele ich die ersten Züge?",
+      "answer": "1.d4, dann 2.Lf4, dann e3. Spielst du e3 zuerst, sperrst du deinen Läufer hinter den eigenen Bauern ein. Danach folgen meist Sf3, c3, Sbd2 und Ld3."
+    },
+    {
+      "question": "Kostet das Camp etwas?",
+      "answer": "Nein. Es gibt keine Bezahlversion, keine Werbung und kein Konto."
+    },
+    {
+      "question": "Wird mein Fortschritt gespeichert?",
+      "answer": "Ja, im Browser auf deinem Gerät. Wenn du das Gerät wechselst oder die Websitedaten löschst, fängst du von vorne an."
+    }
+  ],
+  "extra": {
+    "kicker": "Eröffnungstrainer",
+    "teaserTitle": "Schwarz greift b2 an. Was nun?",
+    "teaserText": "Die Dame auf b6 schaut auf deinen Bauern b2. Das ist die lästigste Antwort auf das London-System. Finde deinen Zug auf dem Brett.",
+    "teaserGood": "Genau, Db3! Du deckst b2 und bietest den Damentausch an. Schlägt Schwarz, nimmst du mit dem a-Bauern zurück, und dein Turm bekommt eine offene Linie.",
+    "teaserOk": "{move} ist spielbar. Es gibt aber einen Zug, der b2 deckt und gleichzeitig der schwarzen Dame eine Frage stellt.",
+    "teaserNo": "{move} lässt b2 ungedeckt. Die Dame nimmt den Bauern. Welche deiner Figuren kann ihn decken?",
+    "teaserAgain": "Noch einmal",
+    "boardLabel": "Schachstellung: Weiß am Zug",
+    "teaserLink": "Alle 130 Antworten üben",
+    "firstTitle": "Was spielt Schwarz gegen 1.d4?",
+    "firstText": "Das sind die ersten Züge von Schwarz in Partien zwischen Spielern mit Wertungszahl 800 bis 1800. Der Balken zeigt, wie viele von 100 Partien so beginnen.",
+    "firstMove": "Zug von Schwarz",
+    "firstShare": "Anteil",
+    "firstAnswer": "Deine Antwort",
+    "source": "Quelle: 148.597 gewertete Lichess-Partien mit 1.d4 aus dem November 2026.",
+    "guidesText": "Jede Seite zeigt typische Stellungen mit Diagramm, den besten Zug und den Grund dafür.",
+    "guide": {
+      "yourMove": "Dein Zug: {move}",
+      "alsoGood": "Auch gut",
+      "careful": "Vorsicht mit",
+      "share": "In etwa {share} von 100 London-Partien bekommst du genau diese Stellung.",
+      "board": "Stellung nach {moves}",
+      "train": "Diese Stellungen üben",
+      "other": "Mehr zum London-System",
+      "question": "Frage vom Coach",
+      "try": "Diese Stellung spielen"
+    },
+    "guides": {
+      "first-moves": {
+        "title": "London-System: So antwortest du auf den ersten Zug von Schwarz",
+        "short": "Der erste Zug von Schwarz",
+        "description": "1.d4 und dann? Die elf häufigsten ersten Züge von Schwarz, wie oft sie im Verein vorkommen und warum fast immer Lf4 dein nächster Zug ist.",
+        "intro": "Du eröffnest mit 1.d4. In der Hälfte aller Partien antwortet Schwarz mit 1…d5. Du triffst aber auch auf 1…Sf6, 1…e6 und manchmal auf eine Überraschung wie das Englund-Gambit. Hier siehst du, was jeder Zug will und wie du weiterspielst."
+      },
+      "second-moves": {
+        "title": "London-System nach 2.Lf4: die häufigsten Antworten von Schwarz",
+        "short": "Antworten auf 2.Lf4",
+        "description": "Was spielt Schwarz nach 1.d4 und 2.Lf4? Zwölf häufige Antworten mit Diagrammen und warum du meist mit e3 oder Sf3 weiterspielst.",
+        "intro": "Dein Läufer steht auf f4, außerhalb der Bauernkette. Jetzt zeigt Schwarz seinen Plan. Meistens antwortest du mit e3. In einigen Stellungen kommt Sf3 zuerst, weil Schwarz …e5 vorbereitet."
+      },
+      "nc6": {
+        "title": "London-System gegen …Sc6: Wann du c4 spielen solltest",
+        "short": "Gegen …Sc6",
+        "description": "Schwarz stellt den Springer auf c6 vor den c-Bauern. Lerne, warum c4 hier stärker ist als c3 und wie du auf …e5, …g5 und …Lb4+ reagierst.",
+        "intro": "Im Verein ist …Sc6 der häufigste zweite Zug. Der Springer ist entwickelt, aber er versperrt dem Bauern c7 den Weg. Schwarz kann dein Zentrum nicht mehr mit …c5 angreifen. Das ist deine Gelegenheit für c4."
+      },
+      "bf5-bg4": {
+        "title": "London-System gegen …Lf5 und …Lg4: den frühen Läufer bestrafen",
+        "short": "Gegen …Lf5 und …Lg4",
+        "description": "Verlässt der schwarze Läufer früh das Feld c8, wird b7 schwach. Lerne, wann c4 und Db3 kommen und was du gegen die Fesselung tust.",
+        "intro": "Viele machen deinen Aufbau nach und bringen den Läufer früh heraus. Das sieht natürlich aus, aber die Bauern b7 und d5 verlieren einen Verteidiger. Mit c4 und Db3 greifst du genau dort an."
+      },
+      "e6-bd6": {
+        "title": "London-System gegen …e6 und …Ld6: Lg3, Se5 und der Angriff",
+        "short": "Gegen …e6 und …Ld6",
+        "description": "Der Hauptaufbau von Schwarz: …e6 und …Ld6. Lerne, warum du Lg3 spielst, womit du auf g3 zurücknimmst und wie der Springer auf e5 den Angriff startet.",
+        "intro": "Diesen Aufbau siehst du am häufigsten. Schwarz bietet mit …Ld6 den Läufertausch an. Du antwortest mit Lg3 und lässt Schwarz entscheiden. Schlägt Schwarz, öffnet sich die h-Linie für deinen Turm."
+      },
+      "c5-qb6": {
+        "title": "London-System gegen …c5 und …Db6: So deckst du b2",
+        "short": "Gegen …c5 und …Db6",
+        "description": "Die lästigste Antwort auf das London-System: …c5 und …Db6 mit Druck auf b2. Lerne, warum Db3 die Antwort ist und was nach dem Damentausch passiert.",
+        "intro": "Mit …c5 greift Schwarz dein Zentrum an und mit …Db6 den Bauern b2. Viele London-Spieler mögen das nicht. Kennst du aber Db3, wird daraus eine angenehme Stellung für dich."
+      },
+      "kings-indian": {
+        "title": "London-System gegen Königsindisch, Pirc und Holländisch",
+        "short": "Gegen …g6, …d6 und …f5",
+        "description": "Schwarz stellt den Läufer nach g7 und wartet ab. Lerne, warum h3 wichtig ist, wann Le2 besser ist als Ld3 und was gegen …b6 und Holländisch hilft.",
+        "intro": "Gegen …g6 beißt dein Läufer auf d3 auf Granit. Darum geht er nach e2, und h3 gibt dem anderen Läufer ein sicheres Feld auf h2. Danach gewinnst du Raum am Damenflügel."
+      },
+      "englund-gambit": {
+        "title": "Englund-Gambit widerlegt: 1.d4 e5 2.dxe5 und die Falle auf b2",
+        "short": "Englund-Gambit 1…e5",
+        "description": "1.d4 e5 ist eine Falle und keine gute Eröffnung. Lerne Schritt für Schritt, wie du nach …De7, …Db4+ und …Dxb2 im Vorteil bleibst und welcher Zug sofort verliert.",
+        "intro": "Schwarz gibt im ersten Zug einen Bauern und hofft auf eine Falle: Damenschach auf b4, der Bauer b2 und ein unachtsames Lc3. Kennst du Sc3, steht Schwarz einfach schlechter."
+      },
+      "bishop-hunt": {
+        "title": "London-System: Was tun, wenn Schwarz deinen Läufer jagt?",
+        "short": "Wenn dein Läufer gejagt wird",
+        "description": "…Sh5, …g5 oder …Se4: Schwarz will deinen London-Läufer abtauschen. Lerne, wann du zurückgehst, wann du schlagen lässt und welcher Bauer zurücknimmt.",
+        "intro": "Dein Läufer auf f4 ist der Stolz des Aufbaus. Deshalb jagt ihn Schwarz gerne. Manchmal gehst du zurück, manchmal lässt du Schwarz schlagen, und manchmal hängt der Angreifer einfach."
+      },
+      "middlegame": {
+        "title": "London-System im Mittelspiel: Pläne nach der Eröffnung",
+        "short": "Pläne im Mittelspiel",
+        "description": "Die Figuren sind entwickelt, und nun? Typische Pläne im London-System mit Diagrammen: Springer e5, f4, Königsangriff und Spiel am Damenflügel.",
+        "intro": "Deine Figuren sind entwickelt. Jetzt brauchst du einen Plan. Im London-System beginnt er oft mit dem Springer auf e5, gestützt durch f4. Diese Stellungen zeigen, wann das klappt."
+      }
+    }
+  },
+  "shortName": "London-System"
+}

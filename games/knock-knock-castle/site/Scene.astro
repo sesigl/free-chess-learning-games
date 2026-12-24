@@ -1,0 +1,17 @@
+---
+/** Pop-up castle for the chessboard on the start page. The scene is 3 squares wide and 3 squares deep. */
+import Standee from '../../../src/components/Standee.astro';
+import donna from '../assets/images/donna.webp';
+import hopscotch from '../assets/images/hoppla.webp';
+import flump from '../assets/images/moppel_froh.webp';
+import boomer from '../assets/images/rumms.webp';
+import castle from './art/castle.webp';
+import wall from './art/wall.webp';
+---
+
+<Standee src={castle} y={-0.7} height={3.5} step={0} />
+<Standee src={boomer} x={-1.02} y={0.1} height={1.35} step={2} motion="peek" delay={-1.2} />
+<Standee src={donna} x={0.98} y={0.12} height={1.4} step={3} motion="peek" delay={-0.4} />
+<Standee src={flump} x={-0.36} y={0.22} height={1.05} step={4} motion="peek" delay={-2.1} />
+<Standee src={wall} y={0.62} height={0.86} step={1} />
+<Standee src={hopscotch} x={1.24} y={0.98} height={0.98} step={5} motion="sway" delay={-0.8} />

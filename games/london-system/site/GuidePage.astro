@@ -1,0 +1,230 @@
+---
+/** Body of a guide: typical positions with a diagram, the best move and the reason. */
+import Diagram from '../../../src/components/Diagram.astro';
+import { LANGUAGES } from '../../../src/kit/languages.js';
+import { localMove } from '../../../src/kit/notation.js';
+import type { Game, Guide } from '../../../src/site/games.ts';
+import { hrefOf, type Lang } from '../../../src/site/routes.ts';
+import { fill } from '../../../src/site/text.ts';
+import textsDe from '../locales/de/responses.json';
+import textsEn from '../locales/en/responses.json';
+import responses from '../src/data/responses.json';
+
+interface ResponseText {
+  title: string;
+  idea: string;
+  question: string;
+  explain: string;
+  why: string;
+  good?: Record<string, string>;
+  weak?: Record<string, string>;
+}
+interface Props {
+  game: Game;
+  guide: Guide & { group?: number };
+  lang: Lang;
+}
+
+const { game, guide, lang } = Astro.props;
+const extra = game.text[lang].extra as { guide: Record<string, string>; guides: Record<string, { short: string }> };
+const words = extra.guide;
+const texts = ({ en: textsEn, de: textsDe } as unknown as Record<Lang, Record<string, ResponseText>>)[lang];
+const number = new Intl.NumberFormat(LANGUAGES[lang].locale, { maximumFractionDigits: 1 });
+const play = hrefOf({ kind: 'play', lang, game });
+
+/** `d4 d5 Bf4` → `1.d4 d5 2.Bf4` in the notation of the language. */
+const written = (moves: string) =>
+  moves
+    .split(' ')
+    .map((move, index) => (index % 2 ? '' : `${index / 2 + 1}.`) + localMove(move, lang))
+    .join(' ');
+
+const entries = responses
+  .filter((entry) => entry.g === guide.group)
+  .map((entry) => {
+    const text = texts[entry.id];
+    const ply = entry.m.split(' ').length;
+    return {
+      id: entry.id,
+      ...text,
+      moves: entry.m,
+      line: written(entry.m),
+      best: entry.r,
+      move: `${ply / 2 + 1}.${localMove(entry.r, lang)}`,
+      share: entry.s >= 0.1 ? number.format(entry.s) : null,
+      good: Object.entries(text.good ?? {}),
+      weak: Object.entries(text.weak ?? {}),
+    };
+  });
+---
+
+<div class="wrap positions">
+  {
+    entries.map((entry) => (
+      <section id={entry.id}>
+        <div class="board"><Diagram moves={entry.moves} arrow={entry.best} label={fill(words.board, { moves: entry.line })} /></div>
+        <div class="text">
+          <h2>{entry.title}</h2>
+          <p class="line">{entry.line}</p>
+          <p>{entry.idea}</p>
+          <details>
+            <summary>{words.question}: {entry.question}</summary>
+            <p>{entry.explain}</p>
+          </details>
+          <h3>{fill(words.yourMove, { move: entry.move })}</h3>
+          <p>{entry.why}</p>
+          {entry.good.length > 0 && <h4>{words.alsoGood}</h4>}
+          {entry.good.length > 0 && <dl>{entry.good.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
+          {entry.weak.length > 0 && <h4>{words.careful}</h4>}
+          {entry.weak.length > 0 && <dl class="weak">{entry.weak.map(([move, why]) => <div><dt>{localMove(move, lang)}</dt><dd>{why}</dd></div>)}</dl>}
+          <p class="foot">
+            <a class="button" href={`${play}#a-${entry.id}`}>{words.try}</a>
+            {entry.share && <span>{fill(words.share, { share: entry.share })}</span>}
+          </p>
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<section class="end battlement">
+  <div class="wrap">
+    <a class="button" href={`${play}#k-${guide.group}`}>{words.train}</a>
+    <h2>{words.other}</h2>
+    <ul>
+      {game.guides.filter((other) => other.key !== guide.key).map((other) => <li><a href={hrefOf({ kind: 'guide', lang, game, guide: other })}>{extra.guides[other.key].short}</a></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .positions {
+    padding-block: clamp(36px, 5vw, 72px);
+  }
+  .positions section {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(24px, 5vw, 72px);
+    padding-block: clamp(32px, 4vw, 56px);
+    scroll-margin-top: 12px;
+  }
+  .positions section + section {
+    border-top: 3px solid var(--ink);
+  }
+  .board {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+  .text {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+  h2 {
+    font-size: clamp(26px, 2.8vw, 40px);
+  }
+  h3 {
+    margin-top: 10px;
+    padding: 0.34em 0.7em 0.4em;
+    border-radius: 6px;
+    background: var(--ground);
+    color: #fff;
+    font-size: 1.35em;
+  }
+  h4 {
+    margin: 10px 0 -4px;
+    font-size: 1em;
+  }
+  .text > p {
+    max-width: 64ch;
+  }
+  .line {
+    font-weight: 600;
+  }
+  details {
+    width: 100%;
+    padding: 2px 18px;
+    border-radius: 10px;
+    background: #0e2a4714;
+  }
+  summary {
+    padding: 12px 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  details p {
+    padding-bottom: 14px;
+  }
+  dl {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 4.6em 1fr;
+  }
+  dt {
+    font-weight: 700;
+    color: #1d6b34;
+  }
+  .weak dt {
+    color: #b3231a;
+  }
+  dd {
+    margin: 0;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    margin-top: 12px;
+    font-size: 0.94em;
+    line-height: 1.4;
+  }
+  .foot span {
+    flex: 1 1 240px;
+  }
+  .button {
+    --face: #e8412f;
+  }
+  .foot .button {
+    --face: #d23322;
+  }
+  .end {
+    --wall: var(--ground);
+    padding: 56px 0 90px;
+    background: var(--ground);
+    color: #fff;
+  }
+  .end .button {
+    min-height: 62px;
+    font-size: 1.25em;
+  }
+  .end h2 {
+    margin-top: 56px;
+  }
+  .end ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .end li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+  }
+  @media (max-width: 760px) {
+    .positions section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .board {
+      position: static;
+      max-width: 420px;
+    }
+  }
+</style>

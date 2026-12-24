@@ -1,0 +1,59 @@
+{
+  "name": "__NAME__",
+  "shortName": "__NAME__",
+  "metaTitle": "__NAME__: Free Chess Learning Game",
+  "metaDescription": "Replace this text: say in 90 to 165 characters who the game is for, what players learn and why they will like it. No sign-up.",
+  "tagline": "Replace this line with the promise of the game.",
+  "lead": "Replace this text with two or three sentences: what happens in the game and what does the player learn?",
+  "audience": "Replace this: for whom is the game?",
+  "play": "Play now",
+  "facts": [
+    {
+      "value": "4",
+      "label": "levels"
+    },
+    {
+      "value": "5",
+      "label": "minutes"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "First reason to play",
+      "text": "Replace this text."
+    },
+    {
+      "title": "Second reason to play",
+      "text": "Replace this text."
+    },
+    {
+      "title": "Third reason to play",
+      "text": "Replace this text."
+    }
+  ],
+  "sections": [
+    {
+      "title": "What do you learn?",
+      "paragraphs": ["Replace this text."]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who is the game for?",
+      "answer": "Replace this text."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Nothing. There are no ads and there is no sign-up."
+    },
+    {
+      "question": "Where is my progress stored?",
+      "answer": "Only in this browser. Nothing is sent to a server."
+    }
+  ],
+  "extra": {
+    "teaserTitle": "Replace this headline.",
+    "teaserText": "Replace this text and add a playable sample.",
+    "teaserLink": "Play now"
+  }
+}

@@ -1,0 +1,74 @@
+---
+import Page from '../layouts/Page.astro';
+import { componentsOf } from '../site/components.ts';
+import { guideData } from '../site/head.ts';
+import { ogImage } from '../site/images.ts';
+import { hrefOf, type RouteOf } from '../site/routes.ts';
+import { siteText } from '../site/text.ts';
+import '../styles/reading.css';
+
+interface Props {
+  route: RouteOf<'guide'>;
+}
+interface GuideText {
+  title: string;
+  short: string;
+  description: string;
+  intro: string;
+}
+
+const { route } = Astro.props;
+const { game, guide, lang } = route;
+const text = siteText(lang);
+const page = game.text[lang];
+const own = (page.extra.guides as Record<string, GuideText>)[guide.key];
+const { theme } = game;
+const { GuidePage } = componentsOf(game.id);
+const style = `--ground:${theme.ground};--on:${theme.ink};--accent:${theme.accent};--on-accent:${theme.onAccent};--heading:'${game.displayFont}',var(--body);--heading-weight:${game.displayWeight}`;
+const image = ogImage(game.id, lang);
+---
+
+<Page route={route} title={own.title} description={own.description} image={image} color={theme.ground} data={guideData(route, own.title, own.description, image ?? '')} preloadDisplayFont={false}>
+  <article class="guide" style={style}>
+    <header>
+      <div class="wrap">
+        <nav aria-label={text.nav.breadcrumb}>
+          <a href={hrefOf({ kind: 'home', lang })}>{text.nav.home}</a> <span aria-hidden="true">/</span> <a href={hrefOf({ kind: 'game', lang, game })}>{page.name}</a>
+        </nav>
+        <h1>{own.title}</h1>
+        <p>{own.intro}</p>
+      </div>
+    </header>
+    {GuidePage && <GuidePage game={game} guide={guide} lang={lang} />}
+  </article>
+</Page>
+
+<style>
+  .guide {
+    background: var(--paper);
+  }
+  header {
+    margin-top: -72px;
+    padding: 90px 0 clamp(40px, 5vw, 64px);
+    background: var(--ground);
+    color: var(--on);
+  }
+  nav {
+    margin-bottom: 14px;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  h1 {
+    max-width: 22ch;
+    font-size: clamp(36px, 4.6vw, 66px);
+  }
+  p {
+    max-width: 62ch;
+    margin-top: 18px;
+    font-size: 1.1em;
+  }
+</style>

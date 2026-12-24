@@ -1,0 +1,2363 @@
+{
+  "a01": {
+    "title": "1…d5, der Klassiker",
+    "idea": "Schwarz stellt seinen Bauern genauso ins Zentrum wie du. Damit verhindert er, dass du mit e4 beide Zentrumsfelder bekommst.",
+    "question": "Welches Feld im Zentrum kannst du nach 1…d5 nicht mehr einfach mit einem Bauern besetzen?",
+    "explain": "Der Bauer d5 bewacht e4. Darum baust du erst deine Figuren auf, statt sofort vorzustürmen.",
+    "hints": [
+      "Welche deiner Figuren wäre eingesperrt, sobald du e2–e3 spielst?",
+      "Der Läufer c1 muss hinaus, bevor der e-Bauer zieht."
+    ],
+    "why": "Lf4 bringt den Läufer vor die Bauernkette. Danach darfst du e3 spielen, ohne ihn einzusperren. Von f4 aus schaut er nach e5 und c7.",
+    "good": {
+      "c4": "Das ist das Damengambit. Ein sehr guter Zug, aber eine andere Eröffnung.",
+      "Nf3": "Auch gut. Viele spielen erst Sf3 und dann Lf4. Wichtig ist nur, dass e3 danach kommt.",
+      "c3": "Solide, aber etwas langsam. Der Läufer hat es eiliger."
+    },
+    "weak": {
+      "e3": "Jetzt ist dein Läufer c1 hinter den eigenen Bauern eingesperrt. Im London-System kommt erst Lf4, dann e3.",
+      "Nc3": "Der Springer verstellt deinem c-Bauern den Weg. Den brauchst du später auf c3 oder c4."
+    }
+  },
+  "a02": {
+    "title": "1…Sf6, der flexible Springer",
+    "idea": "Der Springer verhindert e2–e4. Schwarz verrät noch nicht, ob er …d5, …g6 oder …e6 spielen will.",
+    "question": "Auf welches Zentralfeld würdest du gern einen zweiten Bauern stellen, wenn der Springer es nicht bewachen würde?",
+    "explain": "Bauern auf d4 und e4 wären das Idealzentrum. Der Springer f6 bewacht e4.",
+    "hints": [
+      "Du kennst den schwarzen Aufbau noch nicht. Welcher Zug passt gegen alle?",
+      "Jetzt kommt er hinaus, danach schließt e3 die Tür."
+    ],
+    "why": "Lf4 passt gegen jeden Aufbau. Schau danach auf die schwarzen Bauern: Gegen …g6 spielst du später h3 und Le2, gegen …d5 und …e6 meist Ld3.",
+    "good": {
+      "Nf3": "Genauso gut. Lf4 folgt dann im nächsten Zug.",
+      "c4": "Der Hauptzug vieler Großmeister, aber er führt in andere Eröffnungen.",
+      "Nc3": "Spielbar, aber der Springer blockiert deinen c-Bauern."
+    },
+    "weak": {}
+  },
+  "a03": {
+    "title": "1…e6, abwarten",
+    "idea": "Schwarz öffnet dem Läufer f8 den Weg und bereitet …d5 oder …c5 vor. Der Preis steht auf c8.",
+    "question": "Welche schwarze Figur wird durch …e6 schlechter?",
+    "explain": "Der Läufer c8 steht jetzt hinter seinem eigenen Bauern. Dein Läufer c1 wird es besser haben.",
+    "hints": [
+      "Nichts greift dich an. Also darfst du deinen Aufbau fortsetzen.",
+      "Denk an die Reihenfolge: Läufer vor e-Bauer."
+    ],
+    "why": "Lf4. Am häufigsten folgt 2…d5, und du bist in der Hauptlinie. Du siehst hier auch den Unterschied zwischen den Läufern: Deiner steht draußen, der schwarze auf c8 drinnen.",
+    "good": {
+      "e4": "Stark und erlaubt: Du nimmst das ganze Zentrum. Nach 2…d5 bist du aber in der Französischen Verteidigung.",
+      "Nf3": "Auch gut, Lf4 folgt danach.",
+      "c4": "Gut, aber eine andere Eröffnung.",
+      "Nc3": "Bereitet e4 vor. Gut, aber nicht unser System."
+    },
+    "weak": {}
+  },
+  "a04": {
+    "title": "1…e5, das Englund-Gambit",
+    "idea": "Schwarz opfert einen Bauern und hofft auf eine Falle mit der Dame. Auf diesem Niveau siehst du das ungefähr in jeder zwölften Partie.",
+    "question": "Ist der schwarze Bauer auf e5 gedeckt?",
+    "answers": ["Nein, ich gewinne einen Bauern", "Ja, durch die Dame", "Ja, durch den Läufer f8"],
+    "explain": "Keine schwarze Figur deckt e5. Der Bauer ist wirklich umsonst, wenn du danach aufpasst.",
+    "hints": ["Schach, Schlagen, Drohen: Was kannst du schlagen?", "Er kann einen Bauern umsonst nehmen."],
+    "why": "dxe5 gewinnt einen Bauern. Schwarz bekommt dafür nur Fallen, keine echte Entwicklung. Die Fallen lernst du in der Gruppe „Englund-Gambit“ kennen.",
+    "good": {},
+    "weak": {
+      "Bf4": "Dann nimmt 2…exf4 einfach deinen Läufer. Bei 1…e5 darfst du nicht automatisch weiterspielen!",
+      "c3": "Das deckt nur d4. Du könntest einen ganzen Bauern gewinnen.",
+      "Nf3": "Danach rückt …e4 vor und vertreibt den Springer. Der Bauer war geschenkt.",
+      "Nc3": "Du lässt den geschenkten Bauern stehen."
+    }
+  },
+  "a05": {
+    "title": "1…g6, der Läufer will nach g7",
+    "idea": "Schwarz besetzt das Zentrum nicht, sondern will es mit dem Läufer von g7 aus angreifen.",
+    "question": "Auf welchen deiner Bauern zielt der Läufer, wenn er nach g7 kommt?",
+    "explain": "Die lange Diagonale führt über d4 nach b2. Darum steht d4 später unter Druck.",
+    "hints": ["Schwarz überlässt dir das Zentrum. Dein normaler Aufbau reicht.", "Erst der Läufer, dann e3."],
+    "why": "Lf4 bleibt in Ordnung. Denk schon voraus: Sobald …d6 kommt, kann Schwarz deinen Läufer mit …e5 oder …Sh5 jagen. Dann brauchst du h3, damit der Läufer nach h2 zurückkann.",
+    "good": {
+      "e4": "Laut Maschine sogar der stärkste Zug, weil du das ganze Zentrum bekommst. Dann spielst du aber kein London-System mehr.",
+      "c4": "Gut, aber eine andere Eröffnung.",
+      "Nf3": "Auch gut, Lf4 folgt danach.",
+      "Nc3": "Bereitet e4 vor. Gut, aber nicht unser System."
+    },
+    "weak": {}
+  },
+  "a06": {
+    "title": "1…c6, slawisch",
+    "idea": "Schwarz stützt schon das Feld d5, bevor der Bauer dort steht. Nebenbei öffnet …c6 der Dame den Weg zum Damenflügel.",
+    "question": "Von welchem Feld aus könnte die schwarze Dame deinen Bauern b2 angreifen?",
+    "explain": "Von b6 aus schaut sie auf b2 und d4. Sobald dein Läufer c1 verlässt, ist b2 ungedeckt.",
+    "hints": [
+      "Droht Schwarz wirklich etwas? Wenn nicht, bleibst du beim Plan.",
+      "Läufer nach f4. Auf …Db6 hast du eine gute Antwort."
+    ],
+    "why": "Lf4. Meist kommt 2…d5. Auf 2…Db6 spielst du einfach Sf3: Nimmt die Dame auf b2, gerät sie nach Sbd2 selbst in Gefahr.",
+    "good": {
+      "e4": "Genauso stark. Nach 2…d5 entsteht die Caro-Kann-Verteidigung.",
+      "c4": "Gut, aber eine andere Eröffnung.",
+      "Nf3": "Auch gut.",
+      "Nc3": "Spielbar, aber der c-Bauer ist dann blockiert."
+    },
+    "weak": {}
+  },
+  "a07": {
+    "title": "1…d6, …e5 liegt in der Luft",
+    "idea": "Schwarz bereitet …e5 vor. Oft folgen …Sf6 und …g6, also Königsindisch.",
+    "question": "Welches Feld will der Bauer d6 unterstützen, damit dort ein zweiter Bauer landen kann?",
+    "explain": "…e5 würde d4 angreifen. Steht dein Läufer auf f4, würde er ebenfalls getroffen.",
+    "hints": [
+      "Dein Bauer d4 greift e5 schon an. Welche Figur kann e5 ebenfalls angreifen und muss vor e3 hinaus?",
+      "Bauer d4 und Läufer f4 treffen beide auf e5."
+    ],
+    "why": "Lf4 macht 2…e5 zu einem Fehler: Nach dxe5 dxe5 tauschst du die Damen auf d8, und dein Läufer nimmt danach auf e5. Du gewinnst einen Bauern.",
+    "good": {
+      "e4": "Laut Maschine noch stärker, weil du das ganze Zentrum besetzt. Dann ist es aber kein London-System.",
+      "Nf3": "Auch sehr gut. Der Springer bremst …e5.",
+      "Nc3": "Bereitet e4 vor. Gut, aber nicht unser System.",
+      "c4": "Spielbar, dann geht es Richtung Königsindisch."
+    },
+    "weak": {}
+  },
+  "a08": {
+    "title": "1…c5, ein Angriff von der Seite",
+    "idea": "Schwarz greift d4 sofort mit einem Flügelbauern an und hofft, dass du tauschst oder ängstlich deckst.",
+    "question": "Dein d-Bauer wird angegriffen. Welche Reaktion gewinnt Raum?",
+    "answers": ["Am Gegner vorbeiziehen", "Den Bauern decken", "Auf c5 schlagen"],
+    "explain": "Ein vorgerückter Bauer auf d5 nimmt dem Springer b8 das Feld c6 und engt Schwarz ein.",
+    "hints": [
+      "Ein angegriffener Bauer hat drei Möglichkeiten: schlagen, gedeckt werden oder vorbeiziehen.",
+      "Er geht nach vorn und nimmt Raum. Welcher Springer verliert dadurch sein bestes Feld?"
+    ],
+    "why": "d5 gewinnt Raum. Schwarz hat noch nichts entwickelt und kann den Bauern nicht erobern. Danach folgen Sc3 und e4. Hier ist 2.Lf4 ausnahmsweise ein schwacher Zug: Regeln haben Ausnahmen.",
+    "good": {
+      "e4": "Ein Gambit. Spielbar, aber dafür musst du andere Theorie kennen."
+    },
+    "weak": {
+      "Nc3": "Ohne d5 verpasst du den Raumgewinn, und …cxd4 lockt deine Dame heraus.",
+      "Bf4": "Der Reflexzug. Nach 2…cxd4 kann kein Bauer von dir zurückschlagen. Nimmst du mit der Dame, greift …Sc6 sie an, und Schwarz gewinnt Zeit.",
+      "c3": "Zu brav. Du hältst d4, aber der Raumgewinn ist weg.",
+      "dxc5": "Den Bauern kannst du nicht halten: …e6 greift ihn an, und der Läufer schlägt zurück.",
+      "Nf3": "Danach tauscht Schwarz auf d4 und hat ein bequemes Spiel."
+    }
+  },
+  "a09": {
+    "title": "1…b6, der Läufer will nach b7",
+    "idea": "Schwarz stellt den Läufer auf die lange Diagonale und will von dort auf das Zentrum drücken.",
+    "question": "Welches Zentralfeld kontrolliert der Läufer von b7 aus?",
+    "explain": "Von b7 schaut er über d5 nach e4. Solange dort nichts steht, hast du freie Hand.",
+    "hints": ["Schwarz lässt dir im Zentrum viel Platz.", "Er gehört auf die Diagonale, die nach c7 führt."],
+    "why": "Lf4 ist in Ordnung und hält dich im System. Ehrlich gesagt ist e4 hier stärker, weil Schwarz dir das Zentrum schenkt. Wenn du dich damit wohlfühlst, greif zu.",
+    "good": {
+      "e4": "Der stärkste Zug. Du stehst mit zwei Bauern im Zentrum. Den Bauern e4 deckst du danach mit Sc3 oder Ld3.",
+      "Nc3": "Gut, bereitet e4 vor.",
+      "c4": "Gut, aber eine andere Eröffnung.",
+      "Nf3": "Auch gut, Lf4 folgt danach."
+    },
+    "weak": {}
+  },
+  "a10": {
+    "title": "1…f5, Holländisch",
+    "idea": "Schwarz kontrolliert e4 und träumt von einem Königsangriff. Dafür öffnet er eine Diagonale zu seinem eigenen König.",
+    "question": "Auf welchem Feld könnte deine Dame später Schach geben, weil der f-Bauer gezogen hat?",
+    "explain": "Die Diagonale h5–e8 ist offen. Viele Kombinationen gegen Holländisch beruhen darauf.",
+    "hints": ["Für ein Schach ist es zu früh. Zuerst brauchst du Figuren.", "Läufer hinaus, dann e3 und Sf3."],
+    "why": "Lf4 kontrolliert e5. Dieses Feld kann Schwarz nie mehr mit dem f-Bauern angreifen, denn der steht schon auf f5.",
+    "good": {
+      "Bg5": "Auch stark, der Läufer stört die schwarze Entwicklung.",
+      "c4": "Gut, aber eine andere Eröffnung.",
+      "Nf3": "Auch gut.",
+      "Nc3": "Spielbar.",
+      "g3": "Der klassische Weg gegen Holländisch, aber nicht unser System."
+    },
+    "weak": {}
+  },
+  "a11": {
+    "title": "1…Sc6, der Springer greift d4 an",
+    "idea": "Schwarz greift d4 an und möchte …e5 oder …d5 folgen lassen. Der Springer steht aber einem eigenen Bauern im Weg.",
+    "question": "Welchen schwarzen Bauern blockiert der Springer?",
+    "explain": "Der c-Bauer kann nicht mehr ziehen. Gegen d4 fehlt Schwarz damit sein bester Hebel …c5.",
+    "hints": [
+      "Schwarz möchte …e5 spielen. Welche Figur kann dieses Feld bewachen und muss vor e3 hinaus?",
+      "Der Läufer nimmt e5 ins Visier."
+    ],
+    "why": "Lf4 bremst …e5, und d4 ist durch die Dame gedeckt. Nimmt der Springer auf d4, schlägst du ihn einfach mit der Dame. Weil der c-Bauer blockiert ist, wird später oft c4 stark.",
+    "good": {
+      "d5": "Laut Maschine der stärkste Zug. Der Springer muss sofort wieder weg, und du gewinnst Raum.",
+      "Nf3": "Auch sehr gut. Der Springer bremst …e5.",
+      "c4": "Spielbar.",
+      "e3": "Solide, aber dann ist der Läufer c1 eingesperrt."
+    },
+    "weak": {
+      "Nc3": "Jetzt sind beide c-Bauern blockiert, auch deiner."
+    }
+  },
+  "b01": {
+    "title": "2…Sf6, der natürliche Zug",
+    "idea": "Schwarz entwickelt und bewacht e4. Behalte im Kopf: Dieser Springer jagt gern deinen Läufer.",
+    "question": "Auf welches Feld könnte der Springer ziehen, um deinen Läufer anzugreifen?",
+    "explain": "Von h5 greift er f4 an. Merk dir dieses Manöver, es kommt in 9 % der Partien.",
+    "hints": [
+      "Dein Läufer ist draußen. Jetzt darf ein bestimmter Bauer ziehen.",
+      "Er deckt d4 und f4 und öffnet dem Läufer f1 den Weg."
+    ],
+    "why": "e3 deckt d4 und f4. Außerdem öffnet der Zug deiner Dame die Diagonale nach h5: Springt Schwarz jetzt dorthin, nimmst du den Springer einfach weg.",
+    "good": {
+      "Nf3": "Auch gut. Dann verstellt der Springer aber deiner Dame den Blick nach h5, und …Sh5 ist möglich.",
+      "Nd2": "Spielbar.",
+      "c3": "Solide, aber etwas langsam."
+    },
+    "weak": {
+      "Nc3": "Der Springer versperrt dem c-Bauern den Weg, den du für c3 oder c4 brauchst.",
+      "h3": "Noch nicht nötig. Erst entwickeln, dann vorbeugen."
+    }
+  },
+  "b02": {
+    "title": "2…Sc6, die häufigste Antwort",
+    "idea": "Auf Vereinsniveau ist das die Nummer eins. Viele entwickeln den Springer, ohne an den Bauern dahinter zu denken.",
+    "question": "Was ist der Nachteil von …Sc6, solange der Bauer noch auf c7 steht?",
+    "answers": [
+      "Der c-Bauer kann weder nach c6 noch nach c5",
+      "Der Springer steht ungedeckt",
+      "Schwarz darf nicht mehr lang rochieren"
+    ],
+    "explain": "Gegen das Damenbauernspiel ist …c5 der wichtigste schwarze Hebel. Er fällt jetzt aus, und …c6 zur Deckung von d5 ebenfalls.",
+    "hints": [
+      "Dein Aufbau geht normal weiter. Was deckt d4 ein zweites Mal?",
+      "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."
+    ],
+    "why": "e3 festigt d4 und öffnet dem Läufer f1 den Weg nach b5, wo er den Springer c6 angreift. Dein Plan in dieser Struktur heißt meistens c4: Du greifst d5 an, und Schwarz kann nicht mit …c6 stützen.",
+    "good": {
+      "Nf3": "Auch gut.",
+      "c4": "Geht sofort und ist gut.",
+      "a3": "Verhindert …Sb4, kostet aber Zeit."
+    },
+    "weak": {
+      "Nc3": "Jetzt blockierst du deinen eigenen c-Bauern, genau wie Schwarz.",
+      "c3": "Zu vorsichtig. Schwarz kann d4 nicht mit …c5 angreifen. Gegen den Springer c6 reicht der Bauer auf e3."
+    }
+  },
+  "b03": {
+    "title": "2…e6, solide",
+    "idea": "Schwarz stützt d5 und bereitet den Tausch deines Londoner Läufers vor.",
+    "question": "Auf welches Feld wird der Läufer f8 wahrscheinlich ziehen, um deinen Läufer anzugreifen?",
+    "explain": "…Ld6 ist hier die häufigste Fortsetzung. Der Gegner möchte deinen besten Läufer tauschen.",
+    "hints": ["Nichts hängt. Festige d4 und f4.", "Erst der e-Bauer, dann der Springer."],
+    "why": "e3 deckt den Läufer f4. Kommt …Ld6, gehst du ruhig nach g3 zurück. Der schwarze Läufer c8 bleibt dagegen hinter e6 eingesperrt.",
+    "good": {
+      "Nf3": "Genauso gut.",
+      "c3": "Solide.",
+      "Nd2": "Spielbar."
+    },
+    "weak": {
+      "Nc3": "Der Springer verstellt den c-Bauern und lädt zu …Lb4 ein."
+    }
+  },
+  "b04": {
+    "title": "2…Lf5, der Spiegel",
+    "idea": "Schwarz macht dir den Läuferzug nach. Das ist vernünftig, hat aber einen Preis am Damenflügel.",
+    "question": "Welcher schwarze Bauer hat gerade seinen Beschützer verloren?",
+    "explain": "Der Läufer c8 hat b7 gedeckt. Jetzt deckt ihn niemand mehr.",
+    "hints": [
+      "Merk dir die Schwäche. Zuerst geht die Entwicklung weiter.",
+      "Der e-Bauer, danach kommt c4 mit der Idee Db3."
+    ],
+    "why": "e3 öffnet den Läufer f1 und bereitet c4 vor. Danach greift Db3 den Bauern b7 an, und dein Bauer c4 greift d5 an. Das ist deine Standardantwort auf den frühen Läuferausflug.",
+    "good": {
+      "c4": "Geht auch sofort.",
+      "Nf3": "Auch gut.",
+      "Nd2": "Spielbar."
+    },
+    "weak": {
+      "Nc3": "Damit nimmst du dir selbst den Hebel c4."
+    }
+  },
+  "b05": {
+    "title": "Slawisch: …c6 und …d5",
+    "idea": "d5 ist fest gestützt, und der Läufer c8 bleibt trotzdem beweglich, weil …e6 noch nicht gespielt ist.",
+    "question": "Warum stützt Schwarz d5 mit …c6 und nicht mit …e6?",
+    "answers": ["Damit der Läufer c8 hinauskommt", "Damit der König sicherer steht", "Damit die Dame nach h4 kann"],
+    "explain": "…e6 würde den Läufer c8 einsperren. Nach …c6 kann er nach f5 oder g4.",
+    "hints": ["Der normale Aufbau reicht.", "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."],
+    "why": "e3. Kommt der Läufer nach f5, antwortest du mit c4 und Db3. Kommt er sofort nach g4, nimmst du ihn mit der Dame. Steht dein Springer schon auf f3, antwortest du mit Sbd2 und h3.",
+    "good": {
+      "Nf3": "Genauso gut.",
+      "Nd2": "Spielbar.",
+      "h3": "Vorsichtig, aber in Ordnung."
+    },
+    "weak": {
+      "Nc3": "Der Springer verstellt den c-Bauern, und c4 ist hier dein bester Hebel.",
+      "c3": "Zu passiv. Schwarz greift d4 gerade nicht mit …c5 an.",
+      "Bxb8": "Du tauschst deinen besten Läufer gegen einen Springer, der noch nie gezogen hat."
+    }
+  },
+  "b06": {
+    "title": "2…c5, der kritische Zug",
+    "idea": "Schwarz greift d4 an und macht der Dame den Weg nach b6 frei. Das ist seltener, aber die beste Antwort auf dein System.",
+    "question": "Welcher deiner Bauern ist schwach geworden, weil der Läufer c1 verlassen hat?",
+    "explain": "Die Dame von b6 aus trifft genau diesen Bauern.",
+    "hints": ["d4 ist angegriffen. Halte das Zentrum.", "Decke d4 mit einem Bauern, der auch zurückschlagen kann."],
+    "why": "e3 hält d4. Tauscht Schwarz, schlägst du mit dem e-Bauern zurück und bekommst die halboffene e-Linie. Auf sofortiges …Db6 ist Sc3! stark.",
+    "good": {
+      "Nf3": "Auch gut.",
+      "c3": "Spielbar, kommt aber besser einen Zug später.",
+      "dxc5": "Spielbar, aber Schwarz bekommt den Bauern zurück und entwickelt sich dabei.",
+      "Nc3": "Eine scharfe Variante. Spielbar."
+    },
+    "weak": {
+      "c4": "Hier zu viel des Guten: Dein Zentrum gerät unter Druck, bevor deine Figuren stehen."
+    }
+  },
+  "b07": {
+    "title": "2…g6, Königsindisch",
+    "idea": "Der Läufer kommt nach g7, danach folgen meist …d6 und …e5.",
+    "question": "Welcher schwarze Bauernzug würde deinen Läufer f4 angreifen? Klick das Zielfeld an.",
+    "explain": "…e5 trifft d4 und f4 zugleich. Darauf arbeitet Schwarz hin.",
+    "hints": [
+      "Baue ruhig weiter auf. Ein Rückzugsfeld für den Läufer schaffst du etwas später.",
+      "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."
+    ],
+    "why": "e3 ist unser Aufbau. Merk dir den Plan gegen …g6: Sf3, h3 als Fluchtweg nach h2, Le2 und kurze Rochade.",
+    "good": {
+      "Nc3": "Ein schärferer Weg mit der Idee e4 und Dd2. Laut Maschine etwa gleich gut, aber nicht unser System.",
+      "Nf3": "Genauso gut.",
+      "c4": "Gut, aber eine andere Struktur.",
+      "Qd2": "Bereitet Lh6 vor. Ein Angriffssystem für Fortgeschrittene."
+    },
+    "weak": {}
+  },
+  "b08": {
+    "title": "1…g6 und …Lg7",
+    "idea": "Der Läufer zielt über die lange Diagonale. Oft folgen …d6 und …e5.",
+    "question": "Schwarz träumt von …d6 und …e5. Welches Feld solltest du darum im Griff haben?",
+    "explain": "Je mehr Figuren e5 kontrollieren, desto schwerer fällt Schwarz der Vorstoß.",
+    "hints": [
+      "Gesucht ist ein Entwicklungszug, der d4 deckt und e5 kontrolliert.",
+      "Welches Feld deckt d4 und schaut nach e5?"
+    ],
+    "why": "Sf3 deckt d4, kontrolliert e5 und bringt dich näher an die Rochade. Ein Zug, drei Aufgaben: So sehen gute Entwicklungszüge aus.",
+    "good": {
+      "e3": "Genauso gut, meist entsteht dieselbe Stellung.",
+      "Nc3": "Spielbar, bereitet e4 vor.",
+      "e4": "Nimmt das ganze Zentrum. Gut, aber nicht unser System.",
+      "c3": "Solide."
+    },
+    "weak": {}
+  },
+  "b09": {
+    "title": "1…Sf6 und 2…d6",
+    "idea": "Schwarz bereitet …e5 vor. Käme es dazu, wären d4 und dein Läufer gleichzeitig angegriffen.",
+    "question": "Auf welchem Feld würde ein schwarzer Bauer d4 und f4 zugleich angreifen?",
+    "explain": "Das wäre eine Bauerngabel. Sofort geht …e5 noch nicht, denn dxe5 gewinnt einen Bauern. Schwarz kann den Zug aber vorbereiten.",
+    "hints": ["Welcher Zug nimmt e5 unter Kontrolle?", "Ein Springer deckt d4 und schaut nach e5."],
+    "why": "Sf3 zuerst! Der Springer kontrolliert e5 und deckt d4. e3 läuft nicht weg. Du siehst: Die Reihenfolge richtet sich danach, was der Gegner vorhat.",
+    "good": {
+      "Nc3": "Auch stark, mit der Idee e4.",
+      "h3": "Spielbar, gibt dem Läufer ein Rückzugsfeld.",
+      "e3": "Spielbar, aber Schwarz kommt dann leichter zu …e5."
+    },
+    "weak": {}
+  },
+  "b10": {
+    "title": "1…Sf6 und 2…e6",
+    "idea": "Schwarz bleibt beweglich: …d5, …c5 und …b6 sind alle möglich.",
+    "question": "Der Läufer f8 ist jetzt frei. Auf welchem Feld könnte er dir Schach geben?",
+    "explain": "…Lb4+ kommt in 6 % der Partien. Die ruhige Antwort heißt c3.",
+    "hints": [
+      "Kein Grund zur Eile. Welcher Bauernzug gehört als Nächstes zum Aufbau?",
+      "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."
+    ],
+    "why": "e3. Danach folgt Sf3, und dann schaust du auf die Bauern: Gegen …d5 spielst du die Hauptlinie, gegen …b6 baust du mit h3 und Ld3 auf.",
+    "good": {
+      "Nf3": "Genauso gut.",
+      "c3": "Solide.",
+      "Nd2": "Spielbar.",
+      "c4": "Gut, aber eine andere Eröffnung."
+    },
+    "weak": {
+      "Nc3": "Der Springer verstellt c3 und kann mit …Lb4 gefesselt werden."
+    }
+  },
+  "b11": {
+    "title": "1…b6 und …Lb7",
+    "idea": "Der Läufer b7 schaut die ganze lange Diagonale entlang bis in deine Stellung.",
+    "question": "Der Läufer b7 zielt schon jetzt auf einen deiner Bauern. Auf welchen?",
+    "explain": "Noch deckt der Läufer f1 den Bauern g2. Behalte das im Kopf, bevor er wegzieht.",
+    "hints": ["Baue weiter auf, aber achte auf g2.", "Zuerst der e-Bauer, dann Sf3 und erst danach Ld3."],
+    "why": "e3. Wichtig ist die Reihenfolge danach: Erst Sf3, das verstellt die Diagonale. Ziehst du zu früh Ld3, nimmt Schwarz auf g2 und greift deinen Turm h1 an.",
+    "good": {
+      "Nf3": "Genauso gut, die Diagonale ist sofort zu.",
+      "c4": "Gut.",
+      "Nc3": "Gut, bereitet e4 vor.",
+      "f3": "Auch eine gute Idee: Du bereitest e4 vor und schließt die Diagonale.",
+      "a3": "Spielbar, verhindert …Lb4."
+    },
+    "weak": {}
+  },
+  "b12": {
+    "title": "Holländisch mit …Sf6",
+    "idea": "Schwarz verstärkt e4. Danach kommt …e6, …g6 oder …b6.",
+    "question": "Welche deiner Figuren könnte über eine Diagonale bis nach h5 schauen, sobald der e-Bauer gezogen hat?",
+    "explain": "Von d1 über e2, f3 und g4 nach h5. Das wird gegen …g6 zur Waffe.",
+    "hints": [
+      "Der Königsflügel von Schwarz ist gelockert. Mach deine Figuren startklar.",
+      "Ein Bauernzug öffnet Dame und Läufer f1 gleichzeitig."
+    ],
+    "why": "e3 öffnet zwei Diagonalen auf einmal. Gegen …e6 spielst du Sf3 und c4. Gegen …g6 greifst du mit h4 an.",
+    "good": {
+      "h4": "Aggressiv und gut.",
+      "Nf3": "Auch gut.",
+      "c4": "Auch gut."
+    },
+    "weak": {
+      "Nc3": "Der Springer nimmt dem c-Bauern den Weg."
+    }
+  },
+  "c01": {
+    "title": "…Sc6 und …Sf6",
+    "idea": "Schwarz entwickelt beide Springer. Es droht nichts, aber sein c-Bauer bleibt blockiert.",
+    "question": "Welches Feld wird in dieser Struktur dein wichtigster Stützpunkt für einen Springer?",
+    "explain": "Bauer d4 und Läufer f4 kontrollieren e5. Von dort greift ein Springer auch c6 an.",
+    "hints": ["Welche Figur möchte später nach e5?", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3 entwickelt, zielt auf e5 und bereitet die Rochade vor. Danach entscheidest du nach dem Läufer c8: Geht er hinaus, reagierst du mit Lb5 oder Sbd2. Bleibt er drin, kommt c4.",
+    "good": {
+      "Nd2": "Spielbar.",
+      "c4": "Auch gut, sofort gegen d5.",
+      "Bb5": "Spielbar. Meist wartet man, bis der Läufer c8 weg ist.",
+      "Bd3": "Spielbar, aber …Sb4 kann den Läufer belästigen.",
+      "c3": "Solide, aber hier unnötig vorsichtig."
+    },
+    "weak": {
+      "Nc3": "Das blockiert deinen c-Bauern, dabei ist c4 dein bester Hebel."
+    }
+  },
+  "c02": {
+    "title": "…Sc6 mit …e6",
+    "idea": "Schwarz sperrt seinen Läufer c8 ein und will …Ld6 spielen. d5 kann er nicht mehr mit …c6 stützen.",
+    "question": "Welchen schwarzen Bauern kannst du jetzt mit einem eigenen Bauern angreifen?",
+    "explain": "Er wird nur noch von e6, der Dame und dem Springer f6 gedeckt. Ein Helfer auf c6 fehlt.",
+    "hints": [
+      "Normal spielst du c3. Hier geht mehr, weil Schwarz keinen Druck mit …c5 machen kann.",
+      "Ein Bauernhebel gegen d5."
+    ],
+    "why": "c4! Weil …c5 nicht geht, brauchst du c3 nicht zur Deckung. Der Hebel greift d5 an, und wenn sich die c-Linie öffnet, steht der Springer c6 im Zugwind.",
+    "good": {
+      "Nbd2": "Unser Standardaufbau, auch gut.",
+      "c3": "Solide, aber du verzichtest auf den aktiven Plan.",
+      "Bd3": "Spielbar. Nach …Sb4 gehst du nach e2 zurück.",
+      "Be2": "Spielbar."
+    },
+    "weak": {
+      "Bb5": "Die Fesselung bringt hier wenig, weil …Ld7 sie sofort löst."
+    }
+  },
+  "c03": {
+    "title": "…dxc4: Schwarz gibt das Zentrum auf",
+    "idea": "Schwarz nimmt den Bauern. Halten kann er ihn kaum, und sein Bauer verschwindet aus dem Zentrum.",
+    "question": "Welche deiner Figuren kann auf c4 zurückschlagen und sich dabei entwickeln?",
+    "explain": "Der Läufer f1 hat noch nicht gezogen. Zurückschlagen und entwickeln in einem Zug ist ideal.",
+    "hints": ["Hol dir den Bauern zurück.", "Nimm mit einer Figur, die noch zu Hause steht."],
+    "why": "Lxc4 holt den Bauern zurück und entwickelt den Läufer. Schwarz hat keinen Bauern mehr auf d5. Jetzt kannst du bald mit Sc3 und e4 das ganze Zentrum nehmen.",
+    "good": {
+      "Nc3": "Auch möglich, aber der Bauer läuft dir vielleicht davon.",
+      "Nbd2": "Spielbar."
+    },
+    "weak": {}
+  },
+  "c04": {
+    "title": "…Sd5 jagt den Läufer",
+    "idea": "Der Springer greift deinen Läufer an. In 10 % aller Partien springt irgendwann ein schwarzer Springer nach d5.",
+    "question": "Welche deiner Figuren greift der Springer d5 an?",
+    "explain": "Er trifft den Läufer f4 und den Bauern e3. Der Läufer ist das eigentliche Ziel.",
+    "hints": [
+      "Dein Läufer ist mehr wert als ein bequemer Tausch. Wohin kann er, ohne seine Diagonale zu verlassen?",
+      "Ein Schritt zurück Richtung h2."
+    ],
+    "why": "Lg3 behält den Läufer auf seiner besten Diagonale. Der Springer steht auf d5 nicht fest: Sobald du e4 spielst, muss er wieder ziehen. So gewinnst du mit Tempo Raum im Zentrum.",
+    "good": {
+      "Bg5": "Auch gut, der Läufer greift die Dame an.",
+      "O-O": "Spielbar, aber du erlaubst den Tausch des Läufers.",
+      "Nc3": "Spielbar, aber du erlaubst den Tausch des Läufers."
+    },
+    "weak": {
+      "Bxd5": "Damit gibst du deinen aktiven Läufer her, und nach …exd5 ist auch noch der schwarze Läufer c8 befreit."
+    }
+  },
+  "c05": {
+    "title": "…Lb4+ nach c4",
+    "idea": "Schwarz gibt Schach und nutzt aus, dass dein c-Bauer nicht mehr nach c3 kann.",
+    "question": "Welche drei Arten gibt es, ein Schach abzuwehren?",
+    "answers": [
+      "König ziehen, dazwischenstellen, schlagen",
+      "König ziehen, decken, Gegenschach",
+      "Nur König ziehen oder schlagen"
+    ],
+    "explain": "Der Königszug kostet dich die Rochade, schlagen kannst du nicht. Also stellst du etwas dazwischen.",
+    "hints": [
+      "Stell eine Figur dazwischen, die sowieso entwickelt werden will.",
+      "Er stellt sich vor den König und greift dabei d5 an."
+    ],
+    "why": "Sc3 entwickelt und drückt auf d5. Tauscht Schwarz auf c3, bekommst du mit bxc3 das Läuferpaar und ein breites Zentrum.",
+    "good": {
+      "Nbd2": "Noch etwas genauer: Nach einem Tausch schlägst du mit einer Figur zurück und behältst gesunde Bauern.",
+      "Nfd2": "Spielbar, aber der Springer verlässt sein gutes Feld."
+    },
+    "weak": {
+      "Ke2": "Dein König verliert die Rochade und steht im Weg."
+    }
+  },
+  "c06": {
+    "title": "…Sc6 und sofort …e6",
+    "idea": "Schwarz spielt schnell, aber seine Figuren stehen sich im Weg.",
+    "question": "Welche zwei schwarzen Steine werden durch eigene Züge blockiert?",
+    "answers": ["Läufer c8 und Bauer c7", "Turm h8 und Dame d8", "Springer g8 und König"],
+    "explain": "…e6 sperrt den Läufer c8 ein, …Sc6 den c-Bauern.",
+    "hints": ["Entwickle die Figur, die nach e5 möchte.", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3, danach folgt c4. Auf …Ld6 gehst du wie gewohnt nach g3 zurück.",
+    "good": {
+      "c4": "Genauso stark, du greifst sofort an.",
+      "c3": "Solide.",
+      "Bd3": "Spielbar."
+    },
+    "weak": {
+      "Bb5": "Die Fesselung bringt hier wenig, …Ld7 löst sie sofort.",
+      "Nc3": "Du blockierst deinen eigenen Hebel c4."
+    }
+  },
+  "c07": {
+    "title": "…a6 aus Angst vor Lb5",
+    "idea": "Schwarz verhindert Lb5 und verliert dafür Zeit. …a6 kommt in 30 % der Partien irgendwann vor.",
+    "question": "Was machst du am besten, wenn der Gegner einen Zug verschenkt?",
+    "answers": [
+      "Das Zentrum angreifen, bevor er aufholt",
+      "Auch einen ruhigen Randzug machen",
+      "Sofort alle Figuren tauschen"
+    ],
+    "explain": "Ein Entwicklungsvorsprung zählt nur, wenn du Linien öffnest. In geschlossenen Stellungen holt der Gegner auf.",
+    "hints": ["Welcher Bauernhebel greift d5 an?", "Er geht zwei Felder, weil …c6 nicht möglich ist."],
+    "why": "c4 nutzt das Geschenk aus. Du greifst d5 an, und Schwarz fehlt genau das Tempo zur Verteidigung.",
+    "good": {
+      "Nf3": "Gut, c4 folgt danach.",
+      "a3": "Spielbar, aber du gibst das Tempo zurück.",
+      "Nd2": "Spielbar."
+    },
+    "weak": {
+      "c3": "Zu ruhig. So holt Schwarz das verlorene Tempo auf.",
+      "Bd3": "Entwickelt zwar, übt aber keinen Druck aus."
+    }
+  },
+  "c08": {
+    "title": "…h6, der Angstzug",
+    "idea": "…h6 kommt in 26 % aller Partien. Oft steckt nur die Sorge vor Lg5 oder Sg5 dahinter. Der Zug greift nichts an und entwickelt nichts.",
+    "question": "Was kosten frühe Randbauernzüge wie …h6 fast immer?",
+    "answers": ["Ein Tempo in der Entwicklung", "Sofort einen Bauern", "Das Recht zu rochieren"],
+    "explain": "Ein Tempo ist ein Zug. Wer drei Tempi verschenkt, steht so, als hätte der Gegner dreimal hintereinander gezogen.",
+    "hints": ["Schwarz hat ein Tempo verschenkt. Wo ist er angreifbar?", "Greif d5 mit einem Bauern an."],
+    "why": "c4 greift d5 an, solange der schwarze König noch in der Mitte steht. Merke dir außerdem h6: Rochiert Schwarz kurz, ist dieser Bauer ein Haken für g4–g5.",
+    "good": {
+      "Bb5": "Genauso stark, die Fesselung ist lästig.",
+      "Nbd2": "Gut.",
+      "c3": "Solide.",
+      "Bd3": "Spielbar.",
+      "h3": "Spielbar, aber du gibst das Tempo zurück.",
+      "a3": "Spielbar."
+    },
+    "weak": {}
+  },
+  "c09": {
+    "title": "…e5 ohne Vorbereitung",
+    "idea": "Der Bauer greift d4 und f4 gleichzeitig an. Das sieht wie eine Gabel aus, aber Schwarz hat nicht gezählt.",
+    "question": "Zähle auf e5: Wie viele weiße Steine greifen das Feld an, wie viele schwarze decken es?",
+    "answers": [
+      "Drei Angreifer, ein Verteidiger",
+      "Zwei Angreifer, zwei Verteidiger",
+      "Ein Angreifer, zwei Verteidiger"
+    ],
+    "explain": "Bauer d4, Springer f3 und Läufer f4 greifen an. Nur der Springer c6 deckt.",
+    "hints": ["Schlag zuerst. Aber womit?", "Fang mit dem billigsten Angreifer an."],
+    "why": "dxe5 gewinnt einen Bauern und greift dabei gleich den Springer f6 an. Regel: Schlag mit dem wertlosesten Stein zuerst, dann riskierst du am wenigsten.",
+    "good": {
+      "Nxe5": "Gewinnt auch einen Bauern.",
+      "Bxe5": "Gewinnt einen Bauern, gibt aber den Läufer für den Springer."
+    },
+    "weak": {
+      "Bg3": "Damit verschenkst du den Bauern. Erst zählen, dann ausweichen.",
+      "Bg5": "Du weichst aus, obwohl e5 einfach hängt."
+    }
+  },
+  "c10": {
+    "title": "…f6 und …e5",
+    "idea": "Diesmal hat Schwarz den Vorstoß vorbereitet. Das ist die häufigste Idee hinter dem hässlichen Zug …f6.",
+    "question": "Zähle noch einmal auf e5.",
+    "answers": ["Drei Angreifer, zwei Verteidiger", "Zwei gegen zwei", "Zwei Angreifer, drei Verteidiger"],
+    "explain": "Bauer, Springer und Läufer gegen Springer c6 und Bauer f6. Du hast einen mehr.",
+    "hints": ["Einer mehr reicht. Rechne die Schlagfolge bis zum Ende.", "Der billigste Angreifer beginnt."],
+    "why": "dxe5 fxe5 Sxe5 gewinnt einen Bauern. Nimmt Schwarz auf e5, schlägst du mit dem Läufer zurück. Dazu hat …f6 seinen König geschwächt: Die Diagonale h5–e8 steht offen.",
+    "good": {},
+    "weak": {
+      "Bg3": "Zu vorsichtig: …e4 vertreibt deinen Springer, und Schwarz hat Raum statt eines Minusbauern.",
+      "Nxe5": "Falsche Reihenfolge. Nach …fxe5 hast du am Ende eine Figur für nur zwei Bauern gegeben.",
+      "Bxe5": "Falsche Reihenfolge. Nach …fxe5 hast du am Ende eine Figur für nur zwei Bauern gegeben.",
+      "Bd3": "Übersieht, dass der Bauer e5 deinen Läufer f4 angreift. …exf4 gewinnt ihn."
+    }
+  },
+  "c11": {
+    "title": "…g5, der Bauernsturm auf den Läufer",
+    "idea": "Schwarz jagt den Läufer mit Bauern. Das kostet dich einen Zug, reißt aber Löcher vor seinem eigenen König.",
+    "question": "Auf welchem Feld könnte deine Dame später Schach geben, weil f- und g-Bauer gezogen haben?",
+    "explain": "Von h5 über g6 und f7 nach e8 steht nichts mehr im Weg.",
+    "hints": ["Der Läufer ist angegriffen. Auf welcher Diagonale soll er bleiben?", "Ein Schritt zurück."],
+    "why": "Lg3 rettet den Läufer und behält die Diagonale. Danach fragst du mit h4 oder h3 nach. Das Opfer auf g5 sieht verlockend aus, reicht hier aber nicht.",
+    "good": {},
+    "weak": {
+      "Nxg5": "Nach …fxg5 und Dh5+ läuft der König nach d7. Für den Springer hast du zu wenig.",
+      "Bxg5": "Zwei Bauern für den Läufer sind hier zu wenig.",
+      "Nbd2": "Übersieht, dass der Läufer angegriffen ist.",
+      "Bb5": "Übersieht, dass der Läufer f4 angegriffen ist."
+    }
+  },
+  "c12": {
+    "title": "…h5 will den Läufer fangen",
+    "idea": "Die schwarzen Bauern rollen weiter. Jetzt ist …h4 eine echte Drohung.",
+    "question": "Nach …h4 hätte dein Läufer g3 kein sicheres Feld. Welches Fluchtfeld kannst du ihm mit einem Bauernzug frei machen?",
+    "explain": "Auf h2 steht dein eigener Bauer. Zieht er, ist der Fluchtweg frei.",
+    "hints": ["Was will Schwarz im nächsten Zug? Verhindere es oder mach es harmlos.", "Schaff ein Fluchtfeld."],
+    "why": "h3 macht h2 frei. Nach …h4 geht der Läufer dorthin und bleibt auf seiner Diagonale. Schwarz hat dann fünfmal Bauern gezogen, und sein König findet nur schwer ein sicheres Feld.",
+    "good": {
+      "h4": "Auch möglich. Nach …g4 muss aber dein Springer ziehen.",
+      "c4": "Mutig: Du greifst im Zentrum an und gibst den Läufer. Nur für gute Rechner."
+    },
+    "weak": {
+      "Bb5": "Übersieht …h4, und dein Läufer ist gefangen.",
+      "Be2": "Übersieht …h4, und dein Läufer ist gefangen.",
+      "Bd3": "Übersieht …h4, und dein Läufer ist gefangen."
+    }
+  },
+  "d01": {
+    "title": "…Sc6 und …Lf5",
+    "idea": "In 31 % der Partien kommt der Läufer irgendwann nach f5. Hier steht zusätzlich der Springer dem c-Bauern im Weg.",
+    "question": "Der Läufer hat c8 verlassen. Welcher schwarze Bauer hat jetzt keinen Verteidiger mehr?",
+    "explain": "Vorher hat ihn der Läufer c8 gedeckt. Deine Dame kann ihn später von b3 aus angreifen.",
+    "hints": ["Öffne das Spiel, bevor Schwarz fertig entwickelt ist.", "Greif d5 mit einem Bauern an."],
+    "why": "c4! Schwarz kann d5 nicht mit …c6 stützen. Nach …e6 folgt Sc3, nach …dxc4 schlägt der Läufer zurück, und auf …Sb4 hast du ein starkes Damenschach.",
+    "good": {
+      "Nf3": "Solide. Rechne dann aber mit …Sb4.",
+      "Nd2": "Gut.",
+      "a3": "Verhindert …Sb4. Gut, aber langsamer.",
+      "Bb5": "Spielbar.",
+      "Bd3": "Spielbar, aber nach dem Läufertausch hat Schwarz weniger Sorgen.",
+      "c3": "Spielbar, aber vorsichtig. Der Springer c6 greift d4 an, doch Dame und Bauer e3 decken schon genug."
+    },
+    "weak": {}
+  },
+  "d02": {
+    "title": "c4 und …e6",
+    "idea": "Schwarz deckt d5 und öffnet den Läufer f8. Der Springer c6 schielt nach b4.",
+    "question": "Von welchem Feld aus würde der Springer zusammen mit dem Läufer f5 auf c2 zielen?",
+    "explain": "…Sb4 mit …Sc2+ ist hier das wichtigste schwarze Motiv. Du musst jederzeit eine Antwort darauf haben.",
+    "hints": [
+      "Verstärke den Druck auf d5 und entwickle dabei.",
+      "Von welchem Feld aus greift er d5 an? Auf …Sb4 folgt später Tc1."
+    ],
+    "why": "Sc3 greift d5 ein zweites Mal an und macht dem Turm den Weg nach c1 frei. Kommt …Sb4, deckt Tc1 den Punkt c2, und der Springer steht im Leeren.",
+    "good": {
+      "cxd5": "Auch gut.",
+      "a3": "Gut, nimmt dem Springer das Feld b4.",
+      "Nd2": "Spielbar."
+    },
+    "weak": {
+      "Qb3": "Zu früh. Nach …Sb4 droht …Sc2+, und du musst unbequem mit Sa3 decken.",
+      "Nf3": "Der Springer hilft nicht gegen …Sb4. Sc3 ist genauer.",
+      "c5": "Das nimmt den Druck von d5, und …e5! sprengt dein Zentrum."
+    }
+  },
+  "d03": {
+    "title": "c4 und …dxc4",
+    "idea": "Schwarz löst die Spannung und überlässt dir das Zentrum.",
+    "question": "Auf welchen schwarzen Bauern in Königsnähe schaut ein Läufer auf c4?",
+    "explain": "Von c4 geht die Diagonale über d5 und e6 nach f7. Dort ist Schwarz in der Eröffnung am empfindlichsten.",
+    "hints": ["Hol den Bauern zurück und entwickle dabei.", "Der Läufer f1 schlägt."],
+    "why": "Lxc4 holt den Bauern zurück und stellt den Läufer auf eine starke Diagonale. Danach kommen Sf3, Sc3 und die Rochade.",
+    "good": {
+      "Nc3": "Auch gut, der Bauer c4 läuft nicht weg.",
+      "Nf3": "Auch gut."
+    },
+    "weak": {}
+  },
+  "d04": {
+    "title": "c4 und …Sb4",
+    "idea": "Schwarz droht …Sc2+ mit Gabel auf König und Turm. Der Läufer f5 hilft ihm dabei.",
+    "question": "Auf welchem Feld würde der Springer König und Turm gabeln?",
+    "explain": "Von c2 trifft er e1 und a1. Diese Gabel musst du sofort erkennen.",
+    "hints": [
+      "Du kannst passiv decken. Oder gibt es ein Schach, das selbst etwas angreift?",
+      "Die Dame gibt Schach und trifft dabei den Springer b4."
+    ],
+    "why": "Da4+! Ein Schach geht vor. Zieht der Springer zurück nach c6, ist er gefesselt, und cxd5 gewinnt Material. Nach …c6 nimmst du ihn einfach auf b4.",
+    "good": {},
+    "weak": {
+      "Na3": "Deckt c2, aber du verpasst das starke Schach auf a4.",
+      "Qb3": "Deckt c2 nur scheinbar: Nach …Sc2+ Dxc2 Lxc2 ist deine Dame weg.",
+      "Nf3": "Übersieht die Gabel auf c2.",
+      "Nc3": "Erlaubt die Gabel …Sc2+. Schwarz nimmt danach deinen Turm auf a1. Ganz verloren ist das nur deshalb nicht, weil der Springer aus der Ecke schwer wieder herauskommt.",
+      "cxd5": "Erlaubt die Gabel …Sc2+. Schwarz nimmt danach deinen Turm auf a1. Ganz verloren ist das nur deshalb nicht, weil der Springer aus der Ecke schwer wieder herauskommt."
+    }
+  },
+  "d05": {
+    "title": "…Sf6 und …Lf5",
+    "idea": "Dasselbe Motiv in anderer Zugfolge: Der Läufer verlässt c8, und der Damenflügel verliert einen Verteidiger.",
+    "question": "Auf welches Feld will deine Dame, sobald der c-Bauer gezogen hat?",
+    "explain": "Von b3 greift sie den Bauern b7 an, den niemand mehr deckt. Dafür muss c2 frei werden.",
+    "hints": [
+      "Regel: Kommt der Läufer früh heraus, greifst du den Damenflügel an.",
+      "Er geht zwei Felder und greift d5 an."
+    ],
+    "why": "c4 greift d5 an und öffnet der Dame den Weg nach b3. Schwarz muss sich um zwei Bauern gleichzeitig kümmern.",
+    "good": {
+      "Nf3": "Genauso gut, c4 folgt danach.",
+      "Nd2": "Spielbar.",
+      "Bd3": "Solide, aber nach dem Tausch hat Schwarz keine Sorgen mehr.",
+      "c3": "Zu ruhig, aber spielbar."
+    },
+    "weak": {}
+  },
+  "d06": {
+    "title": "…Lf5, c4 und …e6",
+    "idea": "Schwarz stützt d5 und macht sich zur Rochade bereit.",
+    "question": "Du willst Db3 spielen. Was solltest du vorher tun?",
+    "answers": ["Erst eine Figur entwickeln, die d5 angreift", "Auf d5 tauschen", "Mit h3 abwarten"],
+    "explain": "Die Dame allein gewinnt selten etwas. Mit einem Helfer gegen d5 wird Db3 viel wirksamer.",
+    "hints": ["Verstärke den Angriff auf d5.", "Von welchem Feld aus greift er d5 an?"],
+    "why": "Sc3 greift d5 ein zweites Mal an. Danach kommen Sf3 und Db3 mit mehr Wucht.",
+    "good": {
+      "Nf3": "Genauso gut.",
+      "a3": "Verhindert …Lb4. Spielbar.",
+      "Nd2": "Spielbar."
+    },
+    "weak": {
+      "Qb3": "Etwas zu früh. Nach …Sc6! ist der Bauer b7 vergiftet: Auf Dxb7 folgt …Sb4 mit Gegenspiel.",
+      "cxd5": "Nach …Sxd5 greift der Springer deinen Läufer f4 an. Du hilfst Schwarz.",
+      "c5": "Das nimmt den Druck von d5. c5 kommt erst, wenn es die Dame auf b6 trifft."
+    }
+  },
+  "d07": {
+    "title": "2…Lf5 und 3…e6",
+    "idea": "Schwarz hat seinen Läufer draußen und die Kette geschlossen. Ein ordentlicher Aufbau mit einer Lücke.",
+    "question": "Welcher Bauer am Damenflügel hat keinen Verteidiger?",
+    "explain": "Er ist das Ziel für deine Dame auf b3.",
+    "hints": [
+      "Je früher der Hebel kommt, desto weniger Figuren helfen Schwarz.",
+      "Er geht zwei Felder und greift d5 an."
+    ],
+    "why": "c4 greift d5 an und räumt das Feld für Db3. Wartest du zu lange, spielt Schwarz selbst …c5 und steht bequem.",
+    "good": {
+      "Nf3": "Gut, c4 folgt danach.",
+      "Nd2": "Spielbar.",
+      "Bd3": "Spielbar, aber du bietest den Tausch gegen seinen aktiven Läufer an. Schwarz hat danach weniger Sorgen.",
+      "c3": "Spielbar, aber zahm. c4 macht mehr Druck auf d5.",
+      "Nc3": "Spielbar, aber der Springer blockiert deinen Hebel c4."
+    },
+    "weak": {}
+  },
+  "d08": {
+    "title": "Slawisch mit …Lf5",
+    "idea": "Für Schwarz ein guter Aufbau: Der Läufer steht vor der Kette, und d5 ist mit …c6 gestützt.",
+    "question": "Eine Schwäche bleibt trotzdem. Welcher Bauer ist ungedeckt?",
+    "explain": "Auch hier fehlt der Läufer auf c8 als Verteidiger.",
+    "hints": ["Dein Plan ist derselbe wie immer gegen …Lf5.", "Er geht zwei Felder und greift d5 an."],
+    "why": "c4, dann Sc3 und Db3. Schwarz muss meist …Db6 spielen. Dann gewinnst du mit c5 Raum, weil du dabei die Dame angreifst.",
+    "good": {
+      "g4": "Scharf und interessant: Du jagst den Läufer. Nur für Mutige.",
+      "Nf3": "Gut.",
+      "Nd2": "Spielbar.",
+      "h3": "Spielbar."
+    },
+    "weak": {
+      "Bd3": "Der Tausch nimmt Schwarz die Sorgen.",
+      "c3": "Zu passiv gegen einen so soliden Aufbau."
+    }
+  },
+  "d09": {
+    "title": "Slawisch: c4 und …e6",
+    "idea": "Schwarz steht fest. Alles hängt jetzt daran, ob er b7 bequem decken kann.",
+    "question": "Welches Feld steuert deine Dame an?",
+    "explain": "Von dort greift sie den ungedeckten Bauern b7 an. Auf d5 drückt schon dein Bauer c4.",
+    "hints": ["Noch ein Helfer gegen d5, dann kommt die Dame.", "Von welchem Feld aus greift er d5 an?"],
+    "why": "Sc3 und danach Db3. Antwortet Schwarz mit …Db6, folgt c5! mit Angriff auf die Dame und viel Raum am Damenflügel.",
+    "good": {
+      "Qb3": "Genauso gut, die Dame drückt sofort.",
+      "Nf3": "Auch gut.",
+      "Nd2": "Spielbar."
+    },
+    "weak": {
+      "c5": "Zu früh. Der Vorstoß gewinnt nur dann Zeit, wenn er eine Dame auf b6 trifft.",
+      "cxd5": "Löst die Spannung ohne Not auf und hilft Schwarz.",
+      "a3": "Zu langsam. Der Zug entwickelt nichts, und Schwarz bekommt Zeit, b7 zu decken."
+    }
+  },
+  "d10": {
+    "title": "…Lf5 mit beiden Springern draußen",
+    "idea": "Das sieht alles natürlich aus. Aber der Läufer fehlt jetzt als Helfer für den Springer c6.",
+    "question": "Welche schwarze Figur kannst du an den König fesseln?",
+    "explain": "Zwischen b5 und e8 stehen nur der Springer c6 und das leere Feld d7.",
+    "hints": [
+      "Zwischen dem Springer c6 und dem schwarzen König steht keine Figur.",
+      "Welche Figur kann er an den König fesseln?"
+    ],
+    "why": "Lb5! fesselt den Springer c6. Es droht Se5 mit einem zweiten Angriff auf ihn. Schwarz muss den Läufer zurückholen oder einen Doppelbauern hinnehmen.",
+    "good": {
+      "c4": "Auch gut.",
+      "Nbd2": "Solide.",
+      "a3": "Spielbar."
+    },
+    "weak": {
+      "Bd3": "Damit verschenkst du die Chance. Nach dem Tausch auf d3 hat Schwarz keine Sorgen.",
+      "c3": "Zu langsam. Jetzt oder nie: Die Fesselung wirkt nur, solange d7 leer ist.",
+      "h3": "Zu langsam. Die Fesselung auf b5 ist viel stärker."
+    }
+  },
+  "d11": {
+    "title": "Lb5 und …Ld7",
+    "idea": "Schwarz hebt die Fesselung auf, hat dafür aber den Läufer zweimal gezogen.",
+    "question": "Soll dein Läufer jetzt auf c6 schlagen?",
+    "answers": ["Nein, ich halte die Spannung und greife im Zentrum an", "Ja, sofort", "Er muss sofort zurück"],
+    "explain": "Nach Lxc6 Lxc6 hat Schwarz das Läuferpaar und keine Schwäche. Ein Angriff wirkt oft stärker, wenn du ihn stehen lässt.",
+    "hints": ["Der Läufer d7 verstellt der schwarzen Dame die Sicht. Auf welchen Bauern?", "Greif d5 an."],
+    "why": "c4! Der Läufer d7 verdeckt die Dame, darum deckt nur noch der Springer f6 den Bauern d5. Du nutzt genau das Tempo, das Schwarz verloren hat.",
+    "good": {
+      "O-O": "Auch gut.",
+      "Nbd2": "Auch gut.",
+      "c3": "Solide.",
+      "Be2": "Spielbar.",
+      "Bg3": "Spielbar.",
+      "Nc3": "Entwickelt, aber dein c-Bauer kommt nicht mehr nach c4. Spielbar.",
+      "Bg5": "Spielbar, der Läufer fesselt aber noch nichts."
+    },
+    "weak": {
+      "Bxc6": "Damit hilfst du Schwarz: Er bekommt das Läuferpaar, und sein Läufer steht wieder gut.",
+      "Ne5": "Nach …Sxe5 dxe5 Lxb5 holst du mit exf6 zwar eine Figur zurück, aber Schwarz nimmt auch auf f6. Er hat einen Bauern mehr, und sein Läufer b5 hält deinen König in der Mitte."
+    }
+  },
+  "d12": {
+    "title": "…Sb4 mit Angriff auf c2",
+    "idea": "Dieser Ausflug kommt oft, wenn du gegen …Lf5 mit Sf3 statt c4 spielst. Schwarz droht …Sxc2+.",
+    "question": "Wo droht der Springer einzuschlagen?",
+    "explain": "Springer und Läufer zielen beide auf c2. Dort würde der Springer König und Turm gabeln.",
+    "hints": [
+      "Du kannst c2 decken oder mit einem Schach Zeit gewinnen.",
+      "Ein Läuferschach. Danach findet der Läufer ein Feld, von dem er c2 deckt."
+    ],
+    "why": "Lb5+ c6, und jetzt geht der Läufer nach a4: Von dort deckt er c2. Danach vertreibst du den Springer mit a3, und Schwarz hat viel Zeit verloren. Nicht mit c3, denn dann kommt …Sd3+.",
+    "good": {
+      "Na3": "Auch gut. Der Springer deckt c2, und der Turm a1 ist wieder sicher.",
+      "Bd3": "Deckt c2. Spielbar, aber Schwarz tauscht deinen Läufer."
+    },
+    "weak": {
+      "c3": "Übersieht die Drohung: …Sc2+ gewinnt den Turm.",
+      "e4": "Kostet einen Bauern: Nach …dxe4 ist auch noch dein Springer f3 angegriffen.",
+      "Nbd2": "Übersieht …Sxc2+."
+    }
+  },
+  "d13": {
+    "title": "…Lxd3, der Läufertausch",
+    "idea": "Der Tausch der weißfeldrigen Läufer kommt in 8 % der Partien. Für Schwarz ist er bequem.",
+    "question": "Du kannst mit der Dame oder mit dem c-Bauern zurückschlagen. Was bringt der c-Bauer?",
+    "answers": ["Eine halboffene c-Linie und Kontrolle über e4", "Einen Mehrbauern", "Er greift den Springer f6 an"],
+    "explain": "Beide Wege sind gleich gut. Mit dem c-Bauern bekommst du Struktur, mit der Dame Entwicklung.",
+    "hints": ["Welcher der beiden Wege bringt eine Figur ins Spiel?", "Sie schlägt zurück und steht danach aktiv."],
+    "why": "Dxd3 ist einfach und gut: Die Dame steht aktiv und hilft, e4 vorzubereiten. Starke Spieler nehmen oft mit dem c-Bauern, weil er e4 bewacht und dem Turm die c-Linie öffnet.",
+    "good": {
+      "cxd3": "Genauso stark. Der Bauer d3 bewacht e4, und der Turm bekommt die c-Linie."
+    },
+    "weak": {}
+  },
+  "d14": {
+    "title": "…Lg4, die Fesselung",
+    "idea": "In 13 % der Partien fesselt ein Läufer deinen Springer f3. Das ist lästig, aber noch keine Drohung.",
+    "question": "Welche deiner Figuren ist gefesselt?",
+    "explain": "Zieht der Springer, hängt die Dame dahinter.",
+    "hints": [
+      "Deck den Springer so, dass deine Bauern heil bleiben.",
+      "Auf welchem Feld deckt er f3, ohne den c-Bauern zu verstellen?"
+    ],
+    "why": "Sbd2 deckt f3 mit einer Figur. Nimmt Schwarz, schlägst du mit dem Springer zurück und hast das Läuferpaar. Als Nächstes fragst du den Läufer mit h3.",
+    "good": {
+      "h3": "Auch gut. Nach …Lxf3 schlägt die Dame zurück.",
+      "c4": "Auch gut, du greifst d5 an.",
+      "Bb5": "Auch gut, eine Gegenfesselung.",
+      "c3": "Solide.",
+      "Be2": "Löst die Fesselung sofort. Solide, aber etwas passiv."
+    },
+    "weak": {
+      "Bd3": "Entwickelt, hilft aber nicht gegen die Fesselung."
+    }
+  },
+  "d15": {
+    "title": "…Lg4 und …e6",
+    "idea": "Schwarz deckt d5 und will …Ld6 folgen lassen. Sein Läufer g4 wird nur vom Springer f6 gedeckt.",
+    "question": "Was erreichst du mit einer direkten Frage an den Läufer g4?",
+    "answers": ["Er muss sich entscheiden: tauschen oder weichen", "Er geht sofort verloren", "Schwarz muss rochieren"],
+    "explain": "Beides nützt dir: Tauscht er, hast du das Läuferpaar. Weicht er, hast du h3 umsonst.",
+    "hints": ["Stell dem Läufer die Frage.", "Ein Schritt, und der Läufer g4 muss sich entscheiden."],
+    "why": "h3 zwingt zur Entscheidung. Nebenbei bekommt dein Läufer das Feld h2. So nützt ein Randbauernzug, wenn er etwas angreift.",
+    "good": {
+      "c4": "Auch gut.",
+      "Be2": "Solide.",
+      "Bg3": "Spielbar.",
+      "Bb5": "Spielbar."
+    },
+    "weak": {
+      "c3": "Etwas langsam. Der Läufer g4 steht weiter bequem.",
+      "Bd3": "Entwickelt, lässt Schwarz aber die Fesselung."
+    }
+  },
+  "d16": {
+    "title": "…Lh5 hält die Fesselung",
+    "idea": "Der Läufer weicht aus und fesselt weiter.",
+    "question": "Welche Figur steht hinter dem gefesselten Springer?",
+    "explain": "Stellst du etwas zwischen Springer und Dame, ist die Fesselung vorbei.",
+    "hints": [
+      "Überleg, wie du die Fesselung ganz auflöst.",
+      "Der Läufer f1 stellt sich zwischen Springer und Dame. Das macht auch den Weg zur Rochade frei."
+    ],
+    "why": "Le2 beendet die Fesselung und bereitet die Rochade vor. Danach ist c4 dein Hebel.",
+    "good": {
+      "Bb5": "Aktiver und auch gut.",
+      "c4": "Auch gut.",
+      "Bg5": "Spielbar.",
+      "g4": "Gewinnt Raum und jagt den Läufer, lockert aber deinen Königsflügel. Nur mit Vorsicht.",
+      "c3": "Spielbar.",
+      "Bd3": "Spielbar, die Fesselung bleibt aber."
+    },
+    "weak": {}
+  },
+  "d17": {
+    "title": "…Lxf3, der schnelle Tausch",
+    "idea": "Viele tauschen sofort, wenn ihr Läufer angegriffen wird. So bekommst du das Läuferpaar.",
+    "question": "Welche Faustregel hilft beim Zurückschlagen?",
+    "answers": ["Mit einer Figur, die dadurch besser steht", "Immer mit der Dame", "Immer mit einem Bauern"],
+    "explain": "Frag dich bei jedem Zurückschlagen: Welcher Stein wird besser, und bleiben die Bauern gesund?",
+    "hints": [
+      "Zwei gute Möglichkeiten, eine schlechte. Welche beschädigt deinen Königsflügel?",
+      "Der zweite Springer steht schon bereit."
+    ],
+    "why": "Sxf3 bringt den Damenspringer auf das beste Feld. Er kontrolliert e5, und deine Bauern bleiben gesund. Zwei Läufer gegen Läufer und Springer sind ein langfristiger Vorteil.",
+    "good": {
+      "Qxf3": "Auch gut, die Dame steht aktiv."
+    },
+    "weak": {
+      "gxf3": "Das reißt deinen Königsflügel auf, ohne Not."
+    }
+  },
+  "d18": {
+    "title": "Slawisch mit …Lg4",
+    "idea": "Die häufigste Antwort im slawischen Aufbau. Die schwarze Dame hat außerdem ein Feld am Damenflügel.",
+    "question": "Auf welchem Feld würde die schwarze Dame b2 angreifen?",
+    "explain": "…Lg4 und …Db6 zusammen sind lästig. Entwickle dich zügig, dann verpufft der Druck.",
+    "hints": [
+      "Wie immer gegen …Lg4: den Springer mit einer Figur decken.",
+      "Auf welchem Feld deckt er f3, ohne den c-Bauern zu verstellen?"
+    ],
+    "why": "Sbd2 deckt f3. Als Nächstes kommt h3. Tauscht Schwarz, hast du das Läuferpaar und keine Schwäche.",
+    "good": {
+      "h3": "Genauso stark, die Frage geht auch sofort.",
+      "c4": "Spielbar."
+    },
+    "weak": {
+      "Bd3": "Hilft nicht gegen die Fesselung.",
+      "c3": "Zu langsam, …Lxf3 und …Db6 geben Schwarz gutes Spiel.",
+      "Be2": "Solide, aber etwas passiv. Auf d3 steht der Läufer später aktiver."
+    }
+  },
+  "d19": {
+    "title": "Slawisch mit …Sf6",
+    "idea": "Schwarz lässt noch offen, wohin sein Läufer c8 geht.",
+    "question": "Welche zwei Felder sind für den Läufer c8 jetzt interessant? Klick eines an.",
+    "explain": "Auf …Lf5 antwortest du mit c4, auf …Lg4 mit Sbd2 und h3.",
+    "hints": ["Entwickle dich weiter und halte beide Antworten bereit.", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3 entwickelt und kontrolliert e5. Du hast gegen beide Läuferzüge schon einen Plan. Das ist der Vorteil eines Systems: Du kennst die Antwort, bevor die Frage kommt.",
+    "good": {
+      "c4": "Auch gut.",
+      "Bd3": "Auch gut, es verhindert …Lf5.",
+      "Nd2": "Spielbar."
+    },
+    "weak": {
+      "c3": "Zu passiv. Schwarz entwickelt den Läufer c8 danach ohne Mühe.",
+      "h3": "Etwas langsam. Der Zug hält …Lg4 fern, aber …Lf5 geht trotzdem."
+    }
+  },
+  "e01": {
+    "title": "…Sf6 und …e6, der Normalfall",
+    "idea": "…e6 kommt in fast drei von vier Partien. Schwarz sperrt seinen Läufer c8 ein und will mit …Ld6 oder …Le7 rochieren.",
+    "question": "Dein Läufer auf f4 ist besser als der schwarze auf c8. Warum?",
+    "answers": [
+      "Er steht vor seiner Bauernkette, der andere dahinter",
+      "Er steht näher am König",
+      "Er ist von zwei Bauern gedeckt"
+    ],
+    "explain": "Genau dafür spielst du Lf4 vor e3. Diesen Vorteil willst du behalten.",
+    "hints": ["Nichts hängt. Welche Figur möchte später nach e5?", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3 entwickelt und nimmt e5 ins Visier. Kommt …Sh5, gehst du mit dem Läufer nach g5: Weil der e-Bauer gezogen hat, trifft er dort die Dame.",
+    "good": {
+      "Nd2": "Auch gut, Sgf3 folgt danach.",
+      "c3": "Solide.",
+      "c4": "Spielbar.",
+      "Bd3": "Auch gut. Behalte aber …c5–c4 im Auge.",
+      "h3": "Vorsichtig, aber in Ordnung."
+    },
+    "weak": {}
+  },
+  "e02": {
+    "title": "…Ld6 bietet den Tausch an",
+    "idea": "In 31 % der Partien stellt Schwarz deinem Londoner Läufer einen Läufer gegenüber. Er will deine beste Leichtfigur loswerden.",
+    "question": "Du kannst tauschen, stehen bleiben oder ausweichen. Bei welchem Zug nützt dir ein schwarzer Tausch sogar?",
+    "answers": ["Ausweichen nach g3", "Selbst auf d6 schlagen", "Zurück nach c1"],
+    "explain": "Schlägt Schwarz auf g3, nimmst du mit dem h-Bauern zurück. Dein Turm h1 steht dann ohne einen einzigen Zug auf einer halboffenen Linie.",
+    "hints": ["Welcher Bauer würde eine Linie öffnen, wenn Schwarz tauscht?", "Der Läufer geht einen Schritt zurück."],
+    "why": "Lg3 lädt zum Tausch ein: …Lxg3 hxg3 öffnet deinem Turm die h-Linie. Tauscht Schwarz nicht, bleibt dein Druck auf e5.",
+    "good": {
+      "Bxd6": "Spielbar und ruhig, laut Maschine sogar gleich gut. Du gibst aber deinen besten Läufer, und die schwarze Dame schlägt zurück und kommt dabei ins Spiel. Lass lieber Schwarz tauschen, dann bekommst du die h-Linie.",
+      "Ne5": "Aktiv und spielbar.",
+      "Bd3": "Auch gut: Nach …Lxf4 exf4 kontrollierst du e5.",
+      "c3": "Spielbar, nach …Lxf4 exf4 kontrollierst du e5.",
+      "Bg5": "Spielbar, der Läufer fesselt den Springer."
+    },
+    "weak": {}
+  },
+  "e03": {
+    "title": "…Ld6 schon im dritten Zug",
+    "idea": "Derselbe Tauschversuch, bevor die Springer draußen sind.",
+    "question": "Der Läufer f8 ist weg. Welcher Bauer am Königsflügel hat dadurch seinen Beschützer verloren?",
+    "explain": "Er ist von g4 aus angreifbar. Noch ist das nur ein Gedanke, aber merk dir solche Lücken.",
+    "hints": ["Dieselbe Frage wie immer gegen …Ld6: Wo nützt dir der Tausch?", "Der Läufer geht einen Schritt zurück."],
+    "why": "Lg3 mit derselben Idee: Tauscht Schwarz, öffnet sich die h-Linie für deinen Turm.",
+    "good": {
+      "Bxd6": "Genauso gut. Danach steht die schwarze Dame auf d6, und du spielst bald c4.",
+      "Nf3": "Auch gut: Nach …Lxf4 exf4 kontrollierst du e5.",
+      "Qg4": "Aktiv, greift g7 an. Spielbar für Mutige.",
+      "c3": "Spielbar.",
+      "Bd3": "Spielbar, aber du verzichtest auf die h-Linie.",
+      "Nc3": "Spielbar, aber der Springer blockiert deinen c-Bauern."
+    },
+    "weak": {}
+  },
+  "e04": {
+    "title": "…Lxg3: Womit schlägst du zurück?",
+    "idea": "Ungefähr jeder zweite Gegner tauscht hier sofort.",
+    "question": "Welche deiner Figuren wird stärker, ohne selbst zu ziehen, wenn der h-Bauer zurückschlägt?",
+    "explain": "Der Turm h1 schaut plötzlich die h-Linie entlang bis h7.",
+    "hints": [
+      "Zwei Bauern können nehmen. Einer öffnet eine Angriffslinie.",
+      "Er schlägt zum Zentrum hin und öffnet dabei die h-Linie."
+    ],
+    "why": "hxg3 öffnet die h-Linie. Faustregel: Mit Bauern schlägst du meist zum Zentrum hin. Rochiert Schwarz danach kurz, spaziert er in deinen Angriff.",
+    "good": {},
+    "weak": {
+      "fxg3": "Damit verliert e3 seinen Schutz, und die h-Linie bleibt zu. Der f-Bauer soll später nach f4."
+    }
+  },
+  "e05": {
+    "title": "…Sf6 statt Tausch",
+    "idea": "Schwarz lässt die Läufer stehen. Wer tauscht, gibt dem anderen oft ein Tempo.",
+    "question": "Solltest du jetzt selbst auf d6 tauschen?",
+    "answers": ["Lieber nicht, damit entwickle ich nur seine Dame", "Ja, unbedingt sofort", "Ja, sonst hängt g3"],
+    "explain": "Nach Lxd6 Dxd6 hat Schwarz eine Figur mehr entwickelt. Warte, bis er auf g3 schlägt.",
+    "hints": ["Lass die Spannung stehen und entwickle dich.", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3 führt in die Hauptlinie. Danach folgen Ld3, c3, Sbd2 und Se5.",
+    "good": {
+      "Nd2": "Genauso gut.",
+      "c3": "Genauso gut.",
+      "c4": "Auch gut.",
+      "Bd3": "Auch gut.",
+      "Bh4": "Spielbar."
+    },
+    "weak": {}
+  },
+  "e06": {
+    "title": "Kurze Rochade in die offene Linie",
+    "idea": "Schwarz hat auf g3 getauscht und rochiert jetzt genau dorthin, wo dein Turm wartet. Viele denken nur an die Regel „früh rochieren“.",
+    "question": "Welcher schwarze Bauer steht bald im Kreuzfeuer von Turm h1 und Läufer d3?",
+    "explain": "Turm und Läufer treffen sich auf h7. Der Springer f6 ist der wichtigste Verteidiger.",
+    "hints": ["Richte noch eine Figur auf h7.", "Stell ihn auf die Diagonale, die nach h7 führt."],
+    "why": "Ld3 zielt auf h7. Danach droht g4–g5: Der Springer f6 wird vertrieben, und h7 fällt. Du selbst rochierst hier nicht kurz, denn dein Turm soll auf h1 bleiben.",
+    "good": {
+      "Nbd2": "Auch gut.",
+      "Ne5": "Auch gut, sehr aktiv.",
+      "Nc3": "Auch gut."
+    },
+    "weak": {
+      "c3": "Etwas langsam. Dein Angriff wartet auf den Läufer.",
+      "Qd3": "Der Platz gehört dem Läufer, und …c5–c4 vertreibt die Dame."
+    }
+  },
+  "e07": {
+    "title": "…Lxf4: Doppelbauer oder Vorteil?",
+    "idea": "Hier hast du Sf3 statt Lg3 gespielt, und Schwarz schlägt sofort. Das ist kein Unglück.",
+    "question": "Welches Feld bewacht dein Bauer, wenn er auf f4 zurückgeschlagen hat?",
+    "explain": "Der Bauer f4 macht e5 zu einem Traumfeld für deinen Springer.",
+    "hints": ["Nimm zurück und schau, welche Linie sich öffnet.", "Er schlägt zurück. Danach gehört dir die e-Linie."],
+    "why": "exf4. Der Doppelbauer sieht unschön aus, aber er bewacht e5 und öffnet dir die e-Linie. Schwarz behält seinen schlechten Läufer c8.",
+    "good": {},
+    "weak": {
+      "g3": "Du musst den Läufer zurücknehmen, sonst fehlt dir eine Figur."
+    }
+  },
+  "e08": {
+    "title": "Nach dem Tausch auf d6",
+    "idea": "Hast du selbst auf d6 getauscht, steht die schwarze Dame gut im Zentrum.",
+    "question": "Welcher Bauernvorstoß im Zentrum würde den Läufer c8 befreien? Die Dame auf d6 hilft dabei.",
+    "explain": "Gelingt …e5, wird auch der Läufer c8 frei. Das willst du erschweren.",
+    "hints": ["Komm Schwarz zuvor und greif sein Zentrum an.", "Ein Bauer gegen d5."],
+    "why": "c4 greift d5 an, bevor …e5 kommt. Außerdem liegt c4–c5 mit Angriff auf die Dame in der Luft.",
+    "good": {
+      "a3": "Spielbar, nimmt der Dame das Schach auf b4.",
+      "Nbd2": "Solide.",
+      "c3": "Solide.",
+      "Qd3": "Spielbar.",
+      "Bd3": "Spielbar, aber Schwarz bekommt mit …Db4+ oder …c5 und …e5 bequemes Spiel."
+    },
+    "weak": {
+      "Nc3": "Blockiert deinen Hebel c4."
+    }
+  },
+  "e09": {
+    "title": "Schwarz rochiert kurz",
+    "idea": "Die Rochade ist natürlich. Jetzt hat der König eine feste Adresse, und du weißt, wohin dein Angriff zielt.",
+    "question": "Welcher Bauer vor dem schwarzen König wird nur vom König und vom Springer f6 bewacht?",
+    "explain": "h7 ist das klassische Ziel im London-System.",
+    "hints": ["Welche Figur zielt am besten auf h7?", "Stell ihn auf die Diagonale, die nach h7 führt."],
+    "why": "Ld3 zielt auf h7 und bereitet deine Rochade vor. Danach folgen c3, Sbd2 und Se5 mit f4.",
+    "good": {
+      "c4": "Auch gut.",
+      "Nbd2": "Auch gut.",
+      "c3": "Auch gut.",
+      "a3": "Spielbar.",
+      "Be2": "Solide, aber passiver.",
+      "Ne5": "Spielbar, aber etwas früh. Der Springer sollte erst Helfer bekommen."
+    },
+    "weak": {}
+  },
+  "e10": {
+    "title": "…De7 bereitet …e5 vor",
+    "idea": "Die Dame unterstützt den Vorstoß …e5. Gelingt er, ist der schwarze Läufer c8 befreit.",
+    "question": "Welches Feld will Schwarz besetzen?",
+    "explain": "Kommt …e5 und später …e4, gabelt der Bauer sogar deinen Läufer d3 und den Springer f3.",
+    "hints": [
+      "Der sicherste Weg, einen Vorstoß zu verhindern: Stell etwas auf das Feld.",
+      "Dein Springer liebt dieses Feld."
+    ],
+    "why": "Se5 besetzt das Feld, das Schwarz wollte. Das nennt man Blockade. Danach stützt f4 den Springer, und du greifst am Königsflügel an.",
+    "good": {
+      "Nbd2": "Auch gut, der Springer hilft auf e5 mit.",
+      "Nc3": "Auch gut.",
+      "Bh4": "Spielbar."
+    },
+    "weak": {}
+  },
+  "e11": {
+    "title": "…Le7, bescheiden",
+    "idea": "Schwarz scheut den Läufertausch. Solide, aber du behältst deinen starken Läufer.",
+    "question": "Was fehlt deinem Läufer f4 noch für den Fall, dass …Sh5 kommt?",
+    "answers": ["Ein Fluchtfeld auf h2", "Ein Bauer auf g3", "Ein Springer auf d2"],
+    "explain": "Mit h3 kann er nach h2 ausweichen. Das darf auch einen Zug später kommen.",
+    "hints": [
+      "Nichts drängt. Stell eine Figur auf ihr bestes Feld.",
+      "Stell ihn auf die Diagonale, die nach h7 führt."
+    ],
+    "why": "Ld3 zielt auf h7 und macht den Weg zur Rochade frei. Danach folgen c3, Sbd2 und Se5.",
+    "good": {
+      "c4": "Auch gut.",
+      "c3": "Auch gut.",
+      "h3": "Auch gut, vorbeugend.",
+      "Nbd2": "Auch gut.",
+      "Be2": "Solide, aber passiver.",
+      "Nc3": "Spielbar, aber der Springer blockiert deinen c-Bauern."
+    },
+    "weak": {}
+  },
+  "e12": {
+    "title": "Schwarz steht fertig da",
+    "idea": "Schwarz hat rochiert. In 58 % der Partien tut er das kurz.",
+    "question": "Wann darfst du angreifen, ohne selbst zu rochieren?",
+    "answers": [
+      "Wenn das Zentrum geschlossen ist und meine Figuren bereitstehen",
+      "Immer, Angriff ist die beste Verteidigung",
+      "Nur wenn ich Material mehr habe"
+    ],
+    "explain": "Solange Schwarz mit …c5 das Zentrum öffnen kann, gehört dein König in Sicherheit.",
+    "hints": ["Dein König steht noch in der Mitte.", "Er zieht zwei Felder auf den Turm h1 zu."],
+    "why": "0-0 bringt deinen König in Sicherheit und den Turm näher ans Zentrum. Danach kommen c3, Sbd2, Se5 und der Angriff.",
+    "good": {
+      "c3": "Genauso gut.",
+      "Nbd2": "Genauso gut.",
+      "Ne5": "Aktiv und spielbar.",
+      "h3": "Spielbar.",
+      "h4": "Der Bauernsturm. Spielbar, aber riskant, solange das Zentrum offen werden kann.",
+      "Bg3": "Spielbar."
+    },
+    "weak": {}
+  },
+  "e13": {
+    "title": "…b6, der Läufer sucht einen Ausweg",
+    "idea": "Schwarz will den eingesperrten Läufer über b7 oder a6 ins Spiel bringen. Dafür lockert er seinen Damenflügel.",
+    "question": "Welches Feld deckt der b-Bauer nicht mehr, seit er auf b6 steht?",
+    "explain": "c6 hat seinen Bauernschutz verloren. Ein Springer auf e5 und ein Läufer auf b5 können das ausnutzen.",
+    "hints": ["Dein Lieblingsfeld ist frei.", "Der Springer springt nach vorn."],
+    "why": "Se5 zielt auf c6 und f7, und Lb5+ liegt in der Luft. Eine Lockerung nutzt du am besten sofort.",
+    "good": {
+      "Bd3": "Fast genauso gut.",
+      "h4": "Angriffslustig und spielbar.",
+      "a3": "Spielbar.",
+      "c4": "Spielbar.",
+      "Nbd2": "Solide."
+    },
+    "weak": {
+      "c3": "Etwas langsam. Gegen …Lb7 und …La6 hilft der Zug nicht."
+    }
+  },
+  "e14": {
+    "title": "…La6 will deinen Angriffsläufer tauschen",
+    "idea": "Schwarz tauscht seinen schlechten Läufer gegen deinen guten. Eine kluge Idee, die aber Zeit kostet.",
+    "question": "Was passiert, wenn du auf a6 schlägst?",
+    "answers": ["Der Springer landet am Rand", "Schwarz gewinnt einen Bauern", "Du verlierst das Recht zu rochieren"],
+    "explain": "„Ein Springer am Rand bringt Kummer und Schand.“ Er braucht mehrere Züge, um zurückzukommen.",
+    "hints": ["Der Tausch lässt sich nicht verhindern. Zu welchen Bedingungen findet er statt?", "Nimm zuerst."],
+    "why": "Lxa6 Sxa6, und der Springer steht am Rand. Mit De2 kannst du ihn sogar angreifen. Tauscht dagegen Schwarz zuerst auf d3, hast du deine Dame entwickelt, aber er keinen Randspringer.",
+    "good": {
+      "O-O": "Spielbar. Nach …Lxd3 schlägt die Dame zurück.",
+      "Ne5": "Aktiv und gut.",
+      "Nc3": "Spielbar."
+    },
+    "weak": {}
+  },
+  "e15": {
+    "title": "…a6 mit …e6",
+    "idea": "Ein Vorbereitungszug: Schwarz verhindert Lb5+ und plant …c5 oder …b5.",
+    "question": "Wo will Schwarz nach …a6 spielen?",
+    "answers": ["Am Damenflügel mit …c5 und …b5", "Am Königsflügel mit …g5", "Gar nicht, er will remis"],
+    "explain": "…a6 stützt …b5. Dein Spiel liegt dagegen am Königsflügel. Wer schneller ist, gewinnt.",
+    "hints": [
+      "Nicht jeder Zug verlangt eine besondere Antwort. Geh weiter in deinem Aufbau.",
+      "Stell ihn auf die Diagonale, die nach h7 führt."
+    ],
+    "why": "Ld3. Du baust weiter auf und bist einen Zug voraus. Frag dich bei jedem gegnerischen Zug: Droht er etwas? Wenn nicht, spiel deinen Plan.",
+    "good": {
+      "Nbd2": "Genauso gut.",
+      "Be2": "Solide.",
+      "c3": "Genauso gut.",
+      "c4": "Auch gut.",
+      "h3": "Spielbar.",
+      "a3": "Spielbar."
+    },
+    "weak": {}
+  },
+  "e16": {
+    "title": "…Ld7, der traurige Läufer",
+    "idea": "Der Läufer hat sich bewegt, aber er steht immer noch hinter seinen Bauern.",
+    "question": "Welche schwarze Figur braucht das Feld d7 dringender?",
+    "explain": "Der Springer b8 würde gern nach d7. Jetzt stehen sich die Figuren im Weg.",
+    "hints": [
+      "Schwarz steht passiv. Du hast Zeit für deinen Aufbau.",
+      "Stell ihn auf die Diagonale, die nach h7 führt."
+    ],
+    "why": "Ld3. Danach folgen Sbd2, c3, Se5 und f4. Gegen passive Gegner brauchst du keine Tricks: Bring alle Figuren in Stellung und öffne dann das Spiel.",
+    "good": {
+      "Nbd2": "Genauso gut.",
+      "Be2": "Solide.",
+      "c4": "Auch gut.",
+      "c3": "Auch gut.",
+      "a3": "Spielbar."
+    },
+    "weak": {}
+  },
+  "e17": {
+    "title": "…f5, die Mauer",
+    "idea": "Die Bauern c6, d5, e6 und f5 bilden den „Stonewall“. Schwarz kontrolliert e4 und gibt dafür etwas für immer auf.",
+    "question": "Welches Feld im Zentrum kann kein schwarzer Bauer mehr angreifen?",
+    "explain": "d-Bauer und f-Bauer sind vorbeigezogen. e5 gehört dir, bis ans Ende der Partie.",
+    "hints": ["Der Läufer c8 ist hinter der Mauer begraben. Greif an, bevor er herauskommt.", "Ein Bauer gegen d5."],
+    "why": "c4 greift die Mauer an. Dein Springer bekommt e5, und dein Läufer f4 ist viel besser als der schwarze auf c8. Die Maschine gibt dir hier schon ungefähr einen ganzen Bauern Vorteil.",
+    "good": {
+      "Bd3": "Fast genauso gut.",
+      "h3": "Auch gut.",
+      "Be2": "Auch gut.",
+      "Nbd2": "Solide.",
+      "a3": "Spielbar."
+    },
+    "weak": {}
+  },
+  "f01": {
+    "title": "…Sf6 und …c5",
+    "idea": "Schwarz schlägt sofort gegen dein Zentrum. Das ist die richtige Idee gegen das London-System.",
+    "question": "Ist dein Bauer d4 genug gedeckt?",
+    "answers": ["Ja, Dame und Bauer e3 decken ihn", "Nein, er geht verloren", "Nur die Dame deckt ihn"],
+    "explain": "Einmal angegriffen, zweimal gedeckt. Nimmt Schwarz, schlägst du mit dem e-Bauern zurück.",
+    "hints": ["Du musst nichts überstürzen.", "Der Königsspringer entwickelt sich und deckt d4 ein drittes Mal."],
+    "why": "Sf3 entwickelt und stützt d4. Der Damenspringer behält das Feld c3: Geht die Dame zu früh nach b6, ist Sc3 eine starke Antwort.",
+    "good": {
+      "c3": "Der übliche Aufbauzug. Auch gut.",
+      "dxc5": "Spielbar, aber den Bauern bekommt Schwarz zurück.",
+      "Nc3": "Spielbar.",
+      "Nd2": "Spielbar.",
+      "c4": "Spielbar, aber scharf. Schwarz kann auf d4 und c4 tauschen, dann steht dein Bauer d4 allein."
+    },
+    "weak": {}
+  },
+  "f02": {
+    "title": "…c5 und …Sc6",
+    "idea": "Jetzt greifen zwei Steine d4 an. Das ist der gesunde Aufbau für Schwarz: Der Springer steht hinter dem c-Bauern.",
+    "question": "Zähle auf d4: Angreifer gegen Verteidiger.",
+    "answers": ["Zwei gegen zwei", "Zwei gegen einen", "Einer gegen zwei"],
+    "explain": "Bauer c5 und Springer c6 greifen an, Dame und Bauer e3 decken. Ein dritter Verteidiger macht es stabil.",
+    "hints": [
+      "Welcher Bauer kann d4 stützen und zugleich das Schach auf a5 verhindern?",
+      "Ein Schritt genügt, um d4 zu stützen."
+    ],
+    "why": "c3 stützt d4. Die Bauern b2, c3, d4 und e3 bilden eine Pyramide. Außerdem öffnet der Zug deiner Dame den Weg nach b3, das brauchst du gegen …Db6.",
+    "good": {
+      "Nf3": "Genauso gut.",
+      "Bb5": "Auch gut, du fesselst den Springer.",
+      "Be2": "Spielbar.",
+      "Nc3": "Spielbar, aber der Springer verstellt den c-Bauern, der d4 stützen soll."
+    },
+    "weak": {
+      "dxc5": "Danach rückt …e5 mit Angriff auf deinen Läufer vor. Schwarz übernimmt das Zentrum.",
+      "Nd2": "Der Springer verstellt deiner Dame die Sicht auf d4. Nach …cxd4 exd4 Sxd4 fehlt dir ein Bauer."
+    }
+  },
+  "f03": {
+    "title": "…e6 und …c5",
+    "idea": "Schwarz greift d4 an, hat aber seinen Läufer c8 schon eingesperrt.",
+    "question": "Über welches Feld greift die schwarze Dame b2 an?",
+    "explain": "…Db6 kommt hier in vielen Partien. Bereite dich schon jetzt darauf vor.",
+    "hints": ["Baue die Pyramide.", "Ein Schritt genügt, um d4 zu stützen."],
+    "why": "c3 stützt d4 und öffnet die Diagonale d1–b3. Kommt …Db6, stellst du ihr deine Dame auf b3 entgegen.",
+    "good": {
+      "Nf3": "Genauso gut.",
+      "c4": "Spielbar.",
+      "Nd2": "Spielbar.",
+      "dxc5": "Spielbar, aber du gibst das Zentrum auf, und Schwarz entwickelt sich beim Zurückschlagen.",
+      "Bb5": "Spielbar, aber das Schach bringt wenig. …Sc6 oder …Ld7 folgt mit Entwicklung."
+    },
+    "weak": {
+      "Nc3": "Verstellt den c-Bauern."
+    }
+  },
+  "f04": {
+    "title": "…c5, …Sc6 mit …e6",
+    "idea": "Der Druck auf d4 wächst. In gut jeder vierten Partie folgt jetzt …Db6.",
+    "question": "Welchen deiner Bauern greifen zwei schwarze Steine an?",
+    "explain": "Bauer c5 und Springer c6 zielen darauf. Verteidigt ist er von c3, e3 und der Dame.",
+    "hints": ["Entwickle dich, ohne d4 zu vergessen.", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3 deckt d4 ein viertes Mal und kontrolliert e5. Danach folgt Ld3 oder Sbd2.",
+    "good": {
+      "Nd2": "Genauso gut.",
+      "Be2": "Spielbar.",
+      "Bg3": "Spielbar.",
+      "a3": "Spielbar.",
+      "Bd3": "Spielbar, aber etwas früh. Nach …Db6 musst du b2 decken, zum Beispiel mit Dc2."
+    },
+    "weak": {
+      "Bb5": "Der Läufer steht auf d3 besser."
+    }
+  },
+  "f05": {
+    "title": "Hauptlinie mit …c5",
+    "idea": "Schwarz hat …Sf6 und …e6 gespielt und greift jetzt d4 an.",
+    "question": "Nach c3 entsteht eine Bauernpyramide. Welcher Bauer ist ihre Spitze?",
+    "explain": "b2, c3, d4 und e3 stützen sich gegenseitig. Solange d4 steht, steht dein Aufbau.",
+    "hints": ["Stütze die Spitze der Pyramide.", "Ein Schritt genügt, um d4 zu stützen."],
+    "why": "c3. Jetzt kann Schwarz auf d4 tauschen, so oft er will: Du schlägst immer mit einem Bauern zurück.",
+    "good": {
+      "Nbd2": "Genauso gut.",
+      "Be2": "Auch gut.",
+      "h3": "Spielbar.",
+      "c4": "Spielbar, aber der Zug öffnet das Spiel, bevor du rochiert hast.",
+      "dxc5": "Spielbar, aber du gibst das Zentrum freiwillig auf.",
+      "Bd3": "Spielbar, aber nach …c4 muss der Läufer gleich wieder ziehen.",
+      "Bb5": "Spielbar, aber das Schach bringt wenig. Schwarz antwortet einfach mit …Ld7."
+    },
+    "weak": {}
+  },
+  "f06": {
+    "title": "…cxd4 im dritten Zug",
+    "idea": "Schwarz löst die Spannung früh auf. Viele tauschen, weil sie Spannung nicht mögen.",
+    "question": "Auf welcher Linie bekommen deine Türme Platz, wenn du mit dem e-Bauern zurückschlägst? Klick irgendein Feld dieser Linie an.",
+    "explain": "Die e-Linie wird für dich halboffen: Dein Bauer ist weg, der schwarze steht noch.",
+    "hints": [
+      "Schlag so zurück, dass du eine Linie und ein Feld bekommst.",
+      "Er schlägt zurück. Danach gehört dir die e-Linie."
+    ],
+    "why": "exd4 gibt dir die halboffene e-Linie und das Feld e5. Schwarz bekommt dafür die c-Linie. Dein Plan: Ld3, Se5 und Angriff am Königsflügel. Sein Plan: …b5–b4 am Damenflügel.",
+    "good": {},
+    "weak": {
+      "Qxd4": "Die Dame kommt zu früh heraus, und …Sc6 greift sie sofort an.",
+      "Nf3": "Du musst den Bauern zurücknehmen."
+    }
+  },
+  "f07": {
+    "title": "…cxd4 in der Hauptlinie",
+    "idea": "Tauschen auf d4 kommt in 12 % der Partien. Du hast zwei Bauern, die zurückschlagen können.",
+    "question": "Welche Linie möchtest du öffnen, wenn der schwarze König am Königsflügel rochieren wird?",
+    "answers": ["Die e-Linie, sie führt in seine Richtung", "Die c-Linie, sie ist am weitesten weg", "Gar keine"],
+    "explain": "Beide Wege sind solide. Mit der e-Linie bekommst du Angriffschancen, mit der c-Linie eine ruhige, symmetrische Stellung.",
+    "hints": ["Welcher Bauer öffnet dir eine Linie zum König?", "Er schlägt zurück. Danach gehört dir die e-Linie."],
+    "why": "exd4: e-Linie für den Turm, e5 für den Springer. Der Bauer c3 hält d4 weiter fest.",
+    "good": {
+      "cxd4": "Genauso gut, aber symmetrisch. Es gibt dann weniger Angriffschancen."
+    },
+    "weak": {
+      "Nxd4": "Der Springer deckt von d4 aus e5 nicht mehr, und die e-Linie bleibt für dich zu.",
+      "Qxd4": "Die Dame wird mit …Sc6 sofort vertrieben.",
+      "e4": "Erst musst du den Bauern auf d4 zurückholen. Nach …Sxe4 fehlt dir sogar noch einer.",
+      "c4": "Erst musst du den Bauern auf d4 zurückholen."
+    }
+  },
+  "f08": {
+    "title": "…Db6 ohne Vorbereitung",
+    "idea": "Die Dame greift b2 an, bevor eine einzige Leichtfigur draußen ist. In 11 % aller Partien kommt sie irgendwann nach b6.",
+    "question": "Welcher Bauer hängt scheinbar?",
+    "explain": "Frag dich nicht nur „Hängt etwas?“, sondern auch „Was passiert, wenn er es nimmt?“.",
+    "hints": [
+      "Decke nicht passiv. Entwickle eine Figur mit Angriff auf d5.",
+      "Von welchem Feld aus greift er d5 an und schaut nach b5?"
+    ],
+    "why": "Sc3! Der Bauer b2 ist vergiftet: Nimmt die Dame, schlägt der Springer auf d5 und droht Sc7+ mit Gabel auf König und Turm. Nimmt sie nicht, droht Sxd5 mit Angriff auf die Dame. Deckt Schwarz d5, folgt Sb5.",
+    "good": {
+      "c4": "Spielbar.",
+      "Nf3": "Spielbar.",
+      "Nd2": "Spielbar, aber du verpasst das starke Sc3."
+    },
+    "weak": {
+      "b3": "Passiv. Du deckst einen Bauern, den du gar nicht decken musst.",
+      "Qc1": "Passiv. Die Dame steht dort nur im Weg."
+    }
+  },
+  "f09": {
+    "title": "…Db6 gegen den vollen Aufbau",
+    "idea": "Jetzt ist der Damenzug gut vorbereitet: b2 und d4 stehen beide unter Druck.",
+    "question": "Welche deiner Figuren kann der schwarzen Dame direkt gegenübertreten?",
+    "explain": "Der Bauer c3 hat ihr den Weg geöffnet.",
+    "hints": ["Decke b2 und stell dabei eine Frage.", "Stell sie der schwarzen Dame gegenüber."],
+    "why": "Db3! Tauscht Schwarz, schlägst du mit dem a-Bauern zurück: Der Turm a1 hat plötzlich eine offene Bahn. Zieht Schwarz …c4, gehst du nach c2 und sprengst später mit e4.",
+    "good": {
+      "Ngf3": "Ein Bauernopfer für Entwicklung. Spielbar.",
+      "Bd3": "Spielbar, aber du musst rechnen.",
+      "Qc2": "Spielbar, deckt b2. Auf b3 steht die Dame aber besser, weil sie den Damentausch anbietet."
+    },
+    "weak": {
+      "Qc1": "Passiv. Deine Dame steht dort schlechter als auf b3.",
+      "b3": "Schwächt c3 und die Diagonale."
+    }
+  },
+  "f10": {
+    "title": "…Db6 mit …e6",
+    "idea": "Der Läufer c8 ist eingesperrt, …Lf5 gibt es also nicht mehr. Das macht deine Aufgabe leichter.",
+    "question": "Welche zwei Bauern stehen unter Beschuss? Klick einen an.",
+    "explain": "Die Dame trifft b2 und drückt zusammen mit c5 und c6 auf d4.",
+    "hints": ["Decke b2 mit einer Figur, die danach gut steht.", "Stell sie der schwarzen Dame gegenüber."],
+    "why": "Db3 stellt die Dame entgegen. Tauscht Schwarz, bekommst du die a-Linie. Laut Maschine ist Dc2 sogar noch etwas genauer, weil die Dame dort nicht mit …c4 vertrieben wird.",
+    "good": {
+      "Qc2": "Sehr gut. Die Dame deckt b2 und schaut nach h7.",
+      "Qc1": "Spielbar, aber passiv.",
+      "Qd2": "Spielbar.",
+      "Qe2": "Spielbar.",
+      "b3": "Spielbar, aber passiv. Den Bauern c3 deckt dann nur noch der Springer b1."
+    },
+    "weak": {
+      "b4": "Zu ehrgeizig. Deine Bauern werden zu Angriffszielen.",
+      "Bd3": "Übersieht den Angriff auf b2."
+    }
+  },
+  "f11": {
+    "title": "1…c6 und 2…Db6",
+    "idea": "Schwarz geht sofort auf b2 los.",
+    "question": "Darf Schwarz im nächsten Zug auf b2 nehmen?",
+    "answers": [
+      "Ja, aber seine Dame gerät dort in Gefahr",
+      "Ja, und er gewinnt einfach einen Bauern",
+      "Nein, der Bauer ist gedeckt"
+    ],
+    "explain": "Eine einsame Dame tief in deiner Stellung ist ein Ziel. Jeder deiner Entwicklungszüge kann sie angreifen.",
+    "hints": [
+      "Lass dich nicht zu Deckungszügen zwingen.",
+      "Er entwickelt sich und deckt d4. Den Bauern b2 gibst du her."
+    ],
+    "why": "Sf3 ignoriert die Drohung. Nach …Dxb2 kommt Sbd2, und du entwickelst mit jedem Zug gegen die Dame. Das ist ein echtes Bauernopfer für Zeit.",
+    "good": {
+      "Nc3": "Spielbar, aber nach …Dxb2 musst du genau spielen.",
+      "b3": "Solide.",
+      "e3": "Spielbar.",
+      "e4": "Spielbar und scharf."
+    },
+    "weak": {
+      "Qc1": "Deckt b2, aber der Bauer d4 verliert seinen Schutz. …Dxd4 gewinnt ihn.",
+      "Nd2": "Der Springer verstellt deiner Dame die Sicht auf d4. …Dxd4 gewinnt den Bauern.",
+      "c3": "Deckt d4, aber b2 hängt. …Dxb2 gewinnt den Bauern."
+    }
+  },
+  "f12": {
+    "title": "…Dxb2, die Dame frisst",
+    "idea": "In 4 % der Partien nimmt die Dame irgendwann auf b2. Bleib ruhig und zähle, was gerade hängt.",
+    "question": "Welche deiner Figuren wird jetzt angegriffen und ist nicht gedeckt?",
+    "explain": "Der Turm a1. Zwischen ihm und deiner Dame steht nur der Springer b1.",
+    "hints": [
+      "Ein Entwicklungszug, der gleichzeitig den Turm deckt.",
+      "Zieht der Damenspringer weg, sieht die Dame den Turm."
+    ],
+    "why": "Sbd2! Jetzt deckt die Dame d1 den Turm a1. Danach jagst du die schwarze Dame mit Tb1 und baust mit e4 das Zentrum auf. Für einen Bauern hast du drei Figuren im Spiel, Schwarz nur die Dame.",
+    "good": {},
+    "weak": {
+      "c3": "Der Turm auf a1 geht verloren.",
+      "e3": "Der Turm auf a1 geht verloren.",
+      "e4": "Der Turm auf a1 geht verloren.",
+      "c4": "Der Turm auf a1 geht verloren."
+    }
+  },
+  "f13": {
+    "title": "…c4 vertreibt den Läufer",
+    "idea": "Schwarz gewinnt einen Zug, nimmt dafür aber den Druck von deinem Zentrum.",
+    "question": "Welcher deiner Bauern steht seit …c4 viel sicherer?",
+    "explain": "Der Bauer c5 hat d4 angegriffen. Jetzt ist er vorbeigezogen.",
+    "hints": ["Bleib auf der Diagonale nach h7.", "Der Läufer geht ein Feld schräg zurück, in Richtung Damenflügel."],
+    "why": "Lc2 behält die Angriffsdiagonale. Weil d4 sicher steht, kannst du jetzt e4 vorbereiten. Regel: Auf einen Vorstoß am Flügel antwortest du mit einem Schlag im Zentrum.",
+    "good": {
+      "Be2": "Spielbar, aber der Läufer verliert die Diagonale nach h7."
+    },
+    "weak": {
+      "Bxc4": "Verliert den Läufer für einen Bauern.",
+      "Bf1": "Zu weit zurück. Dort schaut der Läufer nicht mehr nach h7."
+    }
+  },
+  "f14": {
+    "title": "…c4 und …b5, die Bauernkette",
+    "idea": "Schwarz baut am Damenflügel eine Kette. Sie sieht stark aus, aber seine Figuren stehen noch zu Hause.",
+    "question": "Mit welchem deiner Bauern kannst du die Kette am Rand angreifen?",
+    "explain": "Greif eine Kette an ihrem schwächsten Glied an. b5 wird im Moment von niemandem gedeckt.",
+    "hints": ["Ein Randbauer kann auch ein Hebel sein.", "Zwei Schritte am linken Rand."],
+    "why": "a4! greift b5 an. Deckt Schwarz mit …a6, nimmst du auf b5: Der a-Bauer kann nicht zurückschlagen, weil sonst dein Turm den Turm a8 nimmt. Schiebt er …b4, bricht die Kette auseinander.",
+    "good": {
+      "Ne5": "Aktiv und spielbar, aber a4 ist stärker.",
+      "h4": "Spielbar.",
+      "Be2": "Solide, aber du lässt Schwarz seine Kette festigen."
+    },
+    "weak": {
+      "b3": "Die richtige Idee am falschen Ort. a4 kommt zuerst.",
+      "Nbd2": "Zu ruhig. Bald deckt Schwarz seine Kette, und der Moment ist vorbei.",
+      "a3": "Zu passiv. Der Bauer soll zwei Felder gehen."
+    }
+  },
+  "g01": {
+    "title": "…g6 mit …Lg7",
+    "idea": "Der Läufer steht auf seiner langen Diagonale. In 19 % der Partien triffst du diesen Aufbau. Die wichtigste Entscheidung für Schwarz kommt noch: …d6 oder …d5.",
+    "question": "Dein Läufer steht sonst gern auf d3. Warum bringt er dort gegen …g6 weniger?",
+    "answers": ["Der Bauer g6 versperrt den Weg nach h7", "Er wäre dort ungedeckt", "Er würde den Springer f3 stören"],
+    "explain": "Von d3 aus soll er h7 angreifen. Gegen die Mauer auf g6 beißt er auf Granit. Auf e2 ist er bescheidener, aber nützlicher.",
+    "hints": ["Entwickle dich normal weiter.", "Der Königsspringer deckt d4 und kontrolliert e5."],
+    "why": "Sf3 deckt d4 gegen den Läufer g7 und bremst …e5. Danach folgen h3, Le2 und die Rochade.",
+    "good": {
+      "c3": "Genauso gut.",
+      "Nd2": "Spielbar.",
+      "Be2": "Spielbar.",
+      "h3": "Auch gut.",
+      "Nc3": "Spielbar, etwas schärfer.",
+      "Bd3": "Kein Fehler, aber der Läufer schaut gegen eine Wand. Auf e2 steht er besser."
+    },
+    "weak": {}
+  },
+  "g02": {
+    "title": "Schwarz rochiert hinter g7",
+    "idea": "Der König steht hinter dem Läufer g7 sehr sicher. Ein schneller Mattangriff auf h7 funktioniert hier nicht.",
+    "question": "Schwarz plant …d6, …Sd7 und …e5–e4. Welche deiner Figuren stünde auf d3 ungünstig, wenn ein Bauer nach e4 kommt?",
+    "explain": "Ein Bauer auf e4 würde Läufer d3 und Springer f3 gleichzeitig angreifen. Von e2 aus passiert das nicht.",
+    "hints": [
+      "Stell dir …d6, …e5 und …e4 vor. Auf welchem Feld sollte dann keine deiner Figuren stehen?",
+      "Ein Feld neben der Dame."
+    ],
+    "why": "Le2. Danach rochierst du kurz und spielst am Damenflügel mit c4 und b4. Merke: Der Aufbau bleibt gleich, aber das beste Feld für den Läufer hängt vom Gegner ab.",
+    "good": {
+      "c3": "Genauso gut.",
+      "h3": "Genauso gut, du schaffst ein Fluchtfeld.",
+      "Nc3": "Spielbar.",
+      "Nbd2": "Spielbar.",
+      "Bc4": "Spielbar, aber …d5 vertreibt ihn mit Tempo.",
+      "c4": "Spielbar, aber etwas verfrüht."
+    },
+    "weak": {
+      "Bd3": "Der häufigste Zug auf diesem Niveau. Er verliert nichts, aber …d6 und …e5 kommt dann mit der Drohung …e4."
+    }
+  },
+  "g03": {
+    "title": "…d6, und …Sh5 wird lästig",
+    "idea": "Mit …d6 bereitet Schwarz …e5 vor. Außerdem hat dein Läufer f4 kein gutes Rückzugsfeld.",
+    "question": "Auf welches Feld soll dein Läufer ausweichen können, wenn …Sh5 oder …e5 kommt?",
+    "explain": "Auf h2 bleibt er auf seiner Diagonale und ist unerreichbar.",
+    "hints": ["Frag dich: Was will Schwarz als Nächstes?", "Ein Schritt, und dein Läufer hat ein Feld zum Ausweichen."],
+    "why": "h3 baut dem Läufer ein Zuhause auf h2. Hier ist der Randbauernzug kein verlorenes Tempo, weil er eine konkrete Drohung beantwortet.",
+    "good": {
+      "Nc3": "Genauso gut, etwas schärfer.",
+      "c3": "Genauso gut.",
+      "c4": "Auch gut."
+    },
+    "weak": {
+      "O-O": "Der häufigste Zug und kein großer Fehler. Schwarz kann aber mit …Sh5 deinen Läufer gegen einen Springer tauschen.",
+      "Nbd2": "Übersieht …Sh5: Der Läufer hat kein gutes Feld mehr.",
+      "h4": "Schwächt deinen Königsflügel, bevor der Angriff steht."
+    }
+  },
+  "g04": {
+    "title": "…Sf6, …d6 und …g6",
+    "idea": "Königsindischer Aufbau. Schwarz überlässt dir erst einmal das Zentrum und will es später sprengen.",
+    "question": "Wie sieht dein Plan gegen diesen Aufbau aus?",
+    "answers": ["h3, Le2, kurze Rochade, dann c4 und Damenflügel", "Ld3, Se5 und Matt auf h7", "Sofort alles tauschen"],
+    "explain": "Gegen …g6 spielst du am Damenflügel. Dort hast du mehr Raum, und sein König ist auf der anderen Seite gut geschützt.",
+    "hints": ["Setze deinen Aufbau fort.", "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."],
+    "why": "e3 bleibt im System. Laut Maschine ist Sc3 mit der Idee e4 stärker, weil Schwarz keinen Bauern auf d5 hat. Das ist ein guter Zug für später, wenn du mehr Schärfe willst.",
+    "good": {
+      "Nc3": "Der stärkste Zug. Du planst e4 und nimmst das ganze Zentrum.",
+      "c4": "Auch gut.",
+      "h3": "Auch gut.",
+      "Nbd2": "Spielbar.",
+      "a4": "Spielbar.",
+      "c3": "Solide."
+    },
+    "weak": {
+      "e4": "Auf e4 ist der Bauer nicht gedeckt. …Sxe4 gewinnt ihn."
+    }
+  },
+  "g05": {
+    "title": "…Lg7 im Königsinder",
+    "idea": "Schwarz ist fast fertig. Sein Traum heißt …e5 mit Angriff auf d4 und f4.",
+    "question": "Welcher schwarze Springerzug an den Rand würde deinen Läufer angreifen? Klick das Zielfeld an.",
+    "explain": "Diesmal ist deine Dame verstellt, denn der Springer steht schon auf f3. Du kannst h5 also nicht mehr einfach schlagen.",
+    "hints": ["Bevor du weiter aufbaust: Wohin geht dein Läufer, wenn er angegriffen wird?", "Mach h2 frei."],
+    "why": "h3 löst das Problem für den Rest der Partie. Danach folgen Le2, 0-0 und c4.",
+    "good": {
+      "c3": "Genauso gut.",
+      "Nc3": "Genauso gut.",
+      "Nbd2": "Spielbar.",
+      "Be2": "Spielbar, h3 folgt danach."
+    },
+    "weak": {
+      "Bd3": "Der häufigste Zug und kein Fehler. Aber ein schwarzer Bauer auf e4 würde Läufer d3 und Springer f3 zugleich angreifen.",
+      "c4": "Zu früh. Kümmere dich erst um den Läufer."
+    }
+  },
+  "g06": {
+    "title": "Schwarz hat rochiert, du hast h3 gespielt",
+    "idea": "Beide Seiten sind fast fertig. Jetzt entscheidet der Plan.",
+    "question": "Auf welchem Flügel solltest du gegen den Königsinder spielen?",
+    "answers": ["Am Damenflügel, mit c4 und b4", "Am Königsflügel, mit g4 und h4", "Nur im Zentrum"],
+    "explain": "Dein Zentrum d4–e3 zeigt nach links. Dort liegt dein Raum. Schwarz spielt rechts mit …e5 und …f5.",
+    "hints": [
+      "Eine Figur fehlt noch, bevor du rochieren kannst.",
+      "Der Läufer f1, aber nicht auf die Diagonale nach h7."
+    ],
+    "why": "Le2 und danach 0-0. Dein Spiel kommt dann von c4, Sc3 und b4 mit der Idee c5.",
+    "good": {
+      "Nc3": "Auch gut.",
+      "c3": "Auch gut.",
+      "Nbd2": "Auch gut.",
+      "Bd3": "Kein Fehler, aber …e5–e4 kann ihn stören.",
+      "Bc4": "Spielbar.",
+      "c4": "Auch gut."
+    },
+    "weak": {}
+  },
+  "g07": {
+    "title": "Modern: …g6, …Lg7, …d6",
+    "idea": "Schwarz lässt sogar den Springer auf g8 stehen, damit der Läufer g7 freie Sicht hat.",
+    "question": "Der Springer f6 fehlt. Auf welches Zentralfeld kannst du deinen e-Bauern darum sofort ziehen?",
+    "explain": "Ohne Springer auf f6 kannst du e4 oft in einem Zug spielen.",
+    "hints": [
+      "Unser System funktioniert auch hier.",
+      "Ein Schritt genügt. Er stützt d4 und öffnet dem Läufer f1 den Weg."
+    ],
+    "why": "e3 ist sicher und bekannt. Wer mehr will, spielt e4 oder Sc3 und nimmt das ganze Zentrum. Beides ist gut, wichtig ist nur, dass du einen Plan hast.",
+    "good": {
+      "e4": "Stärker, aber dann verlässt du das System. Achte danach auf d4.",
+      "Nc3": "Stärker, mit der Idee e4.",
+      "h3": "Auch gut.",
+      "Nbd2": "Spielbar.",
+      "Qd2": "Spielbar, mit der Idee Lh6.",
+      "c3": "Solide."
+    },
+    "weak": {}
+  },
+  "g08": {
+    "title": "…Te8 kündigt …e5 an",
+    "idea": "Ein Turm zieht auf eine geschlossene Linie. Das tut niemand ohne Grund.",
+    "question": "Welchen Bauernzug unterstützt der Turm auf e8?",
+    "answers": ["…e7–e5", "…g6–g5", "…d6–d5"],
+    "explain": "Türme stehen gern hinter dem Bauern, der bald zieht. So liest du die Absicht des Gegners.",
+    "hints": ["Alle Leichtfiguren am Königsflügel sind draußen.", "Er zieht zwei Felder auf den Turm h1 zu."],
+    "why": "0-0. Kommt …e5, geht dein Läufer nach h2 und bleibt gefährlich. Du bist vorbereitet, weil du h3 gespielt hast.",
+    "good": {
+      "Nc3": "Auch gut.",
+      "c3": "Auch gut.",
+      "a4": "Spielbar.",
+      "c4": "Auch gut.",
+      "Nbd2": "Spielbar."
+    },
+    "weak": {
+      "Bg3": "Unnötig. Der Läufer zieht erst, wenn er wirklich angegriffen wird."
+    }
+  },
+  "g09": {
+    "title": "…e5 ist durch",
+    "idea": "Schwarz hat seinen Traumzug geschafft. In 21 % der Partien kommt …e5 irgendwann.",
+    "question": "Welche zwei weißen Steine greift der Bauer e5 an? Klick einen an.",
+    "explain": "Darum hast du h3 gespielt: Der Läufer hat ein Feld.",
+    "hints": [
+      "Bring den Läufer in Sicherheit, ohne die Diagonale aufzugeben.",
+      "Ganz zurück bis ans Ende der Diagonale."
+    ],
+    "why": "Lh2. Der Läufer bleibt auf seiner Diagonale. Sobald sie sich öffnet, zielt er wieder auf d6.",
+    "good": {
+      "dxe5": "Auch gut, du löst die Spannung.",
+      "Bg5": "Auch gut, der Läufer fesselt den Springer."
+    },
+    "weak": {
+      "Bg3": "Dort kann ihn der Springer mit …Sh5 oder …Se4 abholen. h2 ist sicherer."
+    }
+  },
+  "g10": {
+    "title": "…e4 schiebt vorbei",
+    "idea": "Der Bauer vertreibt deinen Springer, öffnet aber deinem Läufer h2 die Diagonale.",
+    "question": "Welcher schwarze Bauer wird jetzt zum Angriffsziel?",
+    "explain": "Er steht weit vorn, und der d-Bauer deckt ihn nicht. Du kannst ihn mit Sc3 und Dc2 angreifen.",
+    "hints": ["Der Springer muss ziehen. Von wo aus greift er e4 an?", "Er geht zurück, nicht an den Rand."],
+    "why": "Sfd2 greift e4 an und macht nichts kaputt. Danach folgt Sc3. Ein Vorstoß, der einen Zug gewinnt, kann eine Schwäche hinterlassen.",
+    "good": {
+      "Ne1": "Spielbar, aber der Springer greift e4 nicht an."
+    },
+    "weak": {
+      "Nh4": "Am Rand steht der Springer im Abseits, und e4 bleibt stark.",
+      "Ng5": "Der Springer hat keine Rückzugsfelder. Nach …h6 verlierst du ihn für einen Bauern."
+    }
+  },
+  "g11": {
+    "title": "…e5 ohne genug Deckung",
+    "idea": "Schwarz spielt den richtigen Plan zu früh. Zähle nach.",
+    "question": "Wie oft greifst du e5 an, wie oft ist es gedeckt?",
+    "answers": [
+      "Dreimal angegriffen, zweimal gedeckt",
+      "Zweimal angegriffen, zweimal gedeckt",
+      "Zweimal angegriffen, dreimal gedeckt"
+    ],
+    "explain": "Bauer d4, Springer f3 und Läufer f4 gegen Bauer d6 und Springer c6.",
+    "hints": ["Schlag mit dem billigsten Angreifer.", "Nimmt Schwarz zurück, stehen sich die Damen gegenüber."],
+    "why": "dxe5! Nach …dxe5 tauschst du mit Dxd8+ die Damen. Nimmt der Springer c6 auf d8 zurück, deckt er e5 nicht mehr, und du gewinnst den Bauern. Nimmt der König, gewinnst du den Bauern auch, und Schwarz darf nicht mehr rochieren.",
+    "good": {},
+    "weak": {
+      "Bg3": "Damit verpasst du einen sauberen Bauerngewinn.",
+      "Nxe5": "Falsche Reihenfolge. Du gibst einen Springer für nur zwei Bauern.",
+      "c3": "Übersieht, dass dein Läufer angegriffen ist.",
+      "Bg5": "Weicht aus, obwohl du einen Bauern gewinnen kannst."
+    }
+  },
+  "g12": {
+    "title": "…Lg7 und …Sd5 gegen den Läufer",
+    "idea": "Der Springer springt ins Zentrum, um deinen Läufer zu tauschen.",
+    "question": "Welcher Bauer am Damenflügel kann den Springer später vertreiben?",
+    "explain": "c4 greift ihn an, und du gewinnst Raum mit Tempo.",
+    "hints": ["Der Läufer weicht aus und bleibt auf der Diagonale.", "Ein Schritt zurück."],
+    "why": "Lg3. Danach folgt c4 und der Springer muss schon wieder ziehen. Schwarz hat dann drei Züge mit demselben Springer gemacht.",
+    "good": {
+      "Be5": "Auch gut, du bietest den Tausch gegen den starken Läufer g7 an.",
+      "Bg5": "Spielbar."
+    },
+    "weak": {
+      "c3": "Lässt den Tausch zu. Dein Läufer ist mehr wert als dieser Springer."
+    }
+  },
+  "g13": {
+    "title": "Grünfeld-Aufbau: …d5 und …g6",
+    "idea": "Schwarz hat …d5 und …g6 kombiniert. …e5 wird er so schnell nicht schaffen.",
+    "question": "Welches freie Zentralfeld kontrolliert Schwarz hier mit keinem Bauern?",
+    "explain": "Der d-Bauer ist vorbei, der f-Bauer steht noch auf f7 und könnte nur mit …f6 helfen. Ein Springer auf e5 steht darum gut.",
+    "hints": ["Entwickle dich, mit Blick auf e5.", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3. Danach spielst du h3, Le2, 0-0 und c4. Auch hier gilt: Gegen …g6 gehört der Läufer eher nach e2.",
+    "good": {
+      "c4": "Laut Maschine der genaueste Zug.",
+      "Be2": "Auch gut.",
+      "Nd2": "Auch gut.",
+      "h3": "Auch gut.",
+      "c3": "Solide."
+    },
+    "weak": {
+      "Bd3": "Der Läufer schaut gegen g6. Auf e2 steht er besser.",
+      "Nc3": "Blockiert den c-Bauern, den du für c4 brauchst."
+    }
+  },
+  "g14": {
+    "title": "…Da5+, das Damenschach",
+    "idea": "Viele geben Schach, weil es sich gut anfühlt. Frag dich immer: Was hat das Schach verändert?",
+    "question": "Was hat Schwarz mit dem Schach erreicht?",
+    "answers": ["Nichts, die Dame steht nur früh draußen", "Er gewinnt einen Bauern", "Ich darf nicht mehr rochieren"],
+    "explain": "Ein Schach ist nur gut, wenn es etwas bringt. Du wehrst es mit einem Zug ab, den du sowieso spielen willst.",
+    "hints": ["Stell etwas dazwischen, das in deinen Aufbau passt.", "Ein Schritt genügt. Er blockt das Schach."],
+    "why": "c3 gehört ohnehin zu deinem Aufbau. Danach kannst du mit Sbd2 und b4 sogar die Dame jagen.",
+    "good": {
+      "Nbd2": "Genauso gut, du entwickelst eine Figur.",
+      "Qd2": "Spielbar, aber der Damentausch nimmt dir Chancen."
+    },
+    "weak": {
+      "Nc3": "Der Springer ist dann sofort durch die Dame gefesselt, und dein c-Bauer ist blockiert."
+    }
+  },
+  "g15": {
+    "title": "…e6 und …b6 ohne …d5",
+    "idea": "Damenindischer Aufbau. Schwarz lässt die Diagonale b7–g2 offen und schaut auf e4.",
+    "question": "Welches Feld willst du kontrollieren, bevor du dort mit Sbd2 und e4 durchbrichst?",
+    "explain": "Schwarz hat dort keinen Bauern. Gelingt dir e4, hast du das ideale Zentrum.",
+    "hints": [
+      "Es gibt mehrere gute Züge. Wo hätte dein Läufer f4 gern ein Fluchtfeld?",
+      "Ein Schritt, und dein Läufer hat ein Feld zum Ausweichen."
+    ],
+    "why": "h3 sichert den Läufer. Danach folgen Ld3, Sbd2, 0-0 und oft e4. Ld3 geht auch sofort, denn der Springer f3 versperrt dem Läufer b7 den Weg nach g2.",
+    "good": {
+      "Bd3": "Genauso gut, laut Maschine sogar etwas genauer.",
+      "Nbd2": "Genauso gut.",
+      "Be2": "Auch gut.",
+      "c3": "Auch gut.",
+      "c4": "Auch gut.",
+      "h4": "Angriffslustig, spielbar."
+    },
+    "weak": {}
+  },
+  "g16": {
+    "title": "Holländisch mit …e6",
+    "idea": "Schwarz deckt d5 und f5. Sein Läufer c8 ist eingesperrt.",
+    "question": "Welches Feld im Zentrum kann der f-Bauer nicht mehr verteidigen?",
+    "explain": "Er steht schon auf f5. Nur noch der d-Bauer kann mit …d6 helfen.",
+    "hints": ["Entwickle dich mit Blick auf dieses Feld.", "Welches Feld deckt d4 und schaut nach e5?"],
+    "why": "Sf3, danach Le2 oder Ld3, 0-0 und c4. Du stehst schon etwas besser.",
+    "good": {
+      "Be2": "Genauso gut.",
+      "h4": "Angriffslustig und gut.",
+      "Bd3": "Auch gut.",
+      "h3": "Spielbar."
+    },
+    "weak": {
+      "c3": "Zu ruhig. Mit c4 bekommst du mehr.",
+      "Nc3": "Blockiert den c-Bauern."
+    }
+  },
+  "g17": {
+    "title": "Holländisch mit …g6",
+    "idea": "Zwei gelockerte Bauern vor dem eigenen König: f5 und g6.",
+    "question": "Welcher schwarze Bauer ist der Haken für deinen Angriff?",
+    "explain": "Ein Bauer auf g6 lässt sich mit h4–h5 angreifen. Dann öffnet sich die h-Linie.",
+    "hints": [
+      "Hier darfst du wirklich mit einem Randbauern angreifen. Mit welchem?",
+      "Zwei Schritte auf der Seite deines Turms."
+    ],
+    "why": "h4! mit der Idee h5. Tauscht Schwarz auf h5, ist sein Königsflügel offen. Lässt er dich nach h6, ist sein Läufer eingesperrt. Regel: Greif dort an, wo der Gegner Bauern gezogen hat.",
+    "good": {
+      "Nc3": "Fast genauso gut.",
+      "Bc4": "Auch gut."
+    },
+    "weak": {
+      "Nf3": "Solide, aber du verschenkst die Chance auf einen schnellen Angriff.",
+      "h3": "Halbherzig. Der Bauer soll zwei Felder gehen.",
+      "Bd3": "Zu ruhig, der Läufer schaut gegen eine Bauernkette.",
+      "c3": "Zu ruhig. Mit h4 kannst du sofort angreifen."
+    }
+  },
+  "g18": {
+    "title": "…Sbd7, der Standardaufbau",
+    "idea": "Schwarz bereitet …e5 vor. Es ist die häufigste Stellung gegen deinen Aufbau mit h3 und Le2.",
+    "question": "Welche Reihenfolge ist richtig?",
+    "answers": [
+      "Erst der König in Sicherheit, dann das Spiel am Damenflügel",
+      "Erst c5, dann Rochade",
+      "Erst warten, bis …e5 das Zentrum öffnet, dann rochieren"
+    ],
+    "explain": "Wenn sich das Zentrum mit …e5 öffnet, willst du nicht mehr in der Mitte stehen.",
+    "hints": ["Alles ist bereit.", "Er zieht zwei Felder auf den Turm h1 zu."],
+    "why": "0-0. Danach c4, Sc3 und b4. Kommt …e5, geht der Läufer nach h2.",
+    "good": {
+      "Bh2": "Auch gut, vorbeugend.",
+      "a4": "Auch gut.",
+      "Nbd2": "Auch gut.",
+      "c4": "Auch gut.",
+      "c3": "Solide."
+    },
+    "weak": {}
+  },
+  "h01": {
+    "title": "Englund: 2…Sc6",
+    "idea": "Schwarz greift den Bauern an und stellt die ersten Fallen. Mit ruhigem Spiel stehst du sehr gut.",
+    "question": "Welcher deiner Bauern ist angegriffen und noch ungedeckt?",
+    "explain": "Deck ihn mit einer Entwicklung, nicht mit f4.",
+    "hints": ["Entwickeln und decken in einem Zug.", "Welches Feld deckt e5?"],
+    "why": "Sf3 deckt e5 und entwickelt. Danach kommt oft 3…De7 mit der bekannten Falle.",
+    "good": {
+      "Bf4": "Auch gut. Du deckst den Bauern mit dem Läufer."
+    },
+    "weak": {
+      "e4": "Danach holt sich Schwarz den Bauern mit …Sxe5 bequem zurück.",
+      "Nc3": "Deckt e5 nicht, …Sxe5 folgt.",
+      "f4": "Schwächt deinen König. Du brauchst Figuren, keine Bauernzüge.",
+      "c4": "Schwarz holt sich den Bauern mit …Sxe5 zurück und greift gleich noch c4 an. Damit ist auch dein zweiter Bauer in Gefahr."
+    }
+  },
+  "h02": {
+    "title": "Englund: 3…De7",
+    "idea": "Die Dame greift e5 ein zweites Mal an und lauert auf …Db4+.",
+    "question": "Auf welches Feld will die Dame, um Schach zu geben und gleichzeitig b2 anzugreifen?",
+    "explain": "Das ist die Hauptidee der ganzen Eröffnung. Wer sie kennt, steht danach klar besser.",
+    "hints": ["Deck e5 noch einmal.", "Der Londoner Läufer kommt heraus."],
+    "why": "Lf4 deckt e5. Auf 4…Db4+ hast du genau eine richtige Antwort. Lern sie jetzt, sie entscheidet die Partie.",
+    "good": {
+      "Bg5": "Genauso stark. Der Läufer greift die Dame an."
+    },
+    "weak": {
+      "Nc3": "Gut gemeint, aber du bekommst nach …Sxe5 weniger.",
+      "Qd5": "Die Dame steht zu früh draußen. Nach …f6 exf6 Sxf6 greift der Springer sie an."
+    }
+  },
+  "h03": {
+    "title": "Englund: 4…Db4+, der Doppelangriff",
+    "idea": "Die Dame gibt Schach und greift gleichzeitig den Läufer f4 und den Bauern b2 an.",
+    "question": "Welche deiner Figuren hängt gerade, außer dass du im Schach stehst?",
+    "explain": "Du brauchst einen Zug, der beide Probleme auf einmal löst.",
+    "hints": [
+      "Schach abwehren und den Läufer retten, in einem Zug.",
+      "Der angegriffene Läufer stellt sich selbst dazwischen."
+    ],
+    "why": "Ld2! Der Läufer entkommt und blockt das Schach. Die Dame darf b2 nehmen. Dort gerät sie in ernste Gefahr.",
+    "good": {},
+    "weak": {
+      "Nc3": "Verschenkt den Vorteil: …Dxf4 nimmt den Läufer. Du bekommst mit Sd5 nur Gegenspiel.",
+      "c3": "Danach nimmt …Dxf4 einfach den Läufer.",
+      "Nbd2": "Danach nimmt …Dxf4 einfach den Läufer.",
+      "Qd2": "Nach …Dxb2 hängt der Turm a1."
+    }
+  },
+  "h04": {
+    "title": "Englund: 5…Dxb2, die berühmte Falle",
+    "idea": "Schwarz greift den Turm a1 an. Jeder Vierte fällt hier auf eine Mattfalle herein.",
+    "question": "Auf welchem Feld könnte die schwarze Dame dich mattsetzen, wenn der Läufer d2 weggelockt wird?",
+    "explain": "Der Läufer d2 bewacht c1. Zieht er nach c3, fällt diese Bewachung weg.",
+    "hints": [
+      "Deck den Turm, ohne den Läufer von d2 wegzubewegen.",
+      "Zieht der Damenspringer, sieht deine Dame den Turm."
+    ],
+    "why": "Sc3! Der Turm ist gedeckt. Es droht Tb1 mit Angriff auf die Dame und danach Sb5 oder Sd5 mit Blick auf c7. Du stehst schon fast auf Gewinn.",
+    "good": {},
+    "weak": {
+      "Bc3": "Die Falle: …Lb4! Dd2 Lxc3 Dxc3, und dann …Dc1 matt.",
+      "c3": "Der Turm a1 geht verloren.",
+      "e3": "Der Turm a1 geht verloren.",
+      "h3": "Der Turm a1 geht verloren."
+    }
+  },
+  "h05": {
+    "title": "Englund: 6…Lb4",
+    "idea": "Schwarz greift den Springer c3 mit Läufer und Dame an. Nur dein Läufer d2 deckt ihn. Es droht …Lxc3 mit Figurengewinn.",
+    "question": "Wohin kann die Dame von b2 noch fliehen, wenn du sie jetzt angreifst?",
+    "explain": "Greift dein Turm sie von b1 aus an, bleibt ihr nur a3. Auf a2 wartet dein Springer, auf c3 dein Läufer.",
+    "hints": [
+      "Schwarz droht …Lxc3 und gewinnt dann eine Figur. Antworte mit einer eigenen Drohung.",
+      "Der Turm macht einen Schritt nach rechts."
+    ],
+    "why": "Tb1 greift die Dame an, sie muss nach a3. Jeder Zug, den sie macht, ist ein Entwicklungszug für dich.",
+    "good": {},
+    "weak": {
+      "Nd5": "Du behältst Vorteil, aber Tb1 ist viel stärker.",
+      "Ne4": "Schwarz tauscht auf d2 und holt sich danach e5 zurück.",
+      "Na4": "Der Springer greift die Dame an, aber Schwarz tauscht zuerst auf d2 mit Schach und steht besser.",
+      "a3": "Nach …Lxc3 Lxc3 Dxc3+ hast du eine Figur verloren.",
+      "Qb1": "Die Drohung bleibt: Nach …Lxc3 hast du eine Figur verloren."
+    }
+  },
+  "h06": {
+    "title": "Englund: 7…Da3",
+    "idea": "Die Dame ist entkommen, aber sie steht am Rand und hat wenig Platz.",
+    "question": "Schwarz hat Dame, Läufer und Springer im Spiel, aber der König steht in der Mitte. Was ist jetzt für dich am wertvollsten?",
+    "answers": [
+      "Zeit: jeden Zug mit einer Drohung verbinden",
+      "Material: schnell einen Bauern holen",
+      "Ruhe: erst einmal rochieren"
+    ],
+    "explain": "Solange er reagieren muss, kommt er nicht dazu, sich zu sortieren. Das nennt man Initiative.",
+    "hints": ["Greif die Dame noch einmal an.", "Der Turm steigt auf."],
+    "why": "Tb3 greift die Dame an und verteidigt c3. Ihr bleiben nur a5 und a6, und a5 ist besser für sie. Danach fragst du mit a3 den Läufer.",
+    "good": {
+      "Nd5": "Genauso stark: Es droht Sxc7+."
+    },
+    "weak": {
+      "Nb5": "Deutlich schwächer. Es droht zwar Sxc7+, doch Schwarz tauscht auf d2 und nimmt den Bauern a2.",
+      "Rxb4": "Gibt den Turm für einen Läufer. Das ist unnötig, du stehst auch so klar besser.",
+      "e4": "Verliert den Springer. Nach …Lxc3 Lxc3 Dxc3+ fehlt dir eine Figur.",
+      "Qc1": "Schwarz tauscht die Damen, und dein Angriff ist vorbei."
+    }
+  },
+  "h07": {
+    "title": "Englund: 8…Da5",
+    "idea": "Die Dame hat ein Feld gefunden und verteidigt den Läufer b4. Sie steht aber auf der Diagonale deines Läufers d2. Verschwinden die Figuren dazwischen, ist sie bedroht.",
+    "question": "Welche schwarze Figur steht deinem Läufer d2 und der Dame a5 im Weg?",
+    "explain": "Auf der Diagonale d2–a5 stehen dein Springer c3 und der Läufer b4 dazwischen. Jeder Abzug kann gefährlich werden.",
+    "hints": ["Stell dem Läufer b4 eine Frage.", "Der a-Bauer macht einen Schritt."],
+    "why": "a3! Nimmt der Läufer auf c3, schlägt dein Läufer zurück und greift die Dame an. Nimmt er auf a3, folgt Tb5!, und die Dame gerät in größte Not.",
+    "good": {
+      "e3": "Genauso gut, du entwickelst ruhig weiter.",
+      "e4": "Genauso gut, du nimmst dir das Zentrum.",
+      "h3": "Spielbar, aber langsam."
+    },
+    "weak": {
+      "Rxb4": "Unnötig. Du stehst auch ohne Opfer klar besser.",
+      "Ne4": "Tauscht deine Angreifer ab.",
+      "Qa1": "Die Dame steht dort im Abseits."
+    }
+  },
+  "h08": {
+    "title": "Englund: 6…Sb4",
+    "idea": "Schwarz droht …Sxc2+ mit Schach und hat noch eine Dame auf b2, die alles stört.",
+    "question": "Welcher deiner Bauern ist zweimal angegriffen, aber nur einmal gedeckt?",
+    "explain": "Dame b2 und Springer b4 zielen darauf. Nur deine Dame deckt.",
+    "hints": ["Deck c2 mit einer Figur, die danach gut steht.", "Er springt ins Zentrum und deckt dort c2."],
+    "why": "Sd4! Der Springer deckt c2. Danach droht Tb1, und die Dame hat kaum noch Felder. Du stehst klar auf Gewinn.",
+    "good": {},
+    "weak": {
+      "Rc1": "Deckt c2, aber Schwarz bekommt den Bauern a2 und seine Dame entkommt.",
+      "Rb1": "Der Reflexzug, aber hier falsch: …Sxc2+! kommt mit Schach. Nimmt deine Dame zurück, schlägt …Dxc2 sie weg.",
+      "e4": "Übersieht …Sxc2+.",
+      "Nd5": "Du drohst selbst auf c7, aber …Sxc2+ kommt zuerst und gewinnt."
+    }
+  },
+  "i01": {
+    "title": "…Sh5, und niemand passt auf",
+    "idea": "Schwarz will deinen Läufer jagen. Hier hat er aber etwas Einfaches übersehen.",
+    "question": "Welche deiner Figuren sieht den Springer h5?",
+    "explain": "Seit e3 ist die Diagonale d1–h5 frei. Der Springer ist ungedeckt.",
+    "hints": [
+      "Prüfe Schachs, Schlagzüge und Drohungen, in dieser Reihenfolge.",
+      "Sie kann eine ganze Figur umsonst nehmen."
+    ],
+    "why": "Dxh5 gewinnt einen Springer. Vier von zehn Spielern weichen hier automatisch mit dem Läufer aus. Prüf immer erst, ob du den Angreifer einfach schlagen kannst.",
+    "good": {},
+    "weak": {
+      "Bg3": "Der Reflexzug. Der Springer h5 hängt aber einfach.",
+      "Bd3": "Du entwickelst dich, aber der Springer h5 hängt.",
+      "Be5": "Du weichst aus, obwohl der Springer h5 hängt.",
+      "Nf3": "Jetzt verstellst du deiner Dame den Weg zum Springer h5.",
+      "Ne2": "Jetzt verstellst du deiner Dame den Weg zum Springer h5."
+    }
+  },
+  "i02": {
+    "title": "…Sh5 gegen den Normalaufbau",
+    "idea": "Jetzt steht dein Springer auf f3, die Dame sieht h5 nicht mehr. Der Läufer muss reagieren.",
+    "question": "Der e-Bauer hat gezogen. Welche schwarze Figur kannst du mit dem Läufer angreifen?",
+    "explain": "Die Diagonale g5–d8 ist offen, weil auf e7 kein Bauer mehr steht.",
+    "hints": ["Weich aus und greif dabei an.", "Ein Schritt nach vorn, zur Dame hin."],
+    "why": "Lg5! greift die Dame an. Schwarz muss reagieren, meist mit …Le7, …Sf6 oder …f6. Nach …f6 geht der Läufer nach h4 zurück, und der König steht luftig.",
+    "good": {
+      "Be5": "Auch sehr gut, laut Maschine sogar etwas stärker. Nach …f6 geht der Läufer nach g3, und e6 ist schwach.",
+      "c4": "Spielbar, du lässt den Tausch zu.",
+      "Bg3": "Spielbar, du bekommst die h-Linie. Aber Schwarz hat danach das Läuferpaar, und Lg5 bringt dir mehr."
+    },
+    "weak": {
+      "Bd3": "Lässt …Sxf4 zu. Schwarz bekommt das Läuferpaar, und du hättest vorher ausweichen können.",
+      "c3": "Lässt …Sxf4 zu. Schwarz bekommt das Läuferpaar, und du hättest vorher ausweichen können."
+    }
+  },
+  "i03": {
+    "title": "…Sh5, solange der Bauer noch auf e7 steht",
+    "idea": "Dieselbe Jagd, aber ein kleines Detail ist anders.",
+    "question": "Warum funktioniert Lg5 hier nicht so gut?",
+    "answers": ["Der Bauer e7 verdeckt die Dame", "Der Springer h5 deckt g5", "Der Läufer wäre dann gefesselt"],
+    "explain": "Ohne Angriff auf die Dame bekommt Schwarz mit …h6 und …g5 einfach Zeit.",
+    "hints": ["Wo nützt dir ein Tausch?", "Der Läufer geht einen Schritt zurück."],
+    "why": "Lg3! Nimmt Schwarz, schlägst du mit dem h-Bauern zurück, und dein Turm h1 bekommt die h-Linie. Das ist derselbe Gedanke wie nach …Ld6.",
+    "good": {
+      "Be5": "Spielbar. Nach …f6 weicht der Läufer aus, und Schwarz hat sich geschwächt.",
+      "Nbd2": "Spielbar, du lässt den Tausch auf f4 zu.",
+      "Bb5": "Spielbar.",
+      "c3": "Spielbar.",
+      "Bd3": "Spielbar, aber nach …Sxf4 exf4 Dd6 ist dein Bauer f4 angegriffen."
+    },
+    "weak": {
+      "Bg5": "Hier greift der Läufer die Dame nicht an. …h6 vertreibt ihn sofort."
+    }
+  },
+  "i04": {
+    "title": "…Sxf4: Der Läufer ist weg",
+    "idea": "Hier kam Sf3 vor e3, und der Springer h5 konnte nicht geschlagen werden. Schwarz hat deinen Läufer.",
+    "question": "Was bekommst du als Ausgleich, wenn du zurückschlägst?",
+    "answers": ["Die e-Linie und Kontrolle über e5", "Einen Mehrbauern", "Das Läuferpaar"],
+    "explain": "Das Läuferpaar hat jetzt Schwarz. Du hast dafür eine halboffene Linie und ein starkes Feld.",
+    "hints": ["Nimm zurück.", "Er schlägt zurück und bewacht danach e5."],
+    "why": "exf4. Die Stellung ist ausgeglichen. Merk dir für die nächste Partie: Mit 2.Lf4 und 3.e3 vor Sf3 wäre …Sh5 an Dxh5 gescheitert.",
+    "good": {},
+    "weak": {
+      "Bd3": "Du musst erst den Springer f4 schlagen. Sonst fehlt dir eine Figur."
+    }
+  },
+  "i05": {
+    "title": "…Sxg3: Welcher Bauer?",
+    "idea": "Schwarz tauscht seinen aktiven Springer gegen deinen Läufer.",
+    "question": "Welche Linie soll sich öffnen? Klick ein Feld darauf an.",
+    "explain": "Die h-Linie: Dein Turm steht schon dort, und der Läufer d3 zielt auf h7.",
+    "hints": ["Zum Zentrum hin schlagen.", "Er schlägt zum Zentrum hin und öffnet dabei die h-Linie."],
+    "why": "hxg3. Turm h1 und Läufer d3 zielen nun gemeinsam auf h7. Für Schwarz ist die kurze Rochade gefährlich geworden.",
+    "good": {},
+    "weak": {
+      "fxg3": "Damit wird e3 schwach, und die h-Linie bleibt zu."
+    }
+  },
+  "i06": {
+    "title": "…h6 und …g5",
+    "idea": "Der Bauernsturm gegen deinen Läufer. In 9 % der Partien kommt …g5 irgendwann.",
+    "question": "Mit welchem Zug kannst du die vorgerückten Bauern später angreifen?",
+    "answers": ["h2–h4", "a2–a4", "e3–e4"],
+    "explain": "h4 greift g5 an. Tauscht Schwarz, öffnet sich die h-Linie für deinen Turm. Vorgerückte Bauern kommen nie zurück.",
+    "hints": ["Der Läufer ist angegriffen.", "Ein Schritt zurück auf seiner Diagonale."],
+    "why": "Lg3 und danach h4! Der schwarze Königsflügel hat Löcher, die nie mehr verschwinden.",
+    "good": {
+      "Be5": "Spielbar, nach …f6 weicht der Läufer aus."
+    },
+    "weak": {
+      "Nxg5": "Für den Springer bekommst du nur einen Bauern und keinen Angriff.",
+      "Bb5": "Das Schach löst das Problem nicht. Nach …c6 sind beide Läufer angegriffen, und du musst einen davon abtauschen."
+    }
+  },
+  "i07": {
+    "title": "…Se4 mitten ins Zentrum",
+    "idea": "In 30 % der Partien springt ein schwarzer Springer nach e4. Er sieht gefährlich aus, steht aber oft wackelig.",
+    "question": "Wie wirst du einen Springer auf e4 am einfachsten los?",
+    "answers": ["Mit Sbd2 zum Tausch anbieten", "Mit f3 sofort vertreiben", "Ihn ignorieren"],
+    "explain": "Tauscht Schwarz auf d2, hat er mit einer Figur drei Züge gemacht und du bist weiter entwickelt.",
+    "hints": [
+      "Entwickeln und fragen in einem Zug.",
+      "Von welchem Feld aus greift er e4 an, ohne den c-Bauern zu verstellen?"
+    ],
+    "why": "Sbd2 entwickelt und greift e4 an. Tauscht Schwarz, nimmst du zurück und bist zwei Züge voraus.",
+    "good": {
+      "Bb5": "Genauso gut, die Fesselung verhindert Gegenspiel.",
+      "h3": "Auch gut.",
+      "c3": "Auch gut.",
+      "c4": "Spielbar.",
+      "Bd3": "Spielbar, aber du lässt den Springer stehen."
+    },
+    "weak": {
+      "Qe2": "Die Dame sperrt deinen Läufer f1 ein."
+    }
+  },
+  "i08": {
+    "title": "…Se4 gegen den Normalaufbau",
+    "idea": "Der Springer deckt g5. Das ist mehr als Zentrumsspiel: Schwarz droht, deinen Läufer mit Bauern zu jagen.",
+    "question": "Welcher schwarze Bauernzug greift deinen Läufer an und ist jetzt möglich, weil der Springer das Feld deckt? Klick das Zielfeld an.",
+    "explain": "…g5 und dann …h5–h4 würde deinen Läufer fangen. Das übersehen viele.",
+    "hints": [
+      "Vertreib oder tausche den Springer, bevor …g5 kommt.",
+      "Von welchem Feld aus greift er e4 an, ohne den c-Bauern zu verstellen?"
+    ],
+    "why": "Sbd2 greift den Springer sofort an. Kommt jetzt …g5, geht der Läufer nach e5 und greift den Turm h8 an.",
+    "good": {
+      "Nfd2": "Spielbar.",
+      "h3": "Auch gut, der Läufer bekommt h2.",
+      "h4": "Auch gut, es verhindert …g5.",
+      "Bd3": "Entwickelt, aber …g5 wird lästig."
+    },
+    "weak": {
+      "c3": "Der Automatikzug. Nach …g5! Lg3 h5 wird dein Läufer gejagt, und Schwarz steht besser.",
+      "Qe2": "Blockiert den Läufer f1, und …g5 kommt trotzdem.",
+      "Bb5": "Das Schach hilft nicht gegen …g5. Dein Läufer f4 wird danach trotzdem vertrieben.",
+      "Qd3": "Das hält …g5 nicht auf. Danach muss dein Läufer weichen, und Schwarz gewinnt Raum."
+    }
+  },
+  "i09": {
+    "title": "…Se4 gegen deinen Läufer g3",
+    "idea": "Schwarz will auf g3 tauschen oder mit …f5 eine Mauer bauen.",
+    "question": "Schlägt der Springer auf g3, was bekommst du?",
+    "answers": ["Die h-Linie für den Turm", "Einen Doppelbauern ohne Nutzen", "Eine Figur mehr"],
+    "explain": "Genau wie nach …Lxg3. Darum musst du den Tausch nicht fürchten.",
+    "hints": [
+      "Entwickle die Figur, die nach h7 schauen soll, und greif e4 an.",
+      "Von welchem Feld aus greift er e4 an und schaut nach h7?"
+    ],
+    "why": "Ld3 greift e4 an und zielt nach h7. Nimmt der Springer auf g3, schlägst du mit dem h-Bauern: Turm und Läufer treffen sich auf h7.",
+    "good": {
+      "c4": "Genauso gut.",
+      "a3": "Spielbar.",
+      "Bxd6": "Auch gut und einfach.",
+      "Nbd2": "Auch gut.",
+      "c3": "Spielbar."
+    },
+    "weak": {
+      "Ne5": "Zu früh. Der Springer ist zwar gedeckt, aber Schwarz greift ihn mit …Sd7 an, und du bist noch nicht fertig entwickelt.",
+      "Nc3": "Nach dem Tausch auf c3 ist deine Bauernstellung beschädigt."
+    }
+  },
+  "i10": {
+    "title": "…Lb4+, das Läuferschach",
+    "idea": "Ein Schach ohne Drohung. Der Läufer muss gleich wieder ziehen.",
+    "question": "Was gewinnst du, wenn du das Schach mit c3 abwehrst?",
+    "answers": ["Ein Tempo, denn der Läufer muss noch einmal ziehen", "Einen Bauern", "Das Läuferpaar"],
+    "explain": "c3 willst du sowieso spielen. Schwarz hat einen Zug verloren.",
+    "hints": ["Wehr das Schach mit einem nützlichen Zug ab.", "Ein Bauer, der auch noch angreift."],
+    "why": "c3 blockt und greift den Läufer an. Er geht meist nach d6 oder e7, und du hast einen Zug umsonst.",
+    "good": {
+      "Nbd2": "Genauso gut, du entwickelst eine Figur."
+    },
+    "weak": {
+      "Nc3": "Der Springer wird gefesselt, und …Se4 greift ihn ein zweites Mal an.",
+      "Ke2": "Gibt die Rochade auf.",
+      "Nfd2": "Verliert Zeit. Der Springer geht zurück, obwohl du den Läufer mit c3 vertreiben kannst."
+    }
+  },
+  "i11": {
+    "title": "…Sb4 jagt den Läufer d3",
+    "idea": "Der Springer will deinen Läufer d3 tauschen, das Herzstück deines Angriffs auf h7.",
+    "question": "Welche deiner Figuren will der Springer tauschen?",
+    "explain": "Für den Angriff auf den König ist er deine wichtigste Figur.",
+    "hints": ["Weich aus und jag den Springer danach.", "Der Läufer geht einen Schritt zurück."],
+    "why": "Le2 rettet den Läufer. Als Nächstes kommt c3 oder a3, und der Springer muss zurück. Danach kehrt der Läufer nach d3 zurück, und dein wichtigster Angreifer bleibt auf dem Brett.",
+    "good": {
+      "Bb5": "Auch gut, das Schach gewinnt Zeit.",
+      "Bf1": "Sieht komisch aus, ist aber gut: Danach kommt c3 mit Angriff.",
+      "Nc3": "Spielbar, du lässt den Tausch zu."
+    },
+    "weak": {
+      "c3": "Der häufigste Zug, aber …Sxd3+ nimmt deinen Angriffsläufer. Erst ausweichen, dann vertreiben."
+    }
+  },
+  "j01": {
+    "title": "…b6: Schwarz schließt das Zentrum nicht",
+    "idea": "Schwarz stützt c5 und will …Lb7. Später plant er …e5.",
+    "question": "Welches Feld ist der beste Vorposten für deinen Springer?",
+    "explain": "Er wird von d4 und vom Läufer g3 gestützt, und nur …f6 könnte ihn vertreiben.",
+    "hints": [
+      "Alle Leichtfiguren sind im Spiel. Welche deiner Figuren kann jetzt am aktivsten stehen?",
+      "Er springt auf den Vorposten, danach folgt f4."
+    ],
+    "why": "Se5, danach f4 und Df3 mit Angriff am Königsflügel. Die Maschine mag hier auch e4. Der Plan mit Se5 ist für Menschen leichter zu spielen.",
+    "good": {
+      "e4": "Laut Maschine der beste Zug. Du öffnest das Zentrum.",
+      "Qe2": "Auch gut, die Dame stützt den Vorstoß e4.",
+      "O-O": "Solide.",
+      "Bh4": "Spielbar.",
+      "Bb5": "Spielbar."
+    },
+    "weak": {}
+  },
+  "j02": {
+    "title": "…Te8: …e5 droht",
+    "idea": "Schwarz will mit …e5 das Zentrum aufreißen. Danach könnte …e4 zwei Figuren gabeln.",
+    "question": "Welche beiden Figuren würde ein schwarzer Bauer auf e4 angreifen? Klick eine an.",
+    "explain": "Läufer d3 und Springer f3. Diese Gabel ist die wichtigste schwarze Idee gegen Ld3.",
+    "hints": ["Mit welchem Bauernzug will Schwarz sich befreien?", "Verhindere …e5, indem du das Feld selbst besetzt."],
+    "why": "Se5! Der Springer stoppt den Vorstoß und steht selbst glänzend. Prophylaxe heißt: Du nimmst dem Gegner seinen Plan, bevor er ihn spielt.",
+    "good": {
+      "Be5": "Spielbar, blockiert ebenfalls."
+    },
+    "weak": {
+      "O-O": "Natürlich, aber Schwarz bekommt mit …e5 sein Spiel.",
+      "dxc5": "Du gibst das Zentrum auf und hilfst bei …e5."
+    }
+  },
+  "j03": {
+    "title": "…Dc7 stellt sich gegenüber",
+    "idea": "Die Dame deckt d6 und unterstützt …e5. Schwarz kann den Tausch auf g3 vorbereiten.",
+    "question": "Dame c7 und Läufer d6 stehen hintereinander auf einer Diagonale. Auf welches Zentralfeld zielen sie?",
+    "explain": "Beide liegen auf der Diagonale nach h2. Schwarz bereitet …e5 vor.",
+    "hints": ["Bring noch eine Figur ins Spiel, die e4 unterstützt.", "Auf welchem Feld hilft er beim Vorstoß e4?"],
+    "why": "Sbd2 bringt die letzte Leichtfigur ins Spiel und bereitet e4 oder Se5 vor.",
+    "good": {
+      "Bxd6": "Auch gut und einfach.",
+      "O-O": "Auch gut.",
+      "Ne5": "Auch gut."
+    },
+    "weak": {}
+  },
+  "j04": {
+    "title": "…e5?? und die Bauerngabel",
+    "idea": "Schwarz spielt den richtigen Plan im falschen Moment.",
+    "question": "Welche zwei schwarzen Figuren greift dein Bauer an, wenn er auf e5 steht? Klick eine an.",
+    "explain": "Läufer d6 und Springer f6. Ein Bauer, der zwei Figuren angreift, ist immer ein gutes Geschäft.",
+    "hints": [
+      "Zähle nicht nur, schau auch, was der schlagende Stein danach angreift.",
+      "Er schlägt und greift danach zwei Figuren an."
+    ],
+    "why": "dxe5 gabelt Läufer und Springer. Schwarz verliert eine Figur, egal wie er zurückschlägt.",
+    "good": {},
+    "weak": {
+      "Nxe5": "Gewinnt nur einen Bauern. Mit dem d-Bauern gewinnst du eine Figur.",
+      "Bxe5": "Gewinnt nur einen Bauern. Mit dem d-Bauern gewinnst du eine Figur.",
+      "e4": "…exd4 gewinnt einen Bauern. Nimmst du mit Sxd4 zurück, schlägt …Sxd4, und niemand deckt deinen Springer.",
+      "O-O": "Verpasst die Gabel und erlaubt eine schwarze: …e4 greift Läufer d3 und Springer f3 gleichzeitig an.",
+      "Be2": "Verpasst die Gabel. Der Läufer weicht aus, obwohl dxe5 eine Figur gewinnt.",
+      "Nh4": "Verpasst die Gabel und stellt den Springer ins Abseits: …e4 vertreibt erst den Läufer, dann fängt …g5 den Springer am Rand."
+    }
+  },
+  "j05": {
+    "title": "…Sxe5: Womit nimmst du zurück?",
+    "idea": "Schwarz tauscht deinen Vorposten ab. In 14 % der Partien schlägt irgendwann ein Springer auf e5.",
+    "question": "Welcher Rückschlag gewinnt eine Figur?",
+    "answers": ["Der d-Bauer", "Der Läufer", "Gar keiner"],
+    "explain": "Ein Bauer auf e5 trifft den Läufer d6 und den Springer f6.",
+    "hints": ["Vergleich beide Möglichkeiten zurückzuschlagen.", "Er schlägt und greift danach zwei Figuren an."],
+    "why": "dxe5! Gabel. Diese Wendung entscheidet viele London-Partien. Merk dir das Bild: Läufer d6, Springer f6, weißer Bauer auf e5.",
+    "good": {},
+    "weak": {
+      "Bxe5": "Der natürliche Zug, aber er verpasst die Gabel und damit eine ganze Figur."
+    }
+  },
+  "j06": {
+    "title": "Dieselbe Idee mit f4",
+    "idea": "Dein Springer war mit f4 gestützt. Schwarz tauscht trotzdem.",
+    "question": "Du kannst mit dem d- oder dem f-Bauern schlagen. Was bringt der f-Bauer zusätzlich?",
+    "answers": ["Die f-Linie für den Turm", "Einen Freibauern", "Schutz für h2"],
+    "explain": "Beide Züge gabeln. Mit dem f-Bauern bleibt dein Zentrum stehen, und der Turm bekommt nach der Rochade die f-Linie.",
+    "hints": ["Gabel plus offene Linie.", "Er schlägt zurück, greift zwei Figuren an und öffnet die f-Linie."],
+    "why": "fxe5 gabelt Läufer und Springer, lässt d4 stehen und öffnet die f-Linie. Oft gibt es mehrere gute Züge. Such dann nach dem, der dir noch etwas dazugibt.",
+    "good": {
+      "dxe5": "Auch stark, die Gabel ist dieselbe. Aber der Bauer d4 fehlt dann im Zentrum, und Schwarz bekommt mit …d4 Gegenspiel."
+    },
+    "weak": {
+      "Bxh7": "Das Opfer funktioniert hier nicht. Die Gabel gewinnt viel einfacher."
+    }
+  },
+  "j07": {
+    "title": "…Sd7 fordert deinen Springer heraus",
+    "idea": "Schwarz will deinen Vorposten abtauschen.",
+    "question": "Wie wird aus einem guten Springer ein dauerhafter Vorposten?",
+    "answers": ["Mit einem Bauern stützen", "Sofort selbst tauschen", "Zurückziehen"],
+    "explain": "Stützt ihn ein Bauer, schlägst du nach jedem Tausch mit einem Bauern zurück, der Raum gewinnt.",
+    "hints": ["Welcher Bauer kann e5 noch stützen?", "Der f-Bauer geht zwei Felder."],
+    "why": "f4 baut die typische Angriffsstellung auf: Springer e5, Bauern d4 und f4, Läufer d3. Danach Df3 oder die Rochade. Achte aber auf das Loch auf e4.",
+    "good": {
+      "Nf3": "Spielbar, du behältst die Figuren.",
+      "Nxd7": "Spielbar, solide.",
+      "Nxc6": "Spielbar."
+    },
+    "weak": {}
+  },
+  "j08": {
+    "title": "Schwarz rochiert lang",
+    "idea": "In jeder zehnten Partie rochiert Schwarz lang. Jetzt gelten andere Regeln: Beide greifen an, und Zeit ist alles.",
+    "question": "Welche deiner Bauern gehören jetzt nach vorn?",
+    "answers": ["Die Bauern am Damenflügel", "Die Bauern am Königsflügel", "Keine, Bauern schützen"],
+    "explain": "Sein König steht links. Dein eigener König wird rechts stehen, also schwächst du dich mit b4 und a4 nicht.",
+    "hints": ["Jeder Zug sollte ein Tempo gegen seinen König gewinnen.", "Der b-Bauer geht zwei Felder."],
+    "why": "b4! Es droht b5 mit Angriff auf den Springer c6. Bei Rochaden auf verschiedenen Seiten gewinnt oft, wer zuerst Linien gegen den König öffnet.",
+    "good": {
+      "Nb3": "Spielbar.",
+      "Ne5": "Spielbar."
+    },
+    "weak": {
+      "Qc2": "Der häufigste Zug, aber zu langsam. Schwarz spielt …e5 und kommt zuerst.",
+      "Qa4": "Die Dame steht den eigenen Bauern im Weg.",
+      "a4": "Zu langsam, b4 gewinnt mehr Zeit.",
+      "Qb3": "Die Dame versperrt dem b-Bauern den Weg.",
+      "Bb5": "Der Läufer blockiert den eigenen Sturm.",
+      "Qe2": "Zu langsam. Schwarz öffnet mit …e5 das Zentrum.",
+      "Be2": "Zu langsam. Der Läufer zieht zurück, statt den Angriff zu eröffnen."
+    }
+  }
+}

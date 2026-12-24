@@ -1,0 +1,409 @@
+---
+/** Start page sample: one real position from the camp. All answers are computed at build time. */
+import { Image } from 'astro:assets';
+import { Chess } from 'chess.js';
+import '@fontsource/hammersmith-one/latin-400.css';
+import Backdrop from '../../../src/components/Backdrop.astro';
+import pieces from '../../../src/kit/assets/pieces.svg?url';
+import { localMove } from '../../../src/kit/notation.js';
+import type { Game } from '../../../src/site/games.ts';
+import { hrefOf, type Lang } from '../../../src/site/routes.ts';
+import { fill } from '../../../src/site/text.ts';
+import coach from './art/coach.webp';
+import duskTall from './art/dusk-tall.webp';
+import duskWide from './art/dusk-wide.webp';
+
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+
+const LINE = 'd4 d5 Bf4 e6 e3 c5 c3 Nc6 Nf3 Qb6'.split(' ');
+const BEST = 'Qb3';
+
+const { game, lang } = Astro.props;
+const text = game.text[lang].extra as Record<string, string>;
+const chess = new Chess();
+for (const move of LINE) chess.move(move);
+const setup = chess
+  .board()
+  .flat()
+  .filter((piece) => piece !== null);
+const last = chess.history({ verbose: true }).at(-1)!;
+
+/** For each start square: the squares that the piece can reach, and what the coach says about it. */
+const answers: Record<string, Record<string, { kind: 'good' | 'ok' | 'no'; say: string }>> = {};
+for (const move of chess.moves({ verbose: true })) {
+  const after = new Chess(move.after);
+  const capture = after
+    .moves({ verbose: true })
+    .find((reply) => reply.piece === 'q' && reply.to === 'b2' && reply.captured);
+  const canTakeBack = capture && new Chess(capture.after).moves({ verbose: true }).some((reply) => reply.to === 'b2');
+  const kind = move.san === BEST ? 'good' : capture && !canTakeBack ? 'no' : 'ok';
+  const template = { good: text.teaserGood, ok: text.teaserOk, no: text.teaserNo }[kind];
+  answers[move.from] ??= {};
+  answers[move.from][move.to] = { kind, say: fill(template, { move: localMove(move.san, lang) }) };
+}
+const column = (square: string) => 'abcdefgh'.indexOf(square[0]);
+const row = (square: string) => 8 - Number(square[1]);
+const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => [...'abcdefgh'].map((file) => `${file}${rank}`));
+---
+
+<section class="attack battlement" aria-labelledby="attack-title">
+  <Backdrop wide={duskWide} tall={duskTall} />
+  <try-move class="inner" data-answers={JSON.stringify(answers)} data-text={text.teaserText}>
+    <div class="talk">
+      <h2 id="attack-title">{text.teaserTitle}</h2>
+      <div class="coach">
+        <Image src={coach} alt="" width={300} loading="lazy" />
+        <div class="bubble">
+          <p role="status">{text.teaserText}</p>
+          <button type="button" class="button quiet" data-again hidden>{text.teaserAgain}</button>
+        </div>
+      </div>
+      <a class="button" href={hrefOf({ kind: 'play', lang, game })}>{text.teaserLink}</a>
+    </div>
+    <div class="board" role="group" aria-label={text.boardLabel}>
+      {
+        squares.map((square) => (
+          <button
+            type="button"
+            data-square={square}
+            class:list={{ dark: (column(square) + row(square)) % 2 === 1, last: square === last.from || square === last.to }}
+            aria-label={square}
+          />
+        ))
+      }
+      {
+        setup.map(({ square, type, color }) => (
+          <svg class="piece" data-at={square} data-home={square} viewBox="0 0 45 45" aria-hidden="true" style={`--x:${column(square)};--y:${row(square)}`}>
+            <use href={`${pieces}#p${color}${type.toUpperCase()}`} />
+          </svg>
+        ))
+      }
+      <svg class="arrow" viewBox="0 0 8 8" aria-hidden="true">
+        <path d="M1.500 2.500V6.050" />
+        <path class="tip" d="M1.200 5.900h.6L1.500 6.400z" />
+      </svg>
+    </div>
+  </try-move>
+</section>
+
+<script>
+  interface Answer {
+    kind: 'good' | 'ok' | 'no';
+    say: string;
+  }
+
+  class TryMove extends HTMLElement {
+    answers: Record<string, Record<string, Answer>> = JSON.parse(this.dataset.answers!);
+    from = '';
+    done = false;
+
+    connectedCallback() {
+      this.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        if (target.closest('[data-again]')) return this.reset();
+        const square = target.closest<HTMLElement>('[data-square]')?.dataset.square;
+        if (square && !this.done) this.pick(square);
+      });
+    }
+
+    piece = (square: string) => this.querySelector<SVGElement>(`.piece[data-at="${square}"]`);
+    button = (square: string) => this.querySelector<HTMLElement>(`[data-square="${square}"]`)!;
+
+    pick(square: string) {
+      const answer = this.answers[this.from]?.[square];
+      this.querySelectorAll('.target, .chosen').forEach((button) => button.classList.remove('target', 'chosen'));
+      if (answer) return this.play(this.from, square, answer);
+      const targets = this.answers[square];
+      this.from = targets ? square : '';
+      if (!targets) return this.piece(square)?.animate([{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '6deg' }, { rotate: '0deg' }], 260);
+      this.button(square).classList.add('chosen');
+      Object.keys(targets).forEach((target) => this.button(target).classList.add('target'));
+    }
+
+    move(from: string, to: string) {
+      const piece = this.piece(from)!;
+      const taken = this.piece(to);
+      if (taken) {
+        taken.dataset.at = '';
+        taken.classList.add('taken');
+      }
+      piece.dataset.at = to;
+      piece.style.setProperty('--x', String('abcdefgh'.indexOf(to[0])));
+      piece.style.setProperty('--y', String(8 - Number(to[1])));
+    }
+
+    play(from: string, to: string, { kind, say }: Answer) {
+      this.done = true;
+      this.from = '';
+      this.move(from, to);
+      this.classList.add('moved', kind);
+      setTimeout(() => {
+        if (!this.done) return;
+        if (kind === 'no') this.move('b6', 'b2');
+        this.querySelector('.bubble p')!.textContent = say;
+        this.querySelector<HTMLElement>('[data-again]')!.hidden = false;
+        this.classList.add('told');
+      }, 520);
+    }
+
+    reset() {
+      this.done = false;
+      this.classList.remove('moved', 'told', 'good', 'ok', 'no');
+      this.querySelectorAll<SVGElement>('.piece').forEach((piece) => {
+        const home = piece.dataset.home!;
+        piece.classList.remove('taken');
+        piece.dataset.at = home;
+        piece.style.setProperty('--x', String('abcdefgh'.indexOf(home[0])));
+        piece.style.setProperty('--y', String(8 - Number(home[1])));
+      });
+      this.querySelector('.bubble p')!.textContent = this.dataset.text!;
+      this.querySelector<HTMLElement>('[data-again]')!.hidden = true;
+    }
+  }
+  customElements.define('try-move', TryMove);
+</script>
+
+<style>
+  .attack {
+    --wall: #16110a;
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: min(100svh, 960px);
+    padding: clamp(64px, 9vw, 120px) var(--gutter);
+    border-top: 10px solid var(--wall);
+    background: #0e2a47;
+    color: #fff;
+  }
+  .inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(54%, 78svh));
+    gap: clamp(28px, 5vw, 80px);
+    align-items: center;
+    width: min(100%, var(--page));
+    margin: 0 auto;
+  }
+  .talk {
+    display: grid;
+    justify-items: start;
+    gap: 26px;
+  }
+  h2 {
+    font: 400 clamp(38px, 4.8vw, 70px) / 1.02 'Hammersmith One', sans-serif;
+    text-shadow: 0 3px 24px #0e2a47;
+  }
+  .coach {
+    display: grid;
+    grid-template-columns: clamp(110px, 11vw, 160px) minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+  }
+  .coach img {
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 10px 14px #0007);
+  }
+  .bubble {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    padding: 18px 22px;
+    border: 3px solid #0b1f36;
+    border-radius: 16px;
+    background: #fff;
+    color: #0e2a47;
+  }
+  .bubble::before {
+    content: '';
+    position: absolute;
+    left: -13px;
+    top: 34px;
+    width: 20px;
+    height: 20px;
+    border: solid #0b1f36;
+    border-width: 0 0 3px 3px;
+    background: #fff;
+    transform: rotate(45deg);
+  }
+  .attack .talk > .button {
+    --face: #e8412f;
+  }
+  .board {
+    position: relative;
+    display: grid;
+    grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+    aspect-ratio: 1;
+    border: 6px solid #0b1f36;
+    border-radius: 12px;
+    background: #0b1f36;
+    box-shadow: 0 30px 60px #07192db3;
+    overflow: hidden;
+  }
+  .board button {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #f3eee2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .board button.dark {
+    background: #6e9dc0;
+  }
+  .board button.last {
+    background: #f5d273;
+  }
+  .board button.dark.last {
+    background: #d9ae3f;
+  }
+  .board button.chosen {
+    background: #f19a8f;
+  }
+  .board button.target::after {
+    content: '';
+    position: absolute;
+    inset: 33%;
+    border-radius: 50%;
+    background: #0e2a47a6;
+    animation: dot 0.3s var(--spring);
+  }
+  @keyframes dot {
+    from {
+      transform: scale(0);
+    }
+  }
+  .board button:focus-visible {
+    z-index: 1;
+    outline: 4px solid #e8412f;
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+  .piece {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 12.5%;
+    height: 12.5%;
+    transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+    transition:
+      transform 0.42s cubic-bezier(0.3, 0.9, 0.3, 1.12),
+      opacity 0.2s 0.2s;
+    pointer-events: none;
+  }
+  .piece.taken {
+    opacity: 0;
+  }
+  .arrow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #e8412f;
+    stroke-width: 0.17;
+    stroke-linecap: round;
+    stroke-dasharray: 4;
+    pointer-events: none;
+    animation: aim 2.6s infinite;
+  }
+  .arrow .tip {
+    fill: #e8412f;
+    stroke-width: 0.1;
+  }
+  @keyframes aim {
+    from {
+      stroke-dashoffset: 4;
+      opacity: 0;
+    }
+    30%,
+    80% {
+      stroke-dashoffset: 0;
+      opacity: 0.92;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  .moved .arrow {
+    display: none;
+  }
+  .told .bubble {
+    animation: talk 0.5s var(--spring);
+  }
+  @keyframes talk {
+    from {
+      transform: scale(0.94) translateX(-10px);
+    }
+  }
+  .told .coach img {
+    animation: nod 0.7s var(--spring);
+  }
+  @keyframes nod {
+    30% {
+      transform: rotate(5deg) scale(1.03, 0.97);
+    }
+  }
+  .good.told .bubble {
+    background: #e6f7e6;
+  }
+  .good.told .board {
+    animation: win 0.9s;
+  }
+  @keyframes win {
+    from {
+      box-shadow:
+        0 0 0 0 #7ee08a,
+        0 30px 60px #07192db3;
+    }
+    to {
+      box-shadow:
+        0 0 0 46px #7ee08a00,
+        0 30px 60px #07192db3;
+    }
+  }
+  .no.told .board {
+    animation: shake 0.4s;
+  }
+  @keyframes shake {
+    25% {
+      transform: translateX(-7px);
+    }
+    50% {
+      transform: translateX(6px);
+    }
+    75% {
+      transform: translateX(-3px);
+    }
+  }
+  @media (max-width: 860px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .talk {
+      display: contents;
+    }
+    .coach {
+      order: 2;
+      grid-template-columns: 92px minmax(0, 1fr);
+      min-height: 230px;
+      gap: 18px;
+    }
+    .board {
+      order: 1;
+      margin-inline: calc(var(--gutter) * -1 + 8px);
+    }
+    .talk > .button {
+      order: 3;
+    }
+  }
+</style>

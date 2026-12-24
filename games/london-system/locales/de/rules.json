@@ -1,0 +1,442 @@
+{
+  "zentrum": {
+    "name": "Das Zentrum",
+    "rule": "Kämpfe um die Felder d4, e4, d5 und e5.",
+    "why": "Eine Figur in der Mitte erreicht mehr Felder als am Rand: Ein Springer auf e5 hat acht Züge, auf h1 nur zwei. Wer das Zentrum hat, kommt schneller auf beide Flügel.",
+    "except": "Ein großes Zentrum ist nur stark, wenn du es halten kannst. Ungestützte Bauern werden zum Ziel.",
+    "question": "Schwarz überlässt dir das Zentrum. Mit welchem Zug besetzt du es ganz?",
+    "hints": ["Neben d4 fehlt noch ein Bauer.", "Der e-Bauer geht zwei Felder."],
+    "explain": "e4 stellt zwei Bauern nebeneinander. Gegen Randzüge darfst du dir mehr nehmen als dein System vorsieht.",
+    "weak": {
+      "Bf4": "Ein guter Zug. Aber Schwarz hat e4 freigelassen, und das kannst du sofort besetzen.",
+      "c4": "Nimmt Raum, aber das wichtigere Feld ist e4.",
+      "Nf3": "Entwickelt, aber du lässt e4 liegen.",
+      "Nc3": "Entwickelt, aber du kannst e4 sofort besetzen."
+    }
+  },
+  "entw": {
+    "name": "Entwicklung und Tempo",
+    "rule": "Bring in der Eröffnung mit jedem Zug eine neue Figur ins Spiel.",
+    "why": "Ein Tempo ist ein Zug. Wer drei Figuren draußen hat und der Gegner nur eine, greift mit drei gegen eins an.",
+    "except": "Du darfst eine Figur zweimal ziehen, wenn du damit Material gewinnst oder etwas Konkretes verhinderst.",
+    "question": "Wie viele Figuren haben beide Seiten entwickelt?",
+    "answers": ["Weiß zwei, Schwarz keine", "Weiß drei, Schwarz drei", "Weiß zwei, Schwarz drei"],
+    "hints": ["Bauernzüge zählen nicht als Entwicklung.", "Schau, welche Figuren die Grundreihe verlassen haben."],
+    "explain": "Läufer und Springer sind draußen, bei Schwarz keine einzige Figur. In so einer Lage solltest du die Stellung öffnen, zum Beispiel mit c4."
+  },
+  "koenig": {
+    "name": "Königssicherheit",
+    "rule": "Rochiere, bevor sich das Zentrum öffnet, und zieh die Bauern vor deinem König nur mit gutem Grund.",
+    "why": "Der König in der Mitte steht auf den Linien, die sich zuerst öffnen. Jeder Bauernzug vor ihm hinterlässt ein Loch, das nie mehr verschwindet.",
+    "except": "Bei geschlossenem Zentrum darfst du dir Zeit lassen und zuerst angreifen.",
+    "question": "Schwarz hat zwei Bauern vor dem König gezogen. Was folgt?",
+    "hints": ["Prüfe die Diagonale, die zum schwarzen König führt.", "Deine Dame kann hinaus."],
+    "explain": "Dh5 ist matt. Nichts kann dazwischen, und der König hat kein Feld. So teuer können f- und g-Bauer sein."
+  },
+  "zaehl": {
+    "name": "Zählen: Angreifer gegen Verteidiger",
+    "rule": "Hast du auf einem Feld mehr Angreifer als der Gegner Verteidiger, kannst du dort schlagen. Fang mit dem billigsten Stein an.",
+    "why": "Beim Abtauschen kommt immer der Letzte zum Zug, der noch einen Stein übrig hat. Zählen dauert drei Sekunden und verhindert die meisten Fehler.",
+    "except": "Zählen reicht nicht, wenn die Steine verschieden viel wert sind oder ein Verteidiger gefesselt ist.",
+    "question": "Wie viele weiße Steine greifen e5 an, und wie viele schwarze decken es?",
+    "answers": ["Drei gegen einen", "Zwei gegen zwei", "Drei gegen drei"],
+    "hints": ["Such alle weißen Steine, die nach e5 schlagen können.", "Bauer, Springer, Läufer. Und bei Schwarz?"],
+    "explain": "Bauer d4, Springer f3, Läufer f4 gegen den Springer c6. Du gewinnst mindestens einen Bauern."
+  },
+  "wert": {
+    "name": "Was Figuren wert sind",
+    "rule": "Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9.",
+    "why": "Die Zahlen helfen dir, einen Tausch in Sekunden zu beurteilen. Turm gegen Leichtfigur nennt man „Qualität“: Sie ist etwa zwei Bauern wert.",
+    "except": "Die Stellung kann mehr zählen. Ein Springer auf e5 ist oft stärker als ein Turm in der Ecke.",
+    "question": "Zähl das Material. Wer hat mehr?",
+    "answers": [
+      "Schwarz hat einen Läufer mehr, Weiß einen Bauern mehr",
+      "Weiß hat einen Turm mehr",
+      "Beide haben gleich viel"
+    ],
+    "hints": ["Vergleiche Figur für Figur.", "Türme und Springer sind gleich. Schau auf Läufer und Bauern."],
+    "explain": "Der Läufer zählt drei, der Bauer einen Punkt. Schwarz steht also mit etwa zwei Punkten besser."
+  },
+  "ungedeckt": {
+    "name": "Ungedeckte Figuren",
+    "rule": "Was ungedeckt steht, geht verloren. Such vor jedem Zug nach Figuren ohne Beschützer, auf beiden Seiten.",
+    "why": "Fast jede Kombination braucht eine ungedeckte Figur: für den Doppelangriff, das Schach mit Gewinn oder den Abzug.",
+    "except": "Eine ungedeckte Figur ist kein Problem, solange sie niemand erreichen kann.",
+    "question": "Schwarz greift deine Dame an. Was hat er übersehen?",
+    "hints": ["Wer deckt den Läufer g4?", "Deine Dame kann ihn schlagen."],
+    "explain": "Niemand deckt g4. Vor jedem Ausweichen kommt die Frage: Kann ich den Angreifer einfach nehmen?",
+    "weak": {
+      "f3": "Du wehrst den Angriff ab, aber der Läufer war umsonst zu haben.",
+      "Nf3": "Du wehrst den Angriff ab, aber der Läufer war umsonst zu haben.",
+      "Be2": "Du wehrst den Angriff ab, aber der Läufer war umsonst zu haben.",
+      "Ne2": "Du wehrst den Angriff ab, aber der Läufer war umsonst zu haben."
+    }
+  },
+  "dame": {
+    "name": "Die Dame nicht zu früh",
+    "rule": "Bring erst die Leichtfiguren heraus, dann die Dame.",
+    "why": "Jede Figur, die weniger wert ist, kann die Dame verjagen. Der Gegner entwickelt sich dabei umsonst.",
+    "except": "Sie darf früh hinaus, wenn sie etwas gewinnt oder eine Schwäche trifft, zum Beispiel mit Db3 gegen b7.",
+    "question": "Mit welchem Zug entwickelst du dich und gewinnst dabei Zeit?",
+    "hints": ["Greif die Dame mit einer Leichtfigur an.", "Der Königsspringer."],
+    "explain": "Sf3 greift die Dame an und deckt e5. Schwarz muss sie noch einmal ziehen, du bist einen Zug voraus."
+  },
+  "rochade": {
+    "name": "Rochade: die genauen Regeln",
+    "rule": "Rochieren darfst du nur, wenn König und Turm noch nie gezogen haben und nichts dazwischensteht. Der König darf nicht im Schach stehen und kein angegriffenes Feld überqueren oder betreten.",
+    "why": "Die Rochade ist der einzige Zug mit zwei Figuren: Der König wird sicher, und der Turm kommt ins Spiel.",
+    "except": "Der Turm selbst darf angegriffen sein. Verboten ist es nur für den König.",
+    "question": "Alles steht bereit. Darfst du jetzt sofort rochieren?",
+    "answers": ["Nein, der König steht im Schach", "Ja, der Weg ist frei", "Nein, der Läufer f4 hat schon gezogen"],
+    "hints": ["Schau, wohin die schwarze Dame blickt.", "Sie gibt Schach von a5."],
+    "explain": "Aus dem Schach heraus darfst du nicht rochieren. Nach c3 ist das Schach weg, und die Rochade ist wieder erlaubt."
+  },
+  "enpassant": {
+    "name": "Schlagen im Vorbeigehen",
+    "rule": "Zieht ein Bauer zwei Felder und landet neben deinem Bauern, darfst du ihn schlagen, als wäre er nur ein Feld gezogen. Aber nur sofort.",
+    "why": "Die Regel verhindert, dass ein Bauer sich am Gegner vorbeischleicht, indem er doppelt zieht.",
+    "except": "Es ist ein Recht, keine Pflicht. Oft ist ein anderer Zug besser.",
+    "question": "Schwarz hat gerade a7–a5 gezogen, um an deinem Bauern vorbeizukommen. Lässt du das zu?",
+    "hints": [
+      "Der letzte Zug war ein Doppelschritt neben deinen Bauern.",
+      "Dein b-Bauer darf den a-Bauern schlagen, als stünde er auf a6."
+    ],
+    "explain": "bxa6 en passant. Dein Bauer ist jetzt schneller als der schwarze König. Einen Zug später ist das Recht vorbei, und die Partie endet remis.",
+    "weak": {
+      "b6": "Der schwarze König hält den Bauern auf. Das Recht zum Schlagen im Vorbeigehen ist dann weg."
+    }
+  },
+  "kand": {
+    "name": "Schach, Schlagen, Drohen",
+    "rule": "Prüfe bei jedem Zug zuerst alle Schachs, dann alle Schlagzüge, dann alle Drohungen.",
+    "why": "Diese Züge lassen dem Gegner die wenigsten Antworten. Darum kannst du sie weit vorausrechnen, und darum entscheiden sie Partien.",
+    "except": "Ein Schach ohne Zweck hilft oft nur dem Gegner. Prüfen heißt nicht spielen.",
+    "question": "Du hast zwei Schlagzüge. Welcher kommt zuerst?",
+    "hints": ["Was passiert, wenn du e5 zuerst nimmst?", "Prüfe das Schach zuerst."],
+    "explain": "Dxd8+ zuerst: Nach Kxd8 nimmst du auf e5. Andersherum tauscht Schwarz auf d1, und dein König verliert die Rochade.",
+    "weak": {
+      "Bxe5": "Dann tauscht Schwarz mit …Dxd1+, und dein König verliert die Rochade."
+    }
+  },
+  "gabel": {
+    "name": "Gabel",
+    "rule": "Ein Stein greift zwei Ziele gleichzeitig an.",
+    "why": "Der Gegner hat nur einen Zug. Rettet er das eine, verliert er das andere. Springer und Bauern gabeln am besten, weil sie wenig wert sind.",
+    "except": "Die Gabel klappt nicht, wenn eine der Figuren mit einer stärkeren Drohung wegziehen kann.",
+    "question": "Dein Springer wird angegriffen. Hat er etwas Besseres als den Rückzug?",
+    "hints": [
+      "Welchen schwarzen Bauern greifen dein Springer und dein Läufer gemeinsam an?",
+      "Ein Schach, das auch den Turm trifft."
+    ],
+    "explain": "Sxc7+ gibt Schach und greift den Turm a8 an. Nimmt die Dame, schlägt der Läufer f4 sie. Diese Gabel lauert in vielen London-Stellungen.",
+    "weak": {
+      "Nc3": "Der Springer ist sicher, aber du hast die Gabel verpasst. Such ein Schach, das noch etwas angreift.",
+      "Na3": "Der Springer ist sicher, aber du hast die Gabel verpasst. Such ein Schach, das noch etwas angreift.",
+      "Bxc7": "Dann zieht die Dame weg, und dein Springer b5 hängt immer noch. Fang mit der Figur an, die Schach gibt.",
+      "Nd6": "Das Schach wird einfach geschlagen. Such das andere Schach."
+    }
+  },
+  "fessel": {
+    "name": "Fesselung",
+    "rule": "Eine gefesselte Figur kann nicht ziehen, ohne eine wertvollere dahinter freizugeben. Greif sie noch einmal an.",
+    "why": "Eine gefesselte Figur ist ein schlechter Verteidiger und ein leichtes Ziel. Der stärkste Angreifer dafür ist ein Bauer.",
+    "except": "Steht nur die Dame dahinter, darf die gefesselte Figur ziehen. Manchmal ist genau das die Kombination.",
+    "question": "Der Springer c6 ist an den König gefesselt. Wie nutzt du das aus?",
+    "hints": ["Greif den Springer mit deinem billigsten Stein an.", "Ein Bauer schlägt."],
+    "explain": "cxd5 greift den Springer mit einem Bauern an, und er darf nicht ziehen. Nimmt die Dame auf d5, greifst du sie mit Sc3 an."
+  },
+  "spiess": {
+    "name": "Spieß",
+    "rule": "Greif eine wertvolle Figur an, hinter der eine zweite steht. Zieht die erste weg, nimmst du die zweite.",
+    "why": "Der Spieß ist eine umgekehrte Fesselung: Vorn steht das wertvollere Ziel.",
+    "except": "Er klappt nicht, wenn die vordere Figur mit Schach oder Gegenangriff wegziehen kann.",
+    "question": "König und Dame stehen auf einer Linie. Was folgt?",
+    "hints": ["Welche Linie teilen sich die beiden?", "Der Turm geht auf die d-Linie."],
+    "explain": "Td1+: Der König muss weg, und der Turm nimmt die Dame."
+  },
+  "abzug": {
+    "name": "Abzugsangriff",
+    "rule": "Eine Figur zieht weg und öffnet dabei die Wirkung einer anderen.",
+    "why": "Es passieren zwei Drohungen in einem Zug. Am stärksten ist das Abzugsschach, weil der Gegner zuerst auf das Schach reagieren muss.",
+    "except": "Achte auch auf Abzüge des Gegners: Was steht hinter seinen Bauern und Springern?",
+    "question": "Schwarz hat mit einem Bauernzug zwei Drohungen aufgestellt. Klick eine der bedrohten weißen Figuren an.",
+    "hints": ["Der Bauer selbst greift etwas an.", "Und er hat dem Läufer f8 die Diagonale geöffnet."],
+    "explain": "Der Bauer greift f4 an, und der Läufer f8 sieht plötzlich deine Dame auf b4. Mit Dxb7! rettest du die Dame und behältst den Vorteil."
+  },
+  "ablenk": {
+    "name": "Ablenkung",
+    "rule": "Zwinge einen Verteidiger, seine Aufgabe zu verlassen.",
+    "why": "Viele Figuren bewachen gleichzeitig zwei Dinge. Lockst du sie zu dem einen, fällt das andere.",
+    "except": "Prüf immer, ob der Gegner das Opfer ablehnen kann.",
+    "question": "Der Turm d8 hat zwei Aufgaben. Wie nutzt du das aus?",
+    "hints": ["Er deckt d5 und die Grundreihe.", "Opfere etwas auf d5."],
+    "explain": "Dxd5! Nimmt der Turm zurück, folgt Te8 matt. Nimmt er nicht, hast du einen Springer gewonnen."
+  },
+  "zwischen": {
+    "name": "Zwischenzug",
+    "rule": "Bevor du den erwarteten Zug spielst, such nach einem stärkeren: einem Schach oder einem größeren Angriff.",
+    "why": "Der Gegner rechnet mit deinem Rückzug oder Zurückschlagen. Eine eigene, größere Drohung wirft seine Rechnung um.",
+    "except": "Ein Zwischenzug muss mehr drohen als der Gegner. Sonst verlierst du einfach die erste Figur.",
+    "question": "Schwarz greift deinen Läufer an, statt seinen eigenen zu retten. Was tust du?",
+    "hints": ["Muss dein Läufer wirklich zuerst ziehen?", "Zähl, wer am Ende mehr geschlagen hat."],
+    "explain": "cxb4! Schwarz nimmt auf f4, du nimmst mit dem e-Bauern zurück. Du hast zwei Figuren geschlagen, er nur eine.",
+    "weak": {
+      "Bg3": "Der Läufer ist sicher, aber du hast übersehen, dass der Läufer b4 hängt.",
+      "Be5": "Der Läufer ist sicher, aber du hast übersehen, dass der Läufer b4 hängt."
+    }
+  },
+  "falle": {
+    "name": "Figuren fangen",
+    "rule": "Eine Figur ohne Rückzugsfeld ist in Gefahr, auch wenn sie noch niemand angreift.",
+    "why": "Läufer am Rand und Damen tief in der gegnerischen Stellung haben oft nur ein oder zwei Felder. Nimm sie weg, bevor du angreifst.",
+    "except": "Frag dich auch vor eigenen Zügen: Kommt meine Figur dort wieder weg?",
+    "question": "Der Läufer g6 hat kaum noch Felder. Wie fängst du ihn?",
+    "hints": ["Welche Felder hat er noch? Welche deckst du schon?", "Ein Bauer greift ihn an."],
+    "explain": "h5! Nur e4 ist nicht von dir gedeckt, und dort fängt ihn f3. Dasselbe droht deinem eigenen Läufer nach …g5 und …h5, wenn du h3 vergisst."
+  },
+  "opfer": {
+    "name": "Opfer",
+    "rule": "Gib Material nur, wenn du dafür etwas Konkretes bekommst: Matt, mehr Material oder einen Angriff mit genug Figuren.",
+    "why": "Ein Opfer kauft Zeit oder öffnet den König. Zähl deine Angreifer: Du brauchst meist einen mehr als er Verteidiger hat.",
+    "except": "Wenn du „irgendwie Angriff“ sagst, aber keine zwei Folgezüge nennen kannst, lass es.",
+    "question": "Du hast einen Bauern geopfert. Was hast du dafür bekommen?",
+    "answers": ["Zeit: drei Figuren im Spiel gegen eine", "Den schwarzen König im Schach", "Einen gefangenen Turm"],
+    "hints": ["Vergleiche die entwickelten Figuren.", "Zähl deine Figuren, die nicht mehr auf der Grundreihe stehen."],
+    "explain": "Drei entwickelte Figuren und den Zug. Jetzt musst du das nutzen, bevor Schwarz aufholt: zum Beispiel mit e4."
+  },
+  "grund": {
+    "name": "Grundreihenmatt",
+    "rule": "Hat ein König hinter seinen Bauern kein Luftloch, genügt ein Turm auf der Grundreihe zum Matt.",
+    "why": "Die eigenen Bauern sperren ihn ein. Darum ist h3 im Mittelspiel oft ein nützlicher Zug.",
+    "except": "In der frühen Eröffnung lohnt sich das Luftloch noch nicht, da zählt Entwicklung.",
+    "question": "Wie nutzt du aus, dass der schwarze König kein Luftloch hat?",
+    "hints": ["Welche Reihe ist unbewacht?", "Dein Turm fährt bis ans Ende."],
+    "explain": "Td8 matt. Dein eigener König hat mit h3 ein Luftloch, dir kann das nicht passieren."
+  },
+  "laeufer": {
+    "name": "Guter und schlechter Läufer",
+    "rule": "Ein Läufer ist gut, wenn ihm die eigenen Bauern nicht im Weg stehen.",
+    "why": "Bauern sind Wände. Dein Läufer f4 steht vor der Wand, der schwarze auf c8 meist dahinter. Das ist die Kernidee des London-Systems. Nach der Farbe wäre er schlecht, denn c3, d4 und e3 stehen wie er auf dunklen Feldern. Weil er draußen steht, ist er trotzdem stark.",
+    "except": "Auch ein schlechter Läufer kann wichtige Bauern decken. Schlecht heißt nicht nutzlos.",
+    "question": "Welche schwarze Figur ist jetzt am schlechtesten?",
+    "hints": [
+      "Schwarze Bauern stehen auf c6, d5, e6 und f5. Welche Farbe haben diese Felder?",
+      "Such die Figur, die nur auf dieser Farbe zieht."
+    ],
+    "explain": "Der Läufer c8 zieht auf weißen Feldern, und dort stehen seine Bauern. Tausche ihn nicht ab, lass ihn leiden."
+  },
+  "paar": {
+    "name": "Das Läuferpaar",
+    "rule": "Zwei Läufer gegen Läufer und Springer sind ein kleiner, dauerhafter Vorteil. Öffne dann die Stellung.",
+    "why": "Zusammen decken sie beide Farben. Je weniger Bauern im Weg stehen, desto weiter reichen sie.",
+    "except": "In geschlossenen Stellungen springt der Springer über die Wände, und die Läufer schauen zu.",
+    "question": "Du hast beide Läufer behalten. Welche Art von Stellung willst du?",
+    "answers": ["Eine offene, darum bald c4", "Eine geschlossene, darum bald c5", "Das spielt keine Rolle"],
+    "hints": ["Was brauchen Läufer: freie Bahn oder Wände?", "Such den Hebel, der Linien öffnet."],
+    "explain": "Läufer brauchen freie Diagonalen. Mit c4 öffnest du das Zentrum."
+  },
+  "vorposten": {
+    "name": "Vorposten",
+    "rule": "Ein Vorposten ist ein Feld in der gegnerischen Hälfte, von dem kein Bauer deinen Springer leicht vertreiben kann.",
+    "why": "Ein Springer auf e5 greift f7 und c6 an, bremst …e5 und stört die ganze Verteidigung. Stütze ihn mit f4.",
+    "except": "Ein Vorposten ohne Unterstützung wird abgetauscht. Erst die Helfer, dann der Sprung.",
+    "question": "Schwarz bereitet nur seinen Läufer vor. Welcher Zug besetzt deinen Vorposten?",
+    "hints": ["Welches Feld decken Bauer d4 und Läufer g3 gemeinsam?", "Der Königsspringer springt nach vorn."],
+    "explain": "Se5. Danach folgen f4 und Df3. Tauscht der Springer d7 auf e5, gabelt dein Bauer Läufer d6 und Springer f6."
+  },
+  "felder": {
+    "name": "Schwache Felder",
+    "rule": "Ein Feld ist schwach, wenn kein Bauer es mehr bewachen kann.",
+    "why": "Bauern können nicht zurück. Jeder Bauernzug gibt ein oder zwei Felder für immer auf, und Figuren lieben solche Löcher.",
+    "except": "Ein Loch schadet nur, wenn der Gegner es mit einer Figur erreichen kann.",
+    "question": "Der Läufer g7 wurde abgetauscht. Klick das Feld neben dem König an, das früher ein Bauer gedeckt hat und jetzt keiner mehr deckt.",
+    "hints": [
+      "Der Bauer steht auf g6. Welche Felder hat er früher bewacht?",
+      "Zwei schwarze Felder kommen infrage. Eines davon deckt noch der Bauer e7."
+    ],
+    "explain": "h6 kann kein Bauer mehr decken, und der Läufer fehlt. f6 deckt noch der Bauer e7. Dame und Springer dringen auf schwachen Feldern gern ein."
+  },
+  "linie": {
+    "name": "Offene Linien",
+    "rule": "Türme gehören auf Linien ohne eigene Bauern.",
+    "why": "Hinter dem eigenen Bauern ist ein Turm ein teurer Wächter. Auf offener Linie dringt er bis zur siebten Reihe durch.",
+    "except": "Öffne keine Linie, die der Gegner schneller besetzt.",
+    "question": "Welcher Turmzug nutzt deine halboffene Linie?",
+    "hints": ["Auf welcher Linie fehlt dir ein Bauer?", "Die e-Linie."],
+    "explain": "Te1 stellt den Turm auf die halboffene Linie. Er stützt Se5 und bremst …e5."
+  },
+  "hebel": {
+    "name": "Bauernhebel",
+    "rule": "Ein Hebel ist ein Bauernzug, der einen gegnerischen Bauern angreift. Ohne Hebel kommst du nicht durch.",
+    "why": "Figuren brauchen Linien, und Linien öffnen nur Bauern. Deine wichtigsten Hebel im London-System sind c4 und e4, später h4–h5.",
+    "except": "Zieh den Hebel erst, wenn deine Figuren bereitstehen. Sonst öffnest du die Stellung für den Gegner.",
+    "question": "Der Läufer hat c8 verlassen. Mit welchem Hebel greifst du d5 an?",
+    "hints": ["Welcher deiner Bauern kann d5 angreifen?", "Der c-Bauer geht zwei Felder."],
+    "explain": "c4 greift d5 an und macht deiner Dame das Feld b3 frei. Schwarz muss d5 und b7 gleichzeitig hüten."
+  },
+  "doppel": {
+    "name": "Doppelbauern",
+    "rule": "Doppelbauern sind nicht immer schlecht. Schau, was du dafür bekommst.",
+    "why": "Sie können sich nicht gegenseitig decken. Dafür öffnet jeder Schlagzug mit einem Bauern eine Linie.",
+    "except": "Wirklich schwach sind Doppelbauern ohne Nachbarn auf einer Linie, die der Gegner angreifen kann.",
+    "question": "Du hast einen Doppelbauern auf der g-Linie. Was hast du dafür bekommen?",
+    "answers": ["Eine halboffene h-Linie für den Turm", "Einen Mehrbauern", "Nichts, er ist nur schwach"],
+    "hints": ["Welche Linie hat keinen weißen Bauern mehr?", "Schau auf deinen Turm h1."],
+    "explain": "Der Turm h1 zielt auf h7, ohne gezogen zu haben. Dazu kann der Bauer g3 mit g4–g5 den Springer f6 vertreiben."
+  },
+  "raum": {
+    "name": "Raumvorteil",
+    "rule": "Hast du mehr Raum, dann vermeide Tausch. Hast du weniger, dann tausche.",
+    "why": "Der Eingeengte steht sich mit vielen Figuren selbst im Weg. Jeder Tausch macht ihm Platz.",
+    "except": "Wer zu weit vorrückt, lässt Löcher zurück.",
+    "question": "Du hast mehr Raum. Schwarz möchte Figuren tauschen. Was machst du?",
+    "answers": [
+      "Ich weiche Tauschangeboten eher aus",
+      "Ich tausche so viel wie möglich",
+      "Ich ziehe die Bauern zurück"
+    ],
+    "hints": [
+      "Wem hilft es, wenn weniger Figuren auf dem Brett sind?",
+      "Stell dir ein kleines Zimmer voller Leute vor."
+    ],
+    "explain": "Schwarz hat wenig Platz für seine Figuren. Behältst du alle auf dem Brett, bleiben sie sich im Weg."
+  },
+  "isolani": {
+    "name": "Der isolierte Bauer",
+    "rule": "Ein Bauer ohne Nachbarn auf den Linien daneben muss von Figuren gedeckt werden. Der Gegner blockiert ihn.",
+    "why": "Vor ihm entsteht ein festes Feld für den Gegner. Dafür gibt er dir offene Linien und Angriffschancen.",
+    "except": "Im Mittelspiel ist er oft eine Waffe, im Endspiel eher eine Schwäche.",
+    "question": "Dein Bauer d4 ist isoliert. Auf welchem Feld wird Schwarz ihn blockieren?",
+    "hints": ["Blockieren heißt: direkt davor stehen.", "Welches Feld liegt vor d4?"],
+    "explain": "d5. Dort steht ein schwarzer Springer bombenfest. Du musst vorher angreifen oder selbst mit d5 durchbrechen."
+  },
+  "minder": {
+    "name": "Der Minderheitsangriff",
+    "rule": "Wenige Bauern greifen viele an, damit beim Gegner eine Schwäche entsteht.",
+    "why": "Rücken zwei schwarze Bauern gegen deine drei vor, bleibt nach dem Tausch oft ein schwacher Bauer übrig.",
+    "except": "Du verteidigst dich am besten mit Gegenangriff auf dem anderen Flügel.",
+    "question": "Schwarz will weiter mit …b4. Welchen deiner Bauern greift er damit an?",
+    "hints": ["Schau, wohin ein Bauer auf b4 schlägt.", "a3 oder c3. Wo steht ein weißer Bauer?"],
+    "explain": "Der Bauer c3. Nach dem Tausch wäre er oder d4 schwach. Deine Antwort liegt am anderen Flügel: Se5 und Angriff."
+  },
+  "struktur": {
+    "name": "Bauernstruktur und Plan",
+    "rule": "Lies deinen Plan an den Bauern ab: Spiel dort, wohin deine Bauernkette zeigt.",
+    "why": "Bauern bewegen sich selten und verraten, wer wo mehr Platz hat. Figuren stellst du danach auf.",
+    "except": "Nach jedem Bauerntausch musst du den Plan neu prüfen.",
+    "question": "Wie heißt die Aufgabe der Bauern b2, c3, d4 und e3?",
+    "answers": ["Sie bilden eine Pyramide, die d4 festhält", "Sie bereiten die lange Rochade vor", "Sie greifen e6 an"],
+    "hints": ["Welcher Bauer steht ganz vorn?", "Wer deckt wen?"],
+    "explain": "b2 stützt c3, c3 und e3 stützen d4. Weil d4 fest steht, dürfen deine Figuren nach e5 und an den Königsflügel."
+  },
+  "zugfolge": {
+    "name": "Zugreihenfolge",
+    "rule": "Frag vor jedem Aufbauzug: Was erlaubt er dem Gegner?",
+    "why": "Dieselben Züge in anderer Reihenfolge können eine Figur kosten. Spiel zuerst, was der Gegner sonst verhindert.",
+    "except": "In ruhigen Stellungen ist die Reihenfolge oft egal. Spar dir dort die Zeit.",
+    "question": "Schwarz jagt deinen Läufer. Warum hättest du mit 3.e3 statt 3.Sf3 besser gestanden?",
+    "answers": [
+      "Dann könnte die Dame auf h5 schlagen",
+      "Dann stünde der Läufer auf g3",
+      "Dann dürfte ich schon rochieren"
+    ],
+    "hints": ["Welche Diagonale öffnet e3?", "Was verstellt der Springer auf f3?"],
+    "explain": "Mit e3 ist die Diagonale d1–h5 offen und der Springer hängt. Der Springer auf f3 macht sie zu."
+  },
+  "initiative": {
+    "name": "Initiative",
+    "rule": "Wer droht, bestimmt das Spiel. Verbinde deine Züge mit Drohungen, solange der Gegner nicht fertig ist.",
+    "why": "Muss er jedes Mal reagieren, kommt er nie zur Entwicklung. Zeit ist in offenen Stellungen mehr wert als ein Bauer.",
+    "except": "Leere Drohungen, die er mit einem nützlichen Zug abwehrt, helfen ihm.",
+    "question": "Welcher Zug droht etwas und verbessert deine Stellung?",
+    "hints": ["Welche schwarze Figur steht unsicher?", "Der Turm kann die Dame angreifen."],
+    "explain": "Tb1 greift die Dame an. Danach folgen Tb3 und a3, und Schwarz kommt aus dem Reagieren nicht heraus."
+  },
+  "gegen": {
+    "name": "Rochaden auf verschiedenen Seiten",
+    "rule": "Stehen die Könige auf verschiedenen Flügeln, stürmst du mit den Bauern gegen seinen König. Tempo zählt mehr als Material.",
+    "why": "Die Bauern vor deinem eigenen König bleiben stehen, darum schwächst du dich nicht. Es gewinnt, wer zuerst eine Linie öffnet.",
+    "except": "Bei gleicher Rochade wäre derselbe Bauernsturm oft Selbstmord.",
+    "question": "Schwarz hat lang rochiert. Mit welchem Zug startest du deinen Sturm?",
+    "hints": ["Auf welcher Seite steht sein König?", "Welcher Bauer kann mit Tempo den Springer c6 angreifen?"],
+    "explain": "b4 mit der Drohung b5. Jeder Zug gewinnt Zeit gegen eine Figur."
+  },
+  "drohung": {
+    "name": "Was will der Gegner?",
+    "rule": "Stell nach jedem gegnerischen Zug die Frage: Was droht er, und was hat er aufgegeben?",
+    "why": "Die meisten Partien verliert man nicht gegen gute Pläne, sondern gegen übersehene Drohungen in einem Zug.",
+    "except": "Droht nichts, dann reagiere auch nicht. Spiel deinen Plan.",
+    "question": "Was greift der Springer an?",
+    "hints": ["Zeichne den Springersprung von h5 nach.", "Zwei Felder nach links, eines nach unten."],
+    "explain": "Dein Läufer f4. Er hat aber auch etwas aufgegeben: Von h5 aus bewacht der Springer e4 und d5 nicht mehr."
+  },
+  "schlecht": {
+    "name": "Die schlechteste Figur verbessern",
+    "rule": "Weißt du nicht weiter, such deine schlechteste Figur und stell sie besser hin.",
+    "why": "Die Stellung ist so stark wie ihre faulste Figur. So findest du auch ohne Rechnen immer einen nützlichen Zug.",
+    "except": "Erst prüfen, ob es Drohungen oder Schläge gibt.",
+    "question": "Welche deiner Leichtfiguren macht noch nichts?",
+    "hints": ["Drei Leichtfiguren sind entwickelt.", "Schau auf die Grundreihe."],
+    "explain": "Der Springer b1. Er geht nach d2, stützt e4 und den Springer f3."
+  },
+  "tausch": {
+    "name": "Richtig tauschen",
+    "rule": "Tausche, wenn du mehr Material hast, eingeengt stehst oder einen Angreifer loswirst. Tausche nicht deine beste Figur gegen seine schlechteste.",
+    "why": "Jeder Tausch verändert, wer aktiv steht. Frag: Welche Figur bleibt auf dem Brett zurück?",
+    "except": "Auch im Vorteil tauschst du lieber Figuren als Bauern. Zum Gewinnen brauchst du Bauern.",
+    "question": "Dein Läufer f4 ist deine beste Leichtfigur. Welcher Zug macht dir einen Tausch schmackhaft?",
+    "hints": ["Lass den Gegner tauschen, nicht dich.", "Wo öffnet ein Zurückschlagen eine Linie?"],
+    "explain": "Lg3. Tauscht Schwarz, hast du die h-Linie. Tauscht er nicht, bleibt dein bester Läufer.",
+    "weak": {
+      "Bxd6": "Dann tauschst du selbst, und Schwarz bringt mit …Dxd6 oder …cxd6 bequem einen Stein ins Spiel. Lass ihn tauschen, dann bekommst du etwas dafür."
+    }
+  },
+  "frei": {
+    "name": "Freibauern",
+    "rule": "Vor einem Freibauern steht kein gegnerischer Bauer mehr, weder auf seiner Linie noch auf den Linien daneben. Er muss laufen.",
+    "why": "Der Gegner braucht eine Figur, um ihn aufzuhalten. Die fehlt ihm dann woanders.",
+    "except": "Läuft er zu weit ohne Hilfe, geht er verloren.",
+    "question": "Kommt dein Bauer durch? Mach den richtigen Zug.",
+    "hints": ["Zeichne ein Quadrat vom Bauern bis zur letzten Reihe. Steht der König darin?", "Laufen, nicht warten."],
+    "explain": "a5! Der schwarze König erreicht das Quadrat a5–d8 nicht mehr. Bei jedem anderen Zug käme er rechtzeitig."
+  },
+  "kaktiv": {
+    "name": "Der König im Endspiel",
+    "rule": "Sind die Damen vom Brett, wird der König zur Kampffigur. Bring ihn in die Mitte.",
+    "why": "Er ist im Endspiel etwas stärker als ein Springer oder ein Läufer. Stehen sich die Könige gegenüber, ist der im Vorteil, der nicht ziehen muss: Das nennt man Opposition.",
+    "except": "Solange Damen und Türme mattsetzen können, bleibt er in Deckung.",
+    "question": "Nur ein Zug gewinnt. Welcher?",
+    "hints": ["Stell deinen König dem schwarzen direkt gegenüber.", "Dann muss Schwarz ausweichen."],
+    "explain": "Ke4 nimmt die Opposition. Der schwarze König muss ausweichen, und deiner geht vor dem Bauern nach vorn.",
+    "weak": {
+      "e4": "Dann nimmt Schwarz mit …Kd6 selbst die Opposition. Das ist nur noch remis.",
+      "Kc5": "Jetzt läuft der schwarze König nach e5 und holt deinen Bauern. Das ist nur noch remis."
+    }
+  },
+  "turm7": {
+    "name": "Der Turm auf der siebten Reihe",
+    "rule": "Ein Turm auf der siebten Reihe greift Bauern an und sperrt den König ein.",
+    "why": "Dort stehen die Bauern noch auf ihren Startfeldern, und keiner kann den anderen decken.",
+    "except": "Achte vorher auf deine eigene Grundreihe.",
+    "question": "Wohin gehört dein Turm?",
+    "hints": ["Welche Linie ist offen, und wohin führt sie?", "Auf die siebte Reihe."],
+    "explain": "Tc7 greift b7 an. Dein König hat mit h3 ein Luftloch, darum musst du die Grundreihe nicht fürchten."
+  },
+  "umwandeln": {
+    "name": "Vorteil verwerten",
+    "rule": "Mit mehr Material: Figuren tauschen, Gegenspiel verhindern, erst dann gewinnen.",
+    "why": "Fünf gegen vier ist ein kleiner Vorteil, zwei gegen eins ein großer. Jeder Tausch macht deinen Vorsprung deutlicher.",
+    "except": "Tausche nicht alle Bauern. Mit nur einer Leichtfigur mehr kannst du nicht mattsetzen.",
+    "question": "Du hast zwei Springer mehr. Was ist der beste Plan?",
+    "answers": [
+      "Damen und Türme tauschen und in Ruhe gewinnen",
+      "Sofort alles auf den König werfen",
+      "Noch mehr Bauern opfern"
+    ],
+    "hints": [
+      "Was wird aus deinem Vorsprung, wenn weniger Figuren da sind?",
+      "Der Gegner braucht Verwirrung. Nimm sie ihm."
+    ],
+    "explain": "Je weniger Figuren, desto weniger Tricks hat der Gegner. Zwei Springer mehr entscheiden dann von allein."
+  }
+}

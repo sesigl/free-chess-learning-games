@@ -1,0 +1,14 @@
+---
+import { pathsOf, type RouteOf } from '../site/routes.ts';
+import GuideView from '../views/GuideView.astro';
+
+export const getStaticPaths = () => pathsOf('guide');
+
+interface Props {
+  route: RouteOf<'guide'>;
+}
+
+const { route } = Astro.props;
+---
+
+<GuideView route={route} />

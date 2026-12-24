@@ -1,0 +1,14 @@
+{
+  "id": "london-system",
+  "status": "live",
+  "order": 20,
+  "slug": { "en": "london-system-training-camp", "de": "london-system-trainingscamp" },
+  "ages": { "from": 10 },
+  "level": "club",
+  "minutes": 15,
+  "published": "2026-12-24",
+  "updated": "2026-12-24",
+  "teaches": ["London System", "chess openings", "chess strategy", "chess tactics"],
+  "theme": { "ground": "#0e2a47", "ink": "#ffffff", "accent": "#e8412f", "onAccent": "#ffffff" },
+  "displayFont": "Hammersmith One"
+}

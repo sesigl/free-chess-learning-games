@@ -1,0 +1,10 @@
+---
+/**
+ * Pop-up scene for the chessboard on the start page. The scene is 3 squares wide and 3 squares deep.
+ * Replace the builder with cut-out pictures (WebP with transparency) in `site/art/`.
+ */
+import builder from '../../../src/assets/builder.webp';
+import Standee from '../../../src/components/Standee.astro';
+---
+
+<Standee src={builder} y={0.2} height={2.4} step={0} motion="sway" />

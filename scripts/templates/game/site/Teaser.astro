@@ -1,0 +1,33 @@
+---
+/** Sample on the start page. Visitors must be able to play here within one second: no text wall, one clear action. */
+import type { Game } from '../../../src/site/games.ts';
+import { hrefOf, type Lang } from '../../../src/site/routes.ts';
+
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+const { game, lang } = Astro.props;
+const text = game.text[lang].extra as { teaserTitle: string; teaserText: string; teaserLink: string };
+---
+
+<section class="teaser battlement" style={`--wall:${game.theme.ground};--accent:${game.theme.accent};--on-accent:${game.theme.onAccent}`}>
+  <h2>{text.teaserTitle}</h2>
+  <p>{text.teaserText}</p>
+  <a class="button" href={hrefOf({ kind: 'play', lang, game })}>{text.teaserLink}</a>
+</section>
+
+<style>
+  .teaser {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: 96px var(--gutter);
+    background: var(--wall);
+    color: #fff;
+    text-align: center;
+  }
+  h2 {
+    font: 400 clamp(36px, 6vw, 80px) / 1 'Bowlby One', sans-serif;
+  }
+</style>

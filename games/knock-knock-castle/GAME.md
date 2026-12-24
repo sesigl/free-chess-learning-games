@@ -1,0 +1,62 @@
+# Knock-Knock Castle (Burg Klopfklopf)
+
+For children from about age 4 who cannot read. Behind 30 doors live characters who are chess pieces. Each door is one small adventure
+of about five minutes: a short story, two to five chess puzzles, and something silly in between. After door 30, a child knows how all pieces
+move, how to capture and protect, check, the three ways out of check, promotion, the fork and simple checkmates.
+
+## Ideas that must stay
+
+- **Pieces are characters.** Pip is the pawn, Boomer the rook, Zig and Zag are the bishops (Zig on light squares, Zag on dark ones), Hopscotch is
+  the knight, Queen Donna the queen, King Flump the king. The movement of the piece is the character.
+- **No reading.** Every line is spoken. The text on the screen is for the parent.
+- **Nobody loses.** A wrong move wobbles back, the character says what the move allows, and a hand shows the next step after two mistakes or a pause.
+- **Small boards.** New pieces start on boards of 4 × 4 to 6 × 6 squares.
+- **An end for today.** Each door ends with a star and a reason to come back. In the mode "one door every day" the next door sleeps until tomorrow.
+- **The page for grown-ups** is behind a small multiplication. It has the settings, the content of every door and a question to talk about.
+- One golden mouse hides behind every door. Mice open the secret doors.
+
+## Files
+
+| File                                           | Purpose                                                                                                                        |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `src/data/story.json`                          | All 30 doors without texts: pages, boards, pictures, effects                                                                   |
+| `locales/<lang>/story.json`                    | Every spoken line. The key is `<door>.<page>`, with `.a0` for answers, `.r0` for rounds, `.s0` for sayings                     |
+| `locales/<lang>/ui.json`                       | Buttons and the page for grown-ups                                                                                             |
+| `src/story.js`                                 | Joins both                                                                                                                     |
+| `src/chess.js`, `src/rules.js`                 | Small chess rules for boards of any size, and what counts as solved. No DOM, used by the tests                                 |
+| `src/pages.js`                                 | One function for each kind of page                                                                                             |
+| `src/main.js`                                  | Title, map, progress, album, page for grown-ups, secret doors                                                                  |
+| `src/board.js`, `src/stage.js`, `src/sound.js` | Board, characters and effects, voices and music                                                                                |
+| `src/lines.js`                                 | List of all spoken lines with speaker, used by the voice tool                                                                  |
+| `speech/cast.json`, `speech/<lang>.json`       | Voice of each character, spelling for the voice where it differs from the text                                                 |
+| `tools/voices.mjs`                             | Records the voices. See the skill `record-voices`                                                                              |
+| `tests/puzzles.test.js`                        | Proves that every puzzle can be solved                                                                                         |
+| `tests/castle.spec.js`                         | A robot child plays doors. `DOORS=all npx playwright test --trace off games/knock-knock-castle` plays all 30 in both languages |
+
+## Kinds of pages (`t` in story.json)
+
+`sag` somebody speaks · `schach` puzzle · `spiel` tiny game against a character · `kampf` superhero fight with puzzles as rounds · `such` find something ·
+`wahl` choose an answer · `wurf` throw · `alarm` splat attack · `tanz` repeat the dance · `huetchen` shell game · `hau` big punch · `krone` crown · `urkunde` certificate
+
+## Kinds of puzzles (`art` in story.json)
+
+`sammeln` collect all stars · `schlag` capture all villains · `ziel` reach the goal · `tipp` tap the right squares · `rette` save a piece · `deck` protect a piece ·
+`gibschach` give check · `flucht` leave check · `gabel` fork · `matt` checkmate in one
+
+Boards are rows from top to bottom, separated by `|`. `PNBRQK` white, `pnbrqk` dark, `*` star, `o` goal, `#` and `~` obstacles, `.` empty.
+
+## Glossary of German names in the code
+
+| Name                      | Meaning                      | Name              | Meaning            |
+| ------------------------- | ---------------------------- | ----------------- | ------------------ |
+| Tür, Tag, `tage`          | door, day                    | Brett             | board              |
+| Seite, `seiten`           | page                         | `aufbau`          | sets up a position |
+| `held`                    | hero                         | `zug`, `alle`     | move, all moves    |
+| `gast`                    | character of the door        | `weg`             | shortest solution  |
+| `wer`, `mit`, `mit2`      | speaker, others on the stage | `bedroht`         | attacked           |
+| `ort`                     | place, background picture    | `schach`, `matt`  | check, checkmate   |
+| `ding`, `sache`           | thing                        | `fertig`          | solved, done       |
+| `maus`, `stern`           | mouse, star                  | `hilf`, `hand`    | help, helping hand |
+| `spruch`                  | saying                       | `mach`            | creates an element |
+| `runden`                  | rounds                       | `lade`, `hol`     | load, fetch        |
+| `sieg`, `nieder`, `remis` | win, loss, draw              | `eltern`, `gross` | grown-ups          |

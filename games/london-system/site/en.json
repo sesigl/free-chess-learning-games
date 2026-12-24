@@ -1,0 +1,175 @@
+{
+  "name": "London System Training Camp",
+  "metaTitle": "London System Training Camp: Free Chess Opening Trainer",
+  "metaDescription": "Learn the London System with a coach who asks questions: 130 common replies by Black, 21 lines, tactics and sparring against Stockfish. Free, no sign-up.",
+  "tagline": "The coach asks. You find the move.",
+  "lead": "Ten training days for White with 1.d4 and 2.Bf4. You learn what Black really plays at club level, why your move is good, and what to do when Black surprises you.",
+  "audience": "For everyone who knows the rules, up to a rating of about 1800",
+  "play": "Start the training",
+  "facts": [
+    {
+      "value": "130",
+      "label": "replies by Black, sorted by how often they are played"
+    },
+    {
+      "value": "21",
+      "label": "opening lines that come back before you forget them"
+    },
+    {
+      "value": "40",
+      "label": "chess ideas, each with an exercise"
+    },
+    {
+      "value": "10",
+      "label": "training days with a clear plan"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "A coach who asks first",
+      "text": "Before you move, the coach asks what has changed on the board. If you are stuck, ask for more help. The hints get clearer step by step, until you see the idea yourself."
+    },
+    {
+      "title": "What Black really plays",
+      "text": "The frequencies come from 50,992 London System games between players rated 800 to 1800 on Lichess. So you train the replies that you will meet in your next game."
+    },
+    {
+      "title": "An answer to every move",
+      "text": "You can try any move. Stockfish checks it, and the coach explains in plain words what it gains, what it gives up and what Black can do now."
+    },
+    {
+      "title": "Practice until it sticks",
+      "text": "Lines and replies return after one day, then after a few days, then after weeks. What was hard comes back sooner."
+    }
+  ],
+  "sections": [
+    {
+      "title": "What is the London System?",
+      "paragraphs": [
+        "The London System is an opening for White. You begin with 1.d4 and bring your dark-squared bishop to f4 on the next move. Then come e3, c3, the knights to f3 and d2, and the other bishop to d3. The pawns on c3, d4 and e3 form a solid triangle in the center.",
+        "You can play this setup against almost everything. That saves you a lot of memorizing. But it does not play itself: when Black attacks b2 with the queen, chases your bishop or strikes in the center early, you need to know what to do. This is what the camp trains."
+      ]
+    },
+    {
+      "title": "What does a training day look like?",
+      "paragraphs": [
+        "Each day has one topic, for example the queen on b6 or the bishop sacrifice on h7. You begin with a short lesson on the board. Then you play the line from memory, solve positions with the coach and finish with tactics or a game against the engine.",
+        "One exercise takes three to ten minutes. You can stop at any time. The camp remembers where you were."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the London System good for beginners?",
+      "answer": "Yes. The setup is easy to remember, your king gets safe quickly, and you reach similar positions again and again. That leaves you time to learn how chess works. The camp explains the ideas behind the moves, so you do not only copy a pattern."
+    },
+    {
+      "question": "Which rating is this camp for?",
+      "answer": "You should know how the pieces move. The exercises are written for players rated about 800 to 1800. The statistics come from games in this range."
+    },
+    {
+      "question": "In which order do I play the first moves?",
+      "answer": "1.d4, then 2.Bf4, then e3. If you play e3 first, your bishop is locked in behind its own pawns. After that you usually play Nf3, c3, Nbd2 and Bd3."
+    },
+    {
+      "question": "Does the camp cost anything?",
+      "answer": "No. There is no paid version, no advertising and no account."
+    },
+    {
+      "question": "Is my progress saved?",
+      "answer": "Yes, in the browser on your device. If you change the device or delete the website data, you start again."
+    }
+  ],
+  "extra": {
+    "kicker": "Opening trainer",
+    "teaserTitle": "Black attacks b2. What now?",
+    "teaserText": "The queen on b6 looks at your pawn on b2. This is the most annoying reply to the London System. Find your move on the board.",
+    "teaserGood": "Exactly, Qb3! You protect b2 and offer a queen trade. If Black takes, you recapture with the a-pawn, and your rook gets an open file.",
+    "teaserOk": "{move} is playable. But there is a move that protects b2 and puts a question to the black queen at the same time.",
+    "teaserNo": "{move} leaves b2 undefended. The queen takes the pawn. Which of your pieces can protect it?",
+    "teaserAgain": "Try again",
+    "boardLabel": "Chess position: White to move",
+    "teaserLink": "Train all 130 replies",
+    "firstTitle": "What does Black play against 1.d4?",
+    "firstText": "These are Black's first moves in games between players rated 800 to 1800. The bar shows how many of 100 games begin this way.",
+    "firstMove": "Black's move",
+    "firstShare": "Share",
+    "firstAnswer": "Your answer",
+    "source": "Source: 148,597 rated Lichess games with 1.d4 from November 2026.",
+    "guidesText": "Every page shows typical positions with a diagram, the best move and the reason for it.",
+    "guide": {
+      "yourMove": "Your move: {move}",
+      "alsoGood": "Also good",
+      "careful": "Be careful with",
+      "share": "In about {share} of 100 London games you get exactly this position.",
+      "board": "Position after {moves}",
+      "train": "Train these positions",
+      "other": "More about the London System",
+      "question": "Question from the coach",
+      "try": "Play this position"
+    },
+    "guides": {
+      "first-moves": {
+        "title": "London System: How to Answer Black's First Move",
+        "short": "Black's first move",
+        "description": "1.d4 and then? The eleven most common first moves by Black, how often they are played at club level, and why Bf4 is almost always your next move.",
+        "intro": "You open with 1.d4. In half of all games Black answers with 1…d5. But you also meet 1…Nf6, 1…e6 and sometimes a surprise such as the Englund Gambit. Here you see what each move wants and how you continue."
+      },
+      "second-moves": {
+        "title": "London System After 2.Bf4: Black's Most Common Replies",
+        "short": "Replies to 2.Bf4",
+        "description": "What does Black play after 1.d4 and 2.Bf4? Twelve common replies with diagrams, and why you usually continue with e3 or Nf3.",
+        "intro": "Your bishop is on f4, outside the pawn chain. Now Black shows a plan. Most of the time your answer is e3. In a few positions Nf3 comes first, because Black prepares …e5."
+      },
+      "nc6": {
+        "title": "London System Against …Nc6: When You Should Play c4",
+        "short": "Against …Nc6",
+        "description": "Black puts the knight on c6 in front of the c-pawn. Learn why c4 is stronger than c3 here, and how to react to …e5, …g5 and …Bb4+.",
+        "intro": "At club level, …Nc6 is the most common second move. The knight develops, but it blocks the pawn on c7. Black can no longer attack your center with …c5. That is your chance to play c4."
+      },
+      "bf5-bg4": {
+        "title": "London System Against …Bf5 and …Bg4: Punish the Bishop Early",
+        "short": "Against …Bf5 and …Bg4",
+        "description": "When Black's bishop leaves c8 early, the pawn on b7 is weak. Learn when to play c4 and Qb3, and how to handle the pin on your knight.",
+        "intro": "Many players copy your setup and bring the bishop out early. That looks natural, but the pawns on b7 and d5 lose a defender. With c4 and Qb3 you attack exactly these points."
+      },
+      "e6-bd6": {
+        "title": "London System Against …e6 and …Bd6: Bg3, Ne5 and the Attack",
+        "short": "Against …e6 and …Bd6",
+        "description": "The main setup for Black: …e6 and …Bd6. Learn why you play Bg3, how to recapture on g3, and how the knight on e5 starts your attack on the king.",
+        "intro": "This is the setup that you see most often. Black offers a bishop trade with …Bd6. You answer with Bg3 and let Black decide. If Black takes, the h-file opens for your rook."
+      },
+      "c5-qb6": {
+        "title": "London System Against …c5 and …Qb6: How to Protect b2",
+        "short": "Against …c5 and …Qb6",
+        "description": "The most annoying reply to the London System: …c5 and …Qb6 with pressure on b2. Learn why Qb3 is the answer and what happens after a queen trade.",
+        "intro": "With …c5 Black attacks your center, and with …Qb6 the pawn on b2. Many London players dislike this. But if you know Qb3, it becomes a comfortable position for you."
+      },
+      "kings-indian": {
+        "title": "London System Against the King's Indian, Pirc and Dutch",
+        "short": "Against …g6, …d6 and …f5",
+        "description": "Black puts the bishop on g7 and waits. Learn why h3 matters, when Be2 is better than Bd3, and how to play against …b6 and the Dutch Defense.",
+        "intro": "Against …g6 your bishop on d3 would bite on granite. So it goes to e2, and h3 gives the other bishop a safe square on h2. Then you gain space on the queenside."
+      },
+      "englund-gambit": {
+        "title": "Englund Gambit Refuted: 1.d4 e5 2.dxe5 and the Trap on b2",
+        "short": "Englund Gambit 1…e5",
+        "description": "1.d4 e5 is a trap, not a good opening. Learn step by step how you keep your advantage after …Qe7, …Qb4+ and …Qxb2, and which move loses at once.",
+        "intro": "Black gives up a pawn on the first move and hopes for one trap: a queen check on b4, the pawn on b2 and a careless Bc3. If you know Nc3, Black simply has a worse position."
+      },
+      "bishop-hunt": {
+        "title": "London System: What to Do When Black Hunts Your Bishop",
+        "short": "When your bishop is hunted",
+        "description": "…Nh5, …g5 or …Ne4: Black wants to trade off your London bishop. Learn when to retreat, when to let Black take and which pawn recaptures.",
+        "intro": "Your bishop on f4 is the pride of the setup. That is why Black likes to chase it. Sometimes you retreat, sometimes you let Black take, and sometimes the attacker is simply hanging."
+      },
+      "middlegame": {
+        "title": "London System Middlegame: Plans After the Opening",
+        "short": "Plans in the middlegame",
+        "description": "The pieces are out, and now? Typical London System plans with diagrams: the knight on e5, f4, the attack on the king and play on the queenside.",
+        "intro": "Your pieces are developed. Now you need a plan. In the London System it often starts with the knight on e5, supported by f4. These positions show when it works."
+      }
+    }
+  },
+  "shortName": "London System"
+}

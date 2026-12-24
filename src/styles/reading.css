@@ -1,0 +1,16 @@
+/* Shared by all pages with longer texts. */
+.block {
+  padding-block: clamp(48px, 7vw, 92px);
+}
+.block + .block {
+  padding-top: 0;
+}
+.block > h2,
+.prose h2,
+.section-title {
+  font-size: clamp(30px, 3.6vw, 52px);
+}
+.site-header:has(+ main .game),
+.site-header:has(+ main .guide) {
+  color: #fff;
+}

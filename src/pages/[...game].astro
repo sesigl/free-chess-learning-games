@@ -1,0 +1,14 @@
+---
+import { pathsOf, type RouteOf } from '../site/routes.ts';
+import GameLanding from '../views/GameLanding.astro';
+
+export const getStaticPaths = () => pathsOf('game');
+
+interface Props {
+  route: RouteOf<'game'>;
+}
+
+const { route } = Astro.props;
+---
+
+<GameLanding route={route} />

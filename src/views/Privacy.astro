@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+import type { RouteOf } from '../site/routes.ts';
+import { siteText } from '../site/text.ts';
+import '../styles/reading.css';
+
+interface Props {
+  route: RouteOf<'privacy'>;
+}
+
+const { route } = Astro.props;
+const text = siteText(route.lang).privacy;
+---
+
+<Page route={route} title={text.metaTitle} description={text.metaDescription}>
+  <article class="wrap block legal">
+    <h1>{text.title}</h1>
+    {text.sections.map((section) => <section><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</section>)}
+  </article>
+</Page>
+
+<style>
+  h1 {
+    font-size: clamp(42px, 6vw, 84px);
+  }
+  h2 {
+    margin: 34px 0 8px;
+    font: 700 1.3em / 1.2 var(--body);
+  }
+  p {
+    max-width: 66ch;
+  }
+</style>

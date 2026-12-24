@@ -1,0 +1,82 @@
+{
+"lines": [
+{"id":"v0","k":"rep","lvl":1,"mv":["d4","d5","Bf4","Nf6","e3","e6","Nf3","Be7","Bd3","c5","c3","Nc6","Nbd2","O-O","O-O"]},
+{"id":"v1","k":"rep","lvl":2,"mv":["d4","d5","Bf4","Nf6","e3","e6","Nf3","Bd6","Bg3","O-O","Bd3","c5","c3","Nc6","Nbd2","b6","Ne5","Bb7","f4","Rc8","Qf3","h6","O-O"]},
+{"id":"v2","k":"rep","lvl":2,"mv":["d4","d5","Bf4","Nf6","e3","e6","Nf3","Bd6","Bg3","O-O","Bd3","c5","c3","Nc6","Nbd2","Re8","Ne5","Qc7","f4","b6","O-O","Bb7","Qf3"]},
+{"id":"v3","k":"rep","lvl":2,"mv":["d4","d5","Bf4","Nf6","e3","e6","Nf3","Bd6","Bg3","Bxg3","hxg3","O-O","Bd3","Nbd7","Nbd2","c5","c3","b6","g4","Bb7","g5"]},
+{"id":"v4","k":"rep","lvl":2,"mv":["d4","d5","Bf4","c5","e3","Nc6","c3","Nf6","Nd2","Qb6","Qb3","c4","Qc2","g6","e4","dxe4","Nxc4","Qd8","Rd1"]},
+{"id":"v5","k":"rep","lvl":1,"mv":["d4","d5","Bf4","c5","e3","Nc6","c3","Nf6","Nd2","Qb6","Qb3","Qxb3","axb3","e6","Ngf3","Be7","h3","O-O","Be2"]},
+{"id":"v6","k":"rep","lvl":2,"mv":["d4","d5","Bf4","c5","e3","Qb6","Nc3","e6","Nb5","Na6","a4","Nf6","Nf3","Bd7","c3"]},
+{"id":"v7","k":"rep","lvl":2,"mv":["d4","d5","Bf4","c5","e3","cxd4","exd4","Nc6","c3","Nf6","Bd3","Bg4","Qb3","Qc8","Nd2","e6","Ngf3","Be7","O-O","O-O","Rfe1","Bh5","Ne5"]},
+{"id":"v8","k":"rep","lvl":2,"mv":["d4","Nf6","Bf4","g6","e3","Bg7","Nf3","d6","h3","O-O","Be2","Nbd7","O-O","Qe8","c4","e5","Bh2"]},
+{"id":"v9","k":"rep","lvl":2,"mv":["d4","Nf6","Bf4","g6","e3","Bg7","Nf3","d5","h3","O-O","Be2","c5","c3","Nc6","O-O","b6","Nbd2"]},
+{"id":"v10","k":"rep","lvl":2,"mv":["d4","d5","Bf4","Bf5","e3","e6","c4","c6","Nc3","Nf6","Qb3","Qb6","c5","Qxb3","axb3","Nbd7","b4"]},
+{"id":"v11","k":"rep","lvl":2,"mv":["d4","d5","Bf4","Nf6","e3","e6","Nf3","Nh5","Bg5","Be7","Bxe7","Qxe7","c4","O-O","Nc3","c6","Bd3","Nf6","O-O"]},
+{"id":"v12","k":"rep","lvl":2,"mv":["d4","Nf6","Bf4","e6","e3","b6","Nf3","Bb7","h3","Be7","Bd3","O-O","O-O","c5","c3","Nc6","Nbd2","d5","Qe2","Bd6"]},
+{"id":"v13","k":"rep","lvl":2,"mv":["d4","f5","Bf4","Nf6","e3","e6","Nf3","Be7","Bd3","O-O","O-O","d6","c4"]},
+{"id":"v14","k":"rep","lvl":1,"mv":["d4","e5","dxe5","Nc6","Nf3","Qe7","Bf4","Qb4+","Bd2","Qxb2","Nc3","Bb4","Rb1","Qa3","Rb3","Qa5","a3"]},
+{"id":"f4","k":"falle","lvl":1,"mv":["d4","d5","Bf4","Nf6","e3","Nh5","Qxh5"]},
+{"id":"f1","k":"falle","lvl":1,"mv":["d4","d5","Bf4","c5","e3","Qb6","Nc3","Qxb2","Nxd5","e6","Nc7+","Kd7","Nxa8"]},
+{"id":"f6","k":"falle","lvl":2,"mv":["d4","d5","Bf4","Nf6","e3","c5","Nf3","cxd4","exd4","Qb6","Nc3","Qxb2","Nb5"]},
+{"id":"f2","k":"falle","lvl":3,"mv":["d4","d5","Bf4","c5","e3","Nc6","c3","Nf6","Nd2","Qb6","Qb3","c4","Qc2","Bf5","Qxf5","Qxb2","Qb1","Qxc3","Ne2"]},
+{"id":"f3","k":"falle","lvl":3,"mv":["d4","d5","Bf4","Nf6","e3","e6","Nf3","Bd6","Bg3","O-O","Bd3","c5","c3","Nc6","Nbd2","Qe7","Ne5","Nd7","Nxd7","Bxd7","Bxd6","Qxd6","dxc5","Qxc5","Bxh7+","Kxh7","Qh5+","Kg8","Ne4"]},
+{"id":"f5","k":"falle","lvl":3,"mv":["d4","f5","Bf4","Nf6","e3","g6","h4","Bg7","h5","Nxh5","Rxh5","gxh5","Qxh5+","Kf8","Qxf5+"]}
+],
+"lessons": {
+"l1": [{"m":"d4 d5 Bf4"},{"m":"d4 d5 Bf4","a":["c1f4"],"h":["f4"]},{"m":"d4 d5 Bf4 Nf6","ask":{"ok":["e3"]}},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Be7 Bd3 c5 c3 Nc6 Nbd2 O-O O-O","h":["c3","d4","e3"],"a":["f4b8","d3h7"]},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Be7 Bd3 c5 c3 Nc6 Nbd2 O-O O-O","h":["e5"],"a":["f3e5","d4e5","f4e5"]},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Be7 Bd3 c5 c3 Nc6 Nbd2 O-O O-O","a":["f3e5","e3e4","h2h3"]},{"m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6","a":["b6b2"],"h":["b2"]}],
+"l2": [{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6","a":["d6f4"],"ask":{"ok":["Bg3"]}},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6","ask":{"ok":["Ne5"]}},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4","a":["f4e5","d1f3","f3h3"],"h":["e5"]},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4 Ne7","a":["e7f5","f6e4"]},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4 Ne7","ask":{"ok":["Qf3"]}},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 Re8","a":["e6e5"]}],
+"l3": [{"m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6","a":["b6b2"],"h":["b2"],"ask":{"ok":["Qb3"]}},{"m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6 Qb3 Qxb3 axb3","a":["a1a7","b3b4","b4b5"],"h":["a1"]},{"m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6 Qb3 c4","ask":{"ok":["Qc2"]}},{"m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6 Qb3 c4 Qc2 g6","ask":{"ok":["e4"]}},{"m":"d4 d5 Bf4 c5 e3 Qb6","ask":{"ok":["Nc3"]}},{"m":"d4 d5 Bf4 c5 e3 Qb6 Nc3","a":["c3b5","c3d5"],"h":["c7"]}],
+"l4": [{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 Bxg3 hxg3 O-O Bd3 Nbd7 Nbd2 c5 c3 b6","a":["h1h7","d3h7"],"h":["h7"],"ask":{"ok":["g4"]}},{"fen":"r1b2rk1/pp2bppp/1qp1p3/2npP3/5B1P/3BPN2/PPP2PP1/R2QK2R w KQ - 1 12","ask":{"ok":["Bxh7+"]}},{"fen":"r1b2r2/pp2bppk/1qp1p3/2npP3/5B1P/4PN2/PPP2PP1/R2QK2R w KQ - 0 13","ask":{"ok":["Ng5+"]}},{"fen":"r1b2rk1/pp2bpp1/1qp1p3/2npP1N1/5B1P/4P3/PPP2PP1/R2QK2R w KQ - 2 14","ask":{"ok":["Qh5"]}},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6","a":["f6h7"],"h":["f6"]}],
+"l5": [{"m":"d4 d5 Bf4 c5 e3 cxd4","ask":{"ok":["exd4"]}},{"m":"d4 d5 Bf4 c5 e3 cxd4 exd4 Nc6 c3 Nf6 Bd3 Bg4","a":["b7b2"],"h":["b7"],"ask":{"ok":["Qb3"]}},{"m":"d4 d5 Bf4 c5 e3 cxd4 exd4 Nc6 c3 Nf6 Bd3 Bg4 Qb3 Qc8 Nd2 e6 Ngf3 Be7 O-O O-O Rfe1 Bh5 Ne5","h":["e5"],"a":["e1e5","f4e5"]},{"m":"d4 d5 Bf4 c5 e3 cxd4 exd4 Nc6 c3 Nf6 Bd3 Bg4 Qb3 Qc8 Nd2 e6 Ngf3 Be7 O-O O-O Rfe1 Bh5 Ne5","a":["b7b5","b5b4"],"h":["c3"]}],
+"l6": [{"m":"d4 Nf6 Bf4 g6 e3 Bg7 Nf3 d6","a":["f6h5","e7e5"],"ask":{"ok":["h3"]}},{"m":"d4 g6 Bf4 Bg7 Nf3 d6 e3 Nd7 h3 e5 dxe5 dxe5","a":["e5f4"],"ask":{"ok":["Bh2","Bg3"]}},{"m":"d4 Nf6 Bf4 g6 e3 Bg7 Nf3 d6 h3 O-O Be2 Nbd7 O-O Qe8 c4 e5 Bh2","a":["c4c5","b2b4","h2e5"]},{"m":"d4 Nf6 Bf4 g6 e3 Bg7 Nf3 d5","h":["d5","e5"]}],
+"l7": [{"m":"d4 d5 Bf4 Bf5 e3 e6","h":["b7"],"ask":{"ok":["c4"]}},{"m":"d4 d5 Bf4 Bf5 e3 e6 c4 c6 Nc3 Nf6","h":["b7"],"ask":{"ok":["Qb3"]}},{"m":"d4 d5 Bf4 Bf5 e3 e6 c4 c6 Nc3 Nf6 Qb3 Qb6","ask":{"ok":["c5"]}},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Nh5","a":["h5f4"],"ask":{"ok":["Bg5"]}}],
+"l8": [{"m":"d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2","a":["b2a1"],"ask":{"ok":["Nc3"]}},{"m":"d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#","h":["c1","e1"]},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7","a":["c6e5","d6e5"],"ask":{"ok":["f4"]}},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Be7 Bd3 c5 c3 Nc6 Nbd2 O-O O-O","a":["c5c4","f6h5"],"h":["d3","f4"]}]
+},
+"quiz": {
+"q1": [{"m":"d4 d5","a":0},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Be7 Bd3 c5 c3 Nc6","a":1},{"m":"d4 d5 Bf4 c5 e3 cxd4","a":1},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 Bxg3","a":0}],
+"q4": [{"fen":"r1b2rk1/pp2bppp/1qp1p3/2npP3/5B1P/3BPN2/PPP2PP1/R2QK2R w KQ - 1 12","a":0},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6","a":1},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 Qe7 Ne5 Nd7 Nxd7 Bxd7 Bxd6 Qxd6 dxc5 Qxc5","a":0},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 Bxg3 hxg3 O-O Bd3 Nbd7 Nbd2 c5 c3 b6 g4 Bb7","a":1}],
+"q6": [{"m":"d4 Nf6 Bf4 g6 e3 Bg7 Nf3 d6 h3 O-O","a":0},{"m":"d4 d5 Bf4 Bf5 e3 e6","a":1},{"m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6","a":1},{"m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6 Qb3 Qxb3 axb3 e6 Ngf3 Be7 h3 O-O Be2","a":1},{"m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 Re8","a":0}]
+},
+"games": {
+"ding": {"from":9,"pgn":"d4 Nf6 Nf3 d5 Bf4 c5 e3 Nc6 Nbd2 cxd4 exd4 Bf5 c3 e6 Bb5 Bd6 Bxd6 Qxd6 O-O O-O Re1 h6 Ne5 Ne7 a4 a6 Bf1 Nd7 Nxd7 Qxd7 a5 Qc7 Qf3 Rfc8 Ra3 Bg6 Nb3 Nc6 Qg3 Qe7 h4 Re8 Nc5 e5 Rb3 Nxa5 Rxe5 Qf6 Ra3 Nc4 Bxc4 dxc4 h5 Bc2 Nxb7 Qb6 Nd6 Rxe5 Qxe5 Qxb2 Ra5 Kh7 Rc5 Qc1+ Kh2 f6 Qg3 a5 Nxc4 a4 Ne3 Bb1 Rc7 Rg8 Nd5 Kh8 Ra7 a3 Ne7 Rf8 d5 a2 Qc7 Kh7 Ng6 Rg8 Qf7"},
+"carlsen": {"from":6,"pgn":"d4 Nf6 Nf3 e6 Bf4 b6 e3 Bb7 h3 Be7 Bd3 O-O O-O c5 c3 Nc6 Nbd2 d5 Qe2 Bd6 Rfe1 Ne7 Rad1 Ng6 Bxg6 hxg6 Bxd6 Qxd6 Ne5 g5 f4 gxf4 Rf1 Nd7 Qh5 Nf6 Qh4 Qd8 Rxf4 Ne4 Nxe4 Qxh4 Rxh4 dxe4 dxc5 bxc5 Rd7 Rab8 b3 a5 Rc7 a4 bxa4 Ba8 a5 Rb7 Rxc5 Ra7 Nc4"}
+},
+"sparring": [
+{"id":"frei","m":""},
+{"id":"v1","m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4 Rc8"},
+{"id":"v3","m":"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 Bxg3 hxg3 O-O Bd3 Nbd7 Nbd2 c5 c3 b6 g4 Bb7"},
+{"id":"v5","m":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6 Qb3 Qxb3 axb3 e6 Ngf3 Be7 h3 O-O"},
+{"id":"v7","m":"d4 d5 Bf4 c5 e3 cxd4 exd4 Nc6 c3 Nf6 Bd3 Bg4 Qb3 Qc8 Nd2 e6 Ngf3 Be7 O-O O-O"},
+{"id":"v8","m":"d4 Nf6 Bf4 g6 e3 Bg7 Nf3 d6 h3 O-O Be2 Nbd7 O-O Qe8 c4 e5 Bh2 Ne4"},
+{"id":"v10","m":"d4 d5 Bf4 Bf5 e3 e6 c4 c6 Nc3 Nf6 Qb3 Qb6 c5 Qxb3 axb3 Nbd7"}
+],
+"days": [
+[["l","l1",0],["v","v0",0],["q","q1",0],["p","A",0],["a","1",0],["s","frei",1,1]],
+[["l","l2",0],["v","v1",0],["v","v2",0],["a","2",0],["s","v1",1,2]],
+[["l","l3",0],["v","v5",0],["v","v4",0],["v","v6",0],["a","6",0],["p","B",0]],
+[["l","l4",0],["v","v3",0],["q","q4",0],["a","5",0],["p","C",0],["s","v3",1,2]],
+[["l","l5",0],["v","v7",0],["v","v12",0],["a","3",0],["s","v7",1,2]],
+[["l","l6",0],["v","v8",0],["v","v9",0],["a","7",0],["p","D",0],["s","v8",1,2]],
+[["l","l7",0],["v","v10",0],["v","v11",0],["a","9",0],["a","4",0],["q","q6",0],["s","v10",1,2]],
+[["l","l8",0],["v","f4",0],["v","f1",0],["v","f6",0],["v","f2",0],["v","f3",0],["v","f5",0],["v","v14",0],["a","8",0],["v","v13",0]],
+[["g","ding",0],["g","carlsen",0],["a","10",0]],
+[["x","mix",1],["a","echt",1],["p","E",0],["s","frei",1,3]]
+],
+"puzzleSets": {
+"A": ["8ap1U","5SgYa","HFkab","EWnJ9","52fMy","Qaqk1","ODFY7","2Zafn"],
+"B": ["WOlck","5CM5O","849ZL","4UmEN","01V4g","BlHVO","J1SWy","2HcmN"],
+"C": ["OOwe6","3DzOZ","DnBOA","FEnP6","JrPUA","8mY3i","EMNDP","MsTxG","RjuCr","JnZ1b"],
+"D": ["68nnv","KDfxH","50rTR","HKYaB","2Nwy3","SM4qo","IXE4M","BMwFG","6sfB0","QXnOf"],
+"E": ["SDPu9","9DCEN","Pbpjo","AvCBD","B7hAg","8omOm","2ra3k","BlAty","QuV0E","Ny0au"]
+},
+"moveNotes": {
+"d4 d5 Bf4 Bf5 e3 e6 c4 c6 Nc3 Nf6 Qb3 Qb6": {"Qxb6":"n01"},
+"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6 Qb3 c4": {"Qxb6":"n02"},
+"d4 e5": {"e3":"n03","Bf4":"n04","c3":"n03","Nf3":"n03","d5":"n03","e4":"n03","Nc3":"n03","c4":"n03"},
+"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6": {"Nf3":"n05"},
+"d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6": {"Bxd6":"n06"},
+"d4 d5 Bf4 Bf5 e3 e6": {"c3":"n07"},
+"d4 Nf6 Bf4 g6 e3 Bg7 Nf3 d6": {"Bd3":"n08","c3":"n09"},
+"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6": {"b3":"n10","Rb1":"n11"}
+}
+}

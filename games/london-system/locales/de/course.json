@@ -1,0 +1,1021 @@
+{
+  "responseGroups": [
+    "Zug 1: Womit Schwarz anfängt",
+    "Zug 2: Antworten auf Lf4",
+    "…Sc6 vor dem c-Bauern",
+    "…Lf5 und …Lg4",
+    "…e6 und …Ld6",
+    "…c5 und …Db6",
+    "…g6, …d6, …b6 und …f5",
+    "Englund-Gambit 1…e5",
+    "Jagd auf deinen Läufer",
+    "Typische Momente im Mittelspiel"
+  ],
+  "ruleGroups": ["Grundlagen", "Taktik", "Strategie", "Endspiel und Denken"],
+  "lines": {
+    "v0": {
+      "name": "Der Grundaufbau",
+      "sub": "gegen ruhige Züge wie …Le7",
+      "idea": "Bauerndreieck c3–d4–e3, Läufer auf f4 und d3, Springer auf f3 und d2, Rochade. Diese Stellung musst du blind aufbauen können.",
+      "notes": {
+        "0": "Du besetzt das Zentrum und öffnest dem Läufer c1 den Weg.",
+        "2": "Der Londoner Zug. Der Läufer geht hinaus, bevor e3 ihm die Diagonale zumacht.",
+        "4": "Stützt d4 und macht dem Läufer f1 Platz.",
+        "6": "Entwickelt und nimmt das Feld e5 ins Visier.",
+        "8": "Der Läufer schaut auf h7, dorthin zielen später fast alle Angriffe.",
+        "9": "Schwarz greift dein Zentrum an.",
+        "10": "Das Dreieck steht. Nimmt Schwarz auf d4, nimmst du mit dem e-Bauern zurück und bekommst die halboffene e-Linie: Dein eigener Bauer steht dort nicht mehr im Weg.",
+        "12": "Der Springer geht nach d2, weil c3 dem Bauern gehört. Von hier stützt er e4 und f3.",
+        "14": "Fertig. Ab jetzt planst du: Se5 mit Angriff oder e3–e4 mit Öffnung des Zentrums."
+      }
+    },
+    "v1": {
+      "name": "Hauptlinie mit …Ld6",
+      "sub": "3…e6 und 4…Ld6, danach …b6",
+      "idea": "Schwarz bietet den Läufertausch an, du weichst nach g3 aus. Dann setzt du den Springer nach e5 und stützt ihn mit f4.",
+      "notes": {
+        "7": "Schwarz will deinen wichtigsten Angreifer abtauschen.",
+        "8": "Du lädst zum Tausch ein: Nimmt Schwarz, öffnet hxg3 deine h-Linie.",
+        "15": "Schwarz will den Läufer nach b7 stellen.",
+        "16": "Der Springer besetzt den Vorposten. Dafür hast du den ganzen Aufbau gemacht.",
+        "18": "Der Stützpfeiler. Tauscht Schwarz auf e5, nimmst du mit dem f-Bauern zurück und öffnest die f-Linie.",
+        "20": "Die Dame geht Richtung h3 und behält e4 im Auge.",
+        "22": "Alle Figuren sind bereit. Nächste Ideen: Dh3, Lh4 und g2–g4."
+      }
+    },
+    "v2": {
+      "name": "Hauptlinie mit …Te8",
+      "sub": "Schwarz droht …e5",
+      "idea": "Nach …Te8 will Schwarz mit …e6–e5 befreien. Se5 verhindert das sofort.",
+      "notes": {
+        "15": "Der Turm bereitet …e5 vor.",
+        "16": "Das Feld ist besetzt, der Vorstoß …e5 ist vom Tisch.",
+        "17": "Schwarz greift e5 ein drittes Mal an.",
+        "18": "Jetzt ist e5 fest. Ohne f4 stünde der Springer auf wackligen Beinen.",
+        "22": "Gleicher Plan wie in der Hauptlinie: Dame an den Königsflügel. Die Engine sieht Weiß hier klar im Vorteil."
+      }
+    },
+    "v3": {
+      "name": "Die h-Linie öffnen",
+      "sub": "5…Lxg3 6.hxg3",
+      "idea": "Schwarz tauscht auf g3 und rochiert kurz. Du behältst den König erst in der Mitte und stürmst mit dem g-Bauern.",
+      "notes": {
+        "10": "Zum Zentrum hin schlagen! Der Turm h1 schaut jetzt direkt auf h7.",
+        "11": "Mutig: Schwarz rochiert genau vor deinen Turm.",
+        "12": "Läufer und Turm zielen beide auf h7.",
+        "17": "Schon ein Fehler. Schwarz hätte mit …g6 oder …Dc7 vorsorgen müssen.",
+        "18": "Der g-Bauer soll den Springer f6 vertreiben. Ohne ihn schützt nur noch der König den Bauern h7, und das ist zu wenig.",
+        "20": "Der Springer muss weg, danach hängt h7. Rochiere hier nicht kurz: Dein Turm gehört auf die h-Linie."
+      }
+    },
+    "v4": {
+      "name": "…Db6 mit …c4",
+      "sub": "der Angriff auf b2",
+      "idea": "Auf …Db6 antwortest du mit Db3. Nach …c4 geht die Dame nach c2 und du schlägst mit e3–e4 im Zentrum zu.",
+      "notes": {
+        "6": "Erst das Dreieck. Der Bauer c3 macht das Feld b3 für die Dame sinnvoll.",
+        "8": "Wichtig: Sd2 vor Sf3. So ist e4 gedeckt, und …Lf5 scheitert an einer Taktik (siehe Falle 4).",
+        "9": "Schwarz greift b2 an.",
+        "10": "Die Standardantwort. b2 ist gedeckt, und du bietest den Damentausch an.",
+        "11": "Gewinnt Raum, nimmt aber den Druck von d4.",
+        "12": "Die Dame deckt weiter b2 und hilft bei e4.",
+        "13": "Schwarz bereitet …Lf5 vor.",
+        "14": "Jetzt oder nie! Der Vorstoß kommt, bevor …Lf5 ihn verhindert.",
+        "16": "Du gewinnst den Bauern zurück und greifst die Dame an.",
+        "18": "Droht d4–d5. Deine Figuren stehen aktiver."
+      }
+    },
+    "v5": {
+      "name": "…Db6 mit Damentausch",
+      "sub": "6…Dxb3 7.axb3",
+      "idea": "Tauscht Schwarz auf b3, bekommst du die halboffene a-Linie. Der Doppelbauer ist keine Schwäche, sondern ein Rammbock: b3–b4–b5.",
+      "notes": {
+        "12": "Zur Mitte hin schlagen. Der Turm a1 ist entwickelt, ohne gezogen zu haben.",
+        "16": "Gibt dem Läufer f4 das Rückzugsfeld h2 gegen …Sh5.",
+        "18": "Danach rochierst du und spielst mit b3–b4 am Damenflügel weiter."
+      }
+    },
+    "v6": {
+      "name": "Sofort 3…Db6",
+      "sub": "die Dame kommt zu früh",
+      "idea": "Ohne entwickelte schwarze Figuren kommt dein Springer mit Tempo nach b5 und greift c7 an. Darum hier Sc3 statt Db3, und b2 ist vergiftet.",
+      "notes": {
+        "5": "Schwarz greift b2 an, bevor die Leichtfiguren entwickelt sind.",
+        "6": "Ausnahme von der Regel! Der Springer droht Sb5 mit Blick auf c7. Nimmt die Dame auf b2, folgt Sxd5 (siehe Falle 2).",
+        "8": "Droht Sc7+ mit Gewinn des Turms.",
+        "10": "Stützt den Springer auf b5, er bleibt dort stehen.",
+        "14": "Das Zentrum steht, und der Springer b5 stört Schwarz dauerhaft."
+      }
+    },
+    "v7": {
+      "name": "Der frühe Tausch …cxd4",
+      "sub": "Karlsbader Struktur",
+      "idea": "Nach …cxd4 exd4 hast du die halboffene e-Linie. Plan: Te1, Se5 und Druck am Königsflügel.",
+      "notes": {
+        "6": "Immer mit dem e-Bauern. Die e-Linie gehört jetzt dir.",
+        "10": "Hier zuerst der Läufer: Er verhindert …Lf5.",
+        "12": "Ist der Läufer c8 weg, wird b7 schwach. Merke: …Lg4 oder …Lf5 ruft nach Db3.",
+        "13": "Die Dame deckt b7.",
+        "20": "Der Turm auf der halboffenen Linie stützt den Vorposten e5.",
+        "22": "Der Springer steht ideal. Danach kommen Dc2 und Angriff am Königsflügel."
+      }
+    },
+    "v8": {
+      "name": "Königsindisch",
+      "sub": "…g6, …Lg7, …d6",
+      "idea": "Schwarz will …e5 spielen und deinen Läufer jagen. h3 schafft das Versteck h2, danach greifst du mit c4 am Damenflügel an.",
+      "notes": {
+        "8": "Pflichtzug gegen …d6. Der Läufer braucht h2 als Rückzugsfeld, denn …Sh5 und …e5 kommen bestimmt.",
+        "10": "Auf d3 würde der Läufer gegen den Bauern g6 beißen und nach …e5–e4 angegriffen. e2 ist hier besser.",
+        "13": "Bereitet …e5 vor.",
+        "14": "Hier ohne c3. Du brauchst Raum am Damenflügel.",
+        "16": "Nicht tauschen, einfach zurück. Der Läufer drückt von h2 aus weiter auf e5."
+      }
+    },
+    "v9": {
+      "name": "…g6 mit …d5",
+      "sub": "der Grünfeld-Aufbau",
+      "idea": "Mit …d5 ist das Feld e5 für Schwarz schwer zu kontrollieren. Du bleibst beim Grundaufbau mit c3.",
+      "notes": {
+        "10": "Gegen …g6 steht der Läufer auf e2 sicher und nimmt nichts weg.",
+        "12": "Mit Bauern auf d5 und c5 ist das Dreieck wieder richtig.",
+        "16": "Danach kommen Se5 oder Db3 mit Druck auf d5."
+      }
+    },
+    "v10": {
+      "name": "Der Läufer kommt nach f5",
+      "sub": "2…Lf5, der Spiegel",
+      "idea": "Schwarz kopiert dich. Der Läufer fehlt dann am Damenflügel, also greifst du genau dort an: c4 und Db3.",
+      "notes": {
+        "6": "Nicht c3! Der Läufer f5 deckt b7 nicht mehr, darum öffnest du den Damenflügel.",
+        "10": "Greift b7 an.",
+        "11": "Schwarz deckt und zielt hinter deiner Dame auf b2.",
+        "12": "Vertreibt die Dame oder erzwingt den Tausch zu deinen Gunsten.",
+        "14": "Die a-Linie ist halboffen, und deine Bauern laufen los.",
+        "16": "Der Plan heißt b4–b5. Schwarz verteidigt lange."
+      }
+    },
+    "v11": {
+      "name": "Die Jagd …Sh5",
+      "sub": "Schwarz will den Läufer",
+      "idea": "Greift der Springer deinen Läufer an, stellst du eine Gegenfrage: Lg5 greift die Dame an.",
+      "notes": {
+        "7": "Der Springer will den Läufer f4 abtauschen.",
+        "8": "Mit Tempo auf die Dame. Der Springer auf h5 steht danach schlecht.",
+        "9": "Auf …f6 folgt Lh4, und Schwarz hat seine Königsstellung geschwächt.",
+        "12": "Ohne schwarzfeldrige Läufer brauchst du kein Dreieck. Greife das Zentrum an.",
+        "18": "Der Springer ist zurück auf f6: Schwarz hat zwei Züge verloren."
+      }
+    },
+    "v12": {
+      "name": "Damenindisch mit …b6",
+      "sub": "Schwarz stellt den Läufer nach b7",
+      "idea": "Schwarz wartet mit …d5. Du baust normal auf und bereitest mit De2 den Vorstoß e3–e4 vor. So spielte Carlsen 2016 gegen Tomaschewski.",
+      "notes": {
+        "8": "Kein …Sh5 mehr. Der Läufer hat h2.",
+        "18": "Bereitet e4 vor und verbindet die Türme."
+      }
+    },
+    "v13": {
+      "name": "Holländisch",
+      "sub": "1…f5",
+      "idea": "Mit …f5 schwächt Schwarz das Feld e5 und den eigenen König. Entwickle normal und spiele dann c4.",
+      "notes": {
+        "2": "London geht auch hier. Das Feld e5 kann Schwarz nicht mehr mit dem f-Bauern decken.",
+        "8": "Greift f5 an und verhindert, dass Schwarz bequem …Se4 spielt.",
+        "12": "Raum am Damenflügel, der Springer geht nach c3."
+      }
+    },
+    "v14": {
+      "name": "Englund-Gambit",
+      "sub": "1…e5",
+      "idea": "Ein beliebter Trick im Blitz. Nimm den Bauern, bleib ruhig und merke dir einen Zug: 6.Sc3.",
+      "notes": {
+        "1": "Schwarz opfert einen Bauern und hofft auf eine Falle.",
+        "2": "Nimm den geschenkten Bauern. Lf4 kommt später und deckt ihn.",
+        "6": "Deckt e5. Jetzt kommt die Falle.",
+        "7": "Schach und Angriff auf b2 und f4.",
+        "10": "Der Zug, den du kennen musst. 6.Lc3?? verliert nach …Lb4 entscheidend Material oder endet im Matt.",
+        "12": "Der Turm greift die Dame an.",
+        "14": "Noch einmal mit Tempo.",
+        "16": "Schwarz muss tauschen. Das Material ist gleich, aber du bist besser entwickelt."
+      }
+    },
+    "f4": {
+      "name": "Falle 1: zu früh …Sh5",
+      "sub": "3…Sh5??",
+      "idea": "Solange dein Springer nicht auf f3 steht, schaut die Dame bis h5.",
+      "notes": {
+        "5": "Schwarz jagt den Läufer, übersieht aber die Diagonale d1–h5.",
+        "6": "Der Springer ist weg. Schau nach jedem …Sh5 zuerst auf diese Diagonale."
+      }
+    },
+    "f1": {
+      "name": "Falle 2: b2 ist vergiftet",
+      "sub": "3…Db6 4.Sc3 Dxb2?",
+      "idea": "Die Dame nimmt auf b2, der Springer nimmt auf d5 und droht die Gabel auf c7.",
+      "notes": {
+        "7": "Gierig.",
+        "8": "Droht Sc7+ mit Turmgewinn. Auch Tb1 liegt in der Luft.",
+        "9": "Schwarz greift den Springer an.",
+        "10": "Gabel: König und Turm a8.",
+        "12": "Ein ganzer Turm mehr."
+      }
+    },
+    "f6": {
+      "name": "Falle 3: Sb5 gegen den Bauernraub",
+      "sub": "5…Db6 6.Sc3 Dxb2?",
+      "idea": "Hier steht dein Springer schon auf f3. Nach Dxb2 springt der andere nach b5 und droht Sc7+.",
+      "notes": {
+        "10": "Lädt zum Schlagen ein.",
+        "12": "Droht Sc7+ mit Gabel auf König und Turm. Die schwarze Dame steht abseits."
+      }
+    },
+    "f2": {
+      "name": "Falle 4: …Lf5 verliert eine Figur",
+      "sub": "nach 7.Dc2 in der …Db6-Linie",
+      "idea": "Schwarz greift deine Dame mit dem Läufer an. Du nimmst ihn einfach.",
+      "notes": {
+        "13": "Sieht stark aus: Angriff auf deine Dame, und b2 fällt gleich.",
+        "14": "Nimm! Schwarz nimmt b2 und droht auf a1, aber du hast eine Antwort.",
+        "16": "Zurück mit Damenangebot. Der Turm ist gedeckt, und du hast eine Figur mehr.",
+        "18": "Greift die Dame an. Eine Figur gegen zwei Bauern, das ist gewonnen."
+      }
+    },
+    "f3": {
+      "name": "Falle 5: Schlag auf h7",
+      "sub": "Schwarz nimmt mit der Dame auf c5",
+      "idea": "Steht die schwarze Dame ungedeckt auf c5, gewinnt Lxh7+ mit Dh5+ und Se4 Material.",
+      "notes": {
+        "18": "Der Springer f6 ist weg, also fehlt der Verteidiger von h7. Jetzt tauschst du.",
+        "23": "Der natürliche Zug und ein Fehler.",
+        "24": "Der König muss heraus.",
+        "28": "Die Pointe! Nimmt Schwarz den Springer, hängt die Dame auf c5. Zieht die Dame, kommt Sg5 mit Mattangriff."
+      }
+    },
+    "f5": {
+      "name": "Falle 6: Turmopfer auf h5",
+      "sub": "Holländisch mit …g6",
+      "idea": "Gegen …f5 mit …g6 läuft dein h-Bauer. Schlägt der Springer ihn, opferst du den Turm.",
+      "notes": {
+        "6": "Der h-Bauer will nach h5 und dort den Bauern g6 angreifen.",
+        "9": "Schwarz nimmt den Bauern.",
+        "10": "Der Turm holt den Springer, danach steht der König im Freien.",
+        "14": "Du hast Springer und zwei Bauern für Turm und Bauer, dazu steht der König offen. Die Engine gibt Weiß mehr als zwei Bauern Vorteil."
+      }
+    }
+  },
+  "lessons": {
+    "l1": {
+      "name": "Der Aufbau und seine Idee",
+      "steps": [
+        {
+          "title": "So liest du die Züge",
+          "text": "K ist der König, D die Dame, T der Turm, L der Läufer, S der Springer. Bauern haben keinen Buchstaben: „e3“ heißt, ein Bauer zieht nach e3. x heißt schlagen, + Schach, # matt, 0-0 kurze Rochade. Drei Punkte wie in „…Db6“ stehen vor einem schwarzen Zug. Auf dem Brett siehst du 1.d4 d5 2.Lf4."
+        },
+        {
+          "title": "Der Läufer zuerst",
+          "text": "Das London-System beginnt mit 1.d4 und 2.Lf4. Der Läufer verlässt seinen Platz, bevor der Bauer nach e3 geht. Spielst du e3 zu früh, sitzt er hinter den eigenen Bauern fest."
+        },
+        {
+          "title": "Du bist dran",
+          "text": "Welcher Bauernzug stützt d4 und macht dem Läufer f1 den Weg frei?",
+          "right": "Genau, e3. Jetzt darf der Bauer dorthin, denn der Läufer ist schon draußen.",
+          "wrong": "Gesucht ist ein kleiner Bauernzug neben d4."
+        },
+        {
+          "title": "Die Zielstellung",
+          "text": "Das Dreieck c3–d4–e3 hält das Zentrum. Davor stehen zwei aktive Läufer: Der eine schaut Richtung b8, der andere auf h7. Die Springer stehen auf f3 und d2."
+        },
+        {
+          "title": "Dein wichtigstes Feld: e5",
+          "text": "Dreimal gedeckt: Bauer d4, Läufer f4 und Springer f3 kontrollieren e5. Ein Springer auf e5 ist der Startpunkt für die meisten Angriffe im London-System."
+        },
+        {
+          "title": "Drei Pläne nach dem Aufbau",
+          "text": "Plan 1: Se5, dann f2–f4 und Angriff am Königsflügel. Plan 2: e3–e4, wenn deine Figuren das Zentrum besser kontrollieren. Plan 3: h2–h3, wenn du dem Läufer erst ein Versteck auf h2 geben willst."
+        },
+        {
+          "title": "Die drei Kontrollfragen",
+          "text": "Stell dir vor jedem Zug drei Fragen. Erstens: Hängt b2, weil die Dame nach b6 kam? Zweitens: Jagt Schwarz meinen Läufer mit …Sh5, …Ld6 oder …e5? Drittens: Kann mein Springer nach e5? Wer so prüft, spielt das System nicht auf Autopilot."
+        }
+      ]
+    },
+    "l2": {
+      "name": "Die Hauptlinie verstehen",
+      "steps": [
+        {
+          "title": "Schwarz bietet den Tausch an",
+          "text": "Der Läufer auf d6 greift deinen Läufer an. Wie reagierst du, damit ein Tausch dir hilft?",
+          "right": "Lg3! Tauscht Schwarz, nimmst du mit dem h-Bauern zurück, und vor dem Turm h1 steht kein eigener Bauer mehr. Das nennt man eine halboffene Linie.",
+          "wrong": "Zieh den Läufer zurück, aber so, dass ein Tausch deinem Turm hilft.",
+          "playable": {
+            "Bxd6": "Spielbar und solide, aber du gibst deinen aktivsten Läufer her. Unser Zug lässt Schwarz tauschen und öffnet dir dafür die h-Linie.",
+            "Ne5": "Auch spielbar. Wir nehmen den einfacheren Weg: den Läufer zurückziehen.",
+            "Bd3": "Geht auch, nach …Lxf4 exf4 entsteht eine andere Struktur. Unser Repertoirezug ist ein Rückzug."
+          }
+        },
+        {
+          "title": "Der Moment für den Vorposten",
+          "text": "Schwarz bereitet …Lb7 vor. Dein Aufbau ist fast fertig. Welcher Zug startet den Angriff?",
+          "right": "Se5. Der Springer greift c6 an und macht dem f-Bauern Platz.",
+          "wrong": "Denk an dein wichtigstes Feld.",
+          "playable": {
+            "O-O": "Solide, aber dann kann Schwarz mit …Lb7 und …Se4 das Feld e5 bekämpfen. Es gibt einen aktiveren Zug.",
+            "e4": "Der Vorstoß ist auch eine Idee. In unserem Repertoire kommt zuerst der Springer."
+          }
+        },
+        {
+          "title": "Warum f4 dazugehört",
+          "text": "Der f-Bauer hält den Springer fest. Tauscht Schwarz auf e5, schlägst du mit dem f-Bauern und bekommst die f-Linie für den Turm. Die Dame geht über f3 nach h3."
+        },
+        {
+          "title": "Was Schwarz dagegen tut",
+          "text": "Gute Gegner spielen …Se7–f5 oder …Se4. Gegen …Se7 hilft Df3: Die Dame hält e4 unter Kontrolle. Rochierst du hier sofort, bekommt Schwarz mit …Sf5 und …Se4 das bessere Spiel."
+        },
+        {
+          "title": "Finde den genauen Zug",
+          "text": "Schwarz will nach f5 und e4. Welcher Damenzug kontrolliert e4 und schaut zum Königsflügel?",
+          "right": "Df3. Auf …Sf5 geht der Läufer nach f2, später folgt g2–g4.",
+          "wrong": "Such ein Feld auf der dritten Reihe."
+        },
+        {
+          "title": "Der Befreiungsschlag …e5",
+          "text": "Schwarz träumt immer von …e6–e5. Achte auf die Vorboten …Te8, …De7 oder …Dc7. Dann ist Se5 besonders gut, weil der Springer den Bauern blockiert."
+        }
+      ]
+    },
+    "l3": {
+      "name": "Die schwarze Dame auf b6",
+      "steps": [
+        {
+          "title": "Die lästigste Antwort",
+          "text": "Dein Läufer ist nach f4 gegangen, deshalb deckt er b2 nicht mehr. Mit …Db6 greift Schwarz genau dort an. Wie deckst du b2 und stellst gleich eine Gegenfrage?",
+          "right": "Db3. Beide Damen stehen sich gegenüber. Jeder schwarze Weg gibt dir einen klaren Plan.",
+          "wrong": "Stell die Dame der schwarzen Dame gegenüber.",
+          "playable": {
+            "Qc2": "Deckt b2 und ist spielbar. Db3 bietet zusätzlich den Tausch an und gibt dir im Repertoire klare Pläne.",
+            "Qc1": "Das deckt b2, steht aber passiv."
+          }
+        },
+        {
+          "title": "Weg 1: Schwarz tauscht",
+          "text": "Der Doppelbauer auf der b-Linie stört nicht. Du hast die halboffene a-Linie und einen Plan: b3–b4–b5 vertreibt den Springer c6."
+        },
+        {
+          "title": "Weg 2: Schwarz stößt vor",
+          "text": "Deine Dame ist angegriffen. Wohin geht sie, damit b2 gedeckt bleibt und e4 vorbereitet ist?",
+          "right": "Dc2. Sie deckt b2 und stützt e3–e4.",
+          "wrong": "Ein Feld, von dem sie b2 und e4 sieht.",
+          "playable": {
+            "Qxb6": "Nach …axb6 bekommt Schwarz die halboffene a-Linie. Das wollen wir selbst haben, nicht verschenken."
+          }
+        },
+        {
+          "title": "Jetzt zuschlagen",
+          "text": "Nach …c4 steht d4 nicht mehr unter Druck. Schwarz will …Lf5 spielen. Was machst du vorher?",
+          "right": "e4! Der Vorstoß gegen die Bauernkette. Nach …dxe4 nimmt der Springer auf c4 und greift die Dame an.",
+          "wrong": "Greif das Zentrum mit einem Bauern an."
+        },
+        {
+          "title": "Die Ausnahme: 3…Db6",
+          "text": "Hier kam die Dame sofort, ohne …Sc6. Dein Läufer f1 schaut nach b5, dort kann bald ein Springer landen und c7 angreifen. Welcher Entwicklungszug nutzt das aus, obwohl b2 hängt?",
+          "right": "Sc3! Droht Sb5, gedeckt vom Läufer f1. Nimmt die Dame auf b2, gewinnt Sxd5.",
+          "wrong": "Welcher Springer kommt schnell nach b5?",
+          "playable": {
+            "Qc1": "Deckt b2, ist aber viel zu brav.",
+            "Nf3": "Ein guter Entwicklungszug. Es gibt aber einen, der direkt eine Drohung aufstellt."
+          }
+        },
+        {
+          "title": "Merksatz",
+          "text": "Dame b6 nach …Sc6: Db3. Dame b6 ohne …Sc6: Sc3. In beiden Fällen gilt: nicht panisch b2 decken, sondern eine Gegenfrage stellen."
+        }
+      ]
+    },
+    "l4": {
+      "name": "Angriff auf den König",
+      "steps": [
+        {
+          "title": "Die halboffene h-Linie",
+          "text": "Turm und Läufer greifen h7 an, zweimal. Springer f6 und König g8 verteidigen, auch zweimal. Vertreibst du den Springer, reicht der König allein nicht. Welcher Bauer macht das?",
+          "right": "g4, danach g5. Der Verteidiger muss gehen.",
+          "wrong": "Greif den Springer f6 mit einem Bauern vom Königsflügel an.",
+          "playable": {
+            "e4": "Im Zentrum tauscht Schwarz mit …dxe4 einfach ab, und dein Angriff ist weg. Greif den Springer mit einem Bauern vom Königsflügel an.",
+            "Ne5": "Auch gut. Es geht aber direkter gegen den Verteidiger.",
+            "Qc2": "Gut gemeint, aber …c4 vertreibt sofort deinen Läufer von der Diagonale. Es geht direkter."
+          }
+        },
+        {
+          "title": "Das Läuferopfer auf h7",
+          "text": "Aus einer echten Partie. Kein schwarzer Springer steht auf f6, dein Springer kann nach g5, die Dame nach h5. Schlag zu!",
+          "right": "Lxh7+! Der König wird herausgezogen.",
+          "wrong": "Opfere den Läufer."
+        },
+        {
+          "title": "Schritt 2",
+          "text": "Der König steht auf h7. Welches Schach holt die nächste Figur heran?",
+          "right": "Sg5+. Der h-Bauer deckt den Springer, und der Weg der Dame nach h5 ist frei. Geht der König nach h6 oder g6, wird er mitten auf dem Brett gejagt.",
+          "wrong": "Der Springer gibt Schach."
+        },
+        {
+          "title": "Schritt 3",
+          "text": "Der König ging zurück nach g8. Was droht Matt auf h7?",
+          "right": "Dh5. Schwarz kann das Matt nur noch mit großen Verlusten hinauszögern.",
+          "wrong": "Die Dame gehört auf die h-Linie."
+        },
+        {
+          "title": "Wann es nicht geht",
+          "text": "Hier steht ein Springer auf f6. Nach Lxh7+ schlägt er einfach zurück, und du hast eine Figur verschenkt. Prüfe vor jedem Opfer: Ist f6 leer? Kommt der Springer mit Schach nach g5? Kommt die Dame nach h5?"
+        }
+      ]
+    },
+    "l5": {
+      "name": "Struktur nach …cxd4",
+      "steps": [
+        {
+          "title": "Womit zurücknehmen?",
+          "text": "Schwarz tauscht früh auf d4. Mit welchem Stein nimmst du?",
+          "right": "exd4. Du bekommst die halboffene e-Linie, und dein Läufer c1 ist zum Glück schon draußen.",
+          "wrong": "Mit dem Bauern.",
+          "playable": {
+            "Qxd4": "Dann gewinnt …Sc6 ein Tempo gegen deine Dame."
+          }
+        },
+        {
+          "title": "Der Läufer hat b7 verlassen",
+          "text": "Schwarz hat den Läufer c8 entwickelt. Welcher Damenzug nutzt das aus?",
+          "right": "Db3 greift b7 an. Schwarz muss sich verteidigen.",
+          "wrong": "Greif den Bauern b7 an.",
+          "playable": {
+            "f3": "Vertreibt den Läufer, schwächt aber e3.",
+            "Qc2": "Ordentlich, aber b7 ist das Ziel."
+          }
+        },
+        {
+          "title": "So sieht der Plan aus",
+          "text": "Turm e1 und Läufer f4 stützen den Springer e5. Von hier verlegst du die Dame an den Königsflügel und greifst an."
+        },
+        {
+          "title": "Der schwarze Plan",
+          "text": "Schwarz spielt am Damenflügel: …b7–b5–b4 soll c3 schwächen. Das nennt man Minderheitsangriff. Du bist am Königsflügel schneller, also verlier dort keine Zeit."
+        }
+      ]
+    },
+    "l6": {
+      "name": "Gegen …g6 und …Lg7",
+      "steps": [
+        {
+          "title": "Der Läufer wird gejagt",
+          "text": "Schwarz plant …Sh5 oder …e5. Welcher kleine Zug sichert deinen Läufer?",
+          "right": "h3. Der Läufer hat jetzt das Versteck h2.",
+          "wrong": "Schaffe ein Rückzugsfeld.",
+          "playable": {
+            "Be2": "Ein normaler Zug, aber …Sh5 wird lästig. Sichere zuerst den Läufer."
+          }
+        },
+        {
+          "title": "Vorsicht, nicht gierig werden",
+          "text": "Der Bauer e5 greift deinen Läufer an. Ist er zu haben? Zähle Angreifer und Verteidiger, dann zieh.",
+          "right": "Richtig, zurück. e5 ist durch Springer d7 und Läufer g7 zweimal gedeckt. Genau dafür war h3 da.",
+          "wrong": "Zähle, wie oft Schwarz e5 deckt.",
+          "mistakes": {
+            "Nxe5": "Verliert eine Figur! Nach …Sxe5 und Lxe5 nimmt der Läufer g7. e5 war zweimal gedeckt.",
+            "Bxe5": "Verliert Material: Schwarz nimmt mit dem Springer, und e5 ist zweimal gedeckt."
+          }
+        },
+        {
+          "title": "Dein Spiel am Damenflügel",
+          "text": "Gegen Königsindisch hat der Läufer auf d3 nichts zu tun: Er beißt gegen g6. Stell ihn nach e2, spiele c4 und danach b4 und c5. Schwarz greift am Königsflügel an, du am Damenflügel."
+        },
+        {
+          "title": "…d5 oder …d6?",
+          "text": "Mit …d5 kontrolliert Schwarz e5 schlechter. Dann passt der Grundaufbau mit c3, und Se5 wird wieder dein Ziel. Mit …d6 nimmst du c4."
+        }
+      ]
+    },
+    "l7": {
+      "name": "Lf5 und Sh5: die Läuferjagd",
+      "steps": [
+        {
+          "title": "Der Spiegel",
+          "text": "Schwarz macht dir alles nach. Sein Läufer hat aber b7 verlassen. Welcher Bauernzug öffnet den Damenflügel?",
+          "right": "c4! Gegen einen Läufer auf f5 ist c4 fast immer richtig.",
+          "wrong": "Nicht c3, sondern energischer.",
+          "playable": {
+            "c3": "Der Autopilot. Spielbar, aber ohne jeden Druck.",
+            "Nf3": "Kein Fehler, aber hier darfst du sofort aktiv werden."
+          }
+        },
+        {
+          "title": "Das Ziel b7",
+          "text": "Wie greifst du die Schwäche an?",
+          "right": "Db3. Schwarz muss b7 decken.",
+          "wrong": "Die Dame ist dran.",
+          "playable": {
+            "Nf3": "Natürlich und gut, aber b7 ist jetzt angreifbar."
+          }
+        },
+        {
+          "title": "Damen gegenüber",
+          "text": "Welcher Zug stellt Schwarz vor ein unangenehmes Problem?",
+          "right": "c5! Tauscht Schwarz, gehört die a-Linie dir. Weicht er aus, bleibt b7 schwach.",
+          "wrong": "Vertreib die Dame mit einem Bauern.",
+          "playable": {
+            "Qxb6": "Dann bekommt Schwarz die halboffene a-Linie. Lass ihn tauschen!"
+          }
+        },
+        {
+          "title": "Der Springer am Rand",
+          "text": "Schwarz greift deinen Läufer an. Welcher Läuferzug stellt eine Gegendrohung auf?",
+          "right": "Lg5 greift die Dame an. Der Springer h5 muss später zurück.",
+          "wrong": "Greif die Dame an.",
+          "playable": {
+            "Be5": "Auch gut! Nach …f6 geht der Läufer nach g3, und Schwarz hat sich geschwächt. Unser Repertoirezug greift direkt die Dame an.",
+            "Bg3": "Spielbar: Nach …Sxg3 hxg3 hast du die h-Linie. Es gibt einen Zug mit Tempo."
+          }
+        }
+      ]
+    },
+    "l8": {
+      "name": "Fehler, die Weiß vermeiden muss",
+      "steps": [
+        {
+          "title": "Die Englund-Falle",
+          "text": "Die Dame greift den Turm a1 an. Der naheliegende Zug Lc3 verliert. Was ist richtig?",
+          "right": "Sc3! Der Turm ist gedeckt, und als Nächstes kommt Tb1 mit Angriff auf die Dame.",
+          "wrong": "Deck den Turm, indem du eine Figur entwickelst.",
+          "mistakes": {
+            "Bc3": "Genau die Falle! Nach …Lb4 ist der Läufer gefesselt. Deckst du mit Dd2, folgt …Lxc3, und Dxc3 wird mit …Dc1 matt beantwortet."
+          }
+        },
+        {
+          "title": "So sieht das Matt aus",
+          "text": "Nach 6.Lc3?? Lb4 7.Dd2 Lxc3 8.Dxc3 steht die schwarze Dame auf c1 und setzt matt. Wer 6.Sc3 kennt, vermeidet das alles und ist einfach besser entwickelt."
+        },
+        {
+          "title": "Der einsame Springer",
+          "text": "Schwarz greift e5 schon mit Springer und Läufer an. Mit welchem Zug hältst du den Vorposten dauerhaft?",
+          "right": "f4. Merke: Se5 und f4 gehören zusammen.",
+          "wrong": "Ein Bauer ist der beste Beschützer.",
+          "playable": {
+            "Qf3": "Aktiv, aber der Springer braucht zuerst seinen Bauern.",
+            "O-O": "Der König kann warten. Erst den Springer stützen.",
+            "Ndf3": "Stützt e5 ebenfalls, verstellt aber deiner Dame den Weg nach f3."
+          }
+        },
+        {
+          "title": "Autopilot aus",
+          "text": "Eine letzte Regel: Schau nach jedem schwarzen Zug, ob ein Bauer deinen Läufer d3 mit …c4 oder deinen Läufer f4 mit …e5 oder …g5 angreifen kann. Hat der Läufer ein Rückzugsfeld, ist alles gut. Hat er keines, schaffe es jetzt."
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "q1": {
+      "name": "Prüf dein Fundament",
+      "questions": [
+        {
+          "question": "Warum spielt Weiß 2.Lf4 vor e2–e3?",
+          "options": [
+            "Weil e3 dem Läufer sonst den Weg versperrt",
+            "Weil der Läufer sofort c7 schlägt",
+            "Weil e3 ein schlechter Zug ist"
+          ],
+          "explain": "Nach e3 käme der Läufer c1 nicht mehr nach f4. Mit dem Läufer draußen ist e3 ein sehr guter Zug."
+        },
+        {
+          "question": "Wohin gehört der Springer b1 im Grundaufbau?",
+          "options": ["Nach c3", "Nach d2", "Nach a3"],
+          "explain": "c3 gehört dem Bauern. Von d2 aus stützt der Springer e4 und kann nach f3 nachrücken."
+        },
+        {
+          "question": "Womit nimmst du auf d4 zurück?",
+          "options": ["Mit der Dame", "Mit dem e-Bauern", "Gar nicht, ich spiele Sf3"],
+          "explain": "exd4 räumt deinen Bauern von der e-Linie und hält die Kontrolle über e5."
+        },
+        {
+          "question": "Schwarz hat auf g3 getauscht. Wie nimmst du?",
+          "options": ["hxg3", "fxg3"],
+          "explain": "hxg3 öffnet die h-Linie für den Turm und schlägt zur Mitte. fxg3 schwächt e3."
+        }
+      ]
+    },
+    "q4": {
+      "name": "Klappt Lxh7+?",
+      "questions": [
+        {
+          "question": "Weiß am Zug. Funktioniert Lxh7+?",
+          "options": ["Ja", "Nein"],
+          "explain": "f6 ist leer, Sg5+ kommt mit Deckung durch den h-Bauern, Dh5 folgt. Alle drei Bedingungen sind erfüllt."
+        },
+        {
+          "question": "Weiß am Zug. Funktioniert Lxh7+?",
+          "options": ["Ja", "Nein"],
+          "explain": "Der Springer f6 nimmt auf h7 zurück. Du hättest eine Figur für einen Bauern gegeben."
+        },
+        {
+          "question": "Kein Springer kann nach g5. Funktioniert Lxh7+ trotzdem?",
+          "options": ["Ja, wegen Dh5+ und Se4", "Nein, der Springer fehlt"],
+          "explain": "Der Springer d2 kommt mit Tempo nach e4, weil die Dame c5 hängt. Danach geht er doch noch nach g5."
+        },
+        {
+          "question": "Weiß am Zug. Was ist der richtige nächste Schritt?",
+          "options": ["Sofort Lxh7+", "Erst g5, um den Springer f6 zu vertreiben", "Kurz rochieren"],
+          "explain": "Der Verteidiger muss zuerst weg. Die Rochade nimmt dir den Turm von der h-Linie."
+        }
+      ]
+    },
+    "q6": {
+      "name": "Welcher Plan passt?",
+      "questions": [
+        {
+          "question": "Wohin gehört der Läufer f1 gegen Königsindisch?",
+          "options": ["Nach e2", "Nach d3", "Nach b5"],
+          "explain": "Auf d3 beißt er gegen g6, und der Vorstoß …e5–e4 würde Läufer und Springer f3 gabeln. e2 ist ruhig und sicher."
+        },
+        {
+          "question": "Schwarz hat den Läufer nach f5 gestellt. Dein Plan?",
+          "options": ["c3 und abwarten", "c4 und Db3 gegen b7", "h4 und g4"],
+          "explain": "Der Läufer c8 fehlt am Damenflügel. Darum greifst du dort an."
+        },
+        {
+          "question": "Schwarz greift b2 an. Dein Zug?",
+          "options": ["b3", "Db3", "Tb1"],
+          "explain": "Db3 deckt und bietet den Tausch an. b3 schwächt c3, und Tb1 nimmt dir die lange Rochade und die a-Linie."
+        },
+        {
+          "question": "Damen sind getauscht. Wo spielst du auf Vorteil?",
+          "options": ["Am Königsflügel mit g4", "Am Damenflügel mit b4–b5 und der a-Linie", "Nirgends, das ist remis"],
+          "explain": "Die halboffene a-Linie und der Bauer b3 geben dir klares Spiel am Damenflügel."
+        },
+        {
+          "question": "Was droht Schwarz zu spielen?",
+          "options": ["…e5 mit Befreiung", "…Lxg3 mit Figurengewinn", "…b5 mit Angriff auf d3"],
+          "explain": "Der Turm auf e8 bereitet …e6–e5 vor. Antworte mit Se5."
+        }
+      ]
+    }
+  },
+  "games": {
+    "ding": {
+      "name": "Ding Liren – Nepomnjaschtschi",
+      "sub": "WM-Kampf Astana 2023, 6. Partie, Weiß gewinnt",
+      "intro": "Das London-System in einem WM-Kampf. Ding spielt gegen die Struktur nach …cxd4 und gewinnt mit einem Mattnetz. Ab Zug 9 rätst du seine Züge.",
+      "notes": {
+        "17": "Ding tauscht die schwarzfeldrigen Läufer. Danach kann Schwarz das Feld e5 schlechter kontrollieren.",
+        "21": "Der Turm geht auf die halboffene e-Linie. Das kennst du aus Tag 5.",
+        "23": "Der Vorposten e5.",
+        "25": "Raumgewinn am Damenflügel.",
+        "31": "Der Bauer auf a5 legt …b7–b6 lahm.",
+        "35": "Der Turm kommt über die dritte Reihe ins Spiel, statt auf a1 zu warten.",
+        "37": "Der Springer strebt nach c5.",
+        "41": "Der h-Bauer greift den Läufer g6 an.",
+        "43": "Von c5 aus greift der Springer b7 an.",
+        "45": "Der Turm greift b7 ein zweites Mal an.",
+        "47": "Ding nimmt den Zentrumsbauern.",
+        "53": "Greift den Läufer g6 an.",
+        "55": "Der Bauer b7 fällt.",
+        "61": "Nicht der einzige Weg, aber der Turm wird aktiv.",
+        "63": "Laut Kommentatoren ungenau: Nach …Dxc3 hätte Schwarz sich noch wehren können.",
+        "69": "Ein wichtiger Bauer. Der Springer steht im Zentrum und kommt zum König.",
+        "73": "Der Turm dringt auf die siebte Reihe ein.",
+        "75": "Der Springer nimmt e7 ins Visier.",
+        "79": "Alle Figuren zielen auf den König.",
+        "81": "Der leise Schlüsselzug! Der d-Bauer nimmt dem König das Fluchtfeld e6. Ding dachte hier 20 Minuten nach.",
+        "83": "Lässt den schwarzen Bauern laufen, das Matt kommt zuerst.",
+        "85": "Springer g6, Dame c7 und Turm a7 bilden das Netz.",
+        "87": "Schwarz gab auf. Es droht 45.Dxg8+ Kxg8 46.Ta8+ mit Matt."
+      }
+    },
+    "carlsen": {
+      "name": "Carlsen – Tomaschewski",
+      "sub": "Wijk aan Zee 2016, 6. Runde, Weiß gewinnt",
+      "intro": "Der Weltmeister baut das System aus Tag 5 auf, opfert einen Bauern und gewinnt im Endspiel. Ab Zug 6 rätst du mit.",
+      "notes": {
+        "11": "Der zweite Läufer kommt nach d3 und schaut auf h7.",
+        "19": "Bereitet e3–e4 vor. Alle Figuren arbeiten zusammen.",
+        "21": "Der Turm stützt e3–e4.",
+        "23": "Beide Türme stehen im Zentrum.",
+        "25": "Überraschend: Carlsen gibt den starken Läufer. Dafür verschwindet der Springer, der e5 bewacht.",
+        "27": "Auch der zweite Läufer wird getauscht. Es geht nur um e5.",
+        "29": "Der Springer steht auf e5 wie festgeschraubt.",
+        "31": "Ein Bauernopfer! Weiß öffnet die f-Linie.",
+        "33": "Der Turm geht auf die f-Linie, der Bauer ist egal.",
+        "35": "Die Dame geht zum König.",
+        "37": "Hält die Dame auf der h-Linie.",
+        "39": "Der Turm nimmt den Bauern zurück und droht an der h-Linie.",
+        "41": "Der genaue Zug. 21.Sdf3 wäre ein Fehler gewesen.",
+        "45": "Im Endspiel sind die schwarzen Bauern e4 und c5 schwach.",
+        "47": "Der Turm auf der siebten Reihe entscheidet.",
+        "49": "Schwarz kann sich kaum noch bewegen.",
+        "51": "Greift den Läufer b7 und den Bauern c5 an.",
+        "59": "Mit zwei Mehrbauern und aktiven Figuren. Schwarz gab auf."
+      }
+    }
+  },
+  "sparring": {
+    "frei": {
+      "name": "Von Zug 1, Schwarz überrascht dich"
+    },
+    "v1": {
+      "name": "Hauptlinie: Springer auf e5",
+      "plan": "Bring die Dame nach f3, rochiere und greife am Königsflügel an."
+    },
+    "v3": {
+      "name": "Halboffene h-Linie",
+      "plan": "Vertreibe den Springer f6 und nutze die h-Linie. Nicht kurz rochieren."
+    },
+    "v5": {
+      "name": "Damentausch auf b3",
+      "plan": "Entwickle fertig und spiele b3–b4–b5. Die a-Linie gehört dir."
+    },
+    "v7": {
+      "name": "Struktur nach …cxd4",
+      "plan": "Te1, Se5 und dann zum König."
+    },
+    "v8": {
+      "name": "Königsindisch",
+      "plan": "Spiel am Damenflügel mit b4 und c5. Lass den Läufer auf h2."
+    },
+    "v10": {
+      "name": "Raumvorteil nach c5",
+      "plan": "b4–b5 öffnet den Damenflügel für deinen Turm a1."
+    }
+  },
+  "days": [
+    {
+      "title": "Das Fundament",
+      "text": "Du lernst den Aufbau und spielst ihn auswendig.",
+      "steps": {
+        "5": "Erste Partie: Aufbau spielen"
+      }
+    },
+    {
+      "title": "Die Hauptlinie",
+      "text": "Lg3, Se5 und f4 gegen den häufigsten schwarzen Aufbau.",
+      "steps": {
+        "4": "Den Angriff ausspielen"
+      }
+    },
+    {
+      "title": "Dame auf b6",
+      "text": "Die lästigste Antwort verliert ihren Schrecken.",
+      "steps": {}
+    },
+    {
+      "title": "Königsangriff",
+      "text": "Halboffene h-Linie und das Läuferopfer auf h7.",
+      "steps": {
+        "5": "h-Linie ausspielen"
+      }
+    },
+    {
+      "title": "Strukturen nach …c5",
+      "text": "Halboffene e-Linie und der ruhige Aufbau mit …b6.",
+      "steps": {
+        "4": "Den Plan ausspielen"
+      }
+    },
+    {
+      "title": "Königsindisch",
+      "text": "Gegen …g6 brauchst du h3, Le2 und oft c4.",
+      "steps": {
+        "5": "Am Damenflügel spielen"
+      }
+    },
+    {
+      "title": "Läuferjagd",
+      "text": "…Lf5 und …Sh5 richtig bestrafen.",
+      "steps": {
+        "6": "Raumvorteil verwerten"
+      }
+    },
+    {
+      "title": "Fallen auf beiden Seiten",
+      "text": "Sechs Fallen für dich, dazu die Fehler, die Weiß vermeiden muss.",
+      "steps": {}
+    },
+    {
+      "title": "Von Meistern lernen",
+      "text": "Rate die Züge von Ding Liren und Magnus Carlsen.",
+      "steps": {}
+    },
+    {
+      "title": "Abschlussprüfung",
+      "text": "Varianten ohne Ansage, schwere Taktik und eine ganze Partie.",
+      "steps": {
+        "0": "Fünf Varianten ohne Ansage",
+        "1": "Drei Partien wie in echt",
+        "3": "Prüfungspartie"
+      }
+    }
+  ],
+  "puzzles": {
+    "8ap1U": {
+      "hint": "Zwei Läufer kreuzen sich.",
+      "explain": "Der Läufer f4 nimmt dem König c7 und b8. Der zweite Läufer gibt auf a6 matt. Dieses Muster heißt Boden-Matt."
+    },
+    "5SgYa": {
+      "hint": "Welches Feld deckt nur der König?",
+      "explain": "f7 ist die Schwachstelle vor der Rochade. Die Dame b3 deckt den Läufer, der König hat kein Feld."
+    },
+    "HFkab": {
+      "hint": "Der Springer auf e5 hilft mit.",
+      "explain": "Der Springer e5 deckt f7 und nimmt dem König d7. Darum ist der Vorposten so wertvoll."
+    },
+    "EWnJ9": {
+      "hint": "Welche deiner Figuren deckt d6?",
+      "explain": "Der Bauer c5 deckt den Läufer auf d6. Alle Fluchtfelder sind besetzt oder bewacht."
+    },
+    "52fMy": {
+      "hint": "Dein Bauer auf g6 hat eine Aufgabe.",
+      "explain": "Der Bauer g6 deckt die Dame auf h7. Ein so weit vorgerückter Bauer ist beim Angriff oft so viel wert wie eine Figur."
+    },
+    "Qaqk1": {
+      "hint": "Suche einen Doppelangriff mit der Dame.",
+      "explain": "Schach auf a4 und zugleich Angriff auf den Läufer b4. Schwarz kann nur eines abwehren."
+    },
+    "ODFY7": {
+      "hint": "Der Springer c6 ist nicht gedeckt.",
+      "explain": "Nach Sxc6 greift dein Springer Dame und Läufer an. Das Zwischenschach auf c3 rettet nichts."
+    },
+    "2Zafn": {
+      "hint": "Ein Springerschach bringt die Gabel.",
+      "explain": "Auf e7 gibt der Springer Schach und greift den Turm c6 an. Erst Läufer, dann Turm."
+    },
+    "WOlck": {
+      "hint": "Läufer f4 und Springer b5 schauen auf dasselbe Feld.",
+      "explain": "c7 ist das Traumfeld im London-System. Die Gabel auf König und Turm gewinnt den Turm."
+    },
+    "5CM5O": {
+      "hint": "Kann die schwarze Dame überhaupt ziehen?",
+      "explain": "Der Läufer f4 deckt c7, alle anderen Felder sind von eigenen Figuren verstellt. Der Springer c6 fängt die Dame."
+    },
+    "849ZL": {
+      "hint": "Greife die Dame an und deck den Angreifer.",
+      "explain": "Der Läufer steht auf c7 sicher, weil der Springer b5 ihn deckt. Die Dame hat kein Fluchtfeld."
+    },
+    "4UmEN": {
+      "hint": "Die Dame ist auf Bauernraub in b2.",
+      "explain": "Sa4 nimmt der Dame das letzte Feld. Merke: Wer auf b2 nimmt, braucht einen Rückweg."
+    },
+    "01V4g": {
+      "hint": "Die Dame steht am Rand.",
+      "explain": "b3–b4 greift die Dame an, und jedes Fluchtfeld ist bewacht. Auf b5 wartet der Läufer."
+    },
+    "BlHVO": {
+      "hint": "Der Bauer g7 ist nur der Anfang.",
+      "explain": "Nach Lxg7 greift Dh7 den Turm noch einmal an. Er ist gefangen."
+    },
+    "J1SWy": {
+      "hint": "Ein Damenschach fesselt einen Bauern.",
+      "explain": "Nach …g6 ist der h-Bauer gefesselt, denn hinter ihm steht der Turm h8."
+    },
+    "2HcmN": {
+      "hint": "Tausche zuerst die Damen. Was hängt dann?",
+      "explain": "Nach dem Tausch greift Le5 den Turm h8 an. Er kann nicht weg, weil ihn der eigene Springer und der h-Bauer einsperren."
+    },
+    "OOwe6": {
+      "hint": "Zwei Figuren greifen h7 an.",
+      "explain": "Der Läufer räumt mit Schach den Weg. Der Springer g5 deckt die Dame auf h7."
+    },
+    "3DzOZ": {
+      "hint": "Erst Schach, dann springt der andere.",
+      "explain": "Der Läufer auf h7 nimmt dem König g8. Der Springer gibt auf f7 matt."
+    },
+    "DnBOA": {
+      "hint": "Dame und Springer arbeiten zusammen.",
+      "explain": "Nach Dxf7+ bleibt dem König nur h8. Der Springer setzt auf g6 matt."
+    },
+    "FEnP6": {
+      "hint": "Dein Springer e5 deckt schon f7.",
+      "explain": "Das Schach auf h5 treibt den König nach f8. Dann setzt die Dame auf f7 matt, gedeckt vom Springer."
+    },
+    "JrPUA": {
+      "hint": "Der Springer e5 wartet auf seine Dame.",
+      "explain": "Die Dame schlägt auf g6 mit Schach und setzt dann mit Hilfe des Springers auf f7 matt."
+    },
+    "8mY3i": {
+      "hint": "Wer verteidigt h7?",
+      "explain": "Springer f6 und König decken h7. Ist der Springer weg, bleibt nur der König, und der darf die Dame nicht schlagen, weil der Läufer b1 sie deckt."
+    },
+    "EMNDP": {
+      "hint": "Ein stiller Zug mit Mattdrohung.",
+      "explain": "Sg5 droht Matt auf f7. Deckt die Dame von e8 aus, kommt Sxe6+ mit Matt auf g7."
+    },
+    "MsTxG": {
+      "hint": "Wer hält f7? Lenk sie ab.",
+      "explain": "Der Läufer fesselt die Dame e7 an den König. Schlägt sie auf d6, folgt Matt auf f7."
+    },
+    "RjuCr": {
+      "hint": "Welcher schwarze Bauer ist nicht gedeckt?",
+      "explain": "Der Bauer h5 ist ungedeckt. Zuerst holst du mit Schach den Bauern h7, dann nimmt die Dame auch noch den zweiten, und der König steht nackt da."
+    },
+    "JnZ1b": {
+      "hint": "Das klassische Läuferopfer. Achte auch auf den Springer h5.",
+      "explain": "Nach Sg5+ greifen Springer und Dame zugleich an: h5 hängt, und der König steht offen. Schwarz gibt lieber die Dame."
+    },
+    "68nnv": {
+      "hint": "Ein Bauer kann auch gabeln.",
+      "explain": "dxe5 greift Läufer d6 und Springer f6 zugleich an. Eine Figur geht verloren."
+    },
+    "KDfxH": {
+      "hint": "Der Springer f6 hat zwei Aufgaben.",
+      "explain": "Nach dem Damentausch muss der Springer auf d7 zurücknehmen. Damit fehlt er als Schutz vor dem Läufer e7."
+    },
+    "50rTR": {
+      "hint": "Der Turm auf g2 ist ungedeckt.",
+      "explain": "Das Damenschach auf h3 greift König und Turm zugleich an."
+    },
+    "HKYaB": {
+      "hint": "Dame und König stehen auf einer Diagonale.",
+      "explain": "Der Läufer b5 fesselt die Dame an den König. Deine Dame b3 deckt ihn."
+    },
+    "2Nwy3": {
+      "hint": "Zwei schwarze Figuren stehen dicht beieinander auf derselben Reihe.",
+      "explain": "g2–g4 greift Dame und Springer an. Die Dame zieht, der Springer fällt."
+    },
+    "SM4qo": {
+      "hint": "Auf der c-Linie steht ein Läufer im Weg.",
+      "explain": "Le5 greift die Dame an und öffnet zugleich die c-Linie. Der Turm c8 wird zweimal angegriffen."
+    },
+    "IXE4M": {
+      "hint": "Deine Dame hängt. Zieh sie mit Tempo.",
+      "explain": "Der Springer f2 greift an, und der Läufer f5 schaut auf c2. Das Schach auf a4 rettet die Dame, danach fällt der Springer."
+    },
+    "BMwFG": {
+      "hint": "Schach und Angriff auf einen Läufer.",
+      "explain": "Die Dame gabelt auf b5 König und Läufer b4."
+    },
+    "6sfB0": {
+      "hint": "Nicht sofort auf g3 zurücknehmen.",
+      "explain": "Ein Zwischenzug: Lxh7+ holt einen Bauern mit Schach, danach nimmst du den Springer g3."
+    },
+    "QXnOf": {
+      "hint": "Der Bauer b5 ist nicht so sicher, wie er aussieht.",
+      "explain": "Der Läufer nimmt auf b5 und greift gleich den gefesselten Springer c6 an."
+    },
+    "SDPu9": {
+      "hint": "Der schwarze König hat keine Luft.",
+      "explain": "Der Läufer opfert sich auf h5. Die Dame nimmt zurück und setzt auf g6 matt."
+    },
+    "9DCEN": {
+      "hint": "Dem König fehlt der Bauer auf b7.",
+      "explain": "Der Läufer treibt den König nach b8, Dame und Läufer setzen auf b7 matt."
+    },
+    "Pbpjo": {
+      "hint": "g7 ist angegriffen. Der Springer hilft.",
+      "explain": "Se6 gibt Schach und nimmt g7 ins Visier. Die Dame setzt dort matt."
+    },
+    "AvCBD": {
+      "hint": "Die Dame f3 schaut durch bis f7.",
+      "explain": "Der Springer opfert sich, dann zieht der Läufer mit Abzugsschach nach c7 und gewinnt die Dame."
+    },
+    "B7hAg": {
+      "hint": "Der Läufer a6 ist nur vom Springer gedeckt.",
+      "explain": "Nach dem Tausch auf a6 gabelt das Schach von a4 König und Springer."
+    },
+    "8omOm": {
+      "hint": "Was deckt den Läufer d6?",
+      "explain": "Nur die Dame deckt d6. Nach dem Damentausch hängt der Läufer."
+    },
+    "2ra3k": {
+      "hint": "Die schwarze Dame hat zwei Aufgaben.",
+      "explain": "Sie muss auf d7 zurücknehmen. Dort ist sie gefesselt und deckt c8 nicht mehr. Der Turm setzt matt."
+    },
+    "BlAty": {
+      "hint": "Ein bekanntes Bild: Dame g6, Springer g5.",
+      "explain": "Die Dame dringt auf g6 ein. Danach kommt der Springer über g5 und e6, und g7 fällt."
+    },
+    "QuV0E": {
+      "hint": "Opfere die Dame und zähle nach.",
+      "explain": "Dh8+ zieht den Läufer weg. Der Turm gibt Schach und spießt König und Dame auf. Du behältst Material mehr."
+    },
+    "Ny0au": {
+      "hint": "Tausche, dann springt der zweite Springer.",
+      "explain": "Se5 greift die Dame an und öffnet deiner Dame die Diagonale nach h5. Eines von beiden fällt."
+    }
+  },
+  "puzzleSets": {
+    "A": "Aufwärmen: Matt in 1 und Doppelangriff",
+    "B": "Der Londoner Läufer und gefangene Figuren",
+    "C": "Mattangriffe und Opfer",
+    "D": "Gabel, Fesselung und Zwischenzug",
+    "E": "Prüfung: gemischte Aufgaben"
+  },
+  "moveNotes": {
+    "n01": "Nach …axb6 bekommt Schwarz die halboffene a-Linie. Lass lieber Schwarz auf b3 tauschen, dann gehört sie dir.",
+    "n02": "Nach …axb6 bekommt Schwarz die halboffene a-Linie. Zieh die Dame nach c2, dort hilft sie bei e4.",
+    "n03": "Schwarz bietet dir einen Bauern an. Nimm ihn mit dxe5, Lf4 folgt später.",
+    "n04": "Der Bauer e5 schlägt den Läufer. Nimm den geschenkten Bauern mit dxe5, danach kommt Lf4.",
+    "n05": "Sf3 ist kein schlechter Zug, aber dann bekommt Schwarz nach …Db6, Db3 c4, Dc2 bequem …Lf5 mit Angriff auf die Dame. Steht der Springer schon auf d2, scheitert …Lf5, und du kannst e4 spielen.",
+    "n06": "Der Tausch ist solide, gibt aber deinen aktivsten Läufer her. Nach Lg3 muss Schwarz selbst tauschen und öffnet dir die h-Linie.",
+    "n07": "Zu brav. Der Läufer f5 hat b7 verlassen, darum greifst du mit c4 sofort den Damenflügel an.",
+    "n08": "Gegen den Bauern g6 beißt der Läufer auf d3 auf Granit. Außerdem fehlt h3 als Vorsorge gegen …Sh5.",
+    "n09": "Gegen …d6 willst du später c4 spielen. Zuerst braucht der Läufer sein Versteck: h3.",
+    "n10": "Deckt b2, schwächt aber den Bauern c3.",
+    "n11": "Deckt b2, bindet aber deinen Turm. Db3 deckt und stellt gleich eine Gegenfrage."
+  }
+}
