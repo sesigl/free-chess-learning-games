@@ -292,7 +292,7 @@ async function raetsel(p, X, ui, textid) {
   const S0 = R.aufbau(p);
   const platz = $('.feldplatz', ui);
   const wer = $('.wer', ui);
-  const B = new Brett(platz, S0, { ding: p.ding || 'stern', wand: p.wand || 'stein' });
+  const B = new Brett(platz, S0, { ding: p.ding || 'stern', wand: p.wand || 'mauer', nurHieb: !!p.schraeg });
   anim(
     B.el,
     [
@@ -309,6 +309,9 @@ async function raetsel(p, X, ui, textid) {
   let hilf; // Every kind of puzzle has its own help. Declare it here, because `tipp()` starts before the end of this function.
   let ok;
   const fertig = new Promise((r) => (ok = r));
+  // Small children do not wait long. On the first days the hand comes earlier.
+  const klein = X.t > 0 && X.t < 5;
+  const geduld = klein ? 1 : 2;
   const weghand = () => {
     h?.remove();
     h = null;
@@ -324,9 +327,12 @@ async function raetsel(p, X, ui, textid) {
   };
   const start = () => {
     clearTimeout(uhr);
-    uhr = setTimeout(() => {
-      if (X.lebt() && B.el.isConnected && !B.sperre) hilf();
-    }, 11000);
+    uhr = setTimeout(
+      () => {
+        if (X.lebt() && B.el.isConnected && !B.sperre) hilf();
+      },
+      klein ? 5000 : 9000,
+    );
   };
   const ruhe = () => {
     B.sperre = true;
@@ -380,12 +386,13 @@ async function raetsel(p, X, ui, textid) {
     if (!C.legal(S, i).includes(j)) {
       fx('falsch');
       B.schuettel(i);
+      B.lock(j);
       C.zuege(S, i).includes(j) && C.schach(S, true)
         ? ruf('nochschach')
         : T === 'P' && !S.zauber?.P && j === i - 2 * S.w
           ? ruf('doppelt')
           : ruf('nein', S.zauber?.[T] || T);
-      if (++fehler > 1) {
+      if (++fehler >= geduld) {
         fehler = 0;
         stufe = 1;
         hilf();
@@ -412,6 +419,9 @@ async function raetsel(p, X, ui, textid) {
         if (f && f[1] !== j) await X.h(B.stups(f[0], f[1], 1));
         else if (f) await X.h(B.stups(f[0], j));
         await X.h(s);
+      } else if (z.nein === 'schraeg') {
+        await X.h(Promise.all([Promise.race([X.letzte(), warte(1600)]), warte(700)]));
+        fehler = geduld;
       } else {
         const k = z.nein === 'fastmatt2' ? 'fastschach' : z.nein;
         if (z.von !== undefined) B.stups(z.von, j);
@@ -421,7 +431,7 @@ async function raetsel(p, X, ui, textid) {
       if (z.nein === 'aua' && !p.zeig) setTimeout(() => B.el.isConnected && B.rot(false), 1400);
       B.sperre = false;
       B.waehle(i);
-      if (++fehler > 1) {
+      if (++fehler >= geduld) {
         fehler = 0;
         stufe = 1;
         hilf();
@@ -574,7 +584,7 @@ async function raetsel(p, X, ui, textid) {
         wackel(B.f[i]);
         const g = B.fg[i];
         if (g) wackel(g.firstElementChild);
-        if (++fehler > 1) {
+        if (++fehler >= geduld) {
           fehler = 0;
           hilf();
         } else start();
@@ -1055,7 +1065,7 @@ async function wurf(p, X) {
 /* ---- Splat alert ---- */
 export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
   const ui = spielseite(X, p.wer, p.pose, p.text, {
-    hilfe: false,
+    hilfe: !endlos,
     fuss: endlos
       ? `<div class="zaehler"><img src="${img('klecks')}" alt=""><span id="punkte">0</span></div>${BALKEN}`
       : BALKEN,
@@ -1073,6 +1083,36 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
   const fertig = new Promise((r) => (ok = r));
   musik('kampf');
   const ich = () => B.S.b.indexOf(p.figur);
+  let h = null;
+  let warteuhr;
+  const weghand = () => {
+    clearTimeout(warteuhr);
+    h?.remove();
+    h = null;
+    B.f.forEach((f) => f.classList.remove('hilf'));
+  };
+  const warten = () => {
+    clearTimeout(warteuhr);
+    if (!endlos) warteuhr = setTimeout(() => X.lebt() && B.el.isConnected && !ende && hilf(), 5000);
+  };
+  // The hand shows a splat that the piece can catch now
+  const hilf = () => {
+    if (B.sperre) return;
+    weghand();
+    const z = C.zuege(B.S, ich()).filter((i) => B.S.b[i] === 'p');
+    if (!z.length) return;
+    h = hand(B.el);
+    B.f[z[0]].classList.add('hilf');
+    h.style.left = `calc(var(--q)*${(z[0] % g) + 0.35})`;
+    h.style.top = `calc(var(--q)*${Math.floor(z[0] / g) + 0.4})`;
+    spuren();
+    warten();
+  };
+  const spuren = () => {
+    for (const x of C.zuege(B.S, ich())) B.f[x].classList.add('spur');
+    setTimeout(() => B.f.forEach((f) => f.classList.remove('spur')), 1500);
+  };
+  if (!endlos) $('.hilfe', ui).onclick = hilf;
   const dreck = () => C.figuren(B.S, false);
   const dazu = () => {
     const frei = B.S.b.map((c, i) => (c === '.' && !(p.figur === 'P') ? i : -1)).filter((i) => i >= 0);
@@ -1101,14 +1141,14 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
       ruf('nein', p.figur);
       if (++fehl > 1) {
         fehl = 0;
-        const z = C.zuege(B.S, a);
-        z.forEach((x) => B.f[x].classList.add('spur'));
-        setTimeout(() => B.f.forEach((f) => f.classList.remove('spur')), 1500);
-      }
+        if (endlos) spuren();
+        else hilf();
+      } else warten();
       return;
     }
     B.sperre = true;
     fehl = 0;
+    weghand();
     const m = C.ziehe(B.S, a, i);
     await X.h(B.gehe(a, i, m));
     n++;
@@ -1118,8 +1158,10 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
     if (!endlos && n >= p.treffer) return ok();
     voll();
     B.sperre = false;
+    warten();
   };
   voll();
+  warten();
   if (sprechen) sprich(X, X.id, p.text, $('.wer', ui));
   if (endlos) {
     const t0 = performance.now();
@@ -1134,6 +1176,7 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
     }, 200);
   }
   await X.h(fertig);
+  weghand();
   musik(null);
   if (!endlos) await LOB(X, B);
   return n;
@@ -1391,7 +1434,9 @@ async function wahl(p, X) {
     k.classList.add('hell');
     anim(k, [{ transform: 'scale(.9)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260 });
     const st = o.stimme || p.wer;
-    if (st !== p.wer || p.bildwer) $('img', w).src = ['grummel', 'fies'].includes(st) ? img(`${st}_lieb`) : figbild(st);
+    if (p.frei) pop(w);
+    if (st !== p.wer || p.bildwer || p.frei)
+      $('img', w).src = ['grummel', 'fies'].includes(st) ? img(`${st}_lieb`) : figbild(st);
     sage(ui, st, o.antwort);
     if (!o.falsch) {
       EFFEKTE[p.fx]?.();

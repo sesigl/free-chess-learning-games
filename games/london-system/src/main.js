@@ -8,7 +8,7 @@ import { Board, mini } from './board.js';
 import coach, { GR, K, SIT, sit, sitMoves } from './coach.js';
 import { ALT, DAYS, GAMES, LESSONS, LINES, P, PUZ, QUIZ, SETS, SPAR } from './content.js';
 import * as Eng from './engine.js';
-import { AKK, besser, DER, VAL, WHO } from './explain.js';
+import { AKK, besser, DER, plus as purposeOf, VAL, WHO } from './explain.js';
 import { busRun, calm, fireworks } from './party.js';
 import { light, lit, skyline } from './skyline.js';
 import { explainTerms, newScreen } from './terms.js';
@@ -464,7 +464,7 @@ function variant(L, ctx, crumb, mode, after, hidden) {
     if (mode === 'learn') {
       const w = why
         ? `<p><strong>${num(i, san)}</strong> ${esc(why)}</p>`
-        : `<p>${tr('app.you_already_know', num(i, san))}</p>`;
+        : `<p>${purposeOf(c, san) ? tr('app.next_move_of_the_line', num(i, san), purposeOf(c, san)) : tr('app.next_move_plain', num(i, san))}</p>`;
       fb('', `${note + w}<p>${tr('app.move_along_the_arrow')}</p>`);
       note = '';
     } else fb(note ? 'ok' : '', note || `<p>${tr('app.how_does_it_continue')}</p>`);
@@ -966,6 +966,7 @@ function spar(start, ctx, crumb, lvl, resume) {
   let level = lvl ?? (S.set.t ? S.set.level : 0);
   const c = resume ? play(resume) : play(Z.m);
   let log = [];
+  let undone = []; // Mistakes that the player took back
   let t = ++tok;
   let evN = null;
   let over = false;
@@ -1069,6 +1070,7 @@ function spar(start, ctx, crumb, lvl, resume) {
     log.push({
       ply,
       x,
+      s: bad ? z.s : '',
       loss: bad ? Math.max(1, z.l) : 0,
       l: book ? 0 : z.l,
       bs: z.bs,
@@ -1152,20 +1154,29 @@ function spar(start, ctx, crumb, lvl, resume) {
           : tr('app.checkmate_black_won')
         : tr('app.draw'));
     show(c, { turn: r });
+    if (c.isGameOver()) {
+      const won = c.isCheckmate() ? (c.turn() === 'b' ? 'white' : 'black') : '';
+      bar(won ? (won === 'white' ? 9999 : -9999) : 0);
+      $('#ev').textContent = tr(won ? `app.${won}_has_won` : 'app.game_drawn');
+    }
     $('#ac').hidden = true;
     $('#fb .zur')?.remove();
     const fe = log.some((l) => l.loss);
+    undone = undone.filter((u, i) => undone.findIndex((v) => v.f === u.f && v.x === u.x) === i).slice(-4);
     const w = log
       .filter((l) => (fe ? l.loss > 0 : summe && l.l >= 40))
       .sort((a, b) => b.l - a.l)
       .slice(0, 4)
       .sort((a, b) => a.ply - b.ply);
+    const show2 = [...w, ...undone];
+    const buttons = (L, from) =>
+      `<div class="row">${L.map((l, i) => `<button type="button" data-w="${from + i}">${num(l.ply, l.x)} (${l.g})</button>`).join('')}</div>`;
     if (own >= 10 || c.isGameOver()) mark(ctx);
     $('#end').innerHTML =
-      `<h2>${esc(r)}</h2><p>${tr('app.you_played_moves_of_them_without_a', own, log.filter((l) => !l.loss).length, w.length ? (fe ? '' : `${tr('app.no_single_big_mistake_but_several_small')} `) + tr('app.these_moments_deserve_a_second_look') : own ? tr('app.no_serious_mistake_well_done') : '')}</p>${w.length ? `<div class="row">${w.map((l, i) => `<button type="button" data-w="${i}">${num(l.ply, l.x)} (${l.g})</button>`).join('')}</div>` : ''}${ctx && own < 10 && !c.isGameOver() ? `<p>${tr('app.for_the_day_plan_you_need_to')}</p>` : ''}` +
+      `<h2>${esc(r)}</h2><p>${tr('app.you_played_moves_of_them_without_a', own, log.filter((l) => !l.loss).length, w.length ? (fe ? '' : `${tr('app.no_single_big_mistake_but_several_small')} `) + tr('app.these_moments_deserve_a_second_look') : own ? tr('app.no_serious_mistake_well_done') : '')}</p>${w.length ? buttons(w, 0) : ''}${undone.length ? `<p>${tr('app.taken_back')}</p>${buttons(undone, w.length)}` : ''}${ctx && own < 10 && !c.isGameOver() ? `<p>${tr('app.for_the_day_plan_you_need_to')}</p>` : ''}` +
       endRow(ctx, `<button type="button" id="cp">${tr('app.copy_pgn')}</button>`);
     $('#end').onclick = async (e) => {
-      const l = w[e.target.dataset.w];
+      const l = show2[e.target.dataset.w];
       if (l) {
         show(new Chess(l.f), { arrows: uciArrow(l.best), turn: `${tr('app.position_before')} ${num(l.ply, l.x)}` });
         bar(l.cp0);
@@ -1197,6 +1208,7 @@ function spar(start, ctx, crumb, lvl, resume) {
     busy = false;
     if (c.turn() === 'w') c.undo();
     c.undo();
+    undone.push(...log.filter((l) => l.ply >= c.history().length && ['fehler', 'grob'].includes(l.s)));
     log = log.filter((l) => l.ply < c.history().length);
     fb('', `<p>${tr('app.move_taken_back_try_again')}</p>`);
     $('#end').innerHTML = '';

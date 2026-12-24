@@ -102,6 +102,15 @@ img {
 .oben > * {
   pointer-events: auto;
 }
+/* On the map the castle scrolls below the buttons */
+.oben.schleier::before {
+  content: "";
+  position: absolute;
+  inset: -40px -10px -22px;
+  background: linear-gradient(#1b1546 45%, #1b1546b3 72%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
 .oben .frei {
   flex: 1;
 }
@@ -163,6 +172,17 @@ img {
   font-size: 24px;
   line-height: 1.1;
   transition: transform 0.1s;
+}
+.knopf:has(svg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.knopf svg {
+  width: 1.45em;
+  height: 1.45em;
+  flex: none;
 }
 .knopf:active {
   transform: translateY(5px);
@@ -625,6 +645,15 @@ img {
   background: var(--gelb);
   border: 3px solid var(--tinte);
   animation: puls 0.9s ease-in-out infinite;
+}
+.brett.lockt .f.da:after,
+.brett.lockt .f.hau:after {
+  animation: lockt 0.42s ease-in-out 2;
+}
+@keyframes lockt {
+  50% {
+    transform: scale(1.5);
+  }
 }
 .brett .f.hau:after {
   content: "";
@@ -1187,6 +1216,10 @@ img {
   font-weight: 800;
   z-index: 3;
 }
+/* In the courtyard, door 5 stands beside the sign */
+.stock:last-of-type h2 {
+  left: 35%;
+}
 .tplatz {
   position: absolute;
   width: 21%;
@@ -1301,9 +1334,21 @@ img {
   white-space: nowrap;
 }
 .boden {
-  height: 120px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: calc(76px + env(safe-area-inset-bottom));
+  padding: 0 4% calc(12px + env(safe-area-inset-bottom));
   background: linear-gradient(#3c7a43, #234f34);
   border-top: 6px solid var(--tinte);
+}
+.boden img {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+}
+.boden img:nth-child(even) {
+  height: 44px;
 }
 .zaehler {
   display: flex;
@@ -1381,6 +1426,7 @@ img {
   margin: 8px 0;
 }
 .titel .reihe img {
+  transform-origin: 50% 100%;
   position: absolute;
   bottom: 0;
   object-fit: contain;
@@ -1522,6 +1568,28 @@ img {
   background: rgb(20 14 50 / 0.78);
   z-index: 40;
   padding: 16px;
+}
+.tor .zahl {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+.ziffern {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.ziffern button {
+  min-height: 56px;
+  border: 3px solid var(--tinte);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 24px;
+  font-weight: 800;
+}
+.ziffern button:active {
+  background: var(--gelb);
 }
 .tor .kasten {
   background: var(--creme);

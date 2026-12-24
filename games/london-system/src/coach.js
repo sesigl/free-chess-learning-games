@@ -36,6 +36,17 @@ export default function coach(A) {
   const { $, esc, de, stage, show, save, play, uciSan, alive, main, BOX, DAY, purpose, endRow, mark, sicht } = A;
   const S = () => A.S();
   const plain = (s) => s.replace(/[+#]/g, '');
+  // Moves with their numbers, from the position c on
+  const zugfolge = (c, L) => {
+    let n = c.moveNumber();
+    let w = c.turn() === 'w';
+    return L.map((s, i) => {
+      const p = w ? `${n}.` : i ? '' : `${n}…`;
+      if (!w) n++;
+      w = !w;
+      return p + de(s);
+    }).join(' ');
+  };
   const pct = (x) => (x >= 10 ? Math.round(x) : x >= 0.1 ? zahlwort(Math.round(x * 10) / 10) : tr('percent.tiny'));
   const now = () => Date.now();
   const nennt = (o, x) => plain(o.w).startsWith(plain(de(x))); // The text already starts with the move
@@ -305,7 +316,7 @@ export default function coach(A) {
     let busy = false;
     const last = c.history({ verbose: true }).at(-1);
     const lastTxt = last && last.color === 'b' ? `${tr('coach.black_played', `…${de(last.san)}`)} ` : '';
-    p.innerHTML = `${o.kind === 'sit' ? `<p class="crumb">${esc(freq(o)[0].toUpperCase() + freq(o).slice(1))}.</p>` : `<p class="crumb">${KG[K[o.id].g]}</p>`}${why ? `<p>${esc(why)}</p>` : ''}
+    p.innerHTML = `${o.kind === 'sit' ? `<p class="crumb">${esc(freq(o)[0].toUpperCase() + freq(o).slice(1))}.</p><p class="crumb so-far">${tr('coach.moves_so_far', zugfolge(new Chess(), c.history()))}</p>` : `<p class="crumb">${KG[K[o.id].g]}</p>`}${why ? `<p>${esc(why)}</p>` : ''}
   <div class="co" id="co"><div id="log" aria-live="polite"></div><div class="opts" id="op"></div><div class="row" id="ac"></div></div><div id="end"></div>`;
     const wrap = $('.stage');
     wrap.classList.add('auf');
@@ -527,13 +538,14 @@ export default function coach(A) {
       if (busy) return;
       busy = true;
       const g = new Chess(c.fen());
+      const shown = [];
       for (const s of sans) {
         try {
-          g.move(s);
+          shown.push(g.move(s).san);
         } catch {
           break;
         }
-        show(g, { turn: tr('coach.the_coach_shows_what_follows') });
+        show(g, { turn: `${tr('coach.the_coach_shows_what_follows')}: ${zugfolge(c, shown)}` });
         await A.sleep(900);
         if (!alive(t)) return;
       }
@@ -642,7 +654,8 @@ export default function coach(A) {
               ? tr('coach.with_some_help')
               : tr(Math.min(3, Math.max(2, (o.rec ? err : qerr) + 1)) === 3 ? 'solved.third_try' : 'solved.second_try');
       const nx = done?.(o, score, row, x, wie) || row?.() || '';
-      $('#end').innerHTML = (dark ? windowOn(o.g, S()) : '') + nx + (o.kind === 'sit' ? after(o) : rules(o.id, true));
+      $('#end').innerHTML =
+        (dark ? windowOn(o.g, S()) : '') + nx + (o.kind === 'sit' ? after(o, x) : rules(o.id, true));
       bind(o, demo, t);
       const r = $('#rp');
       if (r) r.onclick = () => task(o, { crumb, why, done, row });
@@ -726,12 +739,19 @@ export default function coach(A) {
     const l = -100 * (o.l[k] ?? 0);
     if (k === plain(o.r)) return 'camp';
     if (o.ok[k] != null) return l > 35 || o.tag?.[k]?.includes('p') ? 'spiel' : 'gut';
+    const danach = 100 * (o.e + (o.l[k] ?? 0) - (o.l[plain(o.r)] ?? 0));
     if (o.no[k] != null)
-      return o.tag?.[k]?.includes('f') ? 'spiel' : l <= 70 ? 'ungenau' : l <= 150 ? 'fehler' : 'grob';
+      return o.tag?.[k]?.includes('f') && l <= 50
+        ? 'spiel'
+        : l <= 70 || (l <= 150 && danach >= -35 && !(o.bv[k]?.[0] >= 1))
+          ? 'ungenau'
+          : l <= 150
+            ? 'fehler'
+            : 'grob';
     const u = satz(o, x)[0];
     const c = o.pos();
     return u === 'schlecht'
-      ? stufe(c, x, l, o.bv[k] || [0, 0], o.r)
+      ? stufe(c, x, l, o.bv[k] || [0, 0], o.r, danach)
       : u === 'opfer' || u === 'spielbar' || lau(c, x, l)
         ? 'spiel'
         : 'gut';
@@ -820,7 +840,7 @@ export default function coach(A) {
         zuege(h.fen(), (await ehrlich(h.fen(), { cp: -a.cp, pv: a.pv.slice(1) }, VAL[bm.captured] || 0)).pv),
       );
     const D = [0, 1].map((i) => Math.max(0, B[i] - V[i]));
-    R.gain = besser(c, bs, a);
+    R.gain = besser(c, bs, a, l);
     R.erst = line.split(' ')[0];
     const u = urteil(c, x, l, D, bs, line);
     // In a lost position, a forgotten recapture easily disappears in the noise of the numbers
@@ -865,7 +885,7 @@ export default function coach(A) {
         keyed(() => grund(c, x, line, l)),
         R,
       );
-    let s = stufe(c, x, l, D, bs);
+    let s = stufe(c, x, l, D, bs, nach);
     if (D[0] < 3 && (nach >= 600 || (nach >= 250 && l < 300))) s = l > 90 || a.cp > 9000 ? 'ungenau' : 'spiel';
     // In a lost position it matters whether something concrete is lost in addition
     else if (s === 'grob' && a.cp <= -500 && nach > -9000 && D[0] < 3 && !rueck(c, x, bs))
@@ -908,7 +928,7 @@ export default function coach(A) {
       }
     return r;
   };
-  function after(o) {
+  function after(o, x = o.r) {
     const rows = o.p.filter(([x, p, _l]) => p >= 2 || x === o.r).slice(0, 6);
     if (!rows.some((r) => plain(r[0]) === plain(o.r))) rows.unshift([o.r, 0, o.l[plain(o.r)]]);
     const mx = Math.max(1, ...rows.map((r) => r[1]));
@@ -923,7 +943,7 @@ export default function coach(A) {
   ${rows.length > 1 ? `<h2>${tr('coach.what_others_play_here')}</h2><p class="crumb">${tr('coach.tap_a_move_and_i_will_explain', o.n < 60 ? ` ${tr('coach.the_numbers_are_based_on_few_games')}` : '')}</p><div class="rank">${rows.map(([x, p, l]) => `<button type="button" data-x="${x}"><b>${de(x)}</b><span class="tr"><i style="width:${(p / mx) * 100}%"></i></span><span>${p && o.n >= 20 ? tr('percent', p) : p ? '' : tr('rare')}</span><em class="${wort(x, l)[1]}">${wort(x, l)[0]}</em></button>`).join('')}</div><div id="ex"></div>` : ''}
   ${
     o.x.length
-      ? `<h2>${tr('coach.what_to_expect_next')}</h2>${o.nn < 60 ? `<p class="crumb">${tr('coach.this_is_based_on_few_games_and')}</p>` : ''}<ul class="nxt">${o.x
+      ? `<h2>${plain(x) === plain(o.r) ? tr('coach.what_to_expect_next') : tr('coach.what_to_expect_after', de(o.r))}</h2>${o.nn < 60 ? `<p class="crumb">${tr('coach.this_is_based_on_few_games_and')}</p>` : ''}<ul class="nxt">${o.x
           .filter((y) => y[1] >= 2)
           .map(
             ([x, p, i]) =>

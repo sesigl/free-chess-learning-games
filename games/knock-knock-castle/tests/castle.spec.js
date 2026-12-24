@@ -16,7 +16,7 @@ for (const [lang, address] of Object.entries(ADDRESSES)) {
     await expect(page.locator('.burg')).toBeVisible();
     await page.locator('#gross').click();
     const [a, b] = (await page.locator('.kasten p').innerText()).match(/\d+/g).map(Number);
-    await page.locator(`[data-x="${a * b}"]`).click();
+    for (const digit of String(a * b)) await page.locator(`[data-x="${digit}"]`).click();
     await expect(page.locator('.links a').first()).toBeVisible();
     expect(await page.locator('#buehne').innerText()).not.toMatch(/undefined|\[object|\{\d\}/);
   });

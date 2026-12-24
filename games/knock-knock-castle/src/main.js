@@ -19,11 +19,11 @@ import {
   ICON,
   konfetti,
   mach,
-  misch,
   mitte,
   pop,
   ruhig,
   sprueh,
+  taste,
   tuer,
   wackel,
   wahlaus,
@@ -160,7 +160,7 @@ function leiste(X, n) {
   $('#heim', o).onclick = () => {
     fx('tipp');
     musik(null);
-    karte();
+    karte(X.neu ? X.t : 0);
   };
   $('#nochmal', o).onclick = () => {
     fx('tipp');
@@ -191,6 +191,8 @@ async function spielTag(t, ab = 0) {
     X.id = `${t}.${k}`;
     if (t) {
       S.stand = { t, k, ts: Date.now() };
+      // The star counts as soon as the child finds it, also when the child taps the house now.
+      if (k === seiten.length - 1) geschenkt(X, t);
       save();
     }
     $$('.pfad i', o).forEach((e, i) => {
@@ -213,23 +215,45 @@ async function spielTag(t, ab = 0) {
   }
   await geschafft(X, t, T);
 }
+function geschenkt(X, t) {
+  if (fertig(t)) return;
+  X.neu = true;
+  S.tage[t] = Date.now();
+  if (S.set.wach === t) S.set.wach = 0;
+}
 async function geschafft(X, t, T) {
-  const neu = !fertig(t);
-  if (neu) {
-    S.tage[t] = Date.now();
-    if (S.set.wach === t) S.set.wach = 0;
-  }
+  const neu = X.neu;
   S.stand = { t: 0, k: 0, ts: Date.now() };
   save();
   setzeOrt('hof');
   const ui = setz(
     X,
-    `<section class="sag"><div class="blase" style="--zipfel:-99px"><span>${tr('app.a_new_star_for_the_star')}</span></div><div class="platz" style="display:grid;place-items:center"><div style="position:relative;width:min(60vw,44vh)"><div class="strahl fig" style="inset:-40%;bottom:-40%"></div><img id="st" src="${img('d_stern')}" alt="" style="width:100%;position:relative"></div></div><p class="zaehler" style="margin-bottom:30px;font-size:28px;height:60px"><img src="${img('d_krone')}" alt=""><span>${tr('app.of_30', sterne())}</span></p></section>`,
+    `<section class="sag"><div class="blase" style="--zipfel:-99px"><span>${tr('app.a_new_star_for_the_star')}</span></div><div class="platz" style="display:grid;place-items:center"><div style="position:relative;width:min(60vw,44vh)"><div class="strahl fig" style="inset:-40%;bottom:-40%"></div><button type="button" id="st" aria-label="${tr('app.stars')}" style="width:100%;position:relative"><img src="${img('d_stern')}" alt="" style="width:100%"></button></div></div><p class="zaehler" style="margin-bottom:30px;font-size:28px;height:60px"><img src="${img('d_krone')}" alt=""><span>${tr('app.of_30', sterne())}</span></p></section>`,
   );
   konfetti(60);
   fx('tada');
   pop($('#st', ui));
-  await X.h(Promise.all([ruf('stern'), warte(2200)]));
+  // Time to look at the star and to play with it
+  let bis = performance.now() + 4200;
+  const spaetestens = bis + 9000;
+  $('#st', ui).onclick = (e) => {
+    fx('pling');
+    const [x, y] = mitte(e.currentTarget);
+    sprueh(x, y, 'stern', 12, 190);
+    anim(
+      e.currentTarget.firstElementChild,
+      [
+        { transform: 'none' },
+        { transform: 'scale(1.2) rotate(-14deg)', offset: 0.3 },
+        { transform: 'scale(.94) rotate(9deg)', offset: 0.65 },
+        { transform: 'none' },
+      ],
+      { duration: 520 },
+    );
+    bis = Math.min(spaetestens, Math.max(bis, performance.now() + 1600));
+  };
+  await X.h(ruf('stern'));
+  while (performance.now() < bis) await X.h(warte(150));
   await X.h(
     anim($('#st', ui), [{ transform: 'none' }, { transform: 'translateY(60%) scale(.1) rotate(360deg)' }], {
       duration: 500,
@@ -243,7 +267,7 @@ async function geschafft(X, t, T) {
   if (m) lade(t);
   const u = setz(
     X,
-    `<section class="sag"><div class="blase" style="--zipfel:-99px"><span>${esc(T.morgen)}</span></div><div class="platz">${m ? `<div class="fig haupt"><div class="strahl fig" style="inset:0;width:100%;height:100%"></div><div class="atmet"><div style="position:absolute;inset:0;background:#120c2e;-webkit-mask:url(${g}) 50% 100%/contain no-repeat;mask:url(${g}) 50% 100%/contain no-repeat"></div></div></div>` : `<div class="fig haupt"><div class="atmet"><img src="${figbild(zustand.held, 'jubel')}" alt=""></div></div>`}</div><div class="unten"><button type="button" class="knopf">${tr('app.back_to_the_castle')}</button></div></section>`,
+    `<section class="sag"><div class="blase" style="--zipfel:-99px"><span>${esc(T.morgen)}</span></div><div class="platz">${m ? `<div class="fig haupt"><div class="strahl fig" style="inset:0;width:100%;height:100%"></div><div class="atmet"><div style="position:absolute;inset:0;background:#120c2e;-webkit-mask:url(${g}) 50% 100%/contain no-repeat;mask:url(${g}) 50% 100%/contain no-repeat"></div></div></div>` : `<div class="fig haupt"><div class="atmet"><img src="${figbild(zustand.held, 'jubel')}" alt=""></div></div>`}</div><div class="unten">${taste('haus', tr('app.back_to_the_castle'))}</div></section>`,
   );
   setzeOrt(m ? 'schatten' : 'fest');
   pop($('.haupt', u));
@@ -314,10 +338,44 @@ function titel() {
   const da = S.intro;
   B.replaceChildren(
     mach(
-      `<section class="titel"><div><h1>${tr('app.knock_knock_castle')}</h1><p>${tr('app.30_doors_and_somebody_lives_behind')}</p></div><div class="reihe"><img src="${img('rumms')}" alt="" style="left:0;height:62%;width:34%"><img src="${img('moppel_froh')}" alt="" style="right:-1%;height:66%;width:36%"><img src="${img('hoppla')}" alt="" style="left:19%;height:80%;width:30%"><img src="${img('donna')}" alt="" style="right:20%;height:84%;width:30%"><img src="${img('pieps_jubel')}" alt="" style="left:27%;height:66%;width:46%"></div><div class="knoepfe">${da ? `<button type="button" class="knopf" id="los">${tr('app.keep_playing')}</button>` : `<button type="button" class="knopf" id="stimme">${tr('app.the_characters_speak')}</button><button type="button" class="knopf weiss klein" id="selbst">${tr('app.i_will_read_aloud')}</button>`}</div></section>`,
+      `<section class="titel"><div><h1>${tr('app.knock_knock_castle')}</h1><p>${tr('app.30_doors_and_somebody_lives_behind')}</p></div><div class="reihe"><img src="${img('rumms')}" alt="" data-w="rumms" style="left:0;height:62%;width:34%"><img src="${img('moppel_froh')}" alt="" data-w="moppel" style="right:-1%;height:66%;width:36%"><img src="${img('hoppla')}" alt="" data-w="hoppla" style="left:19%;height:80%;width:30%"><img src="${img('donna')}" alt="" data-w="donna" style="right:20%;height:84%;width:30%"><img src="${img('pieps_jubel')}" alt="" data-w="pieps" style="left:27%;height:66%;width:46%"></div><div class="knoepfe">${da ? taste('spiel', tr('app.keep_playing'), { id: 'los' }) : taste('ohr', tr('app.the_characters_speak'), { id: 'stimme' }) + taste('buch', tr('app.i_will_read_aloud'), { id: 'selbst', klasse: 'weiss klein' })}</div></section>`,
+    ),
+    mach(
+      `<div class="oben"><span class="frei"></span><button type="button" class="rund" id="eltern" aria-label="${tr('app.for_grown_ups')}">${ICON.gross}</button></div>`,
     ),
   );
+  $('#eltern').onclick = () => {
+    fx('tipp');
+    tor(eltern);
+  };
   $$('.reihe img', B).forEach((e, i) => pop(e, i * 90));
+  // Everything that a child pokes answers. The boxes of the figures overlap, so the nearest figure counts.
+  $('.reihe', B).onclick = async (t) => {
+    const mitten = $$('.reihe img', B).map((e) => {
+      const r = e.getBoundingClientRect();
+      const h = Math.min(r.height, (r.width * e.naturalHeight) / (e.naturalWidth || 1));
+      return { e, x: r.left + r.width / 2, y: r.bottom - h * 0.6, h };
+    });
+    const weit = (m) => Math.hypot(t.clientX - m.x, t.clientY - m.y);
+    const { e, x, y, h } = mitten.sort((a, b) => weit(a) - weit(b))[0];
+    if (Math.abs(t.clientY - y) > h * 0.7) return;
+    const w = e.dataset.w;
+    wecke();
+    fx('boing');
+    anim(
+      e,
+      [
+        { transform: 'scale(1.1,.86)' },
+        { transform: 'translateY(-16%) scale(.95,1.1) rotate(-3deg)', offset: 0.4 },
+        { transform: 'translateY(0) scale(1.05,.94)', offset: 0.75 },
+        { transform: 'none' },
+      ],
+      { duration: 560 },
+    );
+    sprueh(x, y, 'stern', 8, 90);
+    await lade('x');
+    if (e.isConnected) sag(`x.spruch.${w}`, FIG[w].spruch);
+  };
   const los = async (v) => {
     wecke();
     if (v !== undefined) stell('stimme', v);
@@ -410,11 +468,11 @@ function karte(neu = 0) {
       }
     h += '</section>';
   }
-  h += '<div class="boden"></div></div></div>';
+  h += `<div class="boden">${['busch', 'kuerbis', 'pilz', 'laterne', 'busch'].map((d) => `<img src="${img(`d_${d}`)}" alt="">`).join('')}</div></div></div>`;
   B.replaceChildren(mach(h));
   const burg = B.firstElementChild;
   const o = mach(
-    `<div class="oben"><button type="button" class="heldklein" id="heldk" aria-label="${tr('app.change_the_superhero')}"><img src="${figbild(zustand.held)}" alt=""></button><div class="zaehler" aria-label="${tr('app.stars')}"><img src="${img('d_stern')}" alt=""><span>${sterne()}</span></div><div class="zaehler" aria-label="${tr('app.golden_mice')}"><img src="${img('goldmaus')}" alt=""><span>${maeuse()}</span></div><span class="frei"></span><button type="button" class="rund" id="album" aria-label="${tr('app.friends_album')}">${ICON.buch}</button><button type="button" class="rund" id="gross" aria-label="${tr('app.for_grown_ups')}">${ICON.gross}</button></div>`,
+    `<div class="oben schleier"><button type="button" class="heldklein" id="heldk" aria-label="${tr('app.change_the_superhero')}"><img src="${figbild(zustand.held)}" alt=""></button><div class="zaehler" aria-label="${tr('app.stars')}"><img src="${img('d_stern')}" alt=""><span>${sterne()}</span></div><div class="zaehler" aria-label="${tr('app.golden_mice')}"><img src="${img('goldmaus')}" alt=""><span>${maeuse()}</span></div><span class="frei"></span><button type="button" class="rund" id="album" aria-label="${tr('app.friends_album')}">${ICON.buch}</button><button type="button" class="rund" id="gross" aria-label="${tr('app.for_grown_ups')}">${ICON.gross}</button></div>`,
   );
   B.append(o);
   $('#album', o).onclick = () => {
@@ -478,7 +536,7 @@ async function klopfAn(t, d) {
     still();
     if (S.stand.t === t && S.stand.k > 0 && S.stand.k < TAGE[t - 1].seiten.length) {
       const u = mach(
-        `<div class="tor"><div class="kasten"><p>${tr('app.shall_we_go_on_from_where')}</p><button type="button" class="knopf" id="ja">${tr('app.go_on')}</button><button type="button" class="knopf weiss klein" id="nein">${tr('app.start_over')}</button></div></div>`,
+        `<div class="tor"><div class="kasten"><p>${tr('app.shall_we_go_on_from_where')}</p>${taste('spiel', tr('app.go_on'), { id: 'ja' })}${taste('zurueck', tr('app.start_over'), { id: 'nein', klasse: 'weiss klein' })}</div></div>`,
       );
       B.append(u);
       ruf('weiter');
@@ -550,16 +608,33 @@ async function heldwechsel() {
 }
 /* ---------- Page for grown-ups ---------- */
 function tor(f) {
-  const a = 3 + Math.floor(Math.random() * 6);
+  const a = 4 + Math.floor(Math.random() * 5);
   const b = 4 + Math.floor(Math.random() * 5);
-  const r = a * b;
-  const L = misch([r, r + a, r - 3]);
+  // Two digits to type. With three answers to choose from, a child can guess.
+  const r = String(a * b);
+  let zahl = '';
   const u = mach(
-    `<div class="tor"><div class="kasten"><p>${tr('app.for_grown_ups_what_is', a, b)}</p><div class="schalter" style="justify-content:center">${L.map((x) => `<button type="button" data-x="${x}">${x}</button>`).join('')}</div><button type="button" class="knopf weiss klein" id="weg">${tr('app.back')}</button></div></div>`,
+    `<div class="tor"><div class="kasten"><p>${tr('app.for_grown_ups_what_is', a, b)}</p><output class="zahl" aria-live="polite">_ _</output><div class="ziffern">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((x) => `<button type="button" data-x="${x}">${x}</button>`).join('')}</div>${taste('zurueck', tr('app.back'), { id: 'weg', klasse: 'weiss klein' })}</div></div>`,
   );
   B.append(u);
-  $('#weg', u).onclick = () => u.remove();
-  $$('[data-x]', u).forEach((k) => (k.onclick = () => (+k.dataset.x === r ? f() : u.remove())));
+  const weg = () => u.remove();
+  $('#weg', u).onclick = weg;
+  u.onclick = (e) => {
+    if (e.target === u) weg();
+  };
+  $$('[data-x]', u).forEach((k) => {
+    k.onclick = () => {
+      if (zahl.length > 1) return;
+      fx('tipp');
+      zahl += k.dataset.x;
+      $('.zahl', u).textContent = zahl.padEnd(2, '_').split('').join(' ');
+      if (zahl.length < 2) return;
+      if (zahl === r) return f();
+      fx('falsch');
+      wackel($('.kasten', u));
+      setTimeout(weg, 700);
+    };
+  });
 }
 function eltern() {
   kontext(0);

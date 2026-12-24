@@ -10,6 +10,7 @@ export function zug(p, S, i, j) {
   const a = p.art;
   const weg = C.angreifer(n, j, false).length > 0;
   if (p.gefahr && weg) return { n, nein: 'aua', von: C.angreifer(n, j, false)[0] };
+  if (p.schraeg && S.b[j] === '.') return { n, nein: 'schraeg' };
   if (p.kette && S.b[j] === '.') return { n, nein: 'kette' };
   if (a === 'sammeln') return { n, fertig: !n.dinge.size };
   if (a === 'schlag1') return S.b[j] !== '.' ? { n, fertig: true } : { n, nein: 'kette' };

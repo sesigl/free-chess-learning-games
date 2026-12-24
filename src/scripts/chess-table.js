@@ -29,6 +29,8 @@ class ChessTable extends HTMLElement {
 
   onClick(event) {
     if (event.target.closest('.close')) return this.closeCard(true);
+    const world = event.target.closest('.world');
+    if (world) this.greet(world, event.target.closest('.standee'));
     const square = event.target.closest('[data-square]')?.dataset.square;
     if (square) this.go(square, event.detail === 0);
   }
@@ -45,6 +47,28 @@ class ChessTable extends HTMLElement {
     button.tabIndex = -1;
     next.tabIndex = 0;
     next.focus({ preventScroll: true });
+  }
+
+  /** Whoever a visitor pokes hops at once. The others in this world follow. The knight needs a moment to arrive. */
+  greet(world, poked) {
+    if (still.matches) return;
+    const all = [...world.querySelectorAll('.standee')];
+    const first = Math.max(0, all.indexOf(poked));
+    all.forEach((figure, index) => {
+      const height = figure === poked ? 14 : 6;
+      figure
+        .querySelector('img')
+        .animate(
+          [
+            { transform: 'none' },
+            { transform: 'scale(1.07, .9)', offset: 0.18, easing: 'cubic-bezier(.1,.7,.4,1)' },
+            { transform: `translateY(-${height}%) scale(.96, 1.05)`, offset: 0.5, easing: 'cubic-bezier(.6,0,.9,.5)' },
+            { transform: 'scale(1.05, .93)', offset: 0.82 },
+            { transform: 'none' },
+          ],
+          { duration: 520, delay: Math.abs(index - first) * 45 },
+        );
+    });
   }
 
   /** The world that stands on a square. The knight stops in front of it. */

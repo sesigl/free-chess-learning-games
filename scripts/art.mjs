@@ -115,16 +115,18 @@ async function sticker(picture) {
     .extend({ top: edge * 2, bottom: edge * 2, left: edge * 2, right: edge * 2, background: '#0000' })
     .png()
     .toBuffer();
-  const mask = await sharp(wide)
+  // A sharp pipeline has only one blur step, so each step here is its own pipeline.
+  const soft = await sharp(wide)
     .extractChannel('alpha')
     .blur(edge * 0.8)
-    .threshold(24)
-    .blur(0.8)
+    .png()
     .toBuffer();
+  const hard = await sharp(soft).threshold(24).png().toBuffer();
+  const mask = await sharp(hard).blur(0.8).extractChannel(0).raw().toBuffer({ resolveWithObject: true });
   const white = await sharp({
     create: { width: width + edge * 4, height: height + edge * 4, channels: 3, background: '#fff' },
   })
-    .joinChannel(mask)
+    .joinChannel(mask.data, { raw: mask.info })
     .png()
     .toBuffer();
   return sharp(white)

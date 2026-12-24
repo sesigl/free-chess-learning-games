@@ -68,9 +68,15 @@ const guests = await Promise.all(
     knocks = 0;
     guest = 0;
     timer = 0;
+    opened = 0;
 
     connectedCallback() {
-      this.querySelector('.knocker')?.addEventListener('click', () => (this.classList.contains('open') ? this.next() : this.knock()));
+      this.querySelector('.knocker')?.addEventListener('click', () => {
+        if (!this.classList.contains('open')) return this.knock();
+        // A child who hammers must not close the door again before the guest has said hello.
+        if (performance.now() - this.opened > 1500) return this.next();
+        this.querySelector('.room img')?.animate([{ transform: 'none' }, { transform: 'translateY(-7%) scale(.97,1.04)' }, { transform: 'none' }], { duration: 260 });
+      });
     }
 
     knock() {
@@ -82,7 +88,7 @@ const guests = await Promise.all(
       const noise = document.createElement('b');
       noise.className = 'noise';
       noise.textContent = this.dataset.noise!;
-      noise.style.cssText = `left:${[4, 74, 34][this.knocks % 3]}%;top:${[18, 34, -2][this.knocks % 3]}%;--turn:${[-14, 11, -5][this.knocks % 3]}deg`;
+      noise.style.cssText = `left:${[2, 56, 30][this.knocks % 3]}%;top:${[18, 34, -2][this.knocks % 3]}%;--turn:${[-14, 11, -5][this.knocks % 3]}deg`;
       house.append(noise);
       setTimeout(() => noise.remove(), 800);
       if (this.knocks < 3) return;
@@ -93,6 +99,7 @@ const guests = await Promise.all(
       this.querySelector('.speech span')!.textContent = guest.text;
       this.querySelector('.knocker span')!.textContent = this.dataset.again!;
       this.classList.add('open');
+      this.opened = performance.now();
     }
 
     /** Closes the door and puts the next guest behind it. */
@@ -345,7 +352,7 @@ const guests = await Promise.all(
       position: static;
       order: -1;
       width: min(330px, 86vw);
-      min-height: 112px;
+      min-height: 136px;
       margin-bottom: 52px;
       text-align: center;
     }

@@ -29,10 +29,11 @@ const NAMEN = {
   K: tr('board.king'),
 };
 export class Brett {
-  constructor(halter, S, { ding = 'stern', wand = 'stein', klasse = '' } = {}) {
+  constructor(halter, S, { ding = 'stern', wand = 'stein', klasse = '', nurHieb = false } = {}) {
     this.S = S;
     this.ding = ding;
     this.wand = wand;
+    this.nurHieb = nurHieb; // Shows only the squares with something to hit
     this.f = [];
     this.fg = {};
     this.wahl = null;
@@ -156,10 +157,28 @@ export class Brett {
     const z = this.wahl === null ? [] : C.legal(S, this.wahl);
     this.f.forEach((b, i) => {
       const g = z.includes(i);
-      b.classList.toggle('da', g && S.b[i] === '.');
+      b.classList.toggle('da', g && S.b[i] === '.' && !this.nurHieb);
       b.classList.toggle('hau', g && S.b[i] !== '.');
     });
     for (const k in this.fg) this.fg[k].classList.toggle('wahl', +k === this.wahl);
+  }
+  // Answers a tap on a square that is too far away: the thing there hops and the right squares get bigger
+  lock(j) {
+    const d = this.dg[j]?.firstElementChild;
+    if (d)
+      anim(
+        d,
+        [
+          { transform: 'none' },
+          { transform: 'translateY(-22%) scale(1.15) rotate(-8deg)', offset: 0.3 },
+          { transform: 'translateY(0) scale(1.05,.9)', offset: 0.6 },
+          { transform: 'none' },
+        ],
+        { duration: 520 },
+      );
+    this.el.classList.remove('lockt');
+    void this.el.offsetWidth;
+    this.el.classList.add('lockt');
   }
   aus() {
     this.f.forEach((b) => b.classList.remove('da', 'hau', 'hilf', 'an', 'spur'));

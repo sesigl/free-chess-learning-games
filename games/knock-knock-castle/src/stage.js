@@ -71,6 +71,8 @@ export const ICON = {
     '<svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.5" fill="#1c1433"/><path d="M2 21c0-6 2.5-8.500 6-8.500s6 2.500 6 8.500z" fill="#1c1433"/><circle cx="18" cy="12" r="2.500" fill="#1c1433"/><path d="M14.500 21c0-4 1.500-5.500 3.500-5.500s3.500 1.500 3.500 5.500z" fill="#1c1433"/></svg>',
   zurueck:
     '<svg viewBox="0 0 24 24"><path d="M4 5v6h6M4.500 11a8 8 0 1 1 1.500 6" fill="none" stroke="#1c1433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  spiel:
+    '<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="#1c1433" stroke="#1c1433" stroke-width="2.500" stroke-linejoin="round"/></svg>',
   hand: '<svg viewBox="0 0 64 64"><path d="M25 6c4 0 6 3 6 6v15l14 3c6 1 9 5 8 11l-3 12c-1 5-4 7-9 7H29c-4 0-7-2-9-5L9 38c-2-3-1-6 1-7 3-2 6-1 8 2l2 3V12c0-3 2-6 5-6z" fill="#fff" stroke="#1c1433" stroke-width="4" stroke-linejoin="round"/></svg>',
   herz: '<svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3-2 7-10 13z" fill="#f0403f" stroke="#1c1433" stroke-width="2.200" stroke-linejoin="round"/></svg>',
   herzleer:
@@ -327,6 +329,9 @@ export async function duell(held, gegner, wort, ende = false) {
   d.remove();
   E.classList.remove('fang');
 }
+// A button for children who cannot read: always a picture and the words
+export const taste = (icon, text, { id = '', klasse = '' } = {}) =>
+  `<button type="button" class="knopf ${klasse}"${id && ` id="${id}"`}>${ICON[icon]}<span>${text}</span></button>`;
 export const hand = (e) => {
   const h = mach(`<div class="haendchen">${ICON.hand}</div>`);
   e.append(h);

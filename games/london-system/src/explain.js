@@ -339,10 +339,12 @@ export function urteil(c, san, l, b, best, line = '') {
         ? 'spielbar'
         : 'schlecht';
 }
-// How serious is a bad move? The same for "Replies" and sparring
-export function stufe(c, san, l, b, best) {
+// How serious is a bad move? The same for "Replies" and sparring. e: evaluation after the move for White, in centipawns
+export function stufe(c, san, l, b, best, e = -999) {
   if (l > 150 || (l > 90 && b[0] >= 3)) return 'grob';
   const m = new Chess(c.fen()).move(san);
+  // An equal position without any loss is no mistake, even when another move gives more
+  if (e >= -35 && b[0] < 1 && b[1] < 1 && !rueck(c, san, best)) return 'ungenau';
   return l > 110 || b[0] >= 1 || b[1] >= 1 || ohneRochade(c, m) || rueck(c, san, best) ? 'fehler' : 'ungenau';
 }
 // Moves without a loss that still do nothing for the setup: playable at best
@@ -514,7 +516,17 @@ export function rueck(c, san, best) {
     return `${tr('explain.black_has_just_taken_on_recapture_first', DEIN[v.captured], v.to, worth(VAL[b.captured]))}`;
   return `${tr('explain.black_has_just_taken_on', DEIN[v.captured], v.to, d >= 1 ? `${tr('explain.recapture_first_otherwise', d > VAL[v.captured] ? tr('explain.you_fall_even_further_behind') : `${tr('explain.you_are_down', missing(d))}`)}` : tr('explain.and_you_can_recapture_that_matters_more'))}`;
 }
-// Which piece does White simply lose after this move?
+// What can White win at once, on any square except ohne? Mate counts as 99.
+function konter(c, ohne) {
+  let r = 0;
+  for (const m of c.moves({ verbose: true })) {
+    if (m.san.endsWith('#')) return 99;
+    if (m.to === ohne || (!m.captured && !m.promotion) || (m.promotion && m.promotion !== 'q')) continue;
+    r = Math.max(r, (VAL[m.captured] || 0) + (m.promotion ? 8 : 0) - see(new Chess(m.after), m.to));
+  }
+  return r;
+}
+// Which piece does White simply lose after this move? Only when White has no answer that wins as much, for example mate
 function haengt(n) {
   let r = null;
   for (const m of n.moves({ verbose: true })) {
@@ -522,7 +534,7 @@ function haengt(n) {
     const d = n.attackers(m.to, 'w').length;
     const g = VAL[m.captured] - (d ? VAL[m.piece] || 0 : 0);
     if (m.piece === 'k' && d) continue;
-    if (g > (r?.g || 0)) r = { g, m };
+    if (g > (r?.g || 0) && konter(new Chess(m.after), m.to) < g) r = { g, m };
   }
   return r;
 }
@@ -1069,14 +1081,21 @@ export function punish(fen, r, taken = 0, z = {}) {
   const gl = S.filter((x) => x[1] === v);
   const M2 = mat && q.Q.at(-1)?.[1] > v && S.find((x) => x[0] >= 4 && x[1] > v);
   const mehr = !!M2;
+  // The count stops at the first quiet moment. When the evaluation is much worse than the count, say that more is lost
+  // (Stockfish: about 1.5 for a pawn, 4 for two pawns, 6 for a piece against a pawn, 7 to 8 for a piece.)
+  const leicht = q.T && q.T.n + q.T.b > 0;
+  const ueblich = v === 1 ? (leicht ? 650 : 330) : v === 2 ? (leicht ? 760 : 550) : 600 + v * 110;
+  const anfang = mat && r.cp > ueblich && z.e * 100 + r.cp > ueblich;
   const n = Math.min(
     L.length,
-    mat || bauer
-      ? (M2 || gl.find((x) => x[0] >= 4) || gl.at(-1) || [q.n])[0]
-      : (S.find((x) => x[0] >= 4)?.[0] ?? Math.max(4, q.n)),
+    anfang
+      ? 8
+      : mat || bauer
+        ? (M2 || gl.find((x) => x[0] >= 4) || gl.at(-1) || [q.n])[0]
+        : (S.find((x) => x[0] >= 4)?.[0] ?? Math.max(4, q.n)),
     8,
   );
-  return `${vor ? `${vor} ` : ''}${t ? `${t} ` : ''}${mat ? `${tr('explain.all_in_all_you_lose', wert(q), mehr ? tr('explain.and_later_even_more') : '')}` : bauer ? bauer + (r.cp > 120 ? ` ${lage(r.cp, F, z.e)}` : '') : r.cp < 45 && z.e > 90 ? tr('explain.you_miss_a_mate') : r.cp < 45 && z.e * 100 + r.cp >= 150 ? (r.cp < -45 ? tr('explain.you_are_still_doing_well_but_you_2') : `${tr('explain.you_pass_up_a_big_chance')} ${lage(r.cp, F, z.e)}`) : lage(r.cp, F, z.e)}${
+  return `${vor ? `${vor} ` : ''}${t ? `${t} ` : ''}${anfang ? `${tr('explain.first_you_lose', wert(q))} ${lage(r.cp, F, z.e)}` : mat ? `${tr('explain.all_in_all_you_lose', wert(q), mehr ? tr('explain.and_later_even_more') : '')}` : bauer ? bauer + (r.cp > 120 ? ` ${lage(r.cp, F, z.e)}` : '') : r.cp < 45 && z.e > 90 ? tr('explain.you_miss_a_mate') : r.cp < 45 && z.e * 100 + r.cp >= 150 ? (r.cp < -45 ? tr('explain.you_are_still_doing_well_but_you_2') : `${tr('explain.you_pass_up_a_big_chance')} ${lage(r.cp, F, z.e)}`) : lage(r.cp, F, z.e)}${
     n > 2
       ? ` <span class="eg">${tr(
           'explain.for_example',
@@ -1098,10 +1117,16 @@ export function profit(fen, r) {
     : '';
 }
 // Why the better move was better: only advantages, otherwise the continuation
-export function besser(c, san, r) {
+// l: loss of the played move in centipawns. A big loss needs the moves that prove it
+export function besser(c, san, r, l = 0) {
   const f = c.fen();
+  const L = r?.pv?.length > 2 ? run(f, r.pv.slice(0, 5)).sans : [];
+  const zwang = l >= 60 && L.slice(1, 4).some((x) => /[x+]/.test(x));
+  const p = profit(f, r);
+  if (!p && zwang)
+    return [plus(c, san), tr('explain.it_could_continue_like_this', seq(f, L))].filter(Boolean).join(' ');
   return (
-    profit(f, r) ||
+    p ||
     plus(c, san) ||
     (r?.pv?.length > 2 ? `${tr('explain.it_could_continue_like_this', seq(f, run(f, r.pv.slice(0, 4)).sans))}` : '')
   );
