@@ -741,7 +741,7 @@ function eltern() {
   ])}<p>${tr('app.no_sound_on_your_iphone_or')}</p>
   <h2>${tr('app.name_for_the_certificate')}</h2><p><label for="name">${tr('app.optional_it_only_appears_on_the')}</label></p><input id="name" maxlength="24" autocomplete="off" value="${esc(s.name)}">
   <h2>${tr('app.what_do_you_learn_behind_which')}</h2><p>${tr('app.you_can_ask_these_questions_while')}</p>
-  <ul class="tagliste">${TAGE.map((T, i) => `<li><b>${i + 1}</b><span>${esc(T.thema)}<small>${esc(T.frage)}</small></span><button type="button" class="knopf klein ${fertig(i + 1) ? '' : 'weiss'}" data-t="${i + 1}" aria-label="${tr('app.open_door', i + 1)}">${tr('app.open')}</button></li>`).join('')}</ul>
+  <ul class="tagliste">${TAGE.map((T, i) => `<li><b>${i + 1}</b><span>${esc(T.thema)}<small>${esc(T.frage)}</small></span><button type="button" class="knopf klein ${fertig(i + 1) ? '' : 'weiss'}" data-t="${i + 1}" aria-label="${tr('app.open_door', i + 1)}">${tr('app.open_button')}</button></li>`).join('')}</ul>
   <h2>${tr('app.golden_mice')}</h2><p>${tr('app.a_golden_mouse_peeks_out_once', maeuse())}</p>
   <h2>${tr('app.start_from_the_beginning')}</h2><p id="loesch"><button type="button" class="knopf weiss klein">${tr('app.reset_everything')}</button></p>
   <p class="links"><a href="${getHost().home}">${tr('app.all_games')}</a> <a href="${getHost().about}">${tr('app.about')}</a> ${getHost()
