@@ -1,6 +1,6 @@
 {
   "app.30_doors_and_somebody_lives_behind": "30 Türen. Und hinter jeder ist jemand.",
-  "app.a_golden_mouse_peeks_out_once": "Hinter jeder Tür guckt einmal eine goldene Maus hervor. {0} von 30 sind gefunden. Bei 5, 12 und 20 Mäusen geht auf der Karte je eine Geheimtür auf: Klecks-Alarm, Monster-Disko und Helden-Arena. Verpasste Mäuse warten beim nächsten Besuch.",
+  "app.a_golden_mouse_peeks_out_once": "Hinter jeder Tür guckt einmal eine goldene Maus hervor. {0} von 30 sind gefunden. Bei 5, 12 und 20 Mäusen geht auf der Karte je eine Geheimtür auf: Klecks-Alarm, Monster-Disko und Helden-Arena. Verpasste Mäuse warten beim nächsten Besuch. Die geheimen Spiele gehen jederzeit und zählen nicht als Türen des Tages.",
   "app.a_new_star_for_the_star": "Ein neuer Stern für die Sternenkrone!",
   "app.about": "Über diese Burg",
   "app.again": "Noch mal",
@@ -87,7 +87,10 @@
   "app.which_doors_are_open": "Welche Türen sind offen?",
   "app.who_can_i_catch": "Wen kann ich erwischen?",
   "app.who_reads_aloud": "Wer liest vor?",
-  "app.who_will_chase_the_splats_today": "Wer jagt heute die Kleckse? Dein Rekord: {0}",
+  "app.who_will_chase_the_splats_today": {
+    "0": "Wer jagt heute die Kleckse?",
+    "other": "Wer jagt heute die Kleckse? Dein Rekord: {0}"
+  },
   "app.who_will_you_fight_today_just": "Gegen wen kämpfst du heute? Nur zum Spaß!",
   "app.yes_delete_them": "Ja, löschen",
   "app.you_can_ask_these_questions_while": "Die Fragen kannst du beim Spielen stellen. Laut denken hilft mehr als schnell tippen.",

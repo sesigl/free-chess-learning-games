@@ -5,7 +5,7 @@ import { reportProgress } from '../../../src/kit/progress.js';
 import * as C from './chess.js';
 import { DEFAULT_LIMIT, dayNumber, doorsLeft, doorsToday, LIMITS } from './limit.js';
 import { img } from './media.js';
-import { $$, alarm, raetsel, ruf, SEITEN, setz, setzeOrt, spielseite, sprich, tuerseite } from './pages.js';
+import { $$, alarm, allg, raetsel, ruf, SEITEN, setz, setzeOrt, spielseite, sprich, tuerseite } from './pages.js';
 import { an, fx, lade, musik, sag, spiele, still, trommel, vergiss, wecke } from './sound.js';
 import {
   $,
@@ -57,6 +57,7 @@ const leer = () => ({
   intro: 0,
   neu: 0,
   angesagt: '',
+  geheim: {}, // Secret doors that the map has already shown
 });
 let S = leer();
 try {
@@ -561,9 +562,33 @@ function karte(neu = 0) {
       } else {
         fx('quiek');
         wackel(g);
+        sagKarte('maeuse');
       }
     }
   });
+  // A secret door is new: the castle moves there once and comes back
+  const zeigGeheim = async (ms) => {
+    const g = GEHEIM.find((g) => maeuse() >= g.n && !S.geheim[g.n]);
+    const e = g && $(`[data-g="${g.n}"]`, burg);
+    if (!e) return;
+    const hin = (x) => {
+      const r = x.getBoundingClientRect();
+      burg.scrollBy({ top: r.top - burg.clientHeight / 2 + r.height / 2, behavior: ruhig ? 'auto' : 'smooth' });
+    };
+    await X.h(warte(ms));
+    S.geheim[g.n] = 1;
+    save();
+    hin(e);
+    await X.h(warte(800));
+    sagKarte('geheim');
+    sprueh(...mitte(e), 'stern', 18, 160);
+    wackel(e);
+    const h = hand(e);
+    await X.h(warte(3000));
+    h.remove();
+    const z = $('.dran', burg);
+    if (z) hin(z);
+  };
   const ziel = $(`[data-t="${neu || n || 30}"]`, burg);
   const hoch = () => {
     const r = ziel.getBoundingClientRect();
@@ -584,6 +609,7 @@ function karte(neu = 0) {
           }
         }, 1300);
     }
+    zeigGeheim(neu ? 3000 : 1200);
     const d = $('.dran', burg);
     if (d) {
       hand(d);
@@ -592,37 +618,51 @@ function karte(neu = 0) {
   });
   lade('x');
 }
-async function klopfAn(t, d) {
-  if (offen(t)) {
-    fx('klopf');
-    still();
-    if (S.stand.t === t && S.stand.k > 0 && S.stand.k < TAGE[t - 1].seiten.length) {
-      const u = mach(
-        `<div class="tor"><div class="kasten"><p>${tr('app.shall_we_go_on_from_where')}</p>${taste('spiel', tr('app.go_on'), { id: 'ja' })}${taste('zurueck', tr('app.start_over'), { id: 'nein', klasse: 'weiss klein' })}</div></div>`,
-      );
-      B.append(u);
-      ruf('weiter');
-      $('#ja', u).onclick = () => {
-        fx('tipp');
-        spielTag(t, S.stand.k);
-      };
-      $('#nein', u).onclick = () => {
-        fx('tipp');
-        spielTag(t);
-      };
-      u.onclick = (e) => {
-        if (e.target === u) u.remove();
-      };
-      return;
-    }
-    return spielTag(t);
+// The map has no bubble of its own. This one shows what the voice says, for families without sound.
+let kartenuhr;
+function sagKarte(k) {
+  const [id, text] = allg(k);
+  $('.kartenblase', B)?.remove();
+  const b = mach(`<div class="blase ohne kartenblase" role="status"><span>${esc(text)}</span></div>`);
+  B.append(b);
+  pop(b);
+  clearTimeout(kartenuhr);
+  kartenuhr = setTimeout(() => b.remove(), 3600);
+  return sag(id, text);
+}
+// Opens a door. If the child left it in the middle, it can go on there.
+function oeffne(t) {
+  fx('klopf');
+  still();
+  if (S.stand.t === t && S.stand.k > 0 && S.stand.k < TAGE[t - 1].seiten.length) {
+    const u = mach(
+      `<div class="tor"><div class="kasten"><p>${tr('app.shall_we_go_on_from_where')}</p>${taste('spiel', tr('app.go_on'), { id: 'ja' })}${taste('zurueck', tr('app.start_over'), { id: 'nein', klasse: 'weiss klein' })}</div></div>`,
+    );
+    B.append(u);
+    ruf('weiter');
+    $('#ja', u).onclick = () => {
+      fx('tipp');
+      spielTag(t, S.stand.k);
+    };
+    $('#nein', u).onclick = () => {
+      fx('tipp');
+      spielTag(t);
+    };
+    u.onclick = (e) => {
+      if (e.target === u) u.remove();
+    };
+    return;
   }
+  return spielTag(t);
+}
+async function klopfAn(t, d) {
+  if (offen(t)) return oeffne(t);
   fx('klopf');
   wackel(d);
-  if (t === naechste()) return ruf('schlaf');
+  if (t === naechste()) return sagKarte('schlaf');
   // Show which door is next: the castle moves there, and the hand points to it
   fx('falsch');
-  ruf('zu');
+  sagKarte('zu');
   const z = $('.tplatz.dran', B);
   const burg = $('.burg', B);
   if (!z || !burg) return;
@@ -794,7 +834,7 @@ function eltern() {
     (b) =>
       (b.onclick = () => {
         wecke();
-        spielTag(+b.dataset.t);
+        oeffne(+b.dataset.t);
       }),
   );
   $('#loesch button').onclick = () => {
@@ -858,7 +898,7 @@ async function arcade() {
     }
     const e = setz(
       X,
-      `<section class="sag"><div class="blase"><b>${neu ? tr('app.new_record') : z ? tr('app.you_did_it') : tr('app.splat_alert')}</b><span>${z ? tr('app.splats_caught', z) : tr('app.the_splats_were_faster')}</span></div><div class="platz"><div class="fig haupt"><div class="atmet"><img src="${z ? figbild(zustand.held, 'jubel') : img('klecks')}" alt=""></div></div></div><div class="unten"><button type="button" class="knopf">${tr('app.again')}</button></div></section>`,
+      `<section class="sag"><div class="blase"><b>${neu ? tr('app.new_record') : z ? tr('app.you_did_it') : tr('app.splat_alert')}</b><span>${z ? tr('app.splats_caught', z) : tr('app.the_splats_were_faster')}</span></div><div class="platz"><div class="fig haupt"><div class="atmet"><img src="${z ? figbild(zustand.held, 'jubel') : img('klecks')}" alt=""></div></div></div><div class="unten">${taste('zurueck', tr('app.again'))}</div></section>`,
     );
     pop($('.haupt', e));
     // No praise for nothing: then a Splat laughs, and the child can try again

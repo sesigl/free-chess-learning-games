@@ -1,7 +1,9 @@
 /** Problems that test players found. Each test keeps one of them away. */
 import { expect, openGame, test } from '../../../tests/browser/watch.js';
+import english from '../locales/en/story.json' with { type: 'json' };
 import story from '../src/data/story.json' with { type: 'json' };
 
+const line = (key) => english[key];
 const ADDRESS = '/knock-knock-castle/play/';
 const find = (wanted) => {
   for (const [door, { seiten }] of story.doors.entries()) {
@@ -148,4 +150,77 @@ test('no door on the map covers another door or its number', async ({ page }) =>
   });
   expect(covered).toEqual([]);
   expect(hidden).toEqual([]);
+});
+
+test('a closed door on the map also answers with text', async ({ page }) => {
+  await open(page);
+  await page.locator('#los').click();
+  await page.locator('.tplatz[data-t="4"]').click({ force: true });
+  await expect(page.locator('.kartenblase')).toHaveText(line('x.zu.0'));
+});
+
+test('grown-ups can go on in a door that they opened from the list', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('burg-klopfklopf'));
+    state.stand = { t: 28, k: 2, ts: 1 };
+    localStorage.setItem('later', JSON.stringify(state));
+  });
+  await page.addInitScript(() => localStorage.setItem('burg-klopfklopf', localStorage.getItem('later')));
+  await page.reload();
+  await page.locator('#eltern').click();
+  await solveSum(page);
+  await page.locator('.tagliste [data-t="28"]').click();
+  await expect(page.locator('#ja')).toBeVisible();
+});
+
+test('Splat hunt: an empty square gets an answer, and new Splats have a name', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.t === 'alarm') });
+  await page.locator('.brett .fg.boes').first().waitFor();
+  const squares = page.locator('.brett .f');
+  await expect(page.locator('.brett .f[aria-label*="Splat"]')).toHaveCount(
+    await page.locator('.brett .fg.boes').count(),
+  );
+  const free = await squares.evaluateAll((all) => all.findIndex((square) => !square.ariaLabel.includes(':')));
+  await squares.nth(free).click({ force: true });
+  await expect(page.locator('.spielseite .blase')).toContainText('There is no Splat there');
+});
+
+test('a rook in front of a wall says that something is in the way, not "too slanty"', async ({ page }) => {
+  const hash = find((entry) => entry.t === 'schach' && /R[^|]*#/.test(entry.brett));
+  await open(page, { hash });
+  const square = await page.locator('.brett').evaluate((element) => {
+    const at = (piece) => [piece.style.getPropertyValue('--x'), piece.style.getPropertyValue('--y')].map(Number);
+    const [x, y] = at(element.querySelector('.fg.gut'));
+    const wall = [...element.querySelectorAll('.fg.klein')].map(at).find(([a, b]) => b === y && a > x);
+    return wall[1] * Number(element.style.getPropertyValue('--w')) + wall[0];
+  });
+  await page.locator('.brett .f').nth(square).click({ force: true });
+  await expect(page.locator('.spielseite .blase')).toContainText('Something is in my way');
+});
+
+test('a red square has no friendly dot', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.t === 'schach' && entry.zeig) });
+  await page.locator('.brett .f.rot').first().waitFor();
+  const dots = await page
+    .locator('.brett .f.rot')
+    .evaluateAll((squares) => squares.map((square) => getComputedStyle(square, '::after').display));
+  expect(new Set(dots)).not.toContain('block');
+  expect(await page.locator('.brett .f.da:not(.rot)').count()).toBeGreaterThan(0);
+});
+
+test('the map shows a new secret door once', async ({ page }) => {
+  await open(page, { finished: [1, 2, 3, 4, 5, 6, 7], mice: 5 });
+  await page.locator('#los').click();
+  await expect(page.locator('.kartenblase')).toHaveText(line('x.geheim.0'), { timeout: 8000 });
+  await expect(page.locator('.geheim.auf')).toBeInViewport();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('burg-klopfklopf')).geheim)).toEqual({ 5: 1 });
+});
+
+test('after a funny choice, the character and the thing are on the stage', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.t === 'wahl' && entry.frei) });
+  await page.locator('.karte').nth(1).click({ force: true });
+  await expect(page.locator('.fig.akteur img')).toHaveAttribute('src', /rumms\b(?!_fest)/, { timeout: 5000 });
+  await expect(page.locator('.fig.requisit')).toHaveCount(1);
+  await page.locator('.weiter').waitFor();
 });

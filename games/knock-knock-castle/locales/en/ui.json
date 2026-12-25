@@ -1,6 +1,6 @@
 {
   "app.30_doors_and_somebody_lives_behind": "30 doors. And somebody lives behind each one.",
-  "app.a_golden_mouse_peeks_out_once": "A golden mouse peeks out once behind every door. {0} of 30 have been found. At 5, 12 and 20 mice, a secret door opens on the map: Splat Alert, Monster Disco and Hero Arena. Missed mice wait for your next visit.",
+  "app.a_golden_mouse_peeks_out_once": "A golden mouse peeks out once behind every door. {0} of 30 have been found. At 5, 12 and 20 mice, a secret door opens on the map: Splat Alert, Monster Disco and Hero Arena. Missed mice wait for your next visit. The secret games can be played at any time and do not count as doors of the day.",
   "app.a_new_star_for_the_star": "A new star for the Star Crown!",
   "app.about": "About this castle",
   "app.again": "Again",
@@ -87,7 +87,10 @@
   "app.which_doors_are_open": "Which doors are open?",
   "app.who_can_i_catch": "Who can I catch?",
   "app.who_reads_aloud": "Who reads aloud?",
-  "app.who_will_chase_the_splats_today": "Who will chase the Splats today? Your record: {0}",
+  "app.who_will_chase_the_splats_today": {
+    "0": "Who will chase the Splats today?",
+    "other": "Who will chase the Splats today? Your record: {0}"
+  },
   "app.who_will_you_fight_today_just": "Who will you fight today? Just for fun!",
   "app.yes_delete_them": "Yes, delete them",
   "app.you_can_ask_these_questions_while": "You can ask these questions while you play. Thinking out loud helps more than tapping fast.",

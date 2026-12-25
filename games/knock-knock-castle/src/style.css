@@ -267,6 +267,17 @@ img {
 .blase.ohne::after {
   display: none;
 }
+.blase.kartenblase {
+  position: absolute;
+  top: calc(84px + env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  width: fit-content;
+  max-width: 480px;
+  margin: 0 auto;
+  z-index: 13;
+  pointer-events: none;
+}
 /* Page: somebody says something */
 .sag {
   position: absolute;
@@ -282,6 +293,24 @@ img {
 }
 .blase.grund:after {
   border-top-color: #ffd9d2;
+}
+/* After a choice: the character and the thing */
+.fig.akteur {
+  left: calc(50% - min(47vw, 430px));
+  width: min(56vw, 470px);
+  height: min(78%, 480px);
+  z-index: 4;
+}
+/* Nobody but the character: it stands in the middle */
+.fig.akteur:only-child {
+  left: calc(50% - min(28vw, 235px));
+}
+.fig.requisit {
+  right: calc(50% - min(44vw, 380px));
+  bottom: 16%;
+  width: min(36vw, 250px);
+  height: min(36vw, 250px, 50%);
+  z-index: 5;
 }
 /* A light and a dark square under two characters */
 .felder i {
@@ -638,6 +667,10 @@ img {
   background: var(--gelb);
   border: 3px solid var(--tinte);
   animation: puls 0.9s ease-in-out infinite;
+}
+/* Red means: do not go there. So there is no friendly dot. */
+.brett .f.rot.da:after {
+  display: none;
 }
 .brett.lockt .f.da:after,
 .brett.lockt .f.hau:after {

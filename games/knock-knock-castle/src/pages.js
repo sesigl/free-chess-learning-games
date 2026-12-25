@@ -1,5 +1,6 @@
 // All kinds of pages. Every function is done when the child has finished the page.
 import { locale, tr } from '../../../src/kit/i18n.js';
+import { TUT } from './acts.js';
 import { Brett } from './board.js';
 import * as C from './chess.js';
 import { PFIG } from './lines.js';
@@ -52,7 +53,7 @@ export const setzeOrt = (o) => {
   e.replaceChildren();
   hol(img(`b_${o}`));
 };
-const allg = (k, t) => {
+export const allg = (k, t) => {
   const v = ALLGEMEIN[k];
   if (Array.isArray(v)) {
     const i = Math.floor(Math.random() * v.length);
@@ -64,7 +65,9 @@ const allg = (k, t) => {
 };
 // Why was that wrong? The bubble shows the reason for a moment, also for families without sound.
 const GRUND = new Set(
-  'nein doppelt andere aua zurueck kette schraeg achtung fastschach fastmatt fastgabel fastrette nochschach'.split(' '),
+  'nein imweg doppelt andere aua zurueck kette schraeg leer achtung fastschach fastmatt fastgabel fastrette nochschach'.split(
+    ' ',
+  ),
 );
 function zeigGrund(k, t, text) {
   const b = $('.spielseite .blase');
@@ -91,6 +94,14 @@ export const ruf = (k, t) => {
   const [id, text] = allg(k, t);
   zeigGrund(k, t, text);
   return sag(id, text);
+};
+
+// Why can the piece not go there? A wall in the way is another reason than a wrong direction.
+const gehtNicht = (B, i, j) => {
+  const S = B.S;
+  const q = R.hindernis(S, i, j);
+  if (q >= 0) B.schuettel(q);
+  return ruf(q >= 0 ? 'imweg' : 'nein', S.zauber?.[S.b[i]] || S.b[i]);
 };
 
 const innenblase = (wer, text) => `${nm(wer) ? `<b>${esc(nm(wer))}</b>` : ''}<span>${esc(text)}</span>`;
@@ -326,6 +337,23 @@ async function sagen(p, X) {
   const b = $('.weiter', ui);
   sprich(X, X.id, p.text, h).then(() => b.classList.add('ruft'));
   await X.h(w);
+  if (p.platzt) {
+    EFFEKTE.knall();
+    sprueh(...mitte(h), '#2b2540', 26, 320);
+    await X.h(
+      anim(
+        h,
+        [
+          { transform: 'none', opacity: 1 },
+          { transform: 'scale(1.12,.9)', opacity: 1, offset: 0.25 },
+          { transform: 'scale(1.4)', opacity: 1, offset: 0.6 },
+          { transform: 'scale(2)', opacity: 0 },
+        ],
+        { duration: 620, fill: 'forwards' },
+      ),
+    );
+    await X.h(warte(350));
+  }
   clearInterval(li);
   if (p.fx === 'disko') musik(null);
 }
@@ -450,7 +478,7 @@ async function raetsel(p, X, ui, textid) {
         ? ruf('nochschach')
         : T === 'P' && !S.zauber?.P && j === i - 2 * S.w
           ? ruf('doppelt')
-          : ruf('nein', S.zauber?.[T] || T);
+          : gehtNicht(B, i, j);
       if (++fehler >= geduld) {
         fehler = 0;
         stufe = 1;
@@ -500,6 +528,7 @@ async function raetsel(p, X, ui, textid) {
       } else start();
       return;
     }
+    ohneGrund($('.blase', ui)); // The move is right: an old reason must not stay
     await X.h(B.gehe(i, j, z.n));
     if (p.zeig) B.rot(true);
     if (z.fertig) {
@@ -1196,6 +1225,7 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
     const soll = endlos ? 3 : Math.min(3, p.treffer - n);
     while (dreck().length < soll) dazu();
     if (!erreichbar()) dazu();
+    B.namen();
   };
   // The last ones run away
   const flucht = () =>
@@ -1216,11 +1246,12 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
     if (B.sperre || ende) return;
     const a = ich();
     if (i === a) return;
-    if (B.S.b[i] !== 'p') return;
-    if (!C.zuege(B.S, a).includes(i)) {
+    const leer = B.S.b[i] !== 'p';
+    if (leer || !C.zuege(B.S, a).includes(i)) {
       fx('falsch');
       B.schuettel(a);
-      ruf('nein', p.figur);
+      if (leer) ruf('leer');
+      else gehtNicht(B, a, i);
       if (++fehl > 1) {
         fehl = 0;
         hilf();
@@ -1229,6 +1260,7 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
     }
     B.sperre = true;
     fehl = 0;
+    ohneGrund($('.blase', ui));
     weghand();
     const m = C.ziehe(B.S, a, i);
     await X.h(B.gehe(a, i, m));
@@ -1494,52 +1526,38 @@ const trenn = (w) =>
     /(Bananen|Kissen|Kuschel|Box|Taschen|Regen|Zauber|Sternen|Fliegen|Stinke|Ab|ab)(?=schale|schlacht|socke|handschuh|tuch|schirm|wolke|trank|staub|pilz|klatschen)/g,
     '$1\u00AD',
   );
-/** What the character does after a choice (`tut` in the story data). */
-const TUT = {
-  // Slides out of the picture on a banana peel and comes back from the other side
-  rutsch: (e) => {
-    fx('saus');
-    return anim(
-      e,
-      [
-        { transform: 'none' },
-        { transform: 'translateX(12%) rotate(-24deg)', offset: 0.12 },
-        { transform: 'translateX(420%) rotate(-38deg)', offset: 0.45, easing: 'steps(1)' },
-        { transform: 'translateX(-240%) rotate(-30deg)', offset: 0.46 },
-        { transform: 'translateX(14%) rotate(16deg)', offset: 0.8 },
-        { transform: 'none' },
-      ],
-      { duration: 1900 },
-    );
-  },
-  // Somebody pulls, and at the third time it works
-  zieh: (e) =>
-    anim(
-      e,
-      [
-        { transform: 'none' },
-        { transform: 'translateX(9%) rotate(5deg) scale(1.08,.96)', offset: 0.2 },
-        { transform: 'none', offset: 0.32 },
-        { transform: 'translateX(12%) rotate(7deg) scale(1.1,.95)', offset: 0.52 },
-        { transform: 'none', offset: 0.64 },
-        { transform: 'translateX(26%) translateY(-22%) rotate(14deg)', offset: 0.82 },
-        { transform: 'none' },
-      ],
-      { duration: 1800 },
-    ),
-  hops: (e) =>
-    anim(
-      e,
-      [
-        { transform: 'none' },
-        { transform: 'scale(1.12,.84)', offset: 0.15 },
-        { transform: 'translateY(-34%) scale(.94,1.08)', offset: 0.45 },
-        { transform: 'scale(1.14,.86)', offset: 0.75 },
-        { transform: 'none' },
-      ],
-      { duration: 760 },
-    ),
-};
+/** After a free choice, the character and the thing play what the text says. */
+async function folge(p, X, i) {
+  const o = p.opt[i];
+  const st = o.stimme || p.wer;
+  const wer = ['grummel', 'fies'].includes(st) ? img(`${st}_lieb`) : figbild(st, st === p.wer && !p.frei ? p.pose : '');
+  const ding = bild(o.bild);
+  const ui = setz(
+    X,
+    `<section class="sag">${blase(st, o.antwort)}<div class="platz szenerie">${figur(p.frei ? figbild(p.wer, p.pose) : wer, 'akteur')}${ding === wer ? '' : figur(ding, 'requisit')}</div></section>`,
+  );
+  const [a, d] = $$('.fig', ui);
+  await X.h(Promise.race([Promise.all([wer, ding].map(hol)), warte(900)]));
+  pop(a);
+  if (d) pop(d, 120);
+  const weiter = knopfWeiter(ui);
+  sprich(X, `${X.id}.a${i}`, o.antwort, a).then(() => $('.weiter', ui)?.classList.add('ruft'));
+  setTimeout(() => {
+    if (!X.lebt() || !ui.isConnected) return;
+    EFFEKTE[p.fx]?.();
+    TUT[o.tut]($('.atmet', a), d && $('.atmet', d));
+    // The character gets free in the middle of the act
+    if (p.frei)
+      setTimeout(
+        () => {
+          $('img', a).src = wer;
+          fx('plopp');
+        },
+        ruhig ? 0 : 900,
+      );
+  }, 650);
+  await X.h(weiter);
+}
 async function wahl(p, X) {
   const ui = setz(
     X,
@@ -1567,15 +1585,13 @@ async function wahl(p, X) {
     k.classList.add('hell');
     anim(k, [{ transform: 'scale(.9)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260 });
     const st = o.stimme || p.wer;
-    if (o.tut) TUT[o.tut]($('.atmet', w));
-    else if (p.frei) pop(w);
-    if (st !== p.wer || p.bildwer || p.frei)
-      $('img', w).src = ['grummel', 'fies'].includes(st) ? img(`${st}_lieb`) : figbild(st);
-    sage(ui, st, o.antwort);
-    if (!o.falsch) {
-      EFFEKTE[p.fx]?.();
+    if (!p.opt.some((q) => q.falsch)) {
       if (p.merken) X.app.merk[p.merken] = o.merke;
+      await X.h(warte(280));
+      return folge(p, X, i);
     }
+    if (st !== p.wer || p.bildwer) $('img', w).src = ['grummel', 'fies'].includes(st) ? img(`${st}_lieb`) : figbild(st);
+    sage(ui, st, o.antwort);
     if (o.falsch) {
       k.disabled = true;
       await sprich(X, `${X.id}.a${i}`, o.antwort, w);
@@ -1583,10 +1599,8 @@ async function wahl(p, X) {
       k.classList.remove('hell');
       continue;
     }
-    if (p.opt.some((q) => q.falsch)) {
-      fx('tada');
-      sprueh(...mitte(k), 'stern', 14, 140);
-    }
+    fx('tada');
+    sprueh(...mitte(k), 'stern', 14, 140);
     K.forEach((x, j) => {
       x.onclick = null;
       if (j !== i)
@@ -1697,7 +1711,7 @@ async function spiel(p, X) {
           ? ruf('nochschach')
           : T === 'P' && j === i - 2 * S.w
             ? ruf('doppelt')
-            : ruf('nein', T);
+            : gehtNicht(B, i, j);
         return;
       }
       B.sperre = true;

@@ -4,6 +4,19 @@ export const aufbau = (p) =>
   C.lies(p.brett.split('|'), { zauber: p.zauber, ohneDame: p.ohneDame, doppel: p.doppel, rennen: p.art === 'rennen' });
 const sieht = (S, j) => C.zuege(S, j).filter((x) => C.dunkel(S.b[x]));
 export const bedroht = (S) => C.figuren(S, true).filter((i) => C.angreifer(S, i, false).length);
+// The piece could go to square j if the board were empty. Which square is in the way? -1: another reason.
+export function hindernis(S, i, j) {
+  const T = S.zauber?.[S.b[i]] || S.b[i];
+  if (T === 'P' || C.zuege(S, i).includes(j)) return -1;
+  const allein = { ...S, b: S.b.map((c, k) => (k === i ? c : '.')) };
+  if (!C.zuege(allein, i).includes(j)) return -1;
+  if (T === 'N') return j;
+  const x = (j % S.w) - (i % S.w);
+  const y = Math.floor(j / S.w) - Math.floor(i / S.w);
+  const schritt = Math.sign(y) * S.w + Math.sign(x);
+  for (let q = i + schritt; q !== j; q += schritt) if (S.b[q] !== '.') return q;
+  return j;
+}
 // Result of a move: {fertig} solved, {weiter} not solved yet, {nein:'reason'} take the move back
 export function zug(p, S, i, j) {
   const n = C.ziehe(S, i, j);

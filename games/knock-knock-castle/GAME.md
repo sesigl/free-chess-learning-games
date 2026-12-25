@@ -16,6 +16,9 @@ move, how to capture and protect, check, the three ways out of check, promotion,
   one, two or three doors each day, or no limit. Finished doors can always be played again. Lines inside a door must not say "tomorrow" or "today",
   because the next door can open on the same day. Only `<door>.morgen` may.
 - **The page for grown-ups** is behind a small multiplication. It has the settings, the content of every door and a question to talk about.
+- **The reason is true.** When a piece cannot go to a square, the character names the real reason: the wrong direction, or something in the way
+  (`hindernis` in `src/rules.js`). `tests/reasons.test.js` proves it for every board. Red squares never have a yellow dot.
+- **A funny choice shows the joke.** The character and the chosen thing play it on the stage. Every free option names its act (`tut`) from `src/acts.js`.
 - One golden mouse hides behind every door. Mice open the secret doors. Splat Alert offers only the characters that the child already met.
 - **The story starts at the beginning.** Grown-ups who open their page first come back to the title screen, not to the map.
 
@@ -26,6 +29,7 @@ move, how to capture and protect, check, the three ways out of check, promotion,
 | `src/data/story.json`                          | All 30 doors without texts: pages, boards, pictures, effects                                                                   |
 | `locales/<lang>/story.json`                    | Every spoken line. The key is `<door>.<page>`, with `.a0` for answers, `.r0` for rounds, `.s0` for sayings                     |
 | `locales/<lang>/ui.json`                       | Buttons and the page for grown-ups                                                                                             |
+| `src/acts.js`                                   | What the character and the thing do after a free choice                                                                        |
 | `src/story.js`                                 | Joins both                                                                                                                     |
 | `src/chess.js`, `src/rules.js`                 | Small chess rules for boards of any size, and what counts as solved. No DOM, used by the tests                                 |
 | `src/limit.js`                                 | The daily limit: how many new doors are left today. No DOM, used by the tests                                                  |
