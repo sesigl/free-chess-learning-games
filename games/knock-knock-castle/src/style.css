@@ -455,7 +455,27 @@ img {
 }
 .maus img {
   width: 100%;
-  animation: guck 5.5s ease-in-out infinite;
+  animation: guck 5.5s -1.2s ease-in-out infinite;
+}
+/* Two eyes behind the round window of a door */
+.augen .blick {
+  animation: blick 4s ease-in-out infinite;
+}
+@keyframes blick {
+  0%,
+  12%,
+  88%,
+  100% {
+    transform: translateY(26px);
+  }
+  24%,
+  46% {
+    transform: translate(-2px, 0);
+  }
+  58%,
+  76% {
+    transform: translate(2px, 0);
+  }
 }
 @keyframes guck {
   0%,

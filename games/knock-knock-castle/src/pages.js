@@ -65,7 +65,7 @@ export const allg = (k, t) => {
 };
 // Why was that wrong? The bubble shows the reason for a moment, also for families without sound.
 const GRUND = new Set(
-  'nein imweg doppelt andere aua zurueck kette schraeg leer achtung fastschach fastmatt fastgabel fastrette nochschach'.split(
+  'nein imweg zuerst daneben doppelt andere aua zurueck kette schraeg leer achtung fastschach fastmatt fastgabel fastrette nochschach'.split(
     ' ',
   ),
 );
@@ -180,6 +180,13 @@ export async function tuerseite(X, t, T) {
   if (innen && T.schatten && !T.boss) innen.src = img(T.schatten);
   fx(T.laut);
   wackel(tu);
+  // Doors with a round window: somebody looks out
+  if (t % 6 === 1)
+    $('.blatt', tu).append(
+      mach(
+        '<svg class="augen" viewBox="0 0 100 133" preserveAspectRatio="none" aria-hidden="true"><clipPath id="guck"><circle cx="50" cy="42" r="13.500"/></clipPath><g clip-path="url(#guck)"><g class="blick"><path d="M34 60V44a16 16 0 0 1 32 0v16z" fill="#1c1433"/><g fill="#fff"><ellipse cx="44.500" cy="44" rx="4.500" ry="5.500"/><ellipse cx="55.500" cy="44" rx="4.500" ry="5.500"/></g><g fill="#1c1433"><circle cx="45.500" cy="45" r="2.200"/><circle cx="54.500" cy="45" r="2.200"/></g></g></g></svg>',
+      ),
+    );
   const k = mach(`<button type="button" class="klopfen" aria-label="${tr('page.knock_on_the_door')}"></button>`);
   tu.append(k);
   const h = hand(tu);
@@ -414,6 +421,7 @@ async function raetsel(p, X, ui, textid) {
   };
   const ruhe = () => {
     B.sperre = true;
+    B.gemerkt = null;
     clearTimeout(uhr);
     weghand();
   };
@@ -457,6 +465,15 @@ async function raetsel(p, X, ui, textid) {
     B.neu(S0);
     if (p.zeig) B.rot(true);
     auswahl();
+  };
+  B.ohne = () => {
+    fx('falsch');
+    C.figuren(B.S, true).forEach((x) => B.schuettel(x));
+    ruf('zuerst');
+    if (++fehler >= geduld) {
+      fehler = 0;
+      hilf();
+    } else start();
   };
   B.gewaehlt = (i) => {
     if (!h || B.sperre) return;
@@ -510,18 +527,21 @@ async function raetsel(p, X, ui, textid) {
         await X.h(s);
       } else if (z.nein === 'schraeg') {
         ruf('schraeg');
-        await X.h(warte(1000));
+        await X.h(warte(450));
         fehler = geduld;
       } else {
         const k = z.nein === 'fastmatt2' ? 'fastschach' : z.nein;
         if (z.von !== undefined) B.stups(z.von, j);
         ruf(k);
-        await X.h(warte(900));
+        await X.h(warte(450));
       }
       await X.h(zur());
       if (z.nein === 'aua' && !p.zeig) setTimeout(() => B.el.isConnected && B.rot(false), 1400);
       B.sperre = false;
       B.waehle(i);
+      // A child that corrects itself quickly is not ignored
+      const q = B.gemerkt;
+      if (q !== null && q !== j && C.legal(B.S, i).includes(q)) return B.ruf(i, q);
       if (++fehler >= geduld) {
         fehler = 0;
         stufe = 1;
@@ -602,7 +622,6 @@ async function raetsel(p, X, ui, textid) {
       }
       if (was === 'kreuz') {
         const [a, b] = C.figuren(S, true);
-        B.f.forEach((f) => f.classList.remove('spur'));
         const zug = stufe === 0 ? a : b;
         if (stufe < 2) {
           C.zuege(S, zug).forEach((i) => B.f[i].classList.add('spur'));
@@ -629,6 +648,13 @@ async function raetsel(p, X, ui, textid) {
     B.tippe = async (i) => {
       if (!los) return;
       weghand();
+      // Tapping a hero is a question, not a mistake: it shows where this hero can go
+      if (was === 'kreuz' && C.weiss(S.b[i])) {
+        fx('tipp');
+        B.schuettel(i);
+        C.zuege(S, i).forEach((x) => B.f[x].classList.add('spur'));
+        return start();
+      }
       if (soll.has(i)) {
         soll.delete(i);
         const [x, y] = mitte(B.f[i]);
@@ -676,6 +702,7 @@ async function raetsel(p, X, ui, textid) {
         wackel(B.f[i]);
         const g = B.fg[i];
         if (g) wackel(g.firstElementChild);
+        ruf('daneben');
         if (++fehler >= geduld) {
           fehler = 0;
           hilf();

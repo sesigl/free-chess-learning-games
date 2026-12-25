@@ -257,9 +257,9 @@ async function geschafft(X, t, T) {
   konfetti(60);
   fx('tada');
   pop($('#st', ui));
-  // Time to look at the star and to play with it
+  // Time to look at the star and to play with it. Tapping must not hold the child here.
   let bis = performance.now() + 4200;
-  const spaetestens = bis + 9000;
+  const spaetestens = bis + 1800;
   $('#st', ui).onclick = (e) => {
     fx('pling');
     const [x, y] = mitte(e.currentTarget);
@@ -327,10 +327,17 @@ function zeigMaus(platz, [x, y], X) {
     `<button type="button" class="maus" aria-label="${tr('app.golden_mouse')}" style="left:calc(${x}% - 32px);top:calc(${y}% - 29px)"><img src="${img('goldmaus')}" alt=""></button>`,
   );
   platz.append(m);
-  setTimeout(() => X.lebt() && m.isConnected && fx('quiek'), 2200);
+  setTimeout(() => X.lebt() && m.isConnected && fx('quiek'), 1100);
+  // Until the child has caught the first mouse, a hand shows that it can be tapped
+  const h = maeuse() ? null : hand(platz);
+  if (h) {
+    h.style.left = `calc(${x}% - 10px)`;
+    h.style.top = `calc(${y}% - 2px)`;
+  }
   m.onclick = async (e) => {
     e.stopPropagation();
     if (S.maus[X.t]) return;
+    h?.remove();
     S.maus[X.t] = Date.now();
     save();
     m.style.overflow = 'visible';

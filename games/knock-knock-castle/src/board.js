@@ -40,6 +40,8 @@ export class Brett {
     this.ruf = null;
     this.tippe = null;
     this.sperre = false;
+    this.ohne = null; // Answer to a tap while no piece is chosen
+    this.gemerkt = null; // Last tap while the board was locked
     this.el = mach(
       `<div class="brett ${klasse}" style="--w:${S.w};--h:${S.h}" role="group" aria-label="${tr('board.chessboard')}"></div>`,
     );
@@ -103,6 +105,7 @@ export class Brett {
   }
   runter(e) {
     const i = this.punkt(e);
+    if (i >= 0 && this.sperre) this.gemerkt = i;
     if (i < 0 || this.sperre) return;
     e.preventDefault();
     this.start = { i, x: e.clientX, y: e.clientY, war: this.wahl };
@@ -146,6 +149,7 @@ export class Brett {
     if (!this.ruf) return;
     if (C.weiss(this.S.b[i])) return this.waehle(i, true);
     if (this.wahl !== null) this.ruf(this.wahl, i);
+    else this.ohne?.(i);
   }
   waehle(i, laut) {
     if (laut && this.wahl !== i) fx('tipp');

@@ -20,6 +20,9 @@ move, how to capture and protect, check, the three ways out of check, promotion,
   (`hindernis` in `src/rules.js`). `tests/reasons.test.js` proves it for every board. Red squares never have a yellow dot.
 - **A funny choice shows the joke.** The character and the chosen thing play it on the stage. Every free option names its act (`tut`) from `src/acts.js`.
 - One golden mouse hides behind every door. Mice open the secret doors. Splat Alert offers only the characters that the child already met.
+  Until the first mouse is caught, a hand points at it.
+- **Quick children are not ignored.** The board remembers a right tap while a piece is still on its way back. Tapping the reward star never makes
+  the end of a door much longer. With several heroes on the board, a tap on a goal says that a hero comes first.
 - **The story starts at the beginning.** Grown-ups who open their page first come back to the title screen, not to the map.
 
 ## Files

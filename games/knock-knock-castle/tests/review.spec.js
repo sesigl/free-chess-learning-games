@@ -236,3 +236,48 @@ test('the first square to tap really glows, as the text says', async ({ page }) 
   expect(await background('.brett .f.da')).not.toBe(await background('.brett .f:not(.da):not(.d)'));
   expect(await background('.brett .f.da')).not.toBe(await background('.brett .f.d:not(.da)'));
 });
+
+test('tapping the star does not hold the child at the end of a door', async ({ page }) => {
+  await open(page, { finished: [1, 2], hash: `#t3-${story.doors[2].seiten.length - 1}` });
+  await page.locator('.weiter').waitFor();
+  await page.waitForTimeout(1100);
+  await page.locator('.weiter').click({ force: true });
+  await page.locator('#st').waitFor();
+  const start = Date.now();
+  while (Date.now() - start < 12_000) {
+    if (!(await page.locator('#st').count())) break;
+    await page.evaluate(() => document.querySelector('#st')?.click());
+    await page.waitForTimeout(300);
+  }
+  expect(Date.now() - start).toBeLessThan(9000);
+});
+
+test('a quick correction after a wrong move counts', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.schraeg) });
+  const board = page.locator('.brett');
+  await page.waitForTimeout(900);
+  const box = await board.boundingBox();
+  const tap = (x, y) => page.mouse.click(box.x + (box.width * (x + 0.5)) / 3, box.y + (box.height * (y + 0.5)) / 4);
+  await tap(1, 1); // Straight ahead: wrong, because the pawn must hit
+  await page.waitForTimeout(600);
+  await tap(2, 1); // The Splat, while the pawn is still on its way back
+  await expect(page.locator('.brett .fg.boes')).toHaveCount(0, { timeout: 4000 });
+});
+
+test('with several heroes on the board, a tap on a goal says what to do first', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.welcher) });
+  await page.waitForTimeout(700);
+  await page.locator('.brett .f').first().click({ force: true });
+  await expect(page.locator('.spielseite .blase')).toHaveText(new RegExp(line('x.zuerst.0')));
+});
+
+test('where two heroes meet: a tap on a hero shows where it can go', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.was === 'kreuz') });
+  await page.waitForTimeout(700);
+  const heroes = page.locator('.brett .f[aria-label*=":"]');
+  await heroes.first().click({ force: true });
+  await heroes.nth(1).click({ force: true });
+  expect(await page.locator('.brett .f.spur').count()).toBeGreaterThan(8);
+  await page.locator('.brett .f:not(.spur):not([aria-label*=":"])').first().click({ force: true });
+  await expect(page.locator('.spielseite .blase')).toContainText(line('x.daneben.0'));
+});
