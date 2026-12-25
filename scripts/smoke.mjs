@@ -63,7 +63,8 @@ async function test() {
   expect(picture && (await get(new URL(picture).pathname)).ok, 'The preview picture for social networks is missing');
   expect((await get('/this-page-does-not-exist/')).status === 404, 'Unknown addresses do not answer 404');
   expect((await (await get('/robots.txt')).text()).includes('Disallow: /'), 'robots.txt does not keep bots away');
-  expect((await get('/sitemap.xml')).status === 404, 'There is a sitemap for search engines');
+  // Cloudflare keeps a copy of a deleted file for some days. The question mark asks for the present state.
+  expect((await get('/sitemap.xml?now')).status === 404, 'There is a sitemap for search engines');
 
   const pages = await Promise.all(addresses.map(async (address) => [address, (await get(address)).status]));
   for (const [address, status] of pages) expect(status === 200, `${address} answers ${status}`);
