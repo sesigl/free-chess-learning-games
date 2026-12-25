@@ -107,7 +107,7 @@ img {
   content: "";
   position: absolute;
   inset: -40px -10px -22px;
-  background: linear-gradient(#1b1546 45%, #1b1546b3 72%, transparent);
+  background: linear-gradient(#1b1546 80%, transparent);
   z-index: -1;
   pointer-events: none;
 }
@@ -1231,6 +1231,10 @@ img {
 .tplatz.boss {
   width: 25%;
 }
+/* Above door 5 there is little room: it must not cover door 7 */
+.stock:last-of-type .tplatz.boss {
+  width: 21%;
+}
 .tplatz .nr {
   position: absolute;
   left: 50%;
@@ -1247,6 +1251,10 @@ img {
   font-size: 20px;
   z-index: 5;
   padding: 0 8px;
+}
+/* The two lower doors of a floor: their numbers reach up to the doors above and stay visible */
+.tplatz:nth-of-type(-n + 2) {
+  z-index: 5;
 }
 /* The next door and its hand lie above the doors of the floor below */
 .tplatz.dran {
@@ -1724,6 +1732,9 @@ img {
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.12em;
+}
+.tor .nochmal {
+  min-height: 1.5em;
 }
 .ziffern {
   display: grid;

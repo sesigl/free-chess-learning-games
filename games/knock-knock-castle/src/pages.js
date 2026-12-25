@@ -64,7 +64,7 @@ const allg = (k, t) => {
 };
 // Why was that wrong? The bubble shows the reason for a moment, also for families without sound.
 const GRUND = new Set(
-  'nein doppelt andere aua zurueck kette achtung fastschach fastmatt fastgabel fastrette nochschach'.split(' '),
+  'nein doppelt andere aua zurueck kette schraeg achtung fastschach fastmatt fastgabel fastrette nochschach'.split(' '),
 );
 function zeigGrund(k, t, text) {
   const b = $('.spielseite .blase');
@@ -480,7 +480,7 @@ async function raetsel(p, X, ui, textid) {
         else if (f) await X.h(B.stups(f[0], j));
         await X.h(s);
       } else if (z.nein === 'schraeg') {
-        X.letzte();
+        ruf('schraeg');
         await X.h(warte(1000));
         fehler = geduld;
       } else {

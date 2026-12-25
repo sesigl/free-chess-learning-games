@@ -154,6 +154,14 @@ button {
     translate 0.16s var(--out),
     box-shadow 0.16s var(--out);
 }
+/* Two rings, so that one of them is visible on every background */
+.button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 7px;
+  box-shadow:
+    0 6px 0 var(--edge),
+    0 0 0 7px #fff;
+}
 @media (hover: hover) {
   .button:hover {
     translate: 0 -2px;

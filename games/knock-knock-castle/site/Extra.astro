@@ -435,6 +435,11 @@ const REACH: Record<string, number[][]> = {
     color: var(--tinte);
     font: 800 20px / 1 var(--heading);
     translate: -50% -30%;
+    transition: left 0.3s;
+  }
+  /* The number moves aside and does not hide the face */
+  .wall button.open .plate {
+    left: 0;
   }
   .star {
     position: absolute;

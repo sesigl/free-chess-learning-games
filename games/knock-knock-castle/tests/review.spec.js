@@ -95,3 +95,57 @@ test('playing a door again brings no new star, and says so', async ({ page }) =>
   }
   await expect(page.locator('.sag .blase')).toHaveText('You did it!');
 });
+
+test('a pawn that walks when it must hit says why that was wrong', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.schraeg) });
+  const squares = page.locator('.brett .f');
+  const pawn = await page.locator('.brett .fg.gut').evaluate((piece) => ({
+    x: Number(piece.style.getPropertyValue('--x')),
+    y: Number(piece.style.getPropertyValue('--y')),
+  }));
+  await squares.nth((pawn.y - 1) * 3 + pawn.x).click({ force: true });
+  await expect(page.locator('.spielseite .blase')).toContainText('Straight is only for walking');
+});
+
+test('the lock for grown-ups takes the keyboard and allows a second try', async ({ page }) => {
+  await open(page);
+  await page.locator('#eltern').click();
+  await page.keyboard.type('11');
+  await expect(page.locator('.nochmal')).toHaveText('Not quite. Try again!');
+  await expect(page.locator('.zahl')).toHaveText('_ _');
+  const [a, b] = (await page.locator('.kasten p').innerText()).match(/\d+/g).map(Number);
+  await page.keyboard.type(String(a * b));
+  await expect(page.locator('.tagliste')).toBeVisible();
+});
+
+test('Escape closes the lock for grown-ups', async ({ page }) => {
+  await open(page);
+  await page.locator('#eltern').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.tor')).toHaveCount(0);
+});
+
+test('no door on the map covers another door or its number', async ({ page }) => {
+  await open(page);
+  await page.locator('#los').click();
+  await page.locator('.tplatz').first().waitFor();
+  const { covered, hidden } = await page.evaluate(() => {
+    const doors = [...document.querySelectorAll('.tplatz')];
+    const boxes = doors.map((door) => ({ t: door.dataset.t, box: door.getBoundingClientRect() }));
+    const touch = ({ box: a }, { box: b }) =>
+      a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const pairs = boxes.flatMap((a, i) => boxes.slice(i + 1).map((b) => [a, b]));
+    return {
+      covered: pairs.filter(([a, b]) => touch(a, b)).map(([a, b]) => `${a.t} and ${b.t}`),
+      hidden: doors
+        .filter((door) => {
+          door.scrollIntoView({ block: 'center' });
+          const box = door.querySelector('.nr').getBoundingClientRect();
+          return document.elementFromPoint(box.left + box.width / 2, box.top + 5)?.closest('.tplatz') !== door;
+        })
+        .map((door) => door.dataset.t),
+    };
+  });
+  expect(covered).toEqual([]);
+  expect(hidden).toEqual([]);
+});

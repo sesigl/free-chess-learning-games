@@ -686,7 +686,7 @@ function tor(f) {
   const r = String(a * b);
   let zahl = '';
   const u = mach(
-    `<div class="tor"><div class="kasten"><p>${tr('app.for_grown_ups_what_is', a, b)}</p><output class="zahl" aria-live="polite">_ _</output><div class="ziffern">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((x) => `<button type="button" data-x="${x}">${x}</button>`).join('')}</div>${taste('zurueck', tr('app.back'), { id: 'weg', klasse: 'weiss klein' })}</div></div>`,
+    `<div class="tor"><div class="kasten"><p>${tr('app.for_grown_ups_what_is', a, b)}</p><output class="zahl" aria-live="polite">_ _</output><span class="nochmal" role="status"></span><div class="ziffern">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((x) => `<button type="button" data-x="${x}">${x}</button>`).join('')}</div>${taste('zurueck', tr('app.back'), { id: 'weg', klasse: 'weiss klein' })}</div></div>`,
   );
   B.append(u);
   const weg = () => u.remove();
@@ -702,11 +702,23 @@ function tor(f) {
       $('.zahl', u).textContent = zahl.padEnd(2, '_').split('').join(' ');
       if (zahl.length < 2) return;
       if (zahl === r) return f();
+      // The window stays open: a slip of the finger is no reason to start again.
       fx('falsch');
       wackel($('.kasten', u));
-      setTimeout(weg, 700);
+      $('.nochmal', u).textContent = tr('app.not_quite_try_again');
+      setTimeout(() => {
+        zahl = '';
+        $('.zahl', u).textContent = '_ _';
+      }, 600);
     };
   });
+  // The keyboard works too
+  const onKey = (e) => {
+    if (!u.isConnected) return removeEventListener('keydown', onKey);
+    if (e.key === 'Escape') return weg();
+    $(`[data-x="${/^\d$/.test(e.key) ? e.key : 'none'}"]`, u)?.click();
+  };
+  addEventListener('keydown', onKey);
 }
 function eltern() {
   kontext(0);

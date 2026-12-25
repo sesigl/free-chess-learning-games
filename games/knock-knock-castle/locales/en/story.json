@@ -687,6 +687,7 @@
   "x.zurueck.1": "Almost! Let’s try again.",
   "x.zaehlen.0": "Phew! What a long game! Now let’s count: Who has more pieces?",
   "x.kette.0": "Stop! Every move must be a hit!",
+  "x.schraeg.0": "Straight is only for walking. I bop the slanty way!",
   "x.achtung.0": "Stop! Look again. Somebody is about to bop me!",
   "x.fastschach.0": "That is not check yet. Try another square!",
   "x.fastmatt.0": "Check! But he can still run away. Keep looking!",
