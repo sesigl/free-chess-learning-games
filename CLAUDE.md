@@ -1,7 +1,7 @@
 # Free Chess Learning Games
 
 Static website with chess learning games: Astro, plain JavaScript games, no backend. Every page exists in every language.
-Live: https://free-chess-learning-games.pages.dev
+Live: https://chess.sebastiansigl.com
 
 ## Map
 

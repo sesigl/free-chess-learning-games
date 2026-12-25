@@ -2,7 +2,7 @@
 
 Chess games that teach by playing. Free, without ads, accounts or tracking, in English and German.
 
-**Play: <https://free-chess-learning-games.pages.dev>**
+**Play: <https://chess.sebastiansigl.com>**
 
 ![A pop-up chessboard with a castle and a London street](src/assets/og-en.jpg)
 

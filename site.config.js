@@ -1,6 +1,6 @@
 /** Settings of the website. Change the address here when you connect your own domain. */
 export default {
-  url: 'https://free-chess-learning-games.pages.dev',
+  url: 'https://chess.sebastiansigl.com',
   name: 'Free Chess Learning Games',
   repository: 'https://github.com/sesigl/free-chess-learning-games',
   /** Cloudflare Pages project that `npm run deploy` publishes to. */
