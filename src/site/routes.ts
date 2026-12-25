@@ -36,8 +36,8 @@ export const urlOf = (route: Route) => new URL(hrefOf(route), settings.url).href
 /** The same page in all languages, for `hreflang` and the language switch. */
 export const translationsOf = (route: Route): Route[] => languages.map((lang) => ({ ...route, lang }));
 
-/** Search engines may list all pages except the bare game screens and the legal pages. */
-export const isIndexable = (route: Route) => !['play', 'privacy', 'imprint'].includes(route.kind);
+/** Pages with content of their own: all except the bare game screens and the legal pages. They get `hreflang` links. */
+export const isContent = (route: Route) => !['play', 'privacy', 'imprint'].includes(route.kind);
 
 export const routes: Route[] = languages.flatMap((lang): Route[] => [
   { kind: 'home', lang },

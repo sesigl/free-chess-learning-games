@@ -10,7 +10,7 @@ npm run deploy
 ```
 
 The command refuses to publish when files are not committed or a check fails. After the upload it runs `npm run smoke`
-against the live address: pages, security headers, cache rules, 404 page, sitemap.
+against the live address: pages, security headers, cache rules, 404 page, `noindex`.
 
 It needs two environment variables:
 
@@ -26,12 +26,13 @@ To publish again without a change: Actions → Deploy → "Run workflow".
 `.github/workflows/ci.yml` runs the same checks and the browser tests for pull requests and `main`. The deployment does not wait for
 the browser tests. So merge a pull request only when they are green.
 
-## Search engines
+## No search engines, no bots
 
-- `robots.txt` names the sitemap. The sitemap contains every page that search engines may list, in all languages.
-- `npm run deploy` sends the changed pages to IndexNow (Bing, Yandex and others). The public key is the file `public/<key>.txt`.
-  `npm run announce` sends all pages, for example after a move to another address.
-- Google takes no messages of this kind. Submit the sitemap once in the Google Search Console: Sitemaps → `https://<address>/sitemap.xml`.
+The website is a private hobby project. The owner does not want it in search results. Do not add a sitemap, do not submit it anywhere.
+
+- Every page has `noindex,nofollow`, and `public/_headers` sends `X-Robots-Tag` for every file, also pictures and voices.
+- `public/robots.txt` asks bots to stay away. Search engines may open pages only to read `noindex`.
+- `npm run check` and `npm run smoke` fail when one of these is missing.
 
 ## Roll back
 
@@ -40,8 +41,8 @@ Cloudflare dashboard → Workers & Pages → the project → Deployments → "Ro
 ## Own domain
 
 1. Cloudflare dashboard → the project → Custom domains → add the domain.
-2. Change `url` in `site.config.js`. Canonical addresses, `hreflang`, sitemap and preview pictures follow.
-3. Run `npm run deploy`. Then add the new address in the Google Search Console and submit `/sitemap.xml`.
+2. Change `url` in `site.config.js`. Canonical addresses, `hreflang` and preview pictures follow.
+3. Run `npm run deploy`.
 
 ## Imprint
 

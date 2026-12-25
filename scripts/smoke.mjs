@@ -1,12 +1,12 @@
 /**
- * Tests the live website from outside: pages, headers, sitemap and that it serves the present build.
+ * Tests the live website from outside: pages, headers, no search engines and that it serves the present build.
  *
  *   npm run smoke [-- https://other-address.example]
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import settings from '../site.config.js';
-import { root } from './lib/project.mjs';
+import { filesBelow, root } from './lib/project.mjs';
 import { useProxy } from './lib/proxy.mjs';
 
 useProxy();
@@ -16,6 +16,12 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const get = (address) => fetch(site + address, { redirect: 'manual', signal: AbortSignal.timeout(20_000) });
 const local = path.join(root, 'dist/index.html');
 const wanted = existsSync(local) ? readFileSync(local, 'utf8') : null;
+/** Addresses of all pages of the present build. */
+const addresses = wanted
+  ? filesBelow('dist', (name) => name.endsWith('index.html')).map(
+      (file) => `/${path.relative('dist', file).replace(/index\.html$/, '')}`,
+    )
+  : ['/'];
 /** Files of the present build that the website has not delivered yet. */
 let missing = wanted ? readdirSync(path.join(root, 'dist/_astro')).map((name) => `/_astro/${name}`) : [];
 
@@ -47,10 +53,7 @@ async function test() {
     'The Content-Security-Policy header is missing',
   );
   expect(start.headers.get('x-content-type-options') === 'nosniff', 'The nosniff header is missing');
-  expect(
-    !start.headers.get('x-robots-tag')?.includes('noindex'),
-    'Search engines are not allowed to index the website',
-  );
+  expect(start.headers.get('x-robots-tag')?.includes('noindex'), 'Search engines are allowed to list the website');
   const asset = html.match(/\/_astro\/[^"' ]+\.css/)?.[0];
   expect(
     asset && (await get(asset)).headers.get('cache-control')?.includes('immutable'),
@@ -59,11 +62,9 @@ async function test() {
   const picture = html.match(/og:image" content="([^"]+)"/)?.[1];
   expect(picture && (await get(new URL(picture).pathname)).ok, 'The preview picture for social networks is missing');
   expect((await get('/this-page-does-not-exist/')).status === 404, 'Unknown addresses do not answer 404');
-  expect((await (await get('/robots.txt')).text()).includes('/sitemap.xml'), 'robots.txt has no link to the sitemap');
+  expect((await (await get('/robots.txt')).text()).includes('Disallow: /'), 'robots.txt does not keep bots away');
+  expect((await get('/sitemap.xml')).status === 404, 'There is a sitemap for search engines');
 
-  const sitemap = await (await get('/sitemap.xml')).text();
-  const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-  expect(addresses.length > 0, 'sitemap.xml is empty');
   const pages = await Promise.all(addresses.map(async (address) => [address, (await get(address)).status]));
   for (const [address, status] of pages) expect(status === 200, `${address} answers ${status}`);
   await askForFiles();

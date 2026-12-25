@@ -13,4 +13,4 @@ paths:
 - A hint is always right. Prove it with the rules of the game or with an engine, not only for the start position.
 - Praise and blame must fit the position: from +1.2 to +0.8 is no mistake, and from -4.7 to -5.0 is none either.
 - After a change: `npx vitest run games/<id>`, then play the changed part in the browser with a phone size (390 × 844).
-- Increase `updated` in `game.json` when the content changes. The sitemap and structured data use it.
+- Increase `updated` in `game.json` when the content changes. The structured data uses it.

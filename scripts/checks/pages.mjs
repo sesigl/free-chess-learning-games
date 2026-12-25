@@ -1,4 +1,4 @@
-/** Checks every page in `dist/`: search engine data, links, headings and that nothing comes from another server. */
+/** Checks every page in `dist/`: head, links, headings, that nothing comes from another server and that bots stay out. */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
@@ -20,11 +20,11 @@ const descriptions = new Map();
 function checkHead(address, page, report) {
   const title = page.querySelector('title')?.text.trim() ?? '';
   const description = attribute(page, 'meta[name=description]') ?? '';
-  const indexable = attribute(page, 'meta[name=robots]')?.startsWith('index');
+  const isContent = Boolean(page.querySelector('link[rel=alternate][hreflang]'));
   if (!languages.includes(page.querySelector('html')?.getAttribute('lang'))) report('<html lang> is missing');
   if (attribute(page, 'link[rel=canonical]', 'href') !== settings.url + address) report('canonical address is wrong');
   if (!attribute(page, 'meta[name=viewport]')) report('viewport is missing');
-  if (indexable) {
+  if (isContent) {
     if (title.length < 25 || title.length > 70) report(`title has ${title.length} characters (25 to 70)`);
     if (description.length < 90 || description.length > 165)
       report(`description has ${description.length} characters (90 to 165)`);
@@ -116,24 +116,23 @@ function checkBody(address, page, report) {
 
 for (const [address, page] of pages) {
   const report = (message) => problems.push(`${address}: ${message}`);
+  if (attribute(page, 'meta[name=robots]') !== 'noindex,nofollow')
+    report('search engines could list it (noindex,nofollow)');
   if (address !== '/404.html') checkHead(address, page, report);
   checkBody(address, page, report);
 }
 
-const sitemap = readFileSync(path.join(root, 'dist/sitemap.xml'), 'utf8');
-const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => local(url));
-for (const [address, page] of pages) {
-  const indexable = attribute(page, 'meta[name=robots]')?.startsWith('index') ?? false;
-  if (indexable !== listed.includes(address))
-    problems.push(`sitemap.xml: ${address} ${indexable ? 'is missing' : 'must not be listed'}`);
-}
-if (!readFileSync(path.join(root, 'dist/robots.txt'), 'utf8').includes(`${settings.url}/sitemap.xml`))
-  problems.push('robots.txt has no link to the sitemap');
+// The website is a private hobby project. The owner does not want it in search results.
+const file = (name) => (fileExists(name) ? readFileSync(path.join(root, 'dist', name), 'utf8') : '');
+if (!/^\/\*\n(?: {2}.*\n)*? {2}X-Robots-Tag: noindex, nofollow$/m.test(file('_headers')))
+  problems.push('_headers: "X-Robots-Tag: noindex, nofollow" is missing for /*');
+if (!file('robots.txt').includes('User-agent: *\nDisallow: /\n')) problems.push('robots.txt does not keep bots away');
+if (fileExists('sitemap.xml')) problems.push('sitemap.xml invites search engines. Remove it');
 
 for (const problem of problems) console.error(`✗ ${problem}`);
 console.log(
   problems.length
     ? `pages: ${problems.length} problem(s)`
-    : `pages: ${pages.size} page(s) are clean, ${listed.length} in the sitemap`,
+    : `pages: ${pages.size} page(s) are clean, none is open for search engines`,
 );
 process.exitCode = problems.length ? 1 : 0;

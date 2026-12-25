@@ -19,7 +19,7 @@ const FULL = [
 ];
 const BUILD = [{ name: 'Build', command: ['npx', 'astro', 'build'] }];
 const PAGES = [
-  { name: 'Finished pages: SEO, links, data', command: ['node', 'scripts/checks/pages.mjs'] },
+  { name: 'Finished pages: head, links, privacy', command: ['node', 'scripts/checks/pages.mjs'] },
   { name: 'Finished pages: size', command: ['node', 'scripts/checks/size.mjs'] },
 ];
 

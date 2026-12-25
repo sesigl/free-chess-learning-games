@@ -8,11 +8,7 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import settings from '../site.config.js';
-import { announce, changedPages } from './lib/index-now.mjs';
 import { root } from './lib/project.mjs';
-import { useProxy } from './lib/proxy.mjs';
-
-useProxy();
 
 const env = { ...process.env };
 // Some environments store the token under the name CLOUDFLARE_API_KEY. Wrangler reads that name as another kind of key.
@@ -73,8 +69,6 @@ const upload = [
   '--commit-message',
   message,
 ];
-const changed = await changedPages();
 if (!run('npx', upload).ok) stop('The upload failed.');
 if (!run('node', ['scripts/smoke.mjs']).ok)
   stop('The website is online, but the smoke test failed. Fix it or roll back (docs/deployment.md).');
-console.log(await announce(changed));

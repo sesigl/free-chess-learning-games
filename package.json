@@ -22,8 +22,7 @@
     "clips": "node scripts/clips.mjs",
     "new:game": "node scripts/new-game.mjs",
     "deploy": "node scripts/deploy.mjs",
-    "smoke": "node scripts/smoke.mjs",
-    "announce": "node scripts/announce.mjs"
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.1",

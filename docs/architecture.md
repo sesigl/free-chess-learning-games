@@ -35,8 +35,8 @@
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | Astro, no UI framework                                                                     | The pages are mostly text and pictures. Games bring their own code. The start page needs less than 25 kB of HTML, CSS and JS |
 | English without prefix, other languages with a prefix (`/de/`)                             | Short addresses for the default language, clear `hreflang` pairs                                                             |
-| Translated slugs                                                                           | People search in their language                                                                                              |
-| Only `/` follows the browser language (`src/scripts/language.js`)                          | `/` names no language. Search engines and shared links must show the page that every other address promises. A click on a language switch is remembered and wins |
+| Translated slugs                                                                           | People understand the address                                                                                                |
+| Only `/` follows the browser language (`src/scripts/language.js`)                          | `/` names no language. Shared links must show the page that every other address promises. A click on a language switch is remembered and wins |
 | `assetsInlineLimit: 0` and external scripts only                                           | The Content-Security-Policy in `public/_headers` forbids inline scripts                                                      |
 | Game style sheets are linked by the play page, not imported in JavaScript                  | Astro would put the CSS of all games into one page                                                                           |
 | `@view-transition` inline in `src/layouts/Base.astro`                                      | Chrome cancels the transition when the first style sheet that arrives does not contain the rule                              |
@@ -45,7 +45,5 @@
 
 ## Search engines
 
-Every page that may be found has: one `h1`, title (25 to 70 characters), description (90 to 165 characters), canonical address,
-`hreflang` links in both directions with `x-default`, Open Graph data with its own picture, and schema.org data (`src/site/head.ts`).
-Play pages, privacy and imprint are `noindex`. `/sitemap.xml` and `/robots.txt` are created from the same list of routes.
-`scripts/checks/pages.mjs` checks all of this in the finished files.
+The website stays out of search engines, because the owner wants that for a hobby project (`docs/deployment.md`). `hreflang` and the
+canonical address stay: the start page reads them to choose the language, and shared links use the preview data.

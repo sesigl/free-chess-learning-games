@@ -38,7 +38,7 @@ npm run verify     # all checks and browser tests
 npm run new:game -- rook-race "en=Rook Race" "de=Turmrennen"
 ```
 
-The game gets its own page in every language, a place on the pop-up board of the start page, search engine data,
+The game gets its own page in every language, a place on the pop-up board of the start page, preview data for shared links,
 a preview picture and tests. Read [the game contract](docs/game-contract.md) and [the design guide](docs/design.md).
 
 With [Claude Code](https://claude.com/claude-code), say what game you want, or start with `/add-game`. The repository contains

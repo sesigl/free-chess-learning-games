@@ -1,7 +1,7 @@
 // Chooses the language of the start page and remembers the choice of the visitor.
 //
-// Only `/` chooses, because this address does not name a language. All other addresses show what they promise:
-// search engines and shared links depend on that. The page loads this file before it draws anything, so nobody sees
+// Only `/` chooses, because this address does not name a language. All other addresses show what they promise,
+// because people share links. The page loads this file before it draws anything, so nobody sees
 // the wrong language first. It is a classic script without imports: the browser gets it exactly as it is here.
 (() => {
   const KEY = 'chess-hub-language';
