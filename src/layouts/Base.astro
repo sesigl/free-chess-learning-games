@@ -2,6 +2,7 @@
 import displayFont from '@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2?url';
 import settings from '../../site.config.js';
 import { LANGUAGES } from '../kit/languages.js';
+import languageScript from '../scripts/language.js?url';
 import { DEFAULT_LANGUAGE, isIndexable, type Route, translationsOf, urlOf } from '../site/routes.ts';
 
 interface Props {
@@ -34,6 +35,8 @@ const translations = translationsOf(route);
     <link rel="canonical" href={urlOf(route)} />
     {isIndexable(route) && translations.map((other) => <link rel="alternate" hreflang={other.lang} href={urlOf(other)} />)}
     {isIndexable(route) && <link rel="alternate" hreflang="x-default" href={urlOf({ ...route, lang: DEFAULT_LANGUAGE } as Route)} />}
+    {/* After the hreflang links, which it reads, and before everything that takes time. */}
+    <script is:inline src={languageScript}></script>
     <meta name="robots" content={isIndexable(route) ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
     <meta name="theme-color" content={color} />
     <meta property="og:type" content={route.kind === 'guide' ? 'article' : 'website'} />

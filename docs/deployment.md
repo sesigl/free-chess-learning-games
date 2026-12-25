@@ -26,6 +26,13 @@ To publish again without a change: Actions → Deploy → "Run workflow".
 `.github/workflows/ci.yml` runs the same checks and the browser tests for pull requests and `main`. The deployment does not wait for
 the browser tests. So merge a pull request only when they are green.
 
+## Search engines
+
+- `robots.txt` names the sitemap. The sitemap contains every page that search engines may list, in all languages.
+- `npm run deploy` sends the changed pages to IndexNow (Bing, Yandex and others). The public key is the file `public/<key>.txt`.
+  `npm run announce` sends all pages, for example after a move to another address.
+- Google takes no messages of this kind. Submit the sitemap once in the Google Search Console: Sitemaps → `https://<address>/sitemap.xml`.
+
 ## Roll back
 
 Cloudflare dashboard → Workers & Pages → the project → Deployments → "Rollback to this deployment". Then fix the problem in Git.

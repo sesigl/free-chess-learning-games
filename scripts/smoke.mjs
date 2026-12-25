@@ -3,20 +3,13 @@
  *
  *   npm run smoke [-- https://other-address.example]
  */
-import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import settings from '../site.config.js';
 import { root } from './lib/project.mjs';
+import { useProxy } from './lib/proxy.mjs';
 
-// Behind a proxy, Node.js reads this variable only at the start.
-if (process.env.HTTPS_PROXY && !process.env.NODE_USE_ENV_PROXY) {
-  const again = spawnSync(process.execPath, process.argv.slice(1), {
-    stdio: 'inherit',
-    env: { ...process.env, NODE_USE_ENV_PROXY: '1', NODE_NO_WARNINGS: '1' },
-  });
-  process.exit(again.status ?? 1);
-}
+useProxy();
 
 const site = (process.argv[2] ?? settings.url).replace(/\/$/, '');
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
