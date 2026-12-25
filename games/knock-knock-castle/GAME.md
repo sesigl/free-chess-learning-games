@@ -12,11 +12,12 @@ move, how to capture and protect, check, the three ways out of check, promotion,
 - **Nobody loses.** A wrong move wobbles back, the character says what the move allows, and a hand shows the next step after two mistakes or a pause.
 - **Small boards.** New pieces start on boards of 4 × 4 to 6 × 6 squares.
 - **An end for today, without a surprise.** Each door ends with a star. After three new doors, the next door sleeps until tomorrow. Before the last
-  door of the day, Pip yawns and says that only one more door is left. After it, Pip falls asleep, and the teaser for tomorrow follows. Grown-ups choose
+  door of the day, Pip yawns and says that only one more door is left. After it comes the teaser for tomorrow, and then Pip falls asleep: the last picture of the day is cosy. Grown-ups choose
   one, two or three doors each day, or no limit. Finished doors can always be played again. Lines inside a door must not say "tomorrow" or "today",
   because the next door can open on the same day. Only `<door>.morgen` may.
 - **The page for grown-ups** is behind a small multiplication. It has the settings, the content of every door and a question to talk about.
-- One golden mouse hides behind every door. Mice open the secret doors.
+- One golden mouse hides behind every door. Mice open the secret doors. Splat Alert offers only the characters that the child already met.
+- **The story starts at the beginning.** Grown-ups who open their page first come back to the title screen, not to the map.
 
 ## Files
 

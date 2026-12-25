@@ -335,7 +335,11 @@ async function raetsel(p, X, ui, textid) {
   const S0 = R.aufbau(p);
   const platz = $('.feldplatz', ui);
   const wer = $('.wer', ui);
-  const B = new Brett(platz, S0, { ding: p.ding || 'stern', wand: p.wand || 'mauer', nurHieb: !!p.schraeg });
+  const B = new Brett(platz, S0, {
+    ding: p.ding || 'stern',
+    wand: p.wand || 'mauer',
+    nurHieb: !!p.schraeg || !!p.kette || p.art === 'schlag1',
+  });
   anim(
     B.el,
     [
@@ -718,7 +722,7 @@ async function kampf(p, X) {
 async function haue(X, gegner, text, id) {
   const ui = setz(
     X,
-    `<section class="sag">${blase('erzaehler', text)}<div class="platz">${figur(img(gegner), 'haupt')}</div><div class="unten" style="align-items:center;padding:0 16px">${BALKEN}<button type="button" class="rund" id="hau" aria-label="${tr('page.bop')}" style="width:112px;height:112px;background:var(--gelb)"><img src="${img('d_handschuh')}" alt="" style="width:78px;height:78px"></button></div></section>`,
+    `<section class="sag">${blase('erzaehler', text)}<div class="platz">${figur(img(gegner), 'haupt')}</div><div class="unten" style="align-items:center;padding:0 16px">${BALKEN}<button type="button" class="rund" id="hau" aria-label="${tr('page.bop')}" style="position:relative;width:112px;height:112px;background:var(--gelb)"><img src="${img('d_handschuh')}" alt="" style="width:78px;height:78px"></button></div></section>`,
   );
   const f = $('.haupt', ui);
   const i = $('.balken i', ui);
@@ -733,41 +737,43 @@ async function haue(X, gegner, text, id) {
   await X.h(
     new Promise(
       (r) =>
-        (b.onclick = () => {
-          if (n >= 16) return;
-          h.remove();
-          n++;
-          i.style.setProperty('--p', n / 16);
-          fx(n % 2 ? 'schlag' : 'klopf');
-          anim(b, [{ transform: 'scale(.86)' }, { transform: 'none' }], { duration: 130 });
-          const [x, y] = mitte(f);
-          const t = mach(
-            `<div class="teil" style="left:${x - 45}px;top:${y - 45}px;width:90px;height:90px"><img src="${img('d_handschuh')}" alt="" width="90"></div>`,
-          );
-          const s = n % 2 ? -1 : 1;
-          effekt().append(t);
-          anim(
-            t,
-            [
-              { transform: `translate(${s * 190}px,150px) scaleX(${s}) scale(.7)` },
-              { transform: `translate(${zuf(-40, 40)}px,${zuf(-60, 20)}px) scaleX(${s}) scale(1.1)` },
-            ],
-            { duration: 150 },
-          ).then(() => {
-            sprueh(x + zuf(-40, 40), y + zuf(-60, 20), 'stern', 5, 70);
-            t.remove();
-          });
-          anim(
-            f.firstElementChild,
-            [
-              { transform: 'none' },
-              { transform: `translateX(${-s * 6}%) rotate(${-s * 5}deg)` },
-              { transform: 'none' },
-            ],
-            { duration: 170 },
-          );
-          if (n >= 16) r();
-        }),
+        // A child hits the glove or the monster itself.
+        (b.onclick = f.onclick =
+          () => {
+            if (n >= 16) return;
+            h.remove();
+            n++;
+            i.style.setProperty('--p', n / 16);
+            fx(n % 2 ? 'schlag' : 'klopf');
+            anim(b, [{ transform: 'scale(.86)' }, { transform: 'none' }], { duration: 130 });
+            const [x, y] = mitte(f);
+            const t = mach(
+              `<div class="teil" style="left:${x - 45}px;top:${y - 45}px;width:90px;height:90px"><img src="${img('d_handschuh')}" alt="" width="90"></div>`,
+            );
+            const s = n % 2 ? -1 : 1;
+            effekt().append(t);
+            anim(
+              t,
+              [
+                { transform: `translate(${s * 190}px,150px) scaleX(${s}) scale(.7)` },
+                { transform: `translate(${zuf(-40, 40)}px,${zuf(-60, 20)}px) scaleX(${s}) scale(1.1)` },
+              ],
+              { duration: 150 },
+            ).then(() => {
+              sprueh(x + zuf(-40, 40), y + zuf(-60, 20), 'stern', 5, 70);
+              t.remove();
+            });
+            anim(
+              f.firstElementChild,
+              [
+                { transform: 'none' },
+                { transform: `translateX(${-s * 6}%) rotate(${-s * 5}deg)` },
+                { transform: 'none' },
+              ],
+              { duration: 170 },
+            );
+            if (n >= 16) r();
+          }),
     ),
   );
   await X.h(warte(200));
@@ -1151,7 +1157,7 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
   };
   const warten = () => {
     clearTimeout(warteuhr);
-    if (!endlos) warteuhr = setTimeout(() => X.lebt() && B.el.isConnected && !ende && hilf(), 5000);
+    warteuhr = setTimeout(() => X.lebt() && B.el.isConnected && !ende && hilf(), 5000);
   };
   // The hand shows a splat that the piece can catch now
   const hilf = () => {
@@ -1217,8 +1223,7 @@ export async function alarm(p, X, { endlos = 0, sprechen = true } = {}) {
       ruf('nein', p.figur);
       if (++fehl > 1) {
         fehl = 0;
-        if (endlos) spuren();
-        else hilf();
+        hilf();
       } else warten();
       return;
     }
@@ -1605,7 +1610,7 @@ async function held(p, X) {
       )
       .join('')}</div></section>`,
   );
-  $('.blase', ui).style.setProperty('--zipfel', '-99px');
+  $('.blase', ui).classList.add('ohne');
   $$('.karte', ui).forEach((k, i) => pop(k, i * 110));
   sprich(X, X.id, p.text);
   const t0 = performance.now();

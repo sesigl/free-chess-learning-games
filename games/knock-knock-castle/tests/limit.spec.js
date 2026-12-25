@@ -55,10 +55,10 @@ test('after three doors, Pip falls asleep and the next door waits until tomorrow
   await next(page);
   await expect(page.locator('.sag .ding')).toBeVisible();
   await next(page);
-  await expect(bubble(page)).toContainText(/Good night/, { timeout: 20_000 });
-  await next(page);
-  await expect(bubble(page)).toContainText(/^Tomorrow/);
+  await expect(bubble(page)).toContainText(/^Tomorrow/, { timeout: 20_000 });
   await page.locator('.unten .knopf').click();
+  await expect(bubble(page)).toContainText(/Good night/);
+  await next(page);
   await expect(page.locator('.tplatz[data-t="4"]')).toHaveAttribute('aria-label', /asleep until tomorrow/);
   await knock(page, 4);
   await expect(page.locator('.burg')).toBeVisible();
