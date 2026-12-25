@@ -19,8 +19,12 @@ It needs two environment variables:
 
 ## Automatic deployment
 
-`.github/workflows/ci.yml` runs all checks for every push and pull request. A push to `main` also publishes the website, if the
-repository has the two values above as secrets (Settings → Secrets and variables → Actions). Without the secrets, this step is skipped.
+`.github/workflows/deploy.yml` runs after every merge to `main`: checks with unit tests, build, upload, test of the live website.
+It needs the two values above as repository secrets (Settings → Secrets and variables → Actions). Without them, the run fails.
+To publish again without a change: Actions → Deploy → "Run workflow".
+
+`.github/workflows/ci.yml` runs the same checks and the browser tests for pull requests and `main`. The deployment does not wait for
+the browser tests. So merge a pull request only when they are green.
 
 ## Roll back
 

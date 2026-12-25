@@ -13,7 +13,8 @@ therefore work alone for a long time, and mistakes are visible at once.
 | The agent wants to stop        | `npm run check:quick`, if files changed                                  | `.claude/hooks/before-stop.mjs`   |
 | `git commit`                   | `npm run check:quick`                                                    | `.githooks/pre-commit`            |
 | `git push`                     | `npm run check`                                                          | `.githooks/pre-push`              |
-| Push or pull request on GitHub | `npm run check`, browser tests, then deployment from `main`              | `.github/workflows/ci.yml`        |
+| Push or pull request on GitHub | `npm run check`, browser tests                                           | `.github/workflows/ci.yml`        |
+| Merge to `main`                | `npm run check`, then deployment                                         | `.github/workflows/deploy.yml`    |
 | After a deployment             | Test of the live website                                                 | `scripts/smoke.mjs`               |
 
 ## Knowledge

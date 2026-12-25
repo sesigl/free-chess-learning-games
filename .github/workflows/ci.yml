@@ -1,4 +1,4 @@
-name: Check and deploy
+name: Check
 
 on:
   push:
@@ -52,37 +52,3 @@ jobs:
           name: dist
           path: dist
       - run: npm run test:browser -- --shard=${{ matrix.shard }}/2
-
-  deploy:
-    needs: browser
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-    steps:
-      - name: Is the deployment set up?
-        id: setup
-        run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::Not deployed. Add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (docs/deployment.md)."
-          fi
-      - uses: actions/checkout@v4
-        if: steps.setup.outputs.ready
-      - uses: actions/setup-node@v4
-        if: steps.setup.outputs.ready
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-        if: steps.setup.outputs.ready
-      - uses: actions/download-artifact@v4
-        if: steps.setup.outputs.ready
-        with:
-          name: dist
-          path: dist
-      - run: npm run deploy -- --tested
-        if: steps.setup.outputs.ready
