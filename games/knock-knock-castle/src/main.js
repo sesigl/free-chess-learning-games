@@ -680,7 +680,7 @@ function album() {
   const L = TAGE.map((T, i) => ({ t: i + 1, w: T.gast, pose: T.gastpose, T }));
   B.replaceChildren(
     mach(
-      `<div class="blatt2 album"><div class="in"><h1>${tr('app.my_friends')}</h1><p>${tr('app.tap_a_friend_to_hear_them')}</p><div class="sticker">${L.map((o) => (fertig(o.t) ? `<button type="button" data-w="${o.w}"><img src="${figbild(o.w, o.pose || FIG[o.w].pose)}" alt=""><span>${esc(FIG[o.w].name)}</span></button>` : `<button type="button" disabled><span class="leer">${o.t}</span></button>`)).join('')}</div></div></div>`,
+      `<div class="blatt2 album"><div class="in"><h1>${tr('app.my_friends')}</h1><p>${tr(sterne() ? 'app.tap_a_friend_to_hear_them' : 'app.no_friends_yet')}</p><div class="sticker">${L.map((o) => (fertig(o.t) ? `<button type="button" data-w="${o.w}"><img src="${figbild(o.w, o.pose || FIG[o.w].pose)}" alt=""><span>${esc(FIG[o.w].name)}</span></button>` : `<button type="button" disabled><span class="leer">${o.t}</span></button>`)).join('')}</div></div></div>`,
     ),
     zurueckKnopf('#2a1f63'),
   );

@@ -126,6 +126,10 @@ test('unknown addresses show the 404 page', async ({ browser, baseURL }) => {
   const answer = await page.goto(`${baseURL}/does-not-exist/`);
   expect(answer.status()).toBe(404);
   await expect(page.getByRole('link', { name: 'Back to the games' })).toBeVisible();
+  expect(await page.locator('section').first().getAttribute('lang')).toBe('en');
+  await page.goto(`${baseURL}/de/gibt-es-nicht/`);
+  await expect(page.locator('section').first()).toHaveAttribute('lang', 'de');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await page.close();
 });
 
@@ -136,6 +140,16 @@ test('films on the game page play one after another and can be stopped', async (
   const first = strip.locator('.film').first();
   await first.locator('button').scrollIntoViewIfNeeded();
   await expect.poll(() => first.locator('video').evaluate((video) => video.currentTime)).toBeGreaterThan(0.2);
+  // The film must cover the still picture. A video without style lies below it, and nobody sees it move.
+  const layers = await first.evaluate((film) => {
+    const box = film.getBoundingClientRect();
+    const video = film.querySelector('video').getBoundingClientRect();
+    const middle = [box.left + box.width / 2, box.top + box.height / 2];
+    const names = document.elementsFromPoint(...middle).map((element) => element.localName);
+    return { wider: Math.round(video.width - box.width), order: names.filter((name) => /^(img|video)$/.test(name)) };
+  });
+  expect(layers.order).toEqual(['video', 'img']);
+  expect(layers.wider).toBeLessThanOrEqual(0);
   await expect(first.locator('button')).toHaveAttribute('aria-pressed', 'true');
   await first.locator('button').click();
   await expect(first.locator('button')).toHaveAttribute('aria-pressed', 'false');

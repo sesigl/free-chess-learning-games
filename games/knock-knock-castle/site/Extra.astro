@@ -513,6 +513,19 @@ const REACH: Record<string, number[][]> = {
       animation: none;
     }
   }
+  /* Board and heroes fit on the screen of a phone together */
+  @media (max-width: 640px) {
+    .mini {
+      width: min(100%, 220px);
+      margin-inline: auto;
+    }
+    .pick img {
+      height: 64px;
+    }
+    .pick button {
+      padding: 8px 6px 10px;
+    }
+  }
   @media (max-width: 860px) {
     hero-board {
       grid-template-columns: minmax(0, 1fr);

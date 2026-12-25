@@ -607,7 +607,8 @@
   /* On the first rank there is no room in front of the knight, so the bubble is above it. */
   .chess-table .first-rank .speech {
     bottom: 0;
-    transform: translateZ(calc(var(--u) * 0.1)) rotateX(calc(var(--lean) * -1))
+    /* High enough for the pawn on the second rank */
+    transform: translateZ(calc(var(--u) * 0.55)) rotateX(calc(var(--lean) * -1))
       translate(calc(-50% - (var(--x) - 4) * var(--u) * 0.52), calc(var(--u) * -0.98));
   }
   .chess-table .first-rank .say::before {

@@ -210,14 +210,16 @@ const caption = game.theme.onAccent === '#ffffff' ? 'color-mix(in srgb, var(--ac
       0 0 0 5px var(--accent),
       0 24px 40px #16110a4d;
   }
-  .film :is(img, video) {
+  /* A script adds the video later, so Astro cannot give it the scope of this component. */
+  .film img,
+  .film :global(video) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .film video {
+  .film :global(video) {
     animation: open 0.25s;
   }
   @keyframes open {

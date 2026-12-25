@@ -224,3 +224,15 @@ test('after a funny choice, the character and the thing are on the stage', async
   await expect(page.locator('.fig.requisit')).toHaveCount(1);
   await page.locator('.weiter').waitFor();
 });
+
+test('the first square to tap really glows, as the text says', async ({ page }) => {
+  await open(page, { hash: find((entry) => entry.leuchtet) });
+  const background = (which) =>
+    page
+      .locator(which)
+      .first()
+      .evaluate((square) => getComputedStyle(square).backgroundColor);
+  await page.locator('.brett .f.da').waitFor();
+  expect(await background('.brett .f.da')).not.toBe(await background('.brett .f:not(.da):not(.d)'));
+  expect(await background('.brett .f.da')).not.toBe(await background('.brett .f.d:not(.da)'));
+});

@@ -366,6 +366,7 @@ async function raetsel(p, X, ui, textid) {
   const B = new Brett(platz, S0, {
     ding: p.ding || 'stern',
     wand: p.wand || 'mauer',
+    klasse: p.leuchtet ? 'leuchtet' : '',
     nurHieb: !!p.schraeg || !!p.kette || p.art === 'schlag1',
   });
   anim(

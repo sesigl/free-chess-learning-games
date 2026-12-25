@@ -47,7 +47,7 @@
     {"t":"sag","wer":"pieps","pose":"angst"},
     {"t":"sag","wer":"pieps"},
     {"t":"sag","wer":"pieps","pose":"kampf","maus":[82,64]},
-    {"t":"schach","art":"sammeln","wer":"pieps","brett":"...|.*.|...|.P."},
+    {"t":"schach","art":"sammeln","wer":"pieps","brett":"...|.*.|...|.P.","leuchtet":1},
     {"t":"sag","wer":"klecks","fx":"platsch"},
     {"t":"sag","wer":"pieps","pose":"schraeg"},
     {"t":"schach","art":"schlag","wer":"pieps","brett":"...|..p|.P.|...","schraeg":1},
