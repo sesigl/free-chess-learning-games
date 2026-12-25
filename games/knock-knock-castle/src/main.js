@@ -3,6 +3,7 @@ import { getHost } from '../../../src/kit/host.js';
 import { tr } from '../../../src/kit/i18n.js';
 import { reportProgress } from '../../../src/kit/progress.js';
 import * as C from './chess.js';
+import { DEFAULT_LIMIT, dayNumber, doorsLeft, doorsToday, LIMITS } from './limit.js';
 import { img } from './media.js';
 import { $$, alarm, raetsel, ruf, SEITEN, setz, setzeOrt, spielseite, sprich, tuerseite } from './pages.js';
 import { an, fx, lade, musik, sag, spiele, still, trommel, vergiss, wecke } from './sound.js';
@@ -30,7 +31,7 @@ import {
   warte,
   zustand,
 } from './stage.js';
-import { FIG, INTRO, TAGE } from './story.js';
+import { ALLGEMEIN, FIG, INTRO, TAGE } from './story.js';
 
 const B = $('#buehne');
 const KEY = 'burg-klopfklopf';
@@ -38,13 +39,24 @@ const KEY = 'burg-klopfklopf';
 const leer = () => ({
   v: 1,
   held: '',
-  set: { t: 0, stimme: true, ton: true, musik: true, figuren: 'helden', modus: 'tag', name: '', wach: 0 },
+  set: {
+    t: 0,
+    stimme: true,
+    ton: true,
+    musik: true,
+    figuren: 'helden',
+    modus: 'tag',
+    limit: DEFAULT_LIMIT,
+    name: '',
+    wach: 0,
+  },
   tage: {},
   maus: {},
   stand: { t: 0, k: 0, ts: 0 },
   rekord: 0,
   intro: 0,
   neu: 0,
+  angesagt: '',
 });
 let S = leer();
 try {
@@ -111,23 +123,16 @@ function kontext(t) {
   X.h2 = X.h;
   return X;
 }
-const tagzahl = (ts) => {
-  const d = new Date(ts);
-  return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
-};
 const fertig = (t) => !!S.tage[t];
 const naechste = () => {
   for (let t = 1; t <= 30; t++) if (!fertig(t)) return t;
   return 0;
 };
-const zuletzt = () => Math.max(0, ...Object.values(S.tage));
-// Is the next door still asleep? Only in the mode "one door every day"
-const schlaeft = (t) =>
-  S.set.modus === 'tag' &&
-  t > 1 &&
-  t === naechste() &&
-  tagzahl(zuletzt()) >= tagzahl(Date.now()) &&
-  !(S.set.wach === t);
+const uebrig = () => doorsLeft(S.tage, S.set.modus === 'frei' ? 0 : S.set.limit, Date.now());
+// Is the next door asleep until tomorrow? Only with a daily limit, and not if the grown-ups woke it up
+const schlaeft = (t) => t > 1 && t === naechste() && !uebrig() && S.set.wach !== t;
+// The last new door for today
+const letzteHeute = (t) => t > 0 && t === naechste() && (uebrig() === 1 || (!uebrig() && S.set.wach === t));
 const offen = (t) => fertig(t) || S.set.modus === 'frei' || (t === naechste() && !schlaeft(t));
 const sterne = () => Object.keys(S.tage).length;
 const maeuse = () => Object.keys(S.maus).length;
@@ -168,6 +173,21 @@ function leiste(X, n) {
   };
   return o;
 }
+// Pip says something about the end of the day. The child taps the arrow to go on.
+async function pipSagt(X, k, pose, ort) {
+  setzeOrt(ort);
+  X.id = `x.${k}.0`;
+  await SEITEN.sag({ wer: 'pieps', pose, text: ALLGEMEIN[k][0] }, X);
+}
+// The limit must not surprise a child: before the last door of the day, Pip says so. Once for each door and day.
+async function sagAn(X, t) {
+  const heute = `${dayNumber(Date.now())}-${t}`;
+  if (!letzteHeute(t) || S.angesagt === heute) return;
+  fx('schnarch');
+  await pipSagt(X, doorsToday(S.tage, Date.now()) ? 'nocheine' : 'nureine', 'muede', 'hof');
+  S.angesagt = heute;
+  save();
+}
 async function spielTag(t, ab = 0) {
   const X = kontext(t);
   const T = X.T;
@@ -180,9 +200,10 @@ async function spielTag(t, ab = 0) {
   const o = leiste(X, seiten.length);
   B.append(o);
   const l = Promise.all([lade(t), lade('x'), laden(bilderVon(T))]);
-  if (!ab && t) {
+  if (t && (!ab || letzteHeute(t))) {
     await X.h(Promise.race([l, warte(2500)]));
-    await tuerseite(X, t, T);
+    await sagAn(X, t);
+    if (!ab) await tuerseite(X, t, T);
   }
   await X.h(Promise.race([l, warte(6000)]));
   for (let k = ab; k < seiten.length; k++) {
@@ -262,8 +283,13 @@ async function geschafft(X, t, T) {
     }),
   );
   fx('pling');
-  // "Tomorrow …" is only true when one door opens each day
-  if (S.set.modus === 'frei' && t < TAGE.length) return karte(neu ? t : 0);
+  if (neu) await sagAn(X, naechste());
+  if (neu && schlaeft(naechste())) {
+    fx('schnarch');
+    await pipSagt(X, 'nacht', 'schlaeft', 'bett');
+  }
+  // "Tomorrow …" is only true when exactly this next door sleeps now
+  if (t < TAGE.length && !schlaeft(t + 1)) return karte(neu ? t : 0);
   const m = TAGE[t];
   const g = m ? (m.schatten ? img(m.schatten) : figbild(m.gast, m.gastpose)) : '';
   if (m) lade(t);
@@ -689,10 +715,18 @@ function eltern() {
     ['true', tr('app.the_characters_speak')],
     ['false', tr('app.i_read_aloud')],
   ])}
-  <h2>${tr('app.when_does_the_next_door_open')}</h2>${sch('modus', [
-    ['tag', tr('app.one_every_day')],
+  <h2>${tr('app.which_doors_are_open')}</h2>${sch('modus', [
+    ['tag', tr('app.one_after_the_other')],
     ['frei', tr('app.all_doors_are_open')],
   ])}
+  ${
+    s.modus === 'frei'
+      ? ''
+      : `<h2>${tr('app.how_many_new_doors_each_day')}</h2>${sch(
+          'limit',
+          LIMITS.map((l) => [l, l || tr('app.no_limit')]),
+        )}<p>${tr(s.limit ? 'app.pip_says_when_only_one_door' : 'app.the_next_door_opens_right_away')}</p>`
+  }
   ${n && schlaeft(n) ? `<p><button type="button" class="knopf klein" id="wecken">${tr('app.wake_up_door_now', n)}</button></p>` : ''}
   <h2>${tr('app.what_do_the_pieces_on_the')}</h2>${sch('figuren', [
     ['helden', tr('app.like_the_superheroes')],
@@ -720,7 +754,7 @@ function eltern() {
     (b) =>
       (b.onclick = () => {
         let v = b.dataset.v;
-        v = v === 'true' ? true : v === 'false' ? false : v;
+        v = v === 'true' ? true : v === 'false' ? false : b.dataset.k === 'limit' ? Number(v) : v;
         wecke();
         stell(b.dataset.k, v);
         const y = $('.blatt2').scrollTop;
