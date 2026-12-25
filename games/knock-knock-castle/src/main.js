@@ -5,7 +5,7 @@ import { reportProgress } from '../../../src/kit/progress.js';
 import * as C from './chess.js';
 import { DEFAULT_LIMIT, dayNumber, doorsLeft, doorsToday, LIMITS } from './limit.js';
 import { img } from './media.js';
-import { $$, alarm, raetsel, ruf, SEITEN, setz, setzeOrt, spielseite, sprich, tuerseite } from './pages.js';
+import { $$, alarm, allg, raetsel, ruf, SEITEN, setz, setzeOrt, spielseite, sprich, tuerseite } from './pages.js';
 import { an, fx, lade, musik, sag, spiele, still, trommel, vergiss, wecke } from './sound.js';
 import {
   $,
@@ -57,6 +57,7 @@ const leer = () => ({
   intro: 0,
   neu: 0,
   angesagt: '',
+  geheim: {}, // Secret doors that the map has already shown
 });
 let S = leer();
 try {
@@ -136,6 +137,8 @@ const letzteHeute = (t) => t > 0 && t === naechste() && (uebrig() === 1 || (!ueb
 const offen = (t) => fertig(t) || S.set.modus === 'frei' || (t === naechste() && !schlaeft(t));
 const sterne = () => Object.keys(S.tage).length;
 const maeuse = () => Object.keys(S.maus).length;
+// A child with a star never sees the opening story again, also if it was skipped
+const begonnen = () => !!S.intro || sterne() > 0;
 const laden = async (l) => {
   await Promise.race([Promise.all(l.map(hol)), warte(6000)]);
 };
@@ -249,14 +252,14 @@ async function geschafft(X, t, T) {
   setzeOrt('hof');
   const ui = setz(
     X,
-    `<section class="sag"><div class="blase" style="--zipfel:-99px"><span>${tr('app.a_new_star_for_the_star')}</span></div><div class="platz" style="display:grid;place-items:center"><div style="position:relative;width:min(60vw,44vh)"><div class="strahl fig" style="inset:-40%;bottom:-40%"></div><button type="button" id="st" aria-label="${tr('app.stars')}" style="width:100%;position:relative"><img src="${img('d_stern')}" alt="" style="width:100%"></button></div></div><p class="zaehler" style="margin-bottom:30px;font-size:28px;height:60px"><img src="${img('d_krone')}" alt=""><span>${tr('app.of_30', sterne())}</span></p></section>`,
+    `<section class="sag"><div class="blase ohne"><span>${tr(neu ? 'app.a_new_star_for_the_star' : 'app.you_did_it')}</span></div><div class="platz" style="display:grid;place-items:center"><div style="position:relative;width:min(60vw,44vh)"><div class="strahl fig" style="inset:-40%;bottom:-40%"></div><button type="button" id="st" aria-label="${tr('app.stars')}" style="width:100%;position:relative"><img src="${img('d_stern')}" alt="" style="width:100%"></button></div></div><p class="zaehler" style="margin-bottom:30px;font-size:28px;height:60px"><img src="${img('d_krone')}" alt=""><span>${tr('app.of_30', sterne())}</span></p></section>`,
   );
   konfetti(60);
   fx('tada');
   pop($('#st', ui));
-  // Time to look at the star and to play with it
+  // Time to look at the star and to play with it. Tapping must not hold the child here.
   let bis = performance.now() + 4200;
-  const spaetestens = bis + 9000;
+  const spaetestens = bis + 1800;
   $('#st', ui).onclick = (e) => {
     fx('pling');
     const [x, y] = mitte(e.currentTarget);
@@ -273,7 +276,7 @@ async function geschafft(X, t, T) {
     );
     bis = Math.min(spaetestens, Math.max(bis, performance.now() + 1600));
   };
-  await X.h(ruf('stern'));
+  await X.h(ruf(neu ? 'stern' : 'lob'));
   while (performance.now() < bis) await X.h(warte(150));
   await X.h(
     anim($('#st', ui), [{ transform: 'none' }, { transform: 'translateY(60%) scale(.1) rotate(360deg)' }], {
@@ -284,18 +287,23 @@ async function geschafft(X, t, T) {
   );
   fx('pling');
   if (neu) await sagAn(X, naechste());
-  if (neu && schlaeft(naechste())) {
+  const nacht = neu && schlaeft(naechste());
+  // "Tomorrow …" is only true when exactly this next door sleeps now
+  if (t === TAGE.length || schlaeft(t + 1)) await zeigMorgen(X, t, T, nacht);
+  // The last picture of the day is a cosy one
+  if (nacht) {
     fx('schnarch');
     await pipSagt(X, 'nacht', 'schlaeft', 'bett');
   }
-  // "Tomorrow …" is only true when exactly this next door sleeps now
-  if (t < TAGE.length && !schlaeft(t + 1)) return karte(neu ? t : 0);
+  karte(neu ? t : 0);
+}
+async function zeigMorgen(X, t, T, weiter) {
   const m = TAGE[t];
   const g = m ? (m.schatten ? img(m.schatten) : figbild(m.gast, m.gastpose)) : '';
   if (m) lade(t);
   const u = setz(
     X,
-    `<section class="sag"><div class="blase" style="--zipfel:-99px"><span>${esc(T.morgen)}</span></div><div class="platz">${m ? `<div class="fig haupt"><div class="strahl fig" style="inset:0;width:100%;height:100%"></div><div class="atmet"><div style="position:absolute;inset:0;background:#120c2e;-webkit-mask:url(${g}) 50% 100%/contain no-repeat;mask:url(${g}) 50% 100%/contain no-repeat"></div></div></div>` : `<div class="fig haupt"><div class="atmet"><img src="${figbild(zustand.held, 'jubel')}" alt=""></div></div>`}</div><div class="unten">${taste('haus', tr('app.back_to_the_castle'))}</div></section>`,
+    `<section class="sag"><div class="blase ohne"><span>${esc(T.morgen)}</span></div><div class="platz">${m ? `<div class="fig haupt"><div class="strahl fig" style="inset:0;width:100%;height:100%"></div><div class="atmet"><div style="position:absolute;inset:0;background:#120c2e;-webkit-mask:url(${g}) 50% 100%/contain no-repeat;mask:url(${g}) 50% 100%/contain no-repeat"></div></div></div>` : `<div class="fig haupt"><div class="atmet"><img src="${figbild(zustand.held, 'jubel')}" alt=""></div></div>`}</div><div class="unten">${weiter ? taste('pfeil', tr('app.go_on')) : taste('haus', tr('app.back_to_the_castle'))}</div></section>`,
   );
   setzeOrt(m ? 'schatten' : 'fest');
   pop($('.haupt', u));
@@ -303,7 +311,6 @@ async function geschafft(X, t, T) {
   sprich(X, `${t}.morgen`, T.morgen);
   await X.h(new Promise((r) => ($('.knopf', u).onclick = r)));
   fx('tipp');
-  karte(neu ? t : 0);
 }
 /* ---------- Golden mice ---------- */
 const GEHEIM = [
@@ -311,6 +318,8 @@ const GEHEIM = [
   { n: 12, name: tr('app.monster_disco'), bild: 'disko', stock: 3, x: 50, y: 93, f: () => disko() },
   { n: 20, name: tr('app.hero_arena'), bild: 'handschuh', stock: 4, x: 50, y: 88.5, f: () => arena() },
 ];
+// Has the child met this character behind a finished door?
+const kennt = (w) => TAGE.some((T, i) => fertig(i + 1) && T.seiten.some((p) => p.wer === w));
 const geheimOffen = (g) => maeuse() >= g.n || sterne() >= 30 || S.set.modus === 'frei';
 function zeigMaus(platz, [x, y], X) {
   if (S.maus[X.t]) return;
@@ -318,10 +327,17 @@ function zeigMaus(platz, [x, y], X) {
     `<button type="button" class="maus" aria-label="${tr('app.golden_mouse')}" style="left:calc(${x}% - 32px);top:calc(${y}% - 29px)"><img src="${img('goldmaus')}" alt=""></button>`,
   );
   platz.append(m);
-  setTimeout(() => X.lebt() && m.isConnected && fx('quiek'), 2200);
+  setTimeout(() => X.lebt() && m.isConnected && fx('quiek'), 1100);
+  // Until the child has caught the first mouse, a hand shows that it can be tapped
+  const h = maeuse() ? null : hand(platz);
+  if (h) {
+    h.style.left = `calc(${x}% - 10px)`;
+    h.style.top = `calc(${y}% - 2px)`;
+  }
   m.onclick = async (e) => {
     e.stopPropagation();
     if (S.maus[X.t]) return;
+    h?.remove();
     S.maus[X.t] = Date.now();
     save();
     m.style.overflow = 'visible';
@@ -363,7 +379,7 @@ function zeigMaus(platz, [x, y], X) {
 function titel() {
   kontext(0);
   setzeOrt('hof');
-  const da = S.intro;
+  const da = begonnen();
   B.replaceChildren(
     mach(
       `<section class="titel"><div class="nacht">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 41 + 7) % 100}%;top:${(i * 29 + 3) % 46}%;--n:${i}"></i>`).join('')}<b></b><img src="${img('klecks')}" alt=""></div><div><h1>${tr('app.knock_knock_castle')}</h1><p>${tr('app.30_doors_and_somebody_lives_behind')}</p></div><div class="reihe"><img src="${img('rumms')}" alt="" data-w="rumms" style="left:0;height:62%;width:34%"><img src="${img('moppel_froh')}" alt="" data-w="moppel" style="right:-1%;height:66%;width:36%"><img src="${img('hoppla')}" alt="" data-w="hoppla" style="left:19%;height:80%;width:30%"><img src="${img('donna')}" alt="" data-w="donna" style="right:20%;height:84%;width:30%"><img src="${img('pieps_jubel')}" alt="" data-w="pieps" style="left:27%;height:66%;width:46%"></div><div class="knoepfe">${da ? taste('spiel', tr('app.keep_playing'), { id: 'los' }) : taste('ohr', tr('app.play_with_voices'), { id: 'stimme' }) + taste('buch', tr('app.play_and_read_it_myself'), { id: 'selbst', klasse: 'weiss klein' })}</div></section>`,
@@ -417,7 +433,7 @@ function titel() {
     if (v !== undefined) stell('stimme', v);
     lade('x');
     fx('tada');
-    if (!S.intro) spielTag(0);
+    if (!begonnen()) spielTag(0);
     else karte();
   };
   if (da) $('#los').onclick = () => los();
@@ -553,9 +569,33 @@ function karte(neu = 0) {
       } else {
         fx('quiek');
         wackel(g);
+        sagKarte('maeuse');
       }
     }
   });
+  // A secret door is new: the castle moves there once and comes back
+  const zeigGeheim = async (ms) => {
+    const g = GEHEIM.find((g) => maeuse() >= g.n && !S.geheim[g.n]);
+    const e = g && $(`[data-g="${g.n}"]`, burg);
+    if (!e) return;
+    const hin = (x) => {
+      const r = x.getBoundingClientRect();
+      burg.scrollBy({ top: r.top - burg.clientHeight / 2 + r.height / 2, behavior: ruhig ? 'auto' : 'smooth' });
+    };
+    await X.h(warte(ms));
+    S.geheim[g.n] = 1;
+    save();
+    hin(e);
+    await X.h(warte(800));
+    sagKarte('geheim');
+    sprueh(...mitte(e), 'stern', 18, 160);
+    wackel(e);
+    const h = hand(e);
+    await X.h(warte(3000));
+    h.remove();
+    const z = $('.dran', burg);
+    if (z) hin(z);
+  };
   const ziel = $(`[data-t="${neu || n || 30}"]`, burg);
   const hoch = () => {
     const r = ziel.getBoundingClientRect();
@@ -576,6 +616,7 @@ function karte(neu = 0) {
           }
         }, 1300);
     }
+    zeigGeheim(neu ? 3000 : 1200);
     const d = $('.dran', burg);
     if (d) {
       hand(d);
@@ -584,37 +625,51 @@ function karte(neu = 0) {
   });
   lade('x');
 }
-async function klopfAn(t, d) {
-  if (offen(t)) {
-    fx('klopf');
-    still();
-    if (S.stand.t === t && S.stand.k > 0 && S.stand.k < TAGE[t - 1].seiten.length) {
-      const u = mach(
-        `<div class="tor"><div class="kasten"><p>${tr('app.shall_we_go_on_from_where')}</p>${taste('spiel', tr('app.go_on'), { id: 'ja' })}${taste('zurueck', tr('app.start_over'), { id: 'nein', klasse: 'weiss klein' })}</div></div>`,
-      );
-      B.append(u);
-      ruf('weiter');
-      $('#ja', u).onclick = () => {
-        fx('tipp');
-        spielTag(t, S.stand.k);
-      };
-      $('#nein', u).onclick = () => {
-        fx('tipp');
-        spielTag(t);
-      };
-      u.onclick = (e) => {
-        if (e.target === u) u.remove();
-      };
-      return;
-    }
-    return spielTag(t);
+// The map has no bubble of its own. This one shows what the voice says, for families without sound.
+let kartenuhr;
+function sagKarte(k) {
+  const [id, text] = allg(k);
+  $('.kartenblase', B)?.remove();
+  const b = mach(`<div class="blase ohne kartenblase" role="status"><span>${esc(text)}</span></div>`);
+  B.append(b);
+  pop(b);
+  clearTimeout(kartenuhr);
+  kartenuhr = setTimeout(() => b.remove(), 3600);
+  return sag(id, text);
+}
+// Opens a door. If the child left it in the middle, it can go on there.
+function oeffne(t) {
+  fx('klopf');
+  still();
+  if (S.stand.t === t && S.stand.k > 0 && S.stand.k < TAGE[t - 1].seiten.length) {
+    const u = mach(
+      `<div class="tor"><div class="kasten"><p>${tr('app.shall_we_go_on_from_where')}</p>${taste('spiel', tr('app.go_on'), { id: 'ja' })}${taste('zurueck', tr('app.start_over'), { id: 'nein', klasse: 'weiss klein' })}</div></div>`,
+    );
+    B.append(u);
+    ruf('weiter');
+    $('#ja', u).onclick = () => {
+      fx('tipp');
+      spielTag(t, S.stand.k);
+    };
+    $('#nein', u).onclick = () => {
+      fx('tipp');
+      spielTag(t);
+    };
+    u.onclick = (e) => {
+      if (e.target === u) u.remove();
+    };
+    return;
   }
+  return spielTag(t);
+}
+async function klopfAn(t, d) {
+  if (offen(t)) return oeffne(t);
   fx('klopf');
   wackel(d);
-  if (t === naechste()) return ruf('schlaf');
+  if (t === naechste()) return sagKarte('schlaf');
   // Show which door is next: the castle moves there, and the hand points to it
   fx('falsch');
-  ruf('zu');
+  sagKarte('zu');
   const z = $('.tplatz.dran', B);
   const burg = $('.burg', B);
   if (!z || !burg) return;
@@ -632,7 +687,7 @@ function album() {
   const L = TAGE.map((T, i) => ({ t: i + 1, w: T.gast, pose: T.gastpose, T }));
   B.replaceChildren(
     mach(
-      `<div class="blatt2 album"><div class="in"><h1>${tr('app.my_friends')}</h1><p>${tr('app.tap_a_friend_to_hear_them')}</p><div class="sticker">${L.map((o) => (fertig(o.t) ? `<button type="button" data-w="${o.w}"><img src="${figbild(o.w, o.pose || FIG[o.w].pose)}" alt=""><span>${esc(FIG[o.w].name)}</span></button>` : `<button type="button" disabled><span class="leer">${o.t}</span></button>`)).join('')}</div></div></div>`,
+      `<div class="blatt2 album"><div class="in"><h1>${tr('app.my_friends')}</h1><p>${tr(sterne() ? 'app.tap_a_friend_to_hear_them' : 'app.no_friends_yet')}</p><div class="sticker">${L.map((o) => (fertig(o.t) ? `<button type="button" data-w="${o.w}"><img src="${figbild(o.w, o.pose || FIG[o.w].pose)}" alt=""><span>${esc(FIG[o.w].name)}</span></button>` : `<button type="button" disabled><span class="leer">${o.t}</span></button>`)).join('')}</div></div></div>`,
     ),
     zurueckKnopf('#2a1f63'),
   );
@@ -648,14 +703,14 @@ function album() {
       }),
   );
 }
-const zurueckKnopf = (fest = '') => {
+const zurueckKnopf = (fest = '', ziel = karte) => {
   const o = mach(
     `<div class="oben ${fest ? 'fest' : ''}" style="--grund:${fest}"><button type="button" class="rund" aria-label="${tr('app.back_to_the_castle')}">${ICON.haus}</button></div>`,
   );
   o.firstElementChild.onclick = () => {
     fx('tipp');
     musik(null);
-    karte();
+    ziel();
   };
   return o;
 };
@@ -678,7 +733,7 @@ function tor(f) {
   const r = String(a * b);
   let zahl = '';
   const u = mach(
-    `<div class="tor"><div class="kasten"><p>${tr('app.for_grown_ups_what_is', a, b)}</p><output class="zahl" aria-live="polite">_ _</output><div class="ziffern">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((x) => `<button type="button" data-x="${x}">${x}</button>`).join('')}</div>${taste('zurueck', tr('app.back'), { id: 'weg', klasse: 'weiss klein' })}</div></div>`,
+    `<div class="tor"><div class="kasten"><p>${tr('app.for_grown_ups_what_is', a, b)}</p><output class="zahl" aria-live="polite">_ _</output><span class="nochmal" role="status"></span><div class="ziffern">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((x) => `<button type="button" data-x="${x}">${x}</button>`).join('')}</div>${taste('zurueck', tr('app.back'), { id: 'weg', klasse: 'weiss klein' })}</div></div>`,
   );
   B.append(u);
   const weg = () => u.remove();
@@ -694,11 +749,23 @@ function tor(f) {
       $('.zahl', u).textContent = zahl.padEnd(2, '_').split('').join(' ');
       if (zahl.length < 2) return;
       if (zahl === r) return f();
+      // The window stays open: a slip of the finger is no reason to start again.
       fx('falsch');
       wackel($('.kasten', u));
-      setTimeout(weg, 700);
+      $('.nochmal', u).textContent = tr('app.not_quite_try_again');
+      setTimeout(() => {
+        zahl = '';
+        $('.zahl', u).textContent = '_ _';
+      }, 600);
     };
   });
+  // The keyboard works too
+  const onKey = (e) => {
+    if (!u.isConnected) return removeEventListener('keydown', onKey);
+    if (e.key === 'Escape') return weg();
+    $(`[data-x="${/^\d$/.test(e.key) ? e.key : 'none'}"]`, u)?.click();
+  };
+  addEventListener('keydown', onKey);
 }
 function eltern() {
   kontext(0);
@@ -721,7 +788,7 @@ function eltern() {
   ])}
   ${
     s.modus === 'frei'
-      ? ''
+      ? `<p>${tr('app.no_limit_with_all_doors_open')}</p>`
       : `<h2>${tr('app.how_many_new_doors_each_day')}</h2>${sch(
           'limit',
           LIMITS.map((l) => [l, l || tr('app.no_limit')]),
@@ -741,14 +808,15 @@ function eltern() {
   ])}<p>${tr('app.no_sound_on_your_iphone_or')}</p>
   <h2>${tr('app.name_for_the_certificate')}</h2><p><label for="name">${tr('app.optional_it_only_appears_on_the')}</label></p><input id="name" maxlength="24" autocomplete="off" value="${esc(s.name)}">
   <h2>${tr('app.what_do_you_learn_behind_which')}</h2><p>${tr('app.you_can_ask_these_questions_while')}</p>
-  <ul class="tagliste">${TAGE.map((T, i) => `<li><b>${i + 1}</b><span>${esc(T.thema)}<small>${esc(T.frage)}</small></span><button type="button" class="knopf klein ${fertig(i + 1) ? '' : 'weiss'}" data-t="${i + 1}" aria-label="${tr('app.open_door', i + 1)}">${tr('app.open')}</button></li>`).join('')}</ul>
+  <ul class="tagliste">${TAGE.map((T, i) => `<li><b>${i + 1}</b><span>${esc(T.thema)}<small>${esc(T.frage)}</small></span><button type="button" class="knopf klein ${fertig(i + 1) ? '' : 'weiss'}" data-t="${i + 1}" aria-label="${tr('app.open_door', i + 1)}">${tr('app.open_button')}</button></li>`).join('')}</ul>
   <h2>${tr('app.golden_mice')}</h2><p>${tr('app.a_golden_mouse_peeks_out_once', maeuse())}</p>
   <h2>${tr('app.start_from_the_beginning')}</h2><p id="loesch"><button type="button" class="knopf weiss klein">${tr('app.reset_everything')}</button></p>
   <p class="links"><a href="${getHost().home}">${tr('app.all_games')}</a> <a href="${getHost().about}">${tr('app.about')}</a> ${getHost()
     .translations.map((l) => `<a href="${l.href}" hreflang="${l.lang}" lang="${l.lang}">${l.name}</a>`)
     .join(' ')}</p>
   <p style="font-size:15px">${tr('app.pictures_and_voices_were_made_with')}</p></div></div>`),
-    zurueckKnopf('#fff7e6'),
+    // Grown-ups often look here first. Then the story still has to begin on the title screen.
+    zurueckKnopf('#fff7e6', () => (begonnen() ? karte() : titel())),
   );
   $$('[data-k]', B).forEach(
     (b) =>
@@ -773,12 +841,17 @@ function eltern() {
     (b) =>
       (b.onclick = () => {
         wecke();
-        spielTag(+b.dataset.t);
+        oeffne(+b.dataset.t);
       }),
   );
   $('#loesch button').onclick = () => {
     $('#loesch').innerHTML =
-      `${tr('app.really_delete_all_stars_and_mice')} <button type="button" class="knopf klein" id="jaweg">${tr('app.yes_delete_them')}</button>`;
+      `${tr('app.really_delete_all_stars_and_mice')} <button type="button" class="knopf klein" id="jaweg">${tr('app.yes_delete_them')}</button> <button type="button" class="knopf weiss klein" id="neinweg">${tr('app.no_keep_them')}</button>`;
+    $('#neinweg').onclick = () => {
+      const y = $('.blatt2').scrollTop;
+      eltern();
+      $('.blatt2').scrollTop = y;
+    };
     $('#jaweg').onclick = () => {
       const set = { ...S.set, t: Date.now(), wach: 0 };
       S = leer();
@@ -797,13 +870,16 @@ async function arcade() {
   setzeOrt('keller');
   lade('x');
   for (;;) {
-    const L = [
+    const alle = [
       ['R', 'rumms'],
       ['B', 'zack'],
       ['N', 'hoppla'],
       ['Q', 'donna'],
       ['K', 'gaehn'],
     ];
+    // Only characters whose move the child knows. With all doors open, grown-ups decide.
+    const bekannt = alle.filter(([, w]) => kennt(w));
+    const L = S.set.modus === 'frei' || !bekannt.length ? alle : bekannt;
     B.replaceChildren(mach('<div style="position:absolute;inset:0"></div>'));
     X.el = B.firstElementChild;
     B.append(zurueckKnopf());
@@ -829,12 +905,15 @@ async function arcade() {
     }
     const e = setz(
       X,
-      `<section class="sag"><div class="blase"><b>${neu ? tr('app.new_record') : tr('app.you_did_it')}</b><span>${tr('app.splats_caught', z)}</span></div><div class="platz"><div class="fig haupt"><div class="atmet"><img src="${figbild(zustand.held, 'jubel')}" alt=""></div></div></div><div class="unten"><button type="button" class="knopf">${tr('app.again')}</button></div></section>`,
+      `<section class="sag"><div class="blase"><b>${neu ? tr('app.new_record') : z ? tr('app.you_did_it') : tr('app.splat_alert')}</b><span>${z ? tr('app.splats_caught', z) : tr('app.the_splats_were_faster')}</span></div><div class="platz"><div class="fig haupt"><div class="atmet"><img src="${z ? figbild(zustand.held, 'jubel') : img('klecks')}" alt=""></div></div></div><div class="unten">${taste('zurueck', tr('app.again'))}</div></section>`,
     );
-    konfetti(neu ? 70 : 30);
-    fx('tada');
     pop($('.haupt', e));
-    ruf('lob');
+    // No praise for nothing: then a Splat laughs, and the child can try again
+    if (z) {
+      konfetti(neu ? 70 : 30);
+      fx('tada');
+      ruf('lob');
+    } else fx('blubb');
     await X.h(new Promise((r) => ($('.knopf', e).onclick = r)));
   }
 }
@@ -866,7 +945,7 @@ function disko() {
   const AN = new Set([0]);
   B.replaceChildren(
     mach(
-      `<div style="position:absolute;inset:0"><div class="licht"></div><section class="spielseite breit" style="grid-template-rows:auto 1fr"><div class="kopf" style="justify-content:center"><div class="blase" style="--zipfel:-99px"><b>${tr('app.monster_disco')}</b><span>${tr('app.tap_the_dancers_each_one_plays')}</span></div></div><div class="disko">${L.map((n, i) => `<button type="button" data-i="${i}" aria-pressed="${AN.has(i)}" aria-label="${FIG[n.split('_')[0]].name}"><img src="${img(n)}" alt=""></button>`).join('')}</div></section></div>`,
+      `<div style="position:absolute;inset:0"><div class="licht"></div><section class="spielseite breit" style="grid-template-rows:auto 1fr"><div class="kopf" style="justify-content:center"><div class="blase ohne"><b>${tr('app.monster_disco')}</b><span>${tr('app.tap_the_dancers_each_one_plays')}</span></div></div><div class="disko">${L.map((n, i) => `<button type="button" data-i="${i}" aria-pressed="${AN.has(i)}" aria-label="${FIG[n.split('_')[0]].name}"><img src="${img(n)}" alt=""></button>`).join('')}</div></section></div>`,
     ),
     zurueckKnopf(),
   );

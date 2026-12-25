@@ -12,7 +12,8 @@ interface Props {
 
 const { route } = Astro.props;
 const text = siteText(route.lang).imprint;
-const operator = settings.operator as { name: string; address: string[]; email: string } | null;
+const operator = settings.operator as { name: string; address: string[]; country: string; email: string } | null;
+const country = operator && new Intl.DisplayNames([route.lang], { type: 'region' }).of(operator.country);
 ---
 
 <Page route={route} title={text.metaTitle} description={text.metaDescription}>
@@ -22,7 +23,7 @@ const operator = settings.operator as { name: string; address: string[]; email: 
       operator && (
         <>
           <h2>{text.responsible}</h2>
-          <address>{[operator.name, ...operator.address].map((line) => <span>{line}</span>)}</address>
+          <address>{[operator.name, ...operator.address, country].map((line) => <span>{line}</span>)}</address>
           <p>{text.email}: <a href={`mailto:${operator.email}`}>{operator.email}</a></p>
         </>
       )

@@ -30,6 +30,15 @@ import '../styles/site.css';
         ))
       }
     </main>
+    <script>
+      // The language of the address comes first
+      const [, code] = location.pathname.split('/');
+      const section = [...document.querySelectorAll('section')].find(({ lang }) => lang === code);
+      if (section) {
+        document.querySelector('.hole')!.after(section);
+        document.documentElement.lang = section.lang;
+      }
+    </script>
   </body>
 </html>
 

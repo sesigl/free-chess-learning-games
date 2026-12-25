@@ -33,8 +33,8 @@
   "riesenklecks": {}
 },
 "heroes": ["falke","blitz","drache","stern"],
-"phrases": {"nein":{"P":2,"R":2,"B":2,"N":2,"Q":2,"K":2},"ja":{"P":3,"R":3,"B":3,"N":3,"Q":3,"K":3},"hat":{"P":2,"R":2,"B":2,"N":2,"Q":2,"K":1},"doppelt":1,"andere":1,"aua":{"P":1,"R":1,"B":1,"N":1,"Q":1,"K":1},"zurueck":2,"zaehlen":1,"kette":1,"achtung":1,"fastschach":1,"fastmatt":2,"fastgabel":1,"fastrette":1,"nochschach":1,"lob":6,"schach":1,"matt":1,"weiter":1,"stern":1,"schlaf":1,"nocheine":1,"nureine":1,"nacht":1,"zu":1,"maus":1,"geheim":1,"blubb":3,"hau":1},
-"phraseVoices": {"zurueck":"erzaehler","kette":"kruemel","achtung":"pieps","zaehlen":"pieps","fastschach":"pieps","fastmatt":"pieps","fastgabel":"hoppla","fastrette":"pieps","nochschach":"gaehn","lob":"erzaehler","andere":"erzaehler","doppelt":"pieps","schach":"donna","matt":"donna","weiter":"pieps","stern":"erzaehler","schlaf":"erzaehler","nocheine":"pieps","nureine":"pieps","nacht":"pieps","zu":"erzaehler","maus":"goldmaus","geheim":"klecksi","blubb":"klecks","hau":"pieps"},
+"phrases": {"nein":{"P":2,"R":2,"B":2,"N":2,"Q":2,"K":2},"ja":{"P":3,"R":3,"B":3,"N":3,"Q":3,"K":3},"hat":{"P":2,"R":2,"B":2,"N":2,"Q":2,"K":1},"doppelt":1,"andere":1,"aua":{"P":1,"R":1,"B":1,"N":1,"Q":1,"K":1},"zurueck":2,"zaehlen":1,"kette":1,"schraeg":1,"leer":1,"zuerst":1,"daneben":1,"imweg":{"R":1,"B":1,"N":1,"Q":1,"K":1},"maeuse":1,"achtung":1,"fastschach":1,"fastmatt":2,"fastgabel":1,"fastrette":1,"nochschach":1,"lob":6,"schach":1,"matt":1,"weiter":1,"stern":1,"schlaf":1,"nocheine":1,"nureine":1,"nacht":1,"zu":1,"maus":1,"geheim":1,"blubb":3,"hau":1},
+"phraseVoices": {"zurueck":"erzaehler","kette":"kruemel","schraeg":"pieps","leer":"erzaehler","zuerst":"erzaehler","daneben":"erzaehler","maeuse":"erzaehler","achtung":"pieps","zaehlen":"pieps","fastschach":"pieps","fastmatt":"pieps","fastgabel":"hoppla","fastrette":"pieps","nochschach":"gaehn","lob":"erzaehler","andere":"erzaehler","doppelt":"pieps","schach":"donna","matt":"donna","weiter":"pieps","stern":"erzaehler","schlaf":"erzaehler","nocheine":"pieps","nureine":"pieps","nacht":"pieps","zu":"erzaehler","maus":"goldmaus","geheim":"klecksi","blubb":"klecks","hau":"pieps"},
 "intro": [
     {"t":"sag","wer":"erzaehler","ort":"hof"},
     {"t":"sag","wer":"grummel","pose":"lachen","ort":"schatten","fx":"blitz","ding":"krone_kaputt"},
@@ -46,8 +46,8 @@
   {"gast":"pieps","ort":"hof","laut":"piep", "seiten": [
     {"t":"sag","wer":"pieps","pose":"angst"},
     {"t":"sag","wer":"pieps"},
-    {"t":"sag","wer":"pieps","pose":"kampf","maus":[82,64]},
-    {"t":"schach","art":"sammeln","wer":"pieps","brett":"...|.*.|...|.P."},
+    {"t":"sag","wer":"pieps","pose":"kampf","maus":[14,34]},
+    {"t":"schach","art":"sammeln","wer":"pieps","brett":"...|.*.|...|.P.","leuchtet":1},
     {"t":"sag","wer":"klecks","fx":"platsch"},
     {"t":"sag","wer":"pieps","pose":"schraeg"},
     {"t":"schach","art":"schlag","wer":"pieps","brett":"...|..p|.P.|...","schraeg":1},
@@ -84,7 +84,7 @@
     {"t":"schach","art":"sammeln","wer":"hoppla","brett":"....|..*.|....|.N..","ding":"karotte"},
     {"t":"schach","art":"sammeln","wer":"hoppla","brett":".*..|...*|....|N...","ding":"karotte"},
     {"t":"schach","art":"sammeln","wer":"hoppla","brett":"...*.|.###.|.#N#.|.###.|.*...","ding":"karotte","wand":"fass"},
-    {"t":"wahl","wer":"hoppla","opt":[{"bild":"kuchen"},{"bild":"rumms"},{"bild":"wolke"}]},
+    {"t":"wahl","wer":"hoppla","opt":[{"bild":"kuchen","tut":"rauf"},{"bild":"rumms","tut":"ueber"},{"bild":"wolke","tut":"flieg"}]},
     {"t":"alarm","wer":"hoppla","figur":"N","gross":5,"treffer":5},
     {"t":"sag","wer":"hoppla","pose":"kampf","ding":"stern","fx":"konfetti"}
   ]},
@@ -92,7 +92,7 @@
     {"t":"sag","wer":"riesenklecks","fx":"wackeln"},
     {"t":"sag","wer":"pieps","pose":"kampf","mit":"rumms","mit2":"hoppla"},
     {"t":"kampf","wer":"riesenklecks","schreck":"riesenklecks_schreck","ort":"hof","runden":[{"t":"schach","art":"schlag","wer":"rumms","brett":"p..p|....|....|R..."},{"t":"schach","art":"schlag","wer":"zack","brett":".p..|p...|....|..B."},{"t":"schach","art":"schlag","wer":"hoppla","brett":"....|..p.|....|.N.p"},{"t":"schach","art":"schlag","wer":"pieps","brett":"....|..p.|.p..|P..."}],"spruch":4},
-    {"t":"sag","wer":"riesenklecks","pose":"schreck","fx":"knall"},
+    {"t":"sag","wer":"riesenklecks","pose":"schreck","fx":"wackeln","platzt":1},
     {"t":"sag","wer":"klecksi","fx":"konfetti","maus":[84,58]},
     {"t":"sag","wer":"klecksi","ding":"stern"},
     {"t":"sag","wer":"klecksi","ding":"../goldmaus"}
@@ -103,7 +103,7 @@
     {"t":"such","wer":"kruemel","finde":"kaese","wo":["topf:kaese","topf:klecks","kiste:kaese","vase:socke","topf:kaese","fass:schmetterling"]},
     {"t":"schach","art":"schlag","wer":"rumms","brett":"p..p.|.....|p....|.....|R..p.","kette":1},
     {"t":"schach","art":"schlag","wer":"zack","brett":"..p..|.....|p...p|.....|..B..","kette":1},
-    {"t":"wahl","wer":"kruemel","opt":[{"bild":"socke"},{"bild":"zitrone"},{"bild":"banane"}]},
+    {"t":"wahl","wer":"kruemel","opt":[{"bild":"socke","tut":"schuettel"},{"bild":"zitrone","tut":"schuettel"},{"bild":"banane","tut":"ab"}]},
     {"t":"schach","art":"schlag","wer":"hoppla","brett":".....|...p.|.p...|....p|N....","kette":1},
     {"t":"wurf","wer":"kruemel","wurf":"torte","treffer":12,"aus":"topf"},
     {"t":"sag","wer":"kruemel","ding":"stern","fx":"konfetti","maus":[88,30]}
@@ -128,7 +128,7 @@
     {"t":"schach","art":"ziel","wer":"rumms","brett":"..o.|.p..|....|R...","gefahr":1,"zeig":1,"ding":"teddy"},
     {"t":"schach","art":"ziel","wer":"hoppla","brett":"o....|..p..|.....|.....|...N.","gefahr":1,"zeig":1,"ding":"teddy"},
     {"t":"sag","wer":"moppel","pose":"froh","ding":"teddy","fx":"herzen"},
-    {"t":"wahl","wer":"moppel","pose":"froh","opt":[{"bild":"buecher"},{"bild":"kissen"},{"bild":"socke"}]},
+    {"t":"wahl","wer":"moppel","pose":"froh","opt":[{"bild":"buecher","tut":"schlaf"},{"bild":"kissen","tut":"wurf"},{"bild":"socke","tut":"schlaf"}]},
     {"t":"sag","wer":"erzaehler","ding":"stern"}
   ]},
   {"gast":"kaesefuss","ort":"pirat","laut":"platsch", "seiten": [
@@ -179,8 +179,8 @@
     {"t":"schach","art":"schlag","wer":"donna","brett":"....|..p.|.p..|Q...","zauber":{"Q":"P"}},
     {"t":"schach","art":"sammeln","wer":"pieps","brett":"*...*|.....|..P..|.....|*...*","zauber":{"P":"Q"}},
     {"t":"sag","wer":"wirrwarr","maus":[12,48]},
-    {"t":"wahl","wer":"wirrwarr","opt":[{"bild":"pilz"},{"bild":"zitrone"},{"bild":"socke"}]},
-    {"t":"wahl","wer":"wirrwarr","fx":"magie","opt":[{"bild":"stern"},{"bild":"kaese"},{"bild":"regenwolke"}]},
+    {"t":"wahl","wer":"wirrwarr","opt":[{"bild":"pilz","tut":"ess"},{"bild":"zitrone","tut":"ess"},{"bild":"socke","tut":"ess"}]},
+    {"t":"wahl","wer":"wirrwarr","fx":"magie","opt":[{"bild":"stern","tut":"ess"},{"bild":"kaese","tut":"ess"},{"bild":"regenwolke","tut":"ess"}]},
     {"t":"schach","art":"schlag","wer":"rumms","brett":"p..p|....|....|R..p"},
     {"t":"sag","wer":"wirrwarr","ding":"stern","fx":"konfetti"}
   ]},
@@ -214,7 +214,7 @@
     {"t":"schach","art":"gibschach","wer":"zack","brett":"....k|.....|.....|.....|..B.."},
     {"t":"schach","art":"gibschach","wer":"hoppla","brett":"..k..|.....|.....|.....|..N.."},
     {"t":"schach","art":"gibschach","wer":"donna","brett":"..k..|.....|.....|.....|Q...."},
-    {"t":"wahl","wer":"schnief","opt":[{"bild":"taschentuch"},{"bild":"trank"},{"bild":"schirm"}]},
+    {"t":"wahl","wer":"schnief","opt":[{"bild":"taschentuch","tut":"schuettel"},{"bild":"trank","tut":"ess"},{"bild":"schirm","tut":"ab"}]},
     {"t":"sag","wer":"schnief","ding":"stern","fx":"konfetti"}
   ]},
   {"gast":"rudi","ort":"riese","laut":"stampf", "seiten": [
@@ -222,7 +222,7 @@
     {"t":"sag","wer":"rudi","maus":[8,58]},
     {"t":"schach","art":"ziel","wer":"pieps","brett":"ooooo|p.p..|.....|P.P.P","ohneDame":1,"welcher":1,"ding":"stern"},
     {"t":"spiel","art":"rennen","wer":"rudi","brett":"pppp|....|....|....|PPPP","ende":1},
-    {"t":"wahl","wer":"rudi","opt":[{"bild":"../rudi"},{"bild":"klatsch"},{"bild":"banane"}]},
+    {"t":"wahl","wer":"rudi","opt":[{"bild":"../rudi","tut":"hops"},{"bild":"klatsch","tut":"schuettel"},{"bild":"banane","tut":"ess"}]},
     {"t":"sag","wer":"rudi","ding":"stern","fx":"konfetti"}
   ]},
   {"gast":"klapper","ort":"turnier","laut":"klirr", "seiten": [
@@ -232,7 +232,7 @@
     {"t":"schach","art":"flucht","wer":"rumms","brett":"r...|...R|.#..|K#..","wand":"mauer"},
     {"t":"schach","art":"flucht","wer":"zick","brett":"r...|....|.#..|K#.B","wand":"mauer"},
     {"t":"schach","art":"flucht","wer":"gaehn","brett":"r...|..R.|....|K..B"},
-    {"t":"wahl","wer":"klapper","opt":[{"bild":"schwert"},{"bild":"torte"},{"bild":"schirm"}]},
+    {"t":"wahl","wer":"klapper","opt":[{"bild":"schwert","tut":"schuettel"},{"bild":"torte","tut":"wurf"},{"bild":"schirm","tut":"flieg"}]},
     {"t":"hau","wer":"klapper","gegner":"klecks","ort":"turnier"},
     {"t":"sag","wer":"klapper","ding":"stern","fx":"konfetti"}
   ]},
@@ -282,7 +282,7 @@
     {"t":"sag","wer":"flocke","mit":"hoppla","maus":[84,66]},
     {"t":"schach","art":"gabel","wer":"hoppla","brett":"r...r|.....|.....|.N...|....."},
     {"t":"schach","art":"gabel","wer":"pieps","brett":".....|.r.r.|.....|..P..|....."},
-    {"t":"wahl","wer":"flocke","opt":[{"bild":"karotte"},{"bild":"banane"},{"bild":"handschuh"}]},
+    {"t":"wahl","wer":"flocke","opt":[{"bild":"karotte","tut":"ess"},{"bild":"banane","tut":"nimm"},{"bild":"handschuh","tut":"wurf"}]},
     {"t":"spiel","art":"rennen","wer":"flocke","brett":".p.p.|.....|.....|.....|P.P.P","ende":1},
     {"t":"schach","art":"gabel","wer":"hoppla","brett":"...q.|k....|.....|....N|....."},
     {"t":"sag","wer":"flocke","ding":"stern","fx":"konfetti"}
@@ -301,7 +301,7 @@
     {"t":"sag","wer":"fies","fx":"blitz"},
     {"t":"sag","wer":"hoppla","pose":"kampf","maus":[10,36]},
     {"t":"kampf","wer":"fies","ort":"fest","runden":[{"t":"schach","art":"schlag","wer":"hoppla","brett":"q...|..N.|....|B..R","gefahr":1,"welcher":1},{"t":"schach","art":"schlag","wer":"pieps","brett":".....|..q..|P..P.|.....","gefahr":1,"welcher":1},{"t":"schach","art":"schlag","wer":"hoppla","brett":"..q..|.....|.....|.....|N....","gefahr":1},{"t":"schach","art":"gabel","wer":"hoppla","brett":".q...|.....|.....|N...k|....."}],"spruch":4},
-    {"t":"wahl","wer":"erzaehler","bildwer":"fies_wein","opt":[{"bild":"kuchen","stimme":"fies"},{"bild":"../fies_lieb","stimme":"fies"},{"bild":"teddy","stimme":"fies"}]},
+    {"t":"wahl","wer":"erzaehler","bildwer":"fies_wein","opt":[{"bild":"kuchen","stimme":"fies","tut":"ess"},{"bild":"../fies_lieb","stimme":"fies","tut":"hops"},{"bild":"teddy","stimme":"fies","tut":"nimm"}]},
     {"t":"sag","wer":"fies","pose":"lieb","fx":"herzen"},
     {"t":"sag","wer":"fies","pose":"lieb","ding":"stern"}
   ]},
@@ -310,7 +310,7 @@
     {"t":"such","wer":"klecksi","finde":"laterne","wo":["stein:laterne","busch:klecks","fass:laterne","stein:schmetterling","kiste:laterne","busch:stiefel"],"dunkel":1},
     {"t":"schach","art":"ziel","wer":"hoppla","brett":"...o.|r....|.....|.....|..N..","gefahr":1,"ding":"schluessel"},
     {"t":"sag","wer":"klecks","fx":"wackeln","maus":[90,34]},
-    {"t":"wahl","wer":"klecksi","opt":[{"bild":"busch","stimme":"klecks"},{"bild":"kuerbis","stimme":"klecks"},{"bild":"regenwolke","stimme":"klecks"}]},
+    {"t":"wahl","wer":"klecksi","opt":[{"bild":"busch","stimme":"klecks","tut":"geh"},{"bild":"kuerbis","stimme":"klecks","tut":"geh"},{"bild":"regenwolke","stimme":"klecks","tut":"geh"}]},
     {"t":"schach","art":"ziel","wer":"gaehn","brett":"...o.|p....|...b.|.....|K....","gefahr":1,"ding":"schluessel"},
     {"t":"schach","art":"ziel","wer":"donna","brett":"..o..|.rn..|.....|.....|Q....","gefahr":1,"ding":"schluessel"},
     {"t":"sag","wer":"klecksi","ding":"stern","fx":"konfetti"}
@@ -331,7 +331,7 @@
     {"t":"sag","wer":"uhu","mit":"klapper"},
     {"t":"schach","art":"rette","wer":"uhu","brett":"....b|.P...|..N..|.....|....."},
     {"t":"schach","art":"matt","wer":"uhu","brett":"k....|..R..|.....|....R|K...."},
-    {"t":"wahl","wer":"uhu","merken":"freund","opt":[{"bild":"donna","stimme":"donna","merke":"Q"},{"bild":"rumms","stimme":"rumms","merke":"R"},{"bild":"hoppla","stimme":"hoppla","merke":"N"}]},
+    {"t":"wahl","wer":"uhu","merken":"freund","opt":[{"bild":"donna","stimme":"donna","merke":"Q","tut":"hops"},{"bild":"rumms","stimme":"rumms","merke":"R","tut":"hops"},{"bild":"hoppla","stimme":"hoppla","merke":"N","tut":"hops"}]},
     {"t":"spiel","art":"mini","wer":"klapper","brett":"..k..|.ppp.|.....|.....|.PPP.|.XK..","ende":1},
     {"t":"sag","wer":"uhu","ding":"stern","fx":"konfetti","maus":[86,30]}
   ]},
@@ -341,7 +341,7 @@
     {"t":"kampf","wer":"grummel","schreck":"grummel_schreck","ort":"thron","runden":[{"t":"schach","art":"schlag","wer":"pieps","brett":".....|.r...|P...P|.....","gefahr":1,"welcher":1},{"t":"schach","art":"gibschach","wer":"zack","brett":"k....|.....|.....|.....|..B.."},{"t":"schach","art":"gabel","wer":"hoppla","brett":".N...|....q|.....|.....|.k..."},{"t":"schach","art":"matt","wer":"rumms","brett":".....|...R.|.....|....R|..k.K"},{"t":"schach","art":"matt","wer":"donna","brett":"k....|..Q..|..Kpp|.....|....."}],"spruch":5},
     {"t":"sag","wer":"grummel","pose":"schreck","fx":"knall"},
     {"t":"sag","wer":"grummel","pose":"wein"},
-    {"t":"wahl","wer":"erzaehler","bildwer":"grummel_wein","opt":[{"bild":"../grummel_lieb","stimme":"grummel"},{"bild":"kuchen","stimme":"grummel"},{"bild":"schild","stimme":"grummel"}]},
+    {"t":"wahl","wer":"erzaehler","bildwer":"grummel_wein","opt":[{"bild":"../grummel_lieb","stimme":"grummel","tut":"hops"},{"bild":"kuchen","stimme":"grummel","tut":"ess"},{"bild":"schild","stimme":"grummel","tut":"hops"}]},
     {"t":"sag","wer":"grummel","pose":"lieb","fx":"herzen"},
     {"t":"sag","wer":"grummel","pose":"lieb","ding":"stern"}
   ]},
