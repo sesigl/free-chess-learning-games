@@ -10,28 +10,75 @@ let verzeichnis = null;
 export const an = { ton: true, stimme: true, musik: true };
 const puffer = {};
 const laedt = {};
-export function wecke() {
-  if (!ctx) {
-    try {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      haupt = ctx.createGain();
-      haupt.connect(ctx.destination);
-      musikG = ctx.createGain();
-      musikG.gain.value = 0.5;
-      musikG.connect(haupt);
-      if (navigator.audioSession) navigator.audioSession.type = 'playback';
-    } catch {
-      ctx = null;
-    }
+let pruefung = 0; // Timer of the check that the sound really runs
+let tot = false; // The browser says that it plays, or should play, but nothing happens
+let wartende = []; // What waits until the sound runs
+const laeuft = () => ctx?.state === 'running';
+function baue() {
+  const alt = ctx;
+  try {
+    const neu = new (window.AudioContext || window.webkitAudioContext)();
+    ctx = neu;
+    haupt = ctx.createGain();
+    haupt.connect(ctx.destination);
+    musikG = ctx.createGain();
+    musikG.gain.value = 0.5;
+    musikG.connect(haupt);
+    neu.addEventListener('statechange', () => neu === ctx && weiter());
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  } catch {
+    ctx = null;
   }
-  if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
-  return !!ctx;
+  // The clock of a new context starts at 0
+  naechst = 0;
+  tot = false;
+  if (alt && alt.state !== 'closed') alt.close().catch(() => {});
 }
+function weiter() {
+  if (!laeuft()) return;
+  tot = false; // It was only slow
+  const L = wartende;
+  wartende = [];
+  for (const f of L) f();
+}
+/**
+ * Starts the sound, or starts it again. Call it on every input: browsers stop the sound after a call, in the
+ * background or when the screen locks. Safari then says "interrupted" and not "suspended".
+ */
+export function wecke() {
+  if (!ctx || tot || ctx.state === 'closed') baue();
+  if (!ctx) return false;
+  if (!laeuft())
+    ctx
+      .resume()
+      .then(weiter)
+      .catch(() => {});
+  // Only after a real tap is the browser obliged to play. If the clock then stands still, the next tap builds a new context.
+  if (!pruefung && navigator.userActivation?.isActive !== false) {
+    const c = ctx;
+    const seit = c.currentTime;
+    pruefung = setTimeout(() => {
+      pruefung = 0;
+      if (c === ctx && !document.hidden) tot = !laeuft() || c.currentTime === seit;
+    }, 1200);
+  }
+  return true;
+}
+/** After a break in the background. Without a tap, some browsers refuse. Then the next tap does it. */
+export const weckeWieder = () => ctx && wecke();
+/** Resolves as soon as the sound runs, at the latest after `ms`. */
+const bereit = (ms) =>
+  laeuft()
+    ? Promise.resolve()
+    : new Promise((r) => {
+        wartende.push(r);
+        setTimeout(r, ms);
+      });
 export const lade = (t) =>
   (laedt[t] ??= (async () => {
     try {
       const [a, b] = await Promise.all([
-        fetch(voices(t)).then((r) => {
+        fetch(voices(t), { signal: AbortSignal.timeout?.(20000) }).then((r) => {
           if (!r.ok) throw 0;
           return r.arrayBuffer();
         }),
@@ -43,7 +90,11 @@ export const lade = (t) =>
           }),
       ]);
       if (!ctx) wecke();
-      puffer[t] = { b: await new Promise((ok, no) => ctx.decodeAudioData(a, ok, no)?.catch?.(no)), o: b };
+      const ton = await new Promise((ok, no) => {
+        ctx.decodeAudioData(a, ok, no)?.catch?.(no);
+        setTimeout(no, 20000); // A context that hangs must not block this door forever
+      });
+      puffer[t] = { b: ton, o: b };
     } catch {
       delete laedt[t];
     }
@@ -75,8 +126,10 @@ export async function sag(id, text = '') {
   if (me !== spr) return;
   const p = puffer[t];
   const o = p?.o[id];
-  if (!o || !ctx || ctx.state !== 'running')
-    return void (await new Promise((r) => setTimeout(r, Math.min(2500, schaetz))));
+  if (!o) return void (await new Promise((r) => setTimeout(r, Math.min(2500, schaetz))));
+  // The sound may need a moment, or a tap. If it comes in time, the child still hears the line.
+  await bereit(Math.min(2500, schaetz));
+  if (me !== spr || !laeuft()) return;
   const q = ctx.createBufferSource();
   q.buffer = p.b;
   q.connect(haupt);
@@ -277,10 +330,17 @@ const F = {
   },
 };
 export function fx(n) {
-  if (!an.ton || !ctx || ctx.state !== 'running') return;
-  try {
-    (F[n] || F.pling)();
-  } catch {}
+  if (!an.ton || !ctx) return;
+  const los = () => {
+    try {
+      (F[n] || F.pling)();
+    } catch {}
+  };
+  if (laeuft()) return los();
+  // The tap that wakes up the sound also wants to be heard. An old effect does not.
+  const bis = performance.now() + 400;
+  wartende = wartende.slice(-20);
+  wartende.push(() => performance.now() < bis && los());
 }
 export const spiele = (n, d, typ = 'triangle', v = 0.12) => {
   if (an.ton && ctx?.state === 'running') ton(N(n), d, { typ, v });

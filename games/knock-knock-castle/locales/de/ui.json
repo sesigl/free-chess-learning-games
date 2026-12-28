@@ -1,6 +1,6 @@
 {
   "app.30_doors_and_somebody_lives_behind": "30 Türen. Und hinter jeder ist jemand.",
-  "app.a_golden_mouse_peeks_out_once": "Hinter jeder Tür guckt einmal eine goldene Maus hervor. {0} von 30 sind gefunden. Bei 5, 12 und 20 Mäusen geht auf der Karte je eine Geheimtür auf: Klecks-Alarm, Monster-Disko und Helden-Arena. Verpasste Mäuse warten beim nächsten Besuch. Die geheimen Spiele gehen jederzeit und zählen nicht als Türen des Tages.",
+  "app.a_golden_mouse_peeks_out_once": "Hinter jeder Tür guckt einmal eine goldene Maus hervor. {0} von 30 sind gefunden. Bei 5, 12 und 20 Mäusen geht auf der Karte je eine Geheimtür auf: Klecks-Alarm, Monster-Disko und Helden-Arena. Verpasste Mäuse warten beim nächsten Besuch. Die geheimen Spiele zählen nicht als Türen des Tages, aber auch sie schlafen, wenn der Tag vorbei ist.",
   "app.a_new_star_for_the_star": "Ein neuer Stern für die Sternenkrone!",
   "app.about": "Über diese Burg",
   "app.again": "Noch mal",
@@ -57,7 +57,7 @@
   "app.open_door": "Tür {0} öffnen",
   "app.optional_it_only_appears_on_the": "Freiwillig. Er steht nur auf der Urkunde hinter Tür 30.",
   "app.pictures_and_voices_were_made_with": "Bilder und Stimmen sind mit künstlicher Intelligenz gemacht. Klassische Schachfiguren: Colin M. L. Burnett, CC BY-SA 3.0.",
-  "app.pip_says_when_only_one_door": "Vor der letzten Tür des Tages gähnt Pieps und sagt, dass alle müde werden. So ist dein Kind nicht überrascht. Danach schläft die nächste Tür bis morgen. Türen, die schon offen sind, kann es jederzeit noch mal spielen.",
+  "app.pip_says_when_only_one_door": "Vor der letzten Tür des Tages gähnt Pieps und sagt, dass alle müde werden. So ist dein Kind nicht überrascht. Danach schläft die ganze Burg bis morgen, auch die fertigen Türen und die geheimen Spiele. Vorher kann dein Kind fertige Türen noch mal spielen, und sie zählen nicht mit. Wenn du hier die nächste Tür weckst oder das Limit änderst, geht alles wieder auf.",
   "app.play_and_read_it_myself": "Spielen, ich lese vor",
   "app.play_with_voices": "Spielen mit Stimmen",
   "app.really_delete_all_stars_and_mice": "Wirklich alle Sterne und Mäuse löschen?",

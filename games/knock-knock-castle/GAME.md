@@ -11,10 +11,14 @@ move, how to capture and protect, check, the three ways out of check, promotion,
 - **No reading.** Every line is spoken. The text on the screen is for the parent.
 - **Nobody loses.** A wrong move wobbles back, the character says what the move allows, and a hand shows the next step after two mistakes or a pause.
 - **Small boards.** New pieces start on boards of 4 × 4 to 6 × 6 squares.
-- **An end for today, without a surprise.** Each door ends with a star. After three new doors, the next door sleeps until tomorrow. Before the last
+- **An end for today, without a surprise.** Each door ends with a star. After three new doors, the whole castle sleeps until tomorrow: the next door,
+  the finished doors and the secret games (`ruht()` in `src/main.js`). Before the last
   door of the day, Pip yawns and says that only one more door is left. After it comes the teaser for tomorrow, and then Pip falls asleep: the last picture of the day is cosy. Grown-ups choose
-  one, two or three doors each day, or no limit. Finished doors can always be played again. Lines inside a door must not say "tomorrow" or "today",
+  one, two or three doors each day, or no limit. Before the day is over, finished doors can be played again and do not count.
+  Grown-ups can still open every door from their page. Lines inside a door must not say "tomorrow" or "today",
   because the next door can open on the same day. Only `<door>.morgen` may.
+- **Sound that is on can be heard.** Phones stop the sound after a call, in the background or when the screen locks. Every tap wakes it up again
+  (`wecke()` in `src/sound.js`), on the end of a touch too, because the start of a touch gives no permission. A line waits a moment for the sound.
 - **The page for grown-ups** is behind a small multiplication. It has the settings, the content of every door and a question to talk about.
 - **The reason is true.** When a piece cannot go to a square, the character names the real reason: the wrong direction, or something in the way
   (`hindernis` in `src/rules.js`). `tests/reasons.test.js` proves it for every board. Red squares never have a yellow dot.

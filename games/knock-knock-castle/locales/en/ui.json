@@ -1,6 +1,6 @@
 {
   "app.30_doors_and_somebody_lives_behind": "30 doors. And somebody lives behind each one.",
-  "app.a_golden_mouse_peeks_out_once": "A golden mouse peeks out once behind every door. {0} of 30 have been found. At 5, 12 and 20 mice, a secret door opens on the map: Splat Alert, Monster Disco and Hero Arena. Missed mice wait for your next visit. The secret games can be played at any time and do not count as doors of the day.",
+  "app.a_golden_mouse_peeks_out_once": "A golden mouse peeks out once behind every door. {0} of 30 have been found. At 5, 12 and 20 mice, a secret door opens on the map: Splat Alert, Monster Disco and Hero Arena. Missed mice wait for your next visit. The secret games do not count as doors of the day, but they sleep too when the day is over.",
   "app.a_new_star_for_the_star": "A new star for the Star Crown!",
   "app.about": "About this castle",
   "app.again": "Again",
@@ -57,7 +57,7 @@
   "app.open_door": "Open door {0}",
   "app.optional_it_only_appears_on_the": "Optional. It only appears on the certificate behind door 30.",
   "app.pictures_and_voices_were_made_with": "Pictures and voices were made with artificial intelligence. Classic chess pieces: Colin M. L. Burnett, CC BY-SA 3.0.",
-  "app.pip_says_when_only_one_door": "Before the last door of the day, Pip yawns and says that everybody is getting tired, so your child is not surprised. After it, the next door sleeps until tomorrow. Doors that are already open can be played again at any time.",
+  "app.pip_says_when_only_one_door": "Before the last door of the day, Pip yawns and says that everybody is getting tired, so your child is not surprised. After it, the whole castle sleeps until tomorrow, also the finished doors and the secret games. Before that, finished doors can be played again and do not count. If you wake up the next door or change the limit here, everything opens again.",
   "app.play_and_read_it_myself": "Play, I read aloud",
   "app.play_with_voices": "Play with voices",
   "app.really_delete_all_stars_and_mice": "Really delete all stars and mice?",

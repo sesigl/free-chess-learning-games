@@ -1352,7 +1352,8 @@ img {
 .tplatz.frei .nr {
   background: #b9f0c0;
 }
-.tplatz.zu .tuer {
+.tplatz.zu .tuer,
+.tplatz.ruht .tuer {
   filter: saturate(0.45) brightness(0.6);
 }
 .tplatz .sternchen {
@@ -1390,12 +1391,23 @@ img {
 .geheim.auf {
   background: radial-gradient(#fff6c0, #ffb52f);
 }
+/* The day is over: the whole castle sleeps. Only the next door snores with movement. */
+.geheim.ruht {
+  background: #5a4a6e;
+}
+.geheim.ruht img {
+  filter: saturate(0.45) brightness(0.6);
+}
+.tplatz.fertig .zzz,
+.geheim .zzz {
+  animation: none;
+}
 .geheim img {
   width: 78%;
   height: 78%;
   object-fit: contain;
 }
-.geheim span {
+.geheim span:not(.zzz) {
   position: absolute;
   top: -13px;
   background: var(--creme);
