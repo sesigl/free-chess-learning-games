@@ -8,14 +8,14 @@ const DAY = 24 * 60 * 60 * 1000;
 const lastPage = (door) => story.doors[door - 1].seiten.length - 1;
 
 /** Opens the game with finished doors: door → time. `set` changes the settings, `hash` opens a page of a door. */
-async function open(page, tage, { set = {}, hash = '' } = {}) {
+async function open(page, tage, { set = {}, hash = '', mice = 0 } = {}) {
   await page.clock.setFixedTime(NOW);
   const save = {
     v: 1,
     held: 'blitz',
     set: { t: 1, stimme: true, ton: false, musik: false, figuren: 'helden', modus: 'tag', name: '', wach: 0, ...set },
     tage,
-    maus: {},
+    maus: Object.fromEntries(Array.from({ length: mice }, (_, i) => [i + 1, 1])),
     stand: { t: 0, k: 0, ts: 0 },
     rekord: 0,
     intro: 1,
@@ -68,6 +68,39 @@ test('after three doors, Pip falls asleep and the next door waits until tomorrow
   await openGame(page, ADDRESS);
   await page.locator('#los').click();
   await expect(page.locator('.tplatz.dran')).toHaveAttribute('data-t', '4');
+});
+
+test('when the day is over, nothing can be played: no finished door, no secret game, no address', async ({ page }) => {
+  await open(page, { 1: NOW, 2: NOW, 3: NOW }, { mice: 5, hash: '#t1-3' });
+  await page.locator('#los').click();
+  await expect(page.locator('.tplatz.dran')).toHaveCount(0);
+  await expect(page.locator('.tplatz[data-t="1"]')).toHaveAttribute('aria-label', /asleep until tomorrow/);
+  for (const place of ['.tplatz[data-t="1"]', '.tplatz[data-t="4"]', '.geheim.auf']) {
+    await page.locator(place).click({ force: true });
+    await expect(page.locator('.kartenblase')).toContainText(/asleep/);
+    await expect(page.locator('.burg')).toBeVisible();
+    await page.evaluate(() => document.querySelector('.kartenblase').remove());
+  }
+
+  // The next day, finished doors open again.
+  await page.clock.setFixedTime(NOW + DAY);
+  await knock(page, 1);
+  await expect(page.locator('.tuerseite')).toBeVisible();
+});
+
+test('grown-ups who wake up the next door wake up the whole castle', async ({ page }) => {
+  await open(page, { 1: NOW, 2: NOW, 3: NOW }, { set: { wach: 4 } });
+  await page.locator('#los').click();
+  await knock(page, 1);
+  await expect(page.locator('.tuerseite')).toBeVisible();
+});
+
+test('the castle also sleeps when all 30 doors are finished', async ({ page }) => {
+  const all = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [i + 1, i < 27 ? NOW - DAY : NOW]));
+  await open(page, all);
+  await page.locator('#los').click();
+  await knock(page, 30);
+  await expect(page.locator('.kartenblase')).toContainText(/asleep/);
 });
 
 test('Pip also falls asleep when grown-ups opened the doors in another order', async ({ page }) => {

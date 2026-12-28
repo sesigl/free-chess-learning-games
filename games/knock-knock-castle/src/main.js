@@ -6,7 +6,7 @@ import * as C from './chess.js';
 import { DEFAULT_LIMIT, dayNumber, doorsLeft, doorsToday, LIMITS } from './limit.js';
 import { img } from './media.js';
 import { $$, alarm, allg, raetsel, ruf, SEITEN, setz, setzeOrt, spielseite, sprich, tuerseite } from './pages.js';
-import { an, fx, lade, musik, sag, spiele, still, trommel, vergiss, wecke } from './sound.js';
+import { an, fx, lade, musik, sag, spiele, still, trommel, vergiss, wecke, weckeWieder } from './sound.js';
 import {
   $,
   anim,
@@ -130,11 +130,17 @@ const naechste = () => {
   return 0;
 };
 const uebrig = () => doorsLeft(S.tage, S.set.modus === 'frei' ? 0 : S.set.limit, Date.now());
-// Is the next door asleep until tomorrow? Only with a daily limit, and not if the grown-ups woke it up
-const schlaeft = (t) => t > 1 && t === naechste() && !uebrig() && S.set.wach !== t;
+// Does the whole castle sleep until tomorrow? Then nothing can be played, also no finished door and no secret game.
+// Only with a daily limit, and not if the grown-ups woke up the next door
+const ruht = () => {
+  const n = naechste();
+  return !uebrig() && (!n || S.set.wach !== n);
+};
+// Is this the next door, and is it asleep?
+const schlaeft = (t) => t > 0 && t === naechste() && ruht();
 // The last new door for today
 const letzteHeute = (t) => t > 0 && t === naechste() && (uebrig() === 1 || (!uebrig() && S.set.wach === t));
-const offen = (t) => fertig(t) || S.set.modus === 'frei' || (t === naechste() && !schlaeft(t));
+const offen = (t) => !ruht() && (fertig(t) || S.set.modus === 'frei' || t === naechste());
 const sterne = () => Object.keys(S.tage).length;
 const maeuse = () => Object.keys(S.maus).length;
 // A child with a star never sees the opening story again, also if it was skipped
@@ -498,6 +504,7 @@ const STOCK = [
 function karte(neu = 0) {
   const X = kontext(0);
   const n = naechste();
+  const nacht = ruht();
   setzeOrt('hof');
   musik('karte');
   let h = `<div class="burg"><div class="turm"><div class="himmel">${Array.from({ length: 26 }, (_, i) => `<i style="position:absolute;left:${(i * 37) % 100}%;top:${(i * 23) % 88}%;width:4px;height:4px;border-radius:4px;background:#fff"></i>`).join('')}<div style="position:absolute;left:50%;bottom:16px;translate:-50% 0;width:min(46%,230px)">${n ? `<img src="${img('grummel')}" alt="${tr('app.count_grumble')}" style="height:200px;margin:0 auto">` : `<img src="${img('d_krone')}" alt="${tr('app.the_star_crown')}" style="width:100%">`}</div></div>`;
@@ -507,17 +514,17 @@ function karte(neu = 0) {
       const t = (s - 1) * 5 + k + 1;
       const T = TAGE[t - 1];
       const f = fertig(t);
-      const dran = t === n && !schlaeft(t);
-      const z = t === n && schlaeft(t);
+      const dran = t === n && !nacht;
+      const z = nacht && (f || t === n);
       const frei = !f && !dran && offen(t); // All doors are open: a choice of the grown-ups
       const [x, y] = PLAETZE[s - 1][k];
       const g = T.gast === 'spiegelheld' ? figbild('spiegelheld') : figbild(T.gast, T.gastpose || FIG[T.gast].pose);
-      h += `<button type="button" class="tplatz ${T.boss ? 'boss' : ''} ${f ? 'fertig' : dran ? 'dran' : frei ? 'frei' : 'zu'}" data-t="${t}" style="left:${x}%;top:${y}%" aria-label="${tr('app.door', t, f ? `: ${T.titel}` : dran ? tr('app.waiting_for_you') : z ? tr('app.asleep_until_tomorrow') : frei ? tr('app.open') : tr('app.still_closed'))}">${tuer(t, { offen: f, gast: f ? g : '' })}<span class="nr">${t}</span>${f ? `<img class="sternchen" src="${img('d_stern')}" alt="">` : ''}${z ? `<span class="zzz">${tr('app.zzz')}</span>` : ''}</button>`;
+      h += `<button type="button" class="tplatz ${T.boss ? 'boss' : ''} ${f ? 'fertig' : dran ? 'dran' : frei ? 'frei' : 'zu'} ${z ? 'ruht' : ''}" data-t="${t}" style="left:${x}%;top:${y}%" aria-label="${tr('app.door', t, (f ? `: ${T.titel}` : '') + (z ? tr('app.asleep_until_tomorrow') : f ? '' : dran ? tr('app.waiting_for_you') : frei ? tr('app.open') : tr('app.still_closed')))}">${tuer(t, { offen: f && !z, gast: f ? g : '' })}<span class="nr">${t}</span>${f ? `<img class="sternchen" src="${img('d_stern')}" alt="">` : ''}${z ? `<span class="zzz">${tr('app.zzz')}</span>` : ''}</button>`;
     }
     for (const g of GEHEIM)
       if (g.stock === s) {
         const a = geheimOffen(g);
-        h += `<button type="button" class="geheim ${a ? 'auf' : ''}" data-g="${g.n}" style="left:${g.x}%;top:${g.y}%" aria-label="${tr('app.secret_door', g.name)}"><img src="${a ? bild(g.bild) : img('goldmaus')}" alt=""><span>${a ? g.name : tr('app.count_of', maeuse(), g.n)}</span></button>`;
+        h += `<button type="button" class="geheim ${a ? 'auf' : ''} ${a && nacht ? 'ruht' : ''}" data-g="${g.n}" style="left:${g.x}%;top:${g.y}%" aria-label="${tr('app.secret_door', g.name)}${a && nacht ? tr('app.asleep_until_tomorrow') : ''}"><img src="${a ? bild(g.bild) : img('goldmaus')}" alt=""><span>${a ? g.name : tr('app.count_of', maeuse(), g.n)}</span>${a && nacht ? `<span class="zzz">${tr('app.zzz')}</span>` : ''}</button>`;
       }
     h += '</section>';
   }
@@ -563,7 +570,11 @@ function karte(neu = 0) {
     }
     if (g) {
       const q = GEHEIM.find((q) => q.n === +g.dataset.g);
-      if (geheimOffen(q)) {
+      if (geheimOffen(q) && ruht()) {
+        fx('klopf');
+        wackel(g);
+        sagKarte('schlaf');
+      } else if (geheimOffen(q)) {
         fx('knarz');
         q.f();
       } else {
@@ -575,6 +586,7 @@ function karte(neu = 0) {
   });
   // A secret door is new: the castle moves there once and comes back
   const zeigGeheim = async (ms) => {
+    if (nacht) return; // It would invite the child to a door that sleeps. The castle shows it tomorrow.
     const g = GEHEIM.find((g) => maeuse() >= g.n && !S.geheim[g.n]);
     const e = g && $(`[data-g="${g.n}"]`, burg);
     if (!e) return;
@@ -666,7 +678,7 @@ async function klopfAn(t, d) {
   if (offen(t)) return oeffne(t);
   fx('klopf');
   wackel(d);
-  if (t === naechste()) return sagKarte('schlaf');
+  if (ruht()) return sagKarte('schlaf');
   // Show which door is next: the castle moves there, and the hand points to it
   fx('falsch');
   sagKarte('zu');
@@ -1050,14 +1062,18 @@ async function arena() {
   }
 }
 /* ---------- Start ---------- */
-addEventListener('pointerdown', () => wecke(), { capture: true });
+// The start of a touch does not count as permission for sound, only its end does. So every kind of input wakes up the sound.
+for (const kind of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'])
+  addEventListener(kind, () => wecke(), { capture: true, passive: true });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) still();
+  else weckeWieder();
 });
+addEventListener('pageshow', (e) => e.persisted && weckeWieder());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 const zeigSeite = () => {
   const m = /^#t(\d+)-(\d+)$/.exec(location.hash);
-  if (m) {
+  if (m && !ruht()) {
     spielTag(Math.min(30, +m[1]), +m[2]);
     return true;
   }
